@@ -1,0 +1,1 @@
+ALTER TABLE `characters` ADD `current_copper` integer DEFAULT 0 NOT NULL;

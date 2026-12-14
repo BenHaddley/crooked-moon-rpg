@@ -1,0 +1,1 @@
+ALTER TABLE `character_inventory_items` ADD `quantity` integer DEFAULT 1 NOT NULL;

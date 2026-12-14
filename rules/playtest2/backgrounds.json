@@ -1,0 +1,2346 @@
+[
+  {
+    "id": "background.acolyte-of-the-gardner",
+    "type": "background",
+    "slug": "acolyte-of-the-gardner",
+    "name": "Acolyte of the Gardner",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rollRow": 1,
+      "rollCol": 1,
+      "characteristic": "mind",
+      "startingStamina": 5,
+      "startingTrait": {
+        "tree": "Enchantment",
+        "name": "Material Transfer"
+      },
+      "startingExpertises": [
+        {
+          "name": "Athletics",
+          "uses": 1
+        },
+        {
+          "name": "Handle Pet",
+          "uses": 1
+        },
+        {
+          "name": "Nature Lore",
+          "uses": 1
+        },
+        {
+          "name": "Navigate",
+          "uses": 1
+        },
+        {
+          "name": "Religious Lore",
+          "uses": 1
+        },
+        {
+          "name": "Benefaction",
+          "uses": 2
+        },
+        {
+          "name": "Elemental",
+          "uses": 2
+        }
+      ],
+      "startingEquipment": [
+        {
+          "label": "Holy symbol",
+          "itemId": null
+        },
+        {
+          "label": "Torch",
+          "itemId": null
+        },
+        {
+          "label": "Spellbook: Fire Hands",
+          "itemId": null
+        },
+        {
+          "label": "Spellbook: Minor Healing",
+          "itemId": null
+        },
+        {
+          "label": "Spellbook: Spark",
+          "itemId": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "background.acolyte-of-the-healer",
+    "type": "background",
+    "slug": "acolyte-of-the-healer",
+    "name": "Acolyte of the Healer",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rollRow": 1,
+      "rollCol": 2,
+      "characteristic": "mind",
+      "startingStamina": 7,
+      "startingTrait": {
+        "tree": "Benefaction",
+        "name": "Enhanced Healing"
+      },
+      "startingExpertises": [
+        {
+          "name": "Alchemy",
+          "uses": 1
+        },
+        {
+          "name": "Lift",
+          "uses": 1
+        },
+        {
+          "name": "Religious Lore",
+          "uses": 2
+        },
+        {
+          "name": "Benefaction",
+          "uses": 2
+        }
+      ],
+      "startingEquipment": [
+        {
+          "label": "Holy symbol",
+          "itemId": null
+        },
+        {
+          "label": "Surgical kit",
+          "itemId": null
+        },
+        {
+          "label": "Torch",
+          "itemId": null
+        },
+        {
+          "label": "Spellbook: Minor Blessing",
+          "itemId": null
+        },
+        {
+          "label": "Spellbook: Minor Healing",
+          "itemId": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "background.acolyte-of-the-smith",
+    "type": "background",
+    "slug": "acolyte-of-the-smith",
+    "name": "Acolyte of the Smith",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rollRow": 1,
+      "rollCol": 3,
+      "characteristic": "mind",
+      "startingStamina": 7,
+      "startingTrait": {
+        "tree": "Enchantment",
+        "name": "Hands for Tools"
+      },
+      "startingExpertises": [
+        {
+          "name": "Alchemy",
+          "uses": 1
+        },
+        {
+          "name": "Blacksmithing",
+          "uses": 2
+        },
+        {
+          "name": "Enchanting",
+          "uses": 1
+        },
+        {
+          "name": "Religious Lore",
+          "uses": 1
+        },
+        {
+          "name": "Benefaction",
+          "uses": 1
+        }
+      ],
+      "startingEquipment": [
+        {
+          "label": "Blacksmith's tools",
+          "itemId": null
+        },
+        {
+          "label": "Holy symbol",
+          "itemId": null
+        },
+        {
+          "label": "Torch",
+          "itemId": null
+        },
+        {
+          "label": "Spellbook: Minor Healing",
+          "itemId": null
+        },
+        {
+          "label": "Spellbook: Summon Object",
+          "itemId": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "background.acolyte-of-the-three",
+    "type": "background",
+    "slug": "acolyte-of-the-three",
+    "name": "Acolyte of the Three",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rollRow": 1,
+      "rollCol": 4,
+      "characteristic": [
+        "mind",
+        "strength"
+      ],
+      "startingStamina": 7,
+      "startingTrait": {
+        "tree": "Necromancy",
+        "name": "Soul Absorption"
+      },
+      "startingExpertises": [
+        {
+          "name": "Magic Lore",
+          "uses": 1
+        },
+        {
+          "name": "Monster Lore",
+          "uses": 1
+        },
+        {
+          "name": "Religious Lore",
+          "uses": 1
+        },
+        {
+          "name": "Necromancy",
+          "uses": 2
+        },
+        {
+          "name": "Chopping",
+          "uses": 1
+        }
+      ],
+      "startingEquipment": [
+        {
+          "label": "Axe",
+          "itemId": "item.axe"
+        },
+        {
+          "label": "Torch",
+          "itemId": null
+        },
+        {
+          "label": "Spellbook: Bone Capture",
+          "itemId": null
+        },
+        {
+          "label": "Spellbook: Minor Curse",
+          "itemId": null
+        },
+        {
+          "label": "Spellbook: Monster Sense",
+          "itemId": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "background.acolyte-of-the-warrior",
+    "type": "background",
+    "slug": "acolyte-of-the-warrior",
+    "name": "Acolyte of the Warrior",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rollRow": 1,
+      "rollCol": 5,
+      "characteristic": [
+        "mind",
+        "strength"
+      ],
+      "startingStamina": 9,
+      "startingTrait": {
+        "tree": "Benefaction",
+        "name": "First Responder"
+      },
+      "startingExpertises": [
+        {
+          "name": "Religious Lore",
+          "uses": 1
+        },
+        {
+          "name": "Benefaction",
+          "uses": 1
+        },
+        {
+          "name": "Chopping",
+          "uses": 1
+        }
+      ],
+      "startingEquipment": [
+        {
+          "label": "Axe",
+          "itemId": "item.axe"
+        },
+        {
+          "label": "Holy symbol",
+          "itemId": null
+        },
+        {
+          "label": "Torch",
+          "itemId": null
+        },
+        {
+          "label": "Spellbook: Minor Healing",
+          "itemId": null
+        },
+        {
+          "label": "Spellbook: Minor Ward",
+          "itemId": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "background.alchemist",
+    "type": "background",
+    "slug": "alchemist",
+    "name": "Alchemist",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rollRow": 1,
+      "rollCol": 6,
+      "characteristic": "mind",
+      "startingStamina": 5,
+      "startingTrait": {
+        "tree": "Alchemy",
+        "name": "Midnight Oil"
+      },
+      "startingExpertises": [
+        {
+          "name": "Alchemy",
+          "uses": 2
+        },
+        {
+          "name": "Enchanting",
+          "uses": 1
+        },
+        {
+          "name": "Magic Lore",
+          "uses": 1
+        },
+        {
+          "name": "Monster Lore",
+          "uses": 1
+        },
+        {
+          "name": "Nature Lore",
+          "uses": 1
+        },
+        {
+          "name": "Search",
+          "uses": 1
+        },
+        {
+          "name": "Thievery",
+          "uses": 2
+        }
+      ],
+      "startingEquipment": [
+        {
+          "label": "Acid vial",
+          "itemId": null
+        },
+        {
+          "label": "Alchemist's tools",
+          "itemId": null
+        },
+        {
+          "label": "Bucket",
+          "itemId": null
+        },
+        {
+          "label": "Healing potion",
+          "itemId": null
+        },
+        {
+          "label": "Lantern",
+          "itemId": null
+        },
+        {
+          "label": "Oil flask",
+          "itemId": null
+        },
+        {
+          "label": "Smoke bomb",
+          "itemId": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "background.apprentice-mage",
+    "type": "background",
+    "slug": "apprentice-mage",
+    "name": "Apprentice Mage",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rollRow": 2,
+      "rollCol": 1,
+      "characteristic": "mind",
+      "startingStamina": 5,
+      "startingTrait": {
+        "tree": "Alteration",
+        "name": "Alteration Stone"
+      },
+      "startingExpertises": [
+        {
+          "name": "Enchanting",
+          "uses": 1
+        },
+        {
+          "name": "Magic Lore",
+          "uses": 1
+        },
+        {
+          "name": "Monster Lore",
+          "uses": 1
+        },
+        {
+          "name": "Alteration",
+          "uses": 2
+        },
+        {
+          "name": "Conjuration",
+          "uses": 1
+        },
+        {
+          "name": "Elemental",
+          "uses": 2
+        },
+        {
+          "name": "Illusion",
+          "uses": 1
+        }
+      ],
+      "startingEquipment": [
+        {
+          "label": "Alteration stone",
+          "itemId": null
+        },
+        {
+          "label": "Spellbook: Jaunt",
+          "itemId": null
+        },
+        {
+          "label": "Spellbook: Light",
+          "itemId": null
+        },
+        {
+          "label": "Spellbook: Spark",
+          "itemId": null
+        },
+        {
+          "label": "Spellbook: Take Shape",
+          "itemId": null
+        },
+        {
+          "label": "Spellbook: Thunder",
+          "itemId": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "background.archer",
+    "type": "background",
+    "slug": "archer",
+    "name": "Archer",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rollRow": 2,
+      "rollCol": 2,
+      "characteristic": "agility",
+      "startingStamina": 7,
+      "startingTrait": {
+        "tree": "Archery",
+        "name": "Point Blank"
+      },
+      "startingExpertises": [
+        {
+          "name": "Athletics",
+          "uses": 1
+        },
+        {
+          "name": "Stealth",
+          "uses": 2
+        },
+        {
+          "name": "Bow",
+          "uses": 2
+        },
+        {
+          "name": "Unarmed",
+          "uses": 1
+        }
+      ],
+      "startingEquipment": [
+        {
+          "label": "Bear trap",
+          "itemId": null
+        },
+        {
+          "label": "Quiver of Arrows",
+          "itemId": "item.quiver-of-arrows"
+        },
+        {
+          "label": "Shortbow",
+          "itemId": "item.shortbow"
+        },
+        {
+          "label": "Spyglass",
+          "itemId": null
+        },
+        {
+          "label": "Torch",
+          "itemId": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "background.assassin",
+    "type": "background",
+    "slug": "assassin",
+    "name": "Assassin",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rollRow": 2,
+      "rollCol": 3,
+      "characteristic": "agility",
+      "startingStamina": 5,
+      "startingTrait": {
+        "tree": "Thievery",
+        "name": "Sieze the Advantage"
+      },
+      "startingExpertises": [
+        {
+          "name": "Athletics",
+          "uses": 1
+        },
+        {
+          "name": "Gymnastics",
+          "uses": 1
+        },
+        {
+          "name": "Stealth",
+          "uses": 2
+        },
+        {
+          "name": "Thievery",
+          "uses": 1
+        },
+        {
+          "name": "Bow",
+          "uses": 2
+        },
+        {
+          "name": "Slashing",
+          "uses": 2
+        }
+      ],
+      "startingEquipment": [
+        {
+          "label": "Extra Knife",
+          "itemId": "item.knife"
+        },
+        {
+          "label": "Poison vial",
+          "itemId": null
+        },
+        {
+          "label": "Quiver of Arrows",
+          "itemId": "item.quiver-of-arrows"
+        },
+        {
+          "label": "Shortbow",
+          "itemId": "item.shortbow"
+        },
+        {
+          "label": "Torch",
+          "itemId": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "background.beggar",
+    "type": "background",
+    "slug": "beggar",
+    "name": "Beggar",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rollRow": 2,
+      "rollCol": 4,
+      "characteristic": "any",
+      "startingStamina": 7,
+      "startingTrait": {
+        "tree": "Leverage",
+        "name": "More for Less"
+      },
+      "startingExpertises": [
+        {
+          "name": "Endurance",
+          "uses": 1
+        },
+        {
+          "name": "Lift",
+          "uses": 1
+        },
+        {
+          "name": "Search",
+          "uses": 2
+        },
+        {
+          "name": "Stealth",
+          "uses": 2
+        }
+      ],
+      "startingEquipment": [
+        {
+          "label": "Gluepot",
+          "itemId": null
+        },
+        {
+          "label": "Padlock",
+          "itemId": null
+        },
+        {
+          "label": "Pot",
+          "itemId": null
+        },
+        {
+          "label": "String",
+          "itemId": null
+        },
+        {
+          "label": "Tent",
+          "itemId": null
+        },
+        {
+          "label": "Torch",
+          "itemId": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "background.blacksmith",
+    "type": "background",
+    "slug": "blacksmith",
+    "name": "Blacksmith",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rollRow": 2,
+      "rollCol": 5,
+      "characteristic": "strength",
+      "startingStamina": 7,
+      "startingTrait": {
+        "tree": "Blacksmithing",
+        "name": "Double Duty"
+      },
+      "startingExpertises": [
+        {
+          "name": "Blacksmithing",
+          "uses": 2
+        },
+        {
+          "name": "Endurance",
+          "uses": 1
+        },
+        {
+          "name": "Lift",
+          "uses": 1
+        },
+        {
+          "name": "Thievery",
+          "uses": 1
+        },
+        {
+          "name": "Bashing",
+          "uses": 1
+        }
+      ],
+      "startingEquipment": [
+        {
+          "label": "Bear trap",
+          "itemId": null
+        },
+        {
+          "label": "Blacksmith's tools",
+          "itemId": null
+        },
+        {
+          "label": "Chain",
+          "itemId": null
+        },
+        {
+          "label": "Maul",
+          "itemId": "item.maul"
+        },
+        {
+          "label": "Torch",
+          "itemId": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "background.bodyguard",
+    "type": "background",
+    "slug": "bodyguard",
+    "name": "Bodyguard",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rollRow": 2,
+      "rollCol": 6,
+      "characteristic": "strength",
+      "startingStamina": 9,
+      "startingTrait": {
+        "tree": "Armor",
+        "name": "Interposing Arm"
+      },
+      "startingExpertises": [
+        {
+          "name": "Endurance",
+          "uses": 1
+        },
+        {
+          "name": "Search",
+          "uses": 1
+        },
+        {
+          "name": "Slashing",
+          "uses": 1
+        }
+      ],
+      "startingEquipment": [
+        {
+          "label": "Ball bearings",
+          "itemId": null
+        },
+        {
+          "label": "Light Armor",
+          "itemId": "item.light-armor"
+        },
+        {
+          "label": "Shield",
+          "itemId": "item.shield"
+        },
+        {
+          "label": "Sword",
+          "itemId": "item.sword"
+        },
+        {
+          "label": "Torch",
+          "itemId": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "background.cartographer",
+    "type": "background",
+    "slug": "cartographer",
+    "name": "Cartographer",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rollRow": 3,
+      "rollCol": 1,
+      "characteristic": "mind",
+      "startingStamina": 7,
+      "startingTrait": {
+        "tree": "Travel",
+        "name": "Orienteering"
+      },
+      "startingExpertises": [
+        {
+          "name": "Historical Lore",
+          "uses": 1
+        },
+        {
+          "name": "Monster Lore",
+          "uses": 1
+        },
+        {
+          "name": "Nature Lore",
+          "uses": 1
+        },
+        {
+          "name": "Navigate",
+          "uses": 2
+        },
+        {
+          "name": "Search",
+          "uses": 1
+        }
+      ],
+      "startingEquipment": [
+        {
+          "label": "Compass",
+          "itemId": null
+        },
+        {
+          "label": "Journal",
+          "itemId": null
+        },
+        {
+          "label": "Lantern",
+          "itemId": null
+        },
+        {
+          "label": "Lore book (Historical Lore)",
+          "itemId": null
+        },
+        {
+          "label": "Oil flask",
+          "itemId": null
+        },
+        {
+          "label": "Quill and inkpot",
+          "itemId": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "background.conjurer",
+    "type": "background",
+    "slug": "conjurer",
+    "name": "Conjurer",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rollRow": 3,
+      "rollCol": 2,
+      "characteristic": "mind",
+      "startingStamina": 7,
+      "startingTrait": {
+        "tree": "Conjuration",
+        "name": "Jumper"
+      },
+      "startingExpertises": [
+        {
+          "name": "Handle Pet",
+          "uses": 1
+        },
+        {
+          "name": "Magic Lore",
+          "uses": 1
+        },
+        {
+          "name": "Monster Lore",
+          "uses": 1
+        },
+        {
+          "name": "Navigate",
+          "uses": 1
+        },
+        {
+          "name": "Conjuration",
+          "uses": 2
+        }
+      ],
+      "startingEquipment": [
+        {
+          "label": "Chain",
+          "itemId": null
+        },
+        {
+          "label": "Torch",
+          "itemId": null
+        },
+        {
+          "label": "Spellbook: Jaunt",
+          "itemId": null
+        },
+        {
+          "label": "Spellbook: Summon Object",
+          "itemId": null
+        },
+        {
+          "label": "Spellbook: Teleport Object",
+          "itemId": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "background.cook",
+    "type": "background",
+    "slug": "cook",
+    "name": "Cook",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rollRow": 3,
+      "rollCol": 3,
+      "characteristic": "any",
+      "startingStamina": 7,
+      "startingTrait": {
+        "tree": "Camping",
+        "name": "Hearty Meals"
+      },
+      "startingExpertises": [
+        {
+          "name": "Alchemy",
+          "uses": 1
+        },
+        {
+          "name": "Endurance",
+          "uses": 1
+        },
+        {
+          "name": "Lift",
+          "uses": 1
+        },
+        {
+          "name": "Nature Lore",
+          "uses": 2
+        },
+        {
+          "name": "Slashing",
+          "uses": 1
+        }
+      ],
+      "startingEquipment": [
+        {
+          "label": "Cook's utensils",
+          "itemId": null
+        },
+        {
+          "label": "Hearty ration (2)",
+          "itemId": null
+        },
+        {
+          "label": "Pot",
+          "itemId": null
+        },
+        {
+          "label": "Torch",
+          "itemId": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "background.duelist",
+    "type": "background",
+    "slug": "duelist",
+    "name": "Duelist",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rollRow": 3,
+      "rollCol": 4,
+      "characteristic": "agility",
+      "startingStamina": 9,
+      "startingTrait": {
+        "tree": "Slashing",
+        "name": "Finesse the Blade"
+      },
+      "startingExpertises": [
+        {
+          "name": "Gymnastics",
+          "uses": 1
+        },
+        {
+          "name": "Historical Lore",
+          "uses": 1
+        },
+        {
+          "name": "Slashing",
+          "uses": 1
+        }
+      ],
+      "startingEquipment": [
+        {
+          "label": "Light Armor",
+          "itemId": "item.light-armor"
+        },
+        {
+          "label": "Lore book (Historical Lore)",
+          "itemId": null
+        },
+        {
+          "label": "Mirror",
+          "itemId": null
+        },
+        {
+          "label": "Sword",
+          "itemId": "item.sword"
+        },
+        {
+          "label": "Torch",
+          "itemId": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "background.entertainer",
+    "type": "background",
+    "slug": "entertainer",
+    "name": "Entertainer",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rollRow": 3,
+      "rollCol": 5,
+      "characteristic": "agility",
+      "startingStamina": 5,
+      "startingTrait": {
+        "tree": "Camping",
+        "name": "Song of Rest"
+      },
+      "startingExpertises": [
+        {
+          "name": "Athletics",
+          "uses": 2
+        },
+        {
+          "name": "Endurance",
+          "uses": 1
+        },
+        {
+          "name": "Gymnastics",
+          "uses": 2
+        },
+        {
+          "name": "Handle Pet",
+          "uses": 1
+        },
+        {
+          "name": "Historical Lore",
+          "uses": 1
+        },
+        {
+          "name": "Thievery",
+          "uses": 2
+        }
+      ],
+      "startingEquipment": [
+        {
+          "label": "11-foot pole",
+          "itemId": null
+        },
+        {
+          "label": "Mirror",
+          "itemId": null
+        },
+        {
+          "label": "Musical instrument (lute)",
+          "itemId": null
+        },
+        {
+          "label": "Smoke bomb",
+          "itemId": null
+        },
+        {
+          "label": "Torch",
+          "itemId": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "background.executioner",
+    "type": "background",
+    "slug": "executioner",
+    "name": "Executioner",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rollRow": 3,
+      "rollCol": 6,
+      "characteristic": "strength",
+      "startingStamina": 9,
+      "startingTrait": {
+        "tree": "Chopping",
+        "name": "Chop 'Em Down"
+      },
+      "startingExpertises": [
+        {
+          "name": "Lift",
+          "uses": 1
+        },
+        {
+          "name": "Chopping",
+          "uses": 1
+        },
+        {
+          "name": "Unarmed",
+          "uses": 1
+        }
+      ],
+      "startingEquipment": [
+        {
+          "label": "Chain",
+          "itemId": null
+        },
+        {
+          "label": "Greataxe",
+          "itemId": "item.greataxe"
+        },
+        {
+          "label": "Ladder",
+          "itemId": null
+        },
+        {
+          "label": "Padlock",
+          "itemId": null
+        },
+        {
+          "label": "Torch",
+          "itemId": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "background.farmer",
+    "type": "background",
+    "slug": "farmer",
+    "name": "Farmer",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rollRow": 4,
+      "rollCol": 1,
+      "characteristic": "strength",
+      "startingStamina": 7,
+      "startingTrait": {
+        "tree": "Pets",
+        "name": "Buddy"
+      },
+      "startingExpertises": [
+        {
+          "name": "Blacksmithing",
+          "uses": 1
+        },
+        {
+          "name": "Endurance",
+          "uses": 1
+        },
+        {
+          "name": "Handle Pet",
+          "uses": 2
+        },
+        {
+          "name": "Lift",
+          "uses": 1
+        },
+        {
+          "name": "Nature Lore",
+          "uses": 1
+        }
+      ],
+      "startingEquipment": [
+        {
+          "label": "11-foot pole",
+          "itemId": null
+        },
+        {
+          "label": "Animal feed (6)",
+          "itemId": null
+        },
+        {
+          "label": "Pot",
+          "itemId": null
+        },
+        {
+          "label": "Torch",
+          "itemId": null
+        },
+        {
+          "label": "Goat (pet)",
+          "itemId": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "background.gladiator",
+    "type": "background",
+    "slug": "gladiator",
+    "name": "Gladiator",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rollRow": 4,
+      "rollCol": 2,
+      "characteristic": "strength",
+      "startingStamina": 9,
+      "startingTrait": {
+        "tree": "Stabbing",
+        "name": "Bury the Point"
+      },
+      "startingExpertises": [
+        {
+          "name": "Athletics",
+          "uses": 1
+        },
+        {
+          "name": "Lift",
+          "uses": 1
+        },
+        {
+          "name": "Stabbing",
+          "uses": 1
+        }
+      ],
+      "startingEquipment": [
+        {
+          "label": "Light Armor",
+          "itemId": "item.light-armor"
+        },
+        {
+          "label": "Mirror",
+          "itemId": null
+        },
+        {
+          "label": "Pike",
+          "itemId": "item.pike"
+        },
+        {
+          "label": "Rage potion",
+          "itemId": null
+        },
+        {
+          "label": "Torch",
+          "itemId": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "background.hunter",
+    "type": "background",
+    "slug": "hunter",
+    "name": "Hunter",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rollRow": 4,
+      "rollCol": 3,
+      "characteristic": "agility",
+      "startingStamina": 5,
+      "startingTrait": {
+        "tree": "Travel",
+        "name": "Foraging Expert"
+      },
+      "startingExpertises": [
+        {
+          "name": "Athletics",
+          "uses": 1
+        },
+        {
+          "name": "Handle Pet",
+          "uses": 2
+        },
+        {
+          "name": "Nature Lore",
+          "uses": 2
+        },
+        {
+          "name": "Navigate",
+          "uses": 1
+        },
+        {
+          "name": "Stealth",
+          "uses": 1
+        },
+        {
+          "name": "Bow",
+          "uses": 2
+        }
+      ],
+      "startingEquipment": [
+        {
+          "label": "Animal feed (6)",
+          "itemId": null
+        },
+        {
+          "label": "Bear trap",
+          "itemId": null
+        },
+        {
+          "label": "Quiver of Arrows",
+          "itemId": "item.quiver-of-arrows"
+        },
+        {
+          "label": "Shortbow",
+          "itemId": "item.shortbow"
+        },
+        {
+          "label": "Torch",
+          "itemId": null
+        },
+        {
+          "label": "Dog (pet)",
+          "itemId": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "background.hydromancer",
+    "type": "background",
+    "slug": "hydromancer",
+    "name": "Hydromancer",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rollRow": 4,
+      "rollCol": 4,
+      "characteristic": "mind",
+      "startingStamina": 7,
+      "startingTrait": {
+        "tree": "Elemental",
+        "name": "Water Shield"
+      },
+      "startingExpertises": [
+        {
+          "name": "Alchemy",
+          "uses": 1
+        },
+        {
+          "name": "Athletics",
+          "uses": 1
+        },
+        {
+          "name": "Enchanting",
+          "uses": 1
+        },
+        {
+          "name": "Magic Lore",
+          "uses": 1
+        },
+        {
+          "name": "Elemental",
+          "uses": 2
+        }
+      ],
+      "startingEquipment": [
+        {
+          "label": "Gluepot",
+          "itemId": null
+        },
+        {
+          "label": "Journal",
+          "itemId": null
+        },
+        {
+          "label": "Quill and inkpot",
+          "itemId": null
+        },
+        {
+          "label": "Torch",
+          "itemId": null
+        },
+        {
+          "label": "Spellbook: Create Water",
+          "itemId": null
+        },
+        {
+          "label": "Spellbook: Stream",
+          "itemId": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "background.illusionist",
+    "type": "background",
+    "slug": "illusionist",
+    "name": "Illusionist",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rollRow": 4,
+      "rollCol": 5,
+      "characteristic": "mind",
+      "startingStamina": 5,
+      "startingTrait": {
+        "tree": "Illusion",
+        "name": "Lasting Illusion"
+      },
+      "startingExpertises": [
+        {
+          "name": "Magic Lore",
+          "uses": 2
+        },
+        {
+          "name": "Monster Lore",
+          "uses": 1
+        },
+        {
+          "name": "Search",
+          "uses": 1
+        },
+        {
+          "name": "Stealth",
+          "uses": 2
+        },
+        {
+          "name": "Thievery",
+          "uses": 1
+        },
+        {
+          "name": "Illusion",
+          "uses": 2
+        }
+      ],
+      "startingEquipment": [
+        {
+          "label": "Card deck",
+          "itemId": null
+        },
+        {
+          "label": "Smoke bomb",
+          "itemId": null
+        },
+        {
+          "label": "Whistle",
+          "itemId": null
+        },
+        {
+          "label": "Spellbook: Cacophony",
+          "itemId": null
+        },
+        {
+          "label": "Spellbook: Light",
+          "itemId": null
+        },
+        {
+          "label": "Spellbook: Minor Phantasm",
+          "itemId": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "background.keraunomancer",
+    "type": "background",
+    "slug": "keraunomancer",
+    "name": "Keraunomancer",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rollRow": 4,
+      "rollCol": 6,
+      "characteristic": "mind",
+      "startingStamina": 7,
+      "startingTrait": {
+        "tree": "Elemental",
+        "name": "Hurl the Storm"
+      },
+      "startingExpertises": [
+        {
+          "name": "Blacksmithing",
+          "uses": 1
+        },
+        {
+          "name": "Enchanting",
+          "uses": 1
+        },
+        {
+          "name": "Magic Lore",
+          "uses": 2
+        },
+        {
+          "name": "Elemental",
+          "uses": 2
+        },
+        {
+          "name": "Bashing",
+          "uses": 1
+        }
+      ],
+      "startingEquipment": [
+        {
+          "label": "Mace",
+          "itemId": "item.mace"
+        },
+        {
+          "label": "Net",
+          "itemId": null
+        },
+        {
+          "label": "Torch",
+          "itemId": null
+        },
+        {
+          "label": "Spellbook: Spark",
+          "itemId": null
+        },
+        {
+          "label": "Spellbook: Thunder",
+          "itemId": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "background.knight",
+    "type": "background",
+    "slug": "knight",
+    "name": "Knight",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rollRow": 5,
+      "rollCol": 1,
+      "characteristic": "strength",
+      "startingStamina": 9,
+      "startingTrait": {
+        "tree": "Slashing",
+        "name": "Swordplay"
+      },
+      "startingExpertises": [
+        {
+          "name": "Handle Pet",
+          "uses": 1
+        },
+        {
+          "name": "Historical Lore",
+          "uses": 1
+        },
+        {
+          "name": "Slashing",
+          "uses": 1
+        }
+      ],
+      "startingEquipment": [
+        {
+          "label": "Animal feed (6)",
+          "itemId": null
+        },
+        {
+          "label": "Greatsword",
+          "itemId": "item.greatsword"
+        },
+        {
+          "label": "Lantern",
+          "itemId": null
+        },
+        {
+          "label": "Light Armor",
+          "itemId": "item.light-armor"
+        },
+        {
+          "label": "Oil flask",
+          "itemId": null
+        },
+        {
+          "label": "Riding horse (pet)",
+          "itemId": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "background.merchant",
+    "type": "background",
+    "slug": "merchant",
+    "name": "Merchant",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rollRow": 5,
+      "rollCol": 2,
+      "characteristic": "mind",
+      "startingStamina": 7,
+      "startingTrait": {
+        "tree": "Camping",
+        "name": "Plotting"
+      },
+      "startingExpertises": [
+        {
+          "name": "Historical Lore",
+          "uses": 2
+        },
+        {
+          "name": "Lift",
+          "uses": 1
+        },
+        {
+          "name": "Navigate",
+          "uses": 1
+        },
+        {
+          "name": "Search",
+          "uses": 1
+        },
+        {
+          "name": "Thievery",
+          "uses": 1
+        }
+      ],
+      "startingEquipment": [
+        {
+          "label": "Journal",
+          "itemId": null
+        },
+        {
+          "label": "Lantern",
+          "itemId": null
+        },
+        {
+          "label": "Merchant's scales",
+          "itemId": null
+        },
+        {
+          "label": "Oil flask",
+          "itemId": null
+        },
+        {
+          "label": "Quill and ink pot",
+          "itemId": null
+        },
+        {
+          "label": "50 extra gold coins",
+          "itemId": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "background.miner",
+    "type": "background",
+    "slug": "miner",
+    "name": "Miner",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rollRow": 5,
+      "rollCol": 3,
+      "characteristic": "strength",
+      "startingStamina": 7,
+      "startingTrait": {
+        "tree": "Leverage",
+        "name": "Lasting Light"
+      },
+      "startingExpertises": [
+        {
+          "name": "Athletics",
+          "uses": 1
+        },
+        {
+          "name": "Endurance",
+          "uses": 2
+        },
+        {
+          "name": "Lift",
+          "uses": 1
+        },
+        {
+          "name": "Navigate",
+          "uses": 1
+        },
+        {
+          "name": "Stabbing",
+          "uses": 1
+        }
+      ],
+      "startingEquipment": [
+        {
+          "label": "Chalk",
+          "itemId": null
+        },
+        {
+          "label": "Grappling hook",
+          "itemId": null
+        },
+        {
+          "label": "Lantern",
+          "itemId": null
+        },
+        {
+          "label": "Oil flask",
+          "itemId": null
+        },
+        {
+          "label": "Shovel",
+          "itemId": null
+        },
+        {
+          "label": "Warpick",
+          "itemId": "item.warpick"
+        }
+      ]
+    }
+  },
+  {
+    "id": "background.noble",
+    "type": "background",
+    "slug": "noble",
+    "name": "Noble",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rollRow": 5,
+      "rollCol": 4,
+      "characteristic": [
+        "agility",
+        "mind"
+      ],
+      "startingStamina": 7,
+      "startingTrait": {
+        "tree": "Reputation",
+        "name": "Call Daddy"
+      },
+      "startingExpertises": [
+        {
+          "name": "Handle Pet",
+          "uses": 1
+        },
+        {
+          "name": "Historical Lore",
+          "uses": 2
+        },
+        {
+          "name": "Religious Lore",
+          "uses": 1
+        },
+        {
+          "name": "Stealth",
+          "uses": 1
+        },
+        {
+          "name": "Bow",
+          "uses": 1
+        }
+      ],
+      "startingEquipment": [
+        {
+          "label": "Animal feed (6)",
+          "itemId": null
+        },
+        {
+          "label": "Lantern",
+          "itemId": null
+        },
+        {
+          "label": "Lore book (Historical Lore)",
+          "itemId": null
+        },
+        {
+          "label": "Oil flask",
+          "itemId": null
+        },
+        {
+          "label": "Riding horse (pet)",
+          "itemId": null
+        },
+        {
+          "label": "50 gold coins",
+          "itemId": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "background.pugilist",
+    "type": "background",
+    "slug": "pugilist",
+    "name": "Pugilist",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rollRow": 5,
+      "rollCol": 5,
+      "characteristic": [
+        "agility",
+        "strength"
+      ],
+      "startingStamina": 9,
+      "startingTrait": {
+        "tree": "Unarmed",
+        "name": "Pack a Punch"
+      },
+      "startingExpertises": [
+        {
+          "name": "Athletics",
+          "uses": 1
+        },
+        {
+          "name": "Unarmed",
+          "uses": 2
+        }
+      ],
+      "startingEquipment": [
+        {
+          "label": "Chalk",
+          "itemId": null
+        },
+        {
+          "label": "Light Armor",
+          "itemId": "item.light-armor"
+        },
+        {
+          "label": "Lore book (Monster Lore)",
+          "itemId": null
+        },
+        {
+          "label": "Net",
+          "itemId": null
+        },
+        {
+          "label": "Rage potion",
+          "itemId": null
+        },
+        {
+          "label": "Torch",
+          "itemId": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "background.pyromancer",
+    "type": "background",
+    "slug": "pyromancer",
+    "name": "Pyromancer",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rollRow": 5,
+      "rollCol": 6,
+      "characteristic": "mind",
+      "startingStamina": 5,
+      "startingTrait": {
+        "tree": "Elemental",
+        "name": "Burn Baby"
+      },
+      "startingExpertises": [
+        {
+          "name": "Alchemy",
+          "uses": 1
+        },
+        {
+          "name": "Enchanting",
+          "uses": 1
+        },
+        {
+          "name": "Historical Lore",
+          "uses": 1
+        },
+        {
+          "name": "Magic Lore",
+          "uses": 2
+        },
+        {
+          "name": "Elemental",
+          "uses": 2
+        }
+      ],
+      "startingEquipment": [
+        {
+          "label": "Magnifying glass",
+          "itemId": null
+        },
+        {
+          "label": "Smoke bomb",
+          "itemId": null
+        },
+        {
+          "label": "String",
+          "itemId": null
+        },
+        {
+          "label": "Torch",
+          "itemId": null
+        },
+        {
+          "label": "Spellbook: Fire Hands",
+          "itemId": null
+        },
+        {
+          "label": "Spellbook: Fire Lance",
+          "itemId": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "background.sage",
+    "type": "background",
+    "slug": "sage",
+    "name": "Sage",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rollRow": 6,
+      "rollCol": 1,
+      "characteristic": "mind",
+      "startingStamina": 5,
+      "startingTrait": {
+        "tree": "Knowledge",
+        "name": "Cram"
+      },
+      "startingExpertises": [
+        {
+          "name": "Historical Lore",
+          "uses": 2
+        },
+        {
+          "name": "Magic Lore",
+          "uses": 1
+        },
+        {
+          "name": "Monster Lore",
+          "uses": 2
+        },
+        {
+          "name": "Nature Lore",
+          "uses": 1
+        },
+        {
+          "name": "Religious Lore",
+          "uses": 1
+        },
+        {
+          "name": "Thievery",
+          "uses": 1
+        }
+      ],
+      "startingEquipment": [
+        {
+          "label": "Ball bearings",
+          "itemId": null
+        },
+        {
+          "label": "Journal",
+          "itemId": null
+        },
+        {
+          "label": "Lore book (Monster Lore)",
+          "itemId": null
+        },
+        {
+          "label": "Lore book (Nature Lore)",
+          "itemId": null
+        },
+        {
+          "label": "Quill and ink pot",
+          "itemId": null
+        },
+        {
+          "label": "Torch",
+          "itemId": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "background.soldier",
+    "type": "background",
+    "slug": "soldier",
+    "name": "Soldier",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rollRow": 6,
+      "rollCol": 2,
+      "characteristic": "strength",
+      "startingStamina": 9,
+      "startingTrait": {
+        "tree": "Armor",
+        "name": "Stalwart"
+      },
+      "startingExpertises": [
+        {
+          "name": "Endurance",
+          "uses": 1
+        },
+        {
+          "name": "Bow",
+          "uses": 1
+        },
+        {
+          "name": "Stabbing",
+          "uses": 1
+        }
+      ],
+      "startingEquipment": [
+        {
+          "label": "Light Armor",
+          "itemId": "item.light-armor"
+        },
+        {
+          "label": "Quiver of Arrows",
+          "itemId": "item.quiver-of-arrows"
+        },
+        {
+          "label": "Shortbow",
+          "itemId": "item.shortbow"
+        },
+        {
+          "label": "Spear",
+          "itemId": "item.spear"
+        },
+        {
+          "label": "Torch",
+          "itemId": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "background.thief",
+    "type": "background",
+    "slug": "thief",
+    "name": "Thief",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rollRow": 6,
+      "rollCol": 3,
+      "characteristic": "agility",
+      "startingStamina": 5,
+      "startingTrait": {
+        "tree": "Thievery",
+        "name": "Stealthy"
+      },
+      "startingExpertises": [
+        {
+          "name": "Athletics",
+          "uses": 1
+        },
+        {
+          "name": "Gymnastics",
+          "uses": 2
+        },
+        {
+          "name": "Search",
+          "uses": 2
+        },
+        {
+          "name": "Stealth",
+          "uses": 2
+        },
+        {
+          "name": "Thievery",
+          "uses": 2
+        }
+      ],
+      "startingEquipment": [
+        {
+          "label": "Crowbar",
+          "itemId": null
+        },
+        {
+          "label": "Extra Knife",
+          "itemId": "item.knife"
+        },
+        {
+          "label": "Grappling hook",
+          "itemId": null
+        },
+        {
+          "label": "Lockpick set",
+          "itemId": null
+        },
+        {
+          "label": "Smoke bomb",
+          "itemId": null
+        },
+        {
+          "label": "Torch",
+          "itemId": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "background.tinkerer",
+    "type": "background",
+    "slug": "tinkerer",
+    "name": "Tinkerer",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rollRow": 6,
+      "rollCol": 4,
+      "characteristic": "mind",
+      "startingStamina": 5,
+      "startingTrait": {
+        "tree": "Knowledge",
+        "name": "Improvised Equipment"
+      },
+      "startingExpertises": [
+        {
+          "name": "Alchemy",
+          "uses": 2
+        },
+        {
+          "name": "Blacksmithing",
+          "uses": 1
+        },
+        {
+          "name": "Enchanting",
+          "uses": 1
+        },
+        {
+          "name": "Thievery",
+          "uses": 2
+        },
+        {
+          "name": "Chopping",
+          "uses": 1
+        }
+      ],
+      "startingEquipment": [
+        {
+          "label": "Alchemist's tools",
+          "itemId": null
+        },
+        {
+          "label": "Blacksmith's tools",
+          "itemId": null
+        },
+        {
+          "label": "Handaxe",
+          "itemId": "item.handaxe"
+        },
+        {
+          "label": "Lockpick set",
+          "itemId": null
+        },
+        {
+          "label": "Torch",
+          "itemId": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "background.transmuter",
+    "type": "background",
+    "slug": "transmuter",
+    "name": "Transmuter",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rollRow": 6,
+      "rollCol": 5,
+      "characteristic": "mind",
+      "startingStamina": 5,
+      "startingTrait": {
+        "tree": "Alteration",
+        "name": "Lasting Alteration"
+      },
+      "startingExpertises": [
+        {
+          "name": "Alchemy",
+          "uses": 1
+        },
+        {
+          "name": "Blacksmithing",
+          "uses": 1
+        },
+        {
+          "name": "Enchanting",
+          "uses": 1
+        },
+        {
+          "name": "Magic Lore",
+          "uses": 2
+        },
+        {
+          "name": "Alteration",
+          "uses": 2
+        }
+      ],
+      "startingEquipment": [
+        {
+          "label": "Chalk",
+          "itemId": null
+        },
+        {
+          "label": "Torch",
+          "itemId": null
+        },
+        {
+          "label": "Spellbook: Jaunt",
+          "itemId": null
+        },
+        {
+          "label": "Spellbook: Animal Form",
+          "itemId": null
+        },
+        {
+          "label": "Spellbook: Repair",
+          "itemId": null
+        },
+        {
+          "label": "Spellbook: Take Shape",
+          "itemId": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "background.village-watch",
+    "type": "background",
+    "slug": "village-watch",
+    "name": "Village Watch",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rollRow": 6,
+      "rollCol": 6,
+      "characteristic": "strength",
+      "startingStamina": 9,
+      "startingTrait": {
+        "tree": "Armor",
+        "name": "Stand Strong"
+      },
+      "startingExpertises": [
+        {
+          "name": "Athletics",
+          "uses": 1
+        },
+        {
+          "name": "Search",
+          "uses": 1
+        },
+        {
+          "name": "Stabbing",
+          "uses": 1
+        }
+      ],
+      "startingEquipment": [
+        {
+          "label": "Chain",
+          "itemId": null
+        },
+        {
+          "label": "Lantern",
+          "itemId": null
+        },
+        {
+          "label": "Light Armor",
+          "itemId": "item.light-armor"
+        },
+        {
+          "label": "Oil flask",
+          "itemId": null
+        },
+        {
+          "label": "Padlock",
+          "itemId": null
+        },
+        {
+          "label": "Pike",
+          "itemId": "item.pike"
+        },
+        {
+          "label": "Whistle",
+          "itemId": null
+        }
+      ]
+    }
+  }
+]

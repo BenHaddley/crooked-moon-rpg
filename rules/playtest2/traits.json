@@ -1,0 +1,6074 @@
+[
+  {
+    "id": "trait.alchemy-midnight-oil",
+    "type": "trait",
+    "slug": "alchemy-midnight-oil",
+    "name": "Midnight Oil",
+    "sourcePage": 8,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Alchemy",
+      "column": 1,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "When you work on crafting an alchemy item as part of the    d Craft Equipment rest activity, you can make two crafting rolls for the item or make a second crafting roll for a different alchemy item.",
+      "prerequisite": {
+        "tree": "Alchemy",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.alchemy-it-burns",
+    "type": "trait",
+    "slug": "alchemy-it-burns",
+    "name": "It Burns",
+    "sourcePage": 8,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Alchemy",
+      "column": 2,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "Acids and poisons you craft eal additional damage equal to twice your Mind. Bombs you craft deal additional damage equal to your Mind.           i",
+      "prerequisite": {
+        "tree": "Alchemy",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.alchemy-potent-potion",
+    "type": "trait",
+    "slug": "alchemy-potent-potion",
+    "name": "Potent Potion",
+    "sourcePage": 8,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Alchemy",
+      "column": 3,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "Healing potions you craft restore additional Stamina equal to your Mind or remove 1 additional wound f the drinker is already at full Stamina.",
+      "prerequisite": {
+        "tree": "Alchemy",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.alchemy-alchemy-epiphany",
+    "type": "trait",
+    "slug": "alchemy-alchemy-epiphany",
+    "name": "Alchemy Epiphany",
+    "sourcePage": 8,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Alchemy",
+      "column": 1,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "When you make a crafting roll for an alchemy item, you get       o a crit when the dice without modifiers equal 18, 19, or 20.",
+      "prerequisite": {
+        "tree": "Alchemy",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.alchemy-big-boom",
+    "type": "trait",
+    "slug": "alchemy-big-boom",
+    "name": "Big Boom",
+    "sourcePage": 8,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Alchemy",
+      "column": 2,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "Bombs you craft have the size      P f the cube they effect increased   t by 1.",
+      "prerequisite": {
+        "tree": "Alchemy",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.alchemy-lasting-brew",
+    "type": "trait",
+    "slug": "alchemy-lasting-brew",
+    "name": "Lasting Brew",
+    "sourcePage": 8,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Alchemy",
+      "column": 3,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "otions and poisons you craft hat have a duration listed in UD gain 1 additional UD.",
+      "prerequisite": {
+        "tree": "Alchemy",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.alchemy-eschew-ingredients",
+    "type": "trait",
+    "slug": "alchemy-eschew-ingredients",
+    "name": "Eschew Ingredients",
+    "sourcePage": 8,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Alchemy",
+      "column": 1,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "You can ignore the material       W requirements for crafting an alchemy item if the item’s      t crafting goal is 100 or lower.    c",
+      "prerequisite": {
+        "tree": "Alchemy",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.alchemy-you-in-particular",
+    "type": "trait",
+    "slug": "alchemy-you-in-particular",
+    "name": "You In Particular",
+    "sourcePage": 8,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Alchemy",
+      "column": 2,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "hen you use a bomb, choose one creature who must make he RR against its effects. That reature takes -2 penalty to the    c RR against the bomb.           y y",
+      "prerequisite": {
+        "tree": "Alchemy",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.alchemy-potion-to-gas",
+    "type": "trait",
+    "slug": "alchemy-potion-to-gas",
+    "name": "Potion to Gas",
+    "sourcePage": 8,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Alchemy",
+      "column": 3,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "As an action, you can turn a potion you carry into a gas. The potion is immediately onsumed and two creatures of our choice within 1 square of ou, including you, are affected as if they drank the potion.",
+      "prerequisite": {
+        "tree": "Alchemy",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.alchemy-two-for-one",
+    "type": "trait",
+    "slug": "alchemy-two-for-one",
+    "name": "Two for One",
+    "sourcePage": 8,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Alchemy",
+      "column": 1,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "When you finishing crafting an     Y alchemy item, you craft two of the item instead of one.",
+      "prerequisite": {
+        "tree": "Alchemy",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.alchemy-dont-waste-a-drop",
+    "type": "trait",
+    "slug": "alchemy-dont-waste-a-drop",
+    "name": "Don’t Waste a Drop",
+    "sourcePage": 8,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Alchemy",
+      "column": 2,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "ou can use an acid or a poison     Y twice before it is consumed.",
+      "prerequisite": {
+        "tree": "Alchemy",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.alchemy-alchemy-belt",
+    "type": "trait",
+    "slug": "alchemy-alchemy-belt",
+    "name": "Alchemy Belt",
+    "sourcePage": 8,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Alchemy",
+      "column": 3,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "ou gain an additional belt slot that can only be used to hold alchemy items.",
+      "prerequisite": {
+        "tree": "Alchemy",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.alteration-lasting-alteration",
+    "type": "trait",
+    "slug": "alteration-lasting-alteration",
+    "name": "Lasting Alteration",
+    "sourcePage": 9,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Alteration",
+      "column": 1,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "When you cast an alteration spell with a duration listed in UD, add an additional 1 UD to the duration.",
+      "prerequisite": {
+        "tree": "Alteration",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.alteration-grow-scales",
+    "type": "trait",
+    "slug": "alteration-grow-scales",
+    "name": "Grow Scales",
+    "sourcePage": 9,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Alteration",
+      "column": 2,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "When you cast an alteration spell, you can harness the magic to grow temporary scales on your body and gain AD equal to your Mind. The AD granted by this trait disappears at the end of a rest.",
+      "prerequisite": {
+        "tree": "Alteration",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.alteration-alteration-stone",
+    "type": "trait",
+    "slug": "alteration-alteration-stone",
+    "name": "Alteration Stone",
+    "sourcePage": 9,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Alteration",
+      "column": 3,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "As a rest activity, you can create an alteration stone (which has an equipment card). This stone disappears if you create a new one.",
+      "prerequisite": {
+        "tree": "Alteration",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.alteration-alteration-mastery",
+    "type": "trait",
+    "slug": "alteration-alteration-mastery",
+    "name": "Alteration Mastery",
+    "sourcePage": 9,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Alteration",
+      "column": 1,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "Non-doom tier 1 results of rank 0 and 1 alteration spells you cast don’t add to the chaos count. Your alteration spells of rank 2 and higher are treated as 2 ranks lower when they trigger a backlash.",
+      "prerequisite": {
+        "tree": "Alteration",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.alteration-hooves",
+    "type": "trait",
+    "slug": "alteration-hooves",
+    "name": "Hooves",
+    "sourcePage": 9,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Alteration",
+      "column": 2,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "When you cast an alteration spell, you can harness the magic to change your feet into powerful hooves until the end of the DT. While you have these hooves, your speed increase by your Mind.",
+      "prerequisite": {
+        "tree": "Alteration",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.alteration-morphing-stone",
+    "type": "trait",
+    "slug": "alteration-morphing-stone",
+    "name": "Morphing Stone",
+    "sourcePage": 9,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Alteration",
+      "column": 3,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "A creature who holds the stone can use a maneuver to change it into the shape of a mace, maul, flail, or back to its original form. The stone gains the stats of its weapon form while retaining its own stats.",
+      "prerequisite": {
+        "tree": "Alteration",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.alteration-improved-animal",
+    "type": "trait",
+    "slug": "alteration-improved-animal",
+    "name": "Improved Animal",
+    "sourcePage": 9,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Alteration",
+      "column": 1,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "When you cast an alteration spell that allows you to turn into an animal, you can turn into an animal with power equal to what the spell says plus your Mind.",
+      "prerequisite": {
+        "tree": "Alteration",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.alteration-horns",
+    "type": "trait",
+    "slug": "alteration-horns",
+    "name": "Horns",
+    "sourcePage": 9,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Alteration",
+      "column": 2,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "When you cast an alteration spell, you can harness the magic to grow horns from your head that last until the end of the DT. You can make an unarmed attack with the horns as a maneuver.",
+      "prerequisite": {
+        "tree": "Alteration",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.alteration-movement-stone",
+    "type": "trait",
+    "slug": "alteration-movement-stone",
+    "name": "Movement Stone",
+    "sourcePage": 9,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Alteration",
+      "column": 3,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "Add the following benefits to those your stone can confer: • You can breathe underwater and gain a swimming speed equal to your speed. • You gain a climbing speed equal to your speed.",
+      "prerequisite": {
+        "tree": "Alteration",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.alteration-split-alteration",
+    "type": "trait",
+    "slug": "alteration-split-alteration",
+    "name": "Split Alteration",
+    "sourcePage": 9,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Alteration",
+      "column": 1,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "When you cast an alteration spell that has a target of 1 creature, object, ally, enemy, or target, you can target one additional qualifying target.",
+      "prerequisite": {
+        "tree": "Alteration",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.alteration-wings",
+    "type": "trait",
+    "slug": "alteration-wings",
+    "name": "Wings",
+    "sourcePage": 9,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Alteration",
+      "column": 2,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "When you cast an alteration spell, you can harness the magic to grow wings that last until the end of the DT. While you have these wings, you gain a flying speed equal to your speed.",
+      "prerequisite": {
+        "tree": "Alteration",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.alteration-spell-stone",
+    "type": "trait",
+    "slug": "alteration-spell-stone",
+    "name": "Spell Stone",
+    "sourcePage": 9,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Alteration",
+      "column": 3,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "Choose up to three alteration spellbooks in your possession. The stone absorbs and destroys those books. A creature wielding the stone has those spellbooks equipped. The stone can only hold three spells.",
+      "prerequisite": {
+        "tree": "Alteration",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.archery-point-blank",
+    "type": "trait",
+    "slug": "archery-point-blank",
+    "name": "Point Blank",
+    "sourcePage": 10,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Archery",
+      "column": 1,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "When you make a ranged attack with a bow, you don’t      w suffer the -1 penalty for having an enemy within 1 square of you.",
+      "prerequisite": {
+        "tree": "Archery",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.archery-range-finder",
+    "type": "trait",
+    "slug": "archery-range-finder",
+    "name": "Range Finder",
+    "sourcePage": 10,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Archery",
+      "column": 2,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "While you wield a bow          If eapon, it’s range increases by 2 squares. This bonus stacks with Greater Range.",
+      "prerequisite": {
+        "tree": "Archery",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.archery-prone-position",
+    "type": "trait",
+    "slug": "archery-prone-position",
+    "name": "Prone Position",
+    "sourcePage": 10,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Archery",
+      "column": 3,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "you are prone, you gain a +1 bonus on attacks made with crossbows.",
+      "prerequisite": {
+        "tree": "Archery",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.archery-aim",
+    "type": "trait",
+    "slug": "archery-aim",
+    "name": "Aim",
+    "sourcePage": 10,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Archery",
+      "column": 1,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "You can use a maneuver to aim while you have a bow weapon       w equipped. If you make an attack with that weapon before the end of this turn, the attack gains a +1 bonus.",
+      "prerequisite": {
+        "tree": "Archery",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.archery-greater-range",
+    "type": "trait",
+    "slug": "archery-greater-range",
+    "name": "Greater Range",
+    "sourcePage": 10,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Archery",
+      "column": 2,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "While you wield a bow          As eapon, it’s range increases by     s 2 squares. This bonus stacks      wo with Range Finder.             a",
+      "prerequisite": {
+        "tree": "Archery",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.archery-scrap-arrows",
+    "type": "trait",
+    "slug": "archery-scrap-arrows",
+    "name": "Scrap Arrows",
+    "sourcePage": 10,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Archery",
+      "column": 3,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "a rest activity, you can turn ticks and scraps of nearby od into arrows and gain 2d6 rrows when you finish the rest.",
+      "prerequisite": {
+        "tree": "Archery",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.archery-walls-cant-save-you",
+    "type": "trait",
+    "slug": "archery-walls-cant-save-you",
+    "name": "Walls Can’t Save You",
+    "sourcePage": 10,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Archery",
+      "column": 1,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "Attacks you make with bows don’t suffer a penalty for the target having cover. s o",
+      "prerequisite": {
+        "tree": "Archery",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.archery-shot-in-the-dark",
+    "type": "trait",
+    "slug": "archery-shot-in-the-dark",
+    "name": "Shot in the Dark",
+    "sourcePage": 10,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Archery",
+      "column": 2,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "Attacks you make with bows        Wh don’t suffer a penalty for the     a target being in dim light or     of imilar concealment, and they       a nly suffer a -2 penalty against    d target in darkness or similar concealment.",
+      "prerequisite": {
+        "tree": "Archery",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.archery-double-tap",
+    "type": "trait",
+    "slug": "archery-double-tap",
+    "name": "Double Tap",
+    "sourcePage": 10,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Archery",
+      "column": 3,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "en you make an attack with bow, you can use two pieces ammunition per target. If the ttack hits, it deals additional amage equal to your Agility.",
+      "prerequisite": {
+        "tree": "Archery",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.archery-split-shot",
+    "type": "trait",
+    "slug": "archery-split-shot",
+    "name": "Split Shot",
+    "sourcePage": 10,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Archery",
+      "column": 1,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "When you make an attack with       W a bow, you can use twice as      1 much ammunition and select two targets within range for the attack.",
+      "prerequisite": {
+        "tree": "Archery",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.archery-careful-shot",
+    "type": "trait",
+    "slug": "archery-careful-shot",
+    "name": "Careful Shot",
+    "sourcePage": 10,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Archery",
+      "column": 2,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "hen you get a non-doom tier        Y result on an attack made with     i a bow, you don’t hit an ally within 1 square of the target.",
+      "prerequisite": {
+        "tree": "Archery",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.archery-double-quiver",
+    "type": "trait",
+    "slug": "archery-double-quiver",
+    "name": "Double Quiver",
+    "sourcePage": 10,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Archery",
+      "column": 3,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "ou can hold up to 40 arrows n one quiver and it takes up only 1 slot.",
+      "prerequisite": {
+        "tree": "Archery",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.armor-interposing-arm",
+    "type": "trait",
+    "slug": "armor-interposing-arm",
+    "name": "Interposing Arm",
+    "sourcePage": 11,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Armor",
+      "column": 1,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "When you wield a shield with at least 1 AD and a creature makes a weapon attack against     m a creature adjacent to you, you   c can use your reaction to cause the damage to apply your shield before the target.",
+      "prerequisite": {
+        "tree": "Armor",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.armor-stalwart",
+    "type": "trait",
+    "slug": "armor-stalwart",
+    "name": "Stalwart",
+    "sourcePage": 11,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Armor",
+      "column": 2,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "While wearing armor, the distance you can be force oved is reduced by 1, and you an’t be knocked prone by tier 1 and 2 attack results or by tier 2 and 3 RR results.",
+      "prerequisite": {
+        "tree": "Armor",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.armor-stand-strong",
+    "type": "trait",
+    "slug": "armor-stand-strong",
+    "name": "Stand Strong",
+    "sourcePage": 11,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Armor",
+      "column": 3,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "While you wear armor, you gain a +1 bonus on Strength RRs.",
+      "prerequisite": {
+        "tree": "Armor",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.armor-hurl-shield",
+    "type": "trait",
+    "slug": "armor-hurl-shield",
+    "name": "Hurl Shield",
+    "sourcePage": 11,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Armor",
+      "column": 1,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "You can make a ranged weapon       W attack with your shield. This attack is a Strength test that    w is ranged 5 and deals 3 + S      d damage on a tier 2 result and 6 + S damage on a tier 3 result.    d",
+      "prerequisite": {
+        "tree": "Armor",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.armor-sacrifice-armor",
+    "type": "trait",
+    "slug": "armor-sacrifice-armor",
+    "name": "Sacrifice Armor",
+    "sourcePage": 11,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Armor",
+      "column": 2,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "hen an attack reduces armor you wear or a shield you ield to 0 AD and there is still amage left, you can reduce the remaining damage to 0. If you o, the armor reduced to 0 AD is destroyed.",
+      "prerequisite": {
+        "tree": "Armor",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.armor-headgear",
+    "type": "trait",
+    "slug": "armor-headgear",
+    "name": "Headgear",
+    "sourcePage": 11,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Armor",
+      "column": 3,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "While you wear armor or a magic item in your head slot, you gain a +1 bonus on Mind RRs.",
+      "prerequisite": {
+        "tree": "Armor",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.armor-wall-of-protection",
+    "type": "trait",
+    "slug": "armor-wall-of-protection",
+    "name": "Wall of Protection",
+    "sourcePage": 11,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Armor",
+      "column": 1,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "While you have a shield equipped, you gain a +1 bonus on Agility RRs. When you         p make an Agility RR while        t wielding a shield, you can use a reaction to grant a +1 bonus to adjacent allies on the same RR.",
+      "prerequisite": {
+        "tree": "Armor",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.armor-immovable",
+    "type": "trait",
+    "slug": "armor-immovable",
+    "name": "Immovable",
+    "sourcePage": 11,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Armor",
+      "column": 2,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "Creatures of your size can’t force move you or knock you rone with mundane attacks or he Knockback maneuver while you wear heavy armor.",
+      "prerequisite": {
+        "tree": "Armor",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.armor-jury-rig-repairs",
+    "type": "trait",
+    "slug": "armor-jury-rig-repairs",
+    "name": "Jury-Rig Repairs",
+    "sourcePage": 11,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Armor",
+      "column": 3,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "You can quickly repair a piece of armor while you are not in combat, restoring 1d6 AD to it. You can’t use this trait again until you finish a rest. This trait stacks with Emergency Repairs from the Blacksmithing tree.",
+      "prerequisite": {
+        "tree": "Armor",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.armor-shield-bash",
+    "type": "trait",
+    "slug": "armor-shield-bash",
+    "name": "Shield Bash",
+    "sourcePage": 11,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Armor",
+      "column": 1,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "When get a tier 3 result on the Knockback maneuver and force move the target while you have a shield equipped, the target is also knocked prone.",
+      "prerequisite": {
+        "tree": "Armor",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.armor-second-skin",
+    "type": "trait",
+    "slug": "armor-second-skin",
+    "name": "Second Skin",
+    "sourcePage": 11,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Armor",
+      "column": 2,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "Armor you wear occupies 1 fewer slots.",
+      "prerequisite": {
+        "tree": "Armor",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.armor-pierce-this",
+    "type": "trait",
+    "slug": "armor-pierce-this",
+    "name": "Pierce This",
+    "sourcePage": 11,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Armor",
+      "column": 3,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "When you take piercing damage you can turn it into regular damage (no action required). Once you use this trait, you can’t use it again until you finish a rest.",
+      "prerequisite": {
+        "tree": "Armor",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.bashing-push-em-back",
+    "type": "trait",
+    "slug": "bashing-push-em-back",
+    "name": "Push ‘Em Back",
+    "sourcePage": 12,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Bashing",
+      "column": 1,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "When you get a tier 3 result on an attack with a bashing and      o pummeling weapon, you push the target 1 additional square. This trait stacks with Further Back.",
+      "prerequisite": {
+        "tree": "Bashing",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.bashing-destructive",
+    "type": "trait",
+    "slug": "bashing-destructive",
+    "name": "Destructive",
+    "sourcePage": 12,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Bashing",
+      "column": 2,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "You deal double damage to bjects with bashing weapon attacks. res y",
+      "prerequisite": {
+        "tree": "Bashing",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.bashing-tripping-counter",
+    "type": "trait",
+    "slug": "bashing-tripping-counter",
+    "name": "Tripping Counter",
+    "sourcePage": 12,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Bashing",
+      "column": 3,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "When you counter with a bashing weapon against a creature who got a doom ult on the triggering attack, ou knock the target prone regardless of their size.",
+      "prerequisite": {
+        "tree": "Bashing",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.bashing-further-back",
+    "type": "trait",
+    "slug": "bashing-further-back",
+    "name": "Further Back",
+    "sourcePage": 12,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Bashing",
+      "column": 1,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "When you get a tier 3 result on   Yo an attack with a bashing and pummeling weapon, you push         c the target 1 additional square.    s This trait stacks with Push ‘Em Back.",
+      "prerequisite": {
+        "tree": "Bashing",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.bashing-big-aint-nothing",
+    "type": "trait",
+    "slug": "bashing-big-aint-nothing",
+    "name": "Big Ain’t Nothing",
+    "sourcePage": 12,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Bashing",
+      "column": 2,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "u can force move and knock         W prone creatures one size         pr ategory larger than you and maller with bashing weapon        da attacks.",
+      "prerequisite": {
+        "tree": "Bashing",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.bashing-piledriver",
+    "type": "trait",
+    "slug": "bashing-piledriver",
+    "name": "Piledriver",
+    "sourcePage": 12,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Bashing",
+      "column": 3,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "hen you knock a creature one with a bashing weapon attack, you deal additional mage to them equal to your Strength.",
+      "prerequisite": {
+        "tree": "Bashing",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.bashing-collision-damage",
+    "type": "trait",
+    "slug": "bashing-collision-damage",
+    "name": "Collision Damage",
+    "sourcePage": 12,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Bashing",
+      "column": 1,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "When you force move a           Y creature into an object with     we a bashing weapon attack,       wi the creature takes additional damage equal to the forced movement remaining when they collide.",
+      "prerequisite": {
+        "tree": "Bashing",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.bashing-bashing-crit",
+    "type": "trait",
+    "slug": "bashing-bashing-crit",
+    "name": "Bashing Crit",
+    "sourcePage": 12,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Bashing",
+      "column": 2,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "ou score a crit on bashing apon attacks when the dice       pro thout modifiers equal 18, 19,     wi or 20.                    y",
+      "prerequisite": {
+        "tree": "Bashing",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.bashing-bone-breaker",
+    "type": "trait",
+    "slug": "bashing-bone-breaker",
+    "name": "Bone Breaker",
+    "sourcePage": 12,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Bashing",
+      "column": 3,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "When you hit a grappled, ne, vulenarble, or weakened th a bashing weapon attack, ou deal additional damage equal to your Strength.",
+      "prerequisite": {
+        "tree": "Bashing",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.bashing-knock-em-together",
+    "type": "trait",
+    "slug": "bashing-knock-em-together",
+    "name": "Knock ‘Em Together",
+    "sourcePage": 12,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Bashing",
+      "column": 1,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "When you force move a creature into another with a     s bashing weapon attack, both creatures take damage equal to the forced movement remaining when they collide.",
+      "prerequisite": {
+        "tree": "Bashing",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.bashing-bashing-holster",
+    "type": "trait",
+    "slug": "bashing-bashing-holster",
+    "name": "Bashing Holster",
+    "sourcePage": 12,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Bashing",
+      "column": 2,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "You gain an additional belt       W lot that can only hold bashing     o weapons.               th tar",
+      "prerequisite": {
+        "tree": "Bashing",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.bashing-down-you-go",
+    "type": "trait",
+    "slug": "bashing-down-you-go",
+    "name": "Down You Go",
+    "sourcePage": 12,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Bashing",
+      "column": 3,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "hen you get a tier 3 result n a bashing weapon attack at results in the target being pushed, you can knock the get prone instead of pushing them.",
+      "prerequisite": {
+        "tree": "Bashing",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.benefaction-lasting-benefaction",
+    "type": "trait",
+    "slug": "benefaction-lasting-benefaction",
+    "name": "Lasting Benefaction",
+    "sourcePage": 13,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Benefaction",
+      "column": 1,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "When you cast an benefaction spell with a duration listed in UD, add an additional 1 UD to the duration.",
+      "prerequisite": {
+        "tree": "Benefaction",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.benefaction-enhanced-healing",
+    "type": "trait",
+    "slug": "benefaction-enhanced-healing",
+    "name": "Enhanced Healing",
+    "sourcePage": 13,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Benefaction",
+      "column": 2,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "When you cast a benefaction spell that restores Stamina to a target, the target regains additional Stamina equal to your Mind.",
+      "prerequisite": {
+        "tree": "Benefaction",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.benefaction-first-responder",
+    "type": "trait",
+    "slug": "benefaction-first-responder",
+    "name": "First Responder",
+    "sourcePage": 13,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Benefaction",
+      "column": 3,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "When you have a benefaction spell that can restore Stamina to a creature equipped and a creature within the spell’s range take damage, you can use your reaction to cast the spell, targeting that creature.",
+      "prerequisite": {
+        "tree": "Benefaction",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.benefaction-benefaction-mastery",
+    "type": "trait",
+    "slug": "benefaction-benefaction-mastery",
+    "name": "Benefaction Mastery",
+    "sourcePage": 13,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Benefaction",
+      "column": 1,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "Non-doom tier 1 results of rank 0 and 1 benefaction spells you cast don’t add to the chaos count. Your benefaction spells of rank 2 and higher are treated as 2 ranks lower when they trigger a backlash.",
+      "prerequisite": {
+        "tree": "Benefaction",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.benefaction-many-blessings",
+    "type": "trait",
+    "slug": "benefaction-many-blessings",
+    "name": "Many Blessings",
+    "sourcePage": 13,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Benefaction",
+      "column": 2,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "When you cast a benefaction spell that makes the spell’s target blessed, you can become blessed as well. You can use this trait a number of times equal to your Mind, regaining all uses when you finish a rest.",
+      "prerequisite": {
+        "tree": "Benefaction",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.benefaction-benefaction-ward",
+    "type": "trait",
+    "slug": "benefaction-benefaction-ward",
+    "name": "Benefaction Ward",
+    "sourcePage": 13,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Benefaction",
+      "column": 3,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "When you cast a benefaction spell, you can harness the magic to ward a creature within 5 squares who gains AD equal to your Mind. The AD granted by this trait disappears at the end of a rest.",
+      "prerequisite": {
+        "tree": "Benefaction",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.benefaction-ranged-benefaction",
+    "type": "trait",
+    "slug": "benefaction-ranged-benefaction",
+    "name": "Ranged Benefaction",
+    "sourcePage": 13,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Benefaction",
+      "column": 1,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "When you cast a benefaction spell with a range of Melee 1, you can change it to Ranged 5.",
+      "prerequisite": {
+        "tree": "Benefaction",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.benefaction-some-for-me",
+    "type": "trait",
+    "slug": "benefaction-some-for-me",
+    "name": "Some For Me",
+    "sourcePage": 13,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Benefaction",
+      "column": 2,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "When you cast a benefaction spell that restores Stamina for another creature or removes at least 1 of their wounds, you regain Stamina equal to your Mind plus the spell’s rank.",
+      "prerequisite": {
+        "tree": "Benefaction",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.benefaction-blessed-benefaction",
+    "type": "trait",
+    "slug": "benefaction-blessed-benefaction",
+    "name": "Blessed Benefaction",
+    "sourcePage": 13,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Benefaction",
+      "column": 3,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "When you cast a benefaction spell, you harness the magic to make a creature within 5 squares of you blessed.",
+      "prerequisite": {
+        "tree": "Benefaction",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.benefaction-split-benefaction",
+    "type": "trait",
+    "slug": "benefaction-split-benefaction",
+    "name": "Split Benefaction",
+    "sourcePage": 13,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Benefaction",
+      "column": 1,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "When you cast an benefaction spell that has a target of 1 creature, object, ally, enemy, or target, you can target one additional qualifying target.",
+      "prerequisite": {
+        "tree": "Benefaction",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.benefaction-stitching-magic",
+    "type": "trait",
+    "slug": "benefaction-stitching-magic",
+    "name": "Stitching Magic",
+    "sourcePage": 13,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Benefaction",
+      "column": 2,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "When you cast a benefaction spell that makes the spell’s target lose at least 1 wound, they lose 1 additional wound.",
+      "prerequisite": {
+        "tree": "Benefaction",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.benefaction-burn-blessings",
+    "type": "trait",
+    "slug": "benefaction-burn-blessings",
+    "name": "Burn Blessings",
+    "sourcePage": 13,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Benefaction",
+      "column": 3,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "When you cast a benefaction spell on a blessed target, you can remove the blessed condition from them. The target regains 1d6 Stamina or removes 1 wound for each level removed (your choice).",
+      "prerequisite": {
+        "tree": "Benefaction",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.blackmsithing-double-duty",
+    "type": "trait",
+    "slug": "blackmsithing-double-duty",
+    "name": "Double Duty",
+    "sourcePage": 14,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Blackmsithing",
+      "column": 1,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "When you work on crafting         W a blacksmithing item as part of the Craft Equipment rest      r activity, you can make two crafting rolls for the item or make a second crafting roll for a different blacksmithing item.",
+      "prerequisite": {
+        "tree": "Blackmsithing",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.blackmsithing-armor-expert",
+    "type": "trait",
+    "slug": "blackmsithing-armor-expert",
+    "name": "Armor Expert",
+    "sourcePage": 14,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Blackmsithing",
+      "column": 2,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "hen you make a crafting roll for an armor item, double the esult to determine the number of crafting points added to the project.",
+      "prerequisite": {
+        "tree": "Blackmsithing",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.blackmsithing-weapon-expert",
+    "type": "trait",
+    "slug": "blackmsithing-weapon-expert",
+    "name": "Weapon Expert",
+    "sourcePage": 14,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Blackmsithing",
+      "column": 3,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "When you make a crafting roll for a weapon item, double the result to determine the number of crafting points added to the project.",
+      "prerequisite": {
+        "tree": "Blackmsithing",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.blackmsithing-smithing-epiphany",
+    "type": "trait",
+    "slug": "blackmsithing-smithing-epiphany",
+    "name": "Smithing Epiphany",
+    "sourcePage": 14,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Blackmsithing",
+      "column": 1,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "When you make a crafting roll for an blacksmithing item, you get a crit when the dice without modifiers equal 18, 19, or 20.",
+      "prerequisite": {
+        "tree": "Blackmsithing",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.blackmsithing-repair-repair",
+    "type": "trait",
+    "slug": "blackmsithing-repair-repair",
+    "name": "Repair, Repair",
+    "sourcePage": 14,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Blackmsithing",
+      "column": 2,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "When you take the Repair Armor rest activity, you can choose up to two pieces of armor and restore their AD instead of one.",
+      "prerequisite": {
+        "tree": "Blackmsithing",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.blackmsithing-weapon-upgrade-i",
+    "type": "trait",
+    "slug": "blackmsithing-weapon-upgrade-i",
+    "name": "Weapon Upgrade I",
+    "sourcePage": 14,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Blackmsithing",
+      "column": 3,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "When you craft a weapon, you can add the Brutal or Pummeling qualities to it if the weapon doesn’t already have those qualities.",
+      "prerequisite": {
+        "tree": "Blackmsithing",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.blackmsithing-made-with-spirit",
+    "type": "trait",
+    "slug": "blackmsithing-made-with-spirit",
+    "name": "Made with Spirit",
+    "sourcePage": 14,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Blackmsithing",
+      "column": 1,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "You can ignore the material requirements for crafting a blacksmithing item if the item’s crafting goal is 100 or lower.    i u",
+      "prerequisite": {
+        "tree": "Blackmsithing",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.blackmsithing-emergency-repairs",
+    "type": "trait",
+    "slug": "blackmsithing-emergency-repairs",
+    "name": "Emergency Repairs",
+    "sourcePage": 14,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Blackmsithing",
+      "column": 2,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "You can quickly repair a piece of armor while you are not in combat, restoring 1d6 AD to t. You can’t use this trait again ntil you finish a rest. This trait stacks with Jury-Rig Repairs from the Armor tree.",
+      "prerequisite": {
+        "tree": "Blackmsithing",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.blackmsithing-weapon-upgrade-ii",
+    "type": "trait",
+    "slug": "blackmsithing-weapon-upgrade-ii",
+    "name": "Weapon Upgrade II",
+    "sourcePage": 14,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Blackmsithing",
+      "column": 3,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "When you craft a weapon, you can add the Defensive or Dismembering qualities to it if the weapon doesn’t already have those qualities. Alternatively, you add a range of ranged 5 to the weapon.",
+      "prerequisite": {
+        "tree": "Blackmsithing",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.blackmsithing-no-waste",
+    "type": "trait",
+    "slug": "blackmsithing-no-waste",
+    "name": "No Waste",
+    "sourcePage": 14,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Blackmsithing",
+      "column": 1,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "When you craft a blacksmithing item, you only use half the prerequisite materials required.",
+      "prerequisite": {
+        "tree": "Blackmsithing",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.blackmsithing-enchant-armor",
+    "type": "trait",
+    "slug": "blackmsithing-enchant-armor",
+    "name": "Enchant Armor",
+    "sourcePage": 14,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Blackmsithing",
+      "column": 2,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "You can use your blacksmith’s tools as enchanter’s tools and your number of uses in the Blacksmithing expertise in place of Enchantment when crafting magic armor.",
+      "prerequisite": {
+        "tree": "Blackmsithing",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.blackmsithing-enchant-weapons",
+    "type": "trait",
+    "slug": "blackmsithing-enchant-weapons",
+    "name": "Enchant Weapons",
+    "sourcePage": 14,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Blackmsithing",
+      "column": 3,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "You can use your blacksmith’s tools as enchanter’s tools and your number of uses in the Blacksmithing expertise in place of Enchantment when crafting magic weapons.",
+      "prerequisite": {
+        "tree": "Blackmsithing",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.camping-hearty-meals",
+    "type": "trait",
+    "slug": "camping-hearty-meals",
+    "name": "Hearty Meals",
+    "sourcePage": 15,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Camping",
+      "column": 1,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "As a rest activity, you can turn a normal ration into something more if you have cook’s utensils. The ration becomes a hearty ration (which has an equipment card).",
+      "prerequisite": {
+        "tree": "Camping",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.camping-plotting",
+    "type": "trait",
+    "slug": "camping-plotting",
+    "name": "Plotting",
+    "sourcePage": 15,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Camping",
+      "column": 2,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "As a rest activity, choose up to three pieces of equipment you can touch. The first time you or an ally uses this equipment as part of a test before the end of your next rest, they gain a +2 bonus on the roll.",
+      "prerequisite": {
+        "tree": "Camping",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.camping-song-of-rest",
+    "type": "trait",
+    "slug": "camping-song-of-rest",
+    "name": "Song of Rest",
+    "sourcePage": 15,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Camping",
+      "column": 3,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "As a rest activity, you can play a song on an instrument. At the end of the rest, each ally who rested with you is blessed.",
+      "prerequisite": {
+        "tree": "Camping",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.camping-leftovers",
+    "type": "trait",
+    "slug": "camping-leftovers",
+    "name": "Leftovers",
+    "sourcePage": 15,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Camping",
+      "column": 1,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "As a rest activity, you can use cook’s utensils and rations to make a meal for you and each human with you. You use half as many rations as there are humans. This meal counts as rations for the rest.",
+      "prerequisite": {
+        "tree": "Camping",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.camping-prepare-campsite",
+    "type": "trait",
+    "slug": "camping-prepare-campsite",
+    "name": "Prepare Campsite",
+    "sourcePage": 15,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Camping",
+      "column": 2,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "Before you rest, you can ask the Ref for the EN. If it is 5 or lower, you can use a journal, quill, and inkpot to sketch out and plan a safer campsite, increasing the EN by 1, but you can’t take a rest activity.",
+      "prerequisite": {
+        "tree": "Camping",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.camping-song-of-travel",
+    "type": "trait",
+    "slug": "camping-song-of-travel",
+    "name": "Song of Travel",
+    "sourcePage": 15,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Camping",
+      "column": 3,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "As a rest activity, you can play a song on an instrument. At the end of the rest, each ally who rested with you gains a +2 bonus on tests related to their travel role. This bonus lasts until they finish a rest.",
+      "prerequisite": {
+        "tree": "Camping",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.camping-kitchen-alchemy",
+    "type": "trait",
+    "slug": "camping-kitchen-alchemy",
+    "name": "Kitchen Alchemy",
+    "sourcePage": 15,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Camping",
+      "column": 1,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "You can use your cook’s utensils instead of alchemist’s tools when crafting an alchemy item.",
+      "prerequisite": {
+        "tree": "Camping",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.camping-weakness-diagram",
+    "type": "trait",
+    "slug": "camping-weakness-diagram",
+    "name": "Weakness Diagram",
+    "sourcePage": 15,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Camping",
+      "column": 2,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "As a rest activity, you can use a journal, quill, and inkpot to sketch a monster you have seen before. You and each ally who rests with you gains a +1 bonus to attacks against this creature until you finish another rest.",
+      "prerequisite": {
+        "tree": "Camping",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.camping-delayed-inspiration",
+    "type": "trait",
+    "slug": "camping-delayed-inspiration",
+    "name": "Delayed Inspiration",
+    "sourcePage": 15,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Camping",
+      "column": 3,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "When you use the Song of Rest trait, instead of your allies ending the rest blessed, they can choose to be blessed at the start of any DT before they finish their next rest. They can only make this choice once.",
+      "prerequisite": {
+        "tree": "Camping",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.camping-soothing-candies",
+    "type": "trait",
+    "slug": "camping-soothing-candies",
+    "name": "Soothing Candies",
+    "sourcePage": 15,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Camping",
+      "column": 1,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "As a rest activity, you can use your cook’s utensils to turn a ration into 1d10 soothing candies (which have an equipment card).",
+      "prerequisite": {
+        "tree": "Camping",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.camping-prepare-your-gear",
+    "type": "trait",
+    "slug": "camping-prepare-your-gear",
+    "name": "Prepare Your Gear",
+    "sourcePage": 15,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Camping",
+      "column": 2,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "As a rest activity, you can choose up to two pieces of gear you can touch that have UD. The number of UD these items have is increased by 1 until you finish another rest.",
+      "prerequisite": {
+        "tree": "Camping",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.camping-bard",
+    "type": "trait",
+    "slug": "camping-bard",
+    "name": "Bard",
+    "sourcePage": 15,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Camping",
+      "column": 3,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "Your Song of Rest feature allows allies to become blessed twice during the day instead of once.",
+      "prerequisite": {
+        "tree": "Camping",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.chopping-axe-hurler",
+    "type": "trait",
+    "slug": "chopping-axe-hurler",
+    "name": "Axe Hurler",
+    "sourcePage": 16,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Chopping",
+      "column": 1,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "While you wield a handaxe, it’s non-melee range increases by 2 squares. This bonus stacks with Mighty Arm.",
+      "prerequisite": {
+        "tree": "Chopping",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.chopping-hone-the-blade",
+    "type": "trait",
+    "slug": "chopping-hone-the-blade",
+    "name": "Hone the Blade",
+    "sourcePage": 16,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Chopping",
+      "column": 2,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "As a rest activity, you can sharpen the blade of up to two chopping weapons. These weapons gain a +1 damage bonus that lasts until you get a tier 1 result on an attack with the weapon or you finish a rest.",
+      "prerequisite": {
+        "tree": "Chopping",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.chopping-chop-em-down",
+    "type": "trait",
+    "slug": "chopping-chop-em-down",
+    "name": "Chop ‘Em Down",
+    "sourcePage": 16,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Chopping",
+      "column": 3,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "When you roll on the Dismember table after scoring a crit with a chopping weapon, roll twice and choose the result.",
+      "prerequisite": {
+        "tree": "Chopping",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.chopping-mighty-arm",
+    "type": "trait",
+    "slug": "chopping-mighty-arm",
+    "name": "Mighty Arm",
+    "sourcePage": 16,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Chopping",
+      "column": 1,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "While you wield a handaxe, it’s non-melee range increases by 2 squares. This bonus stacks with Axe Hurler.",
+      "prerequisite": {
+        "tree": "Chopping",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.chopping-where-i-want-you",
+    "type": "trait",
+    "slug": "chopping-where-i-want-you",
+    "name": "Where I Want You",
+    "sourcePage": 16,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Chopping",
+      "column": 2,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "When you get a tier 3 result on a melee chopping weapon attack against a target of your size or smaller, you can slide the target 1 square after resolving all other effects of the attack.",
+      "prerequisite": {
+        "tree": "Chopping",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.chopping-unrelenting-death",
+    "type": "trait",
+    "slug": "chopping-unrelenting-death",
+    "name": "Unrelenting Death",
+    "sourcePage": 16,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Chopping",
+      "column": 3,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "When you score a crit with a chopping weapon, any other chopping weapon attacks you make one the same turn gain a +2 bonus.",
+      "prerequisite": {
+        "tree": "Chopping",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.chopping-hurl-in-the-dark",
+    "type": "trait",
+    "slug": "chopping-hurl-in-the-dark",
+    "name": "Hurl in the Dark",
+    "sourcePage": 16,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Chopping",
+      "column": 1,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "Ranged attacks you make with handaxes don’t suffer a penalty for the target being in dim light or similar concealment, and they only suffer a -2 penalty against target in darkness or similar concealment.",
+      "prerequisite": {
+        "tree": "Chopping",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.chopping-stop",
+    "type": "trait",
+    "slug": "chopping-stop",
+    "name": "Stop",
+    "sourcePage": 16,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Chopping",
+      "column": 2,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "When you hit with an opportunity attack made with a chopping weapon, the target’s speed is reduced to 0 until the end of the current combat turn.",
+      "prerequisite": {
+        "tree": "Chopping",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.chopping-chopping-crit",
+    "type": "trait",
+    "slug": "chopping-chopping-crit",
+    "name": "Chopping Crit",
+    "sourcePage": 16,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Chopping",
+      "column": 3,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "You score a crit on chopping weapon attacks when the dice without modifiers equal 18, 19, or 20.",
+      "prerequisite": {
+        "tree": "Chopping",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.chopping-double-axe",
+    "type": "trait",
+    "slug": "chopping-double-axe",
+    "name": "Double Axe",
+    "sourcePage": 16,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Chopping",
+      "column": 1,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "When you are wielding two handaxes, you can throw both as a ranged attack, dealing double damage to the target on a hit.",
+      "prerequisite": {
+        "tree": "Chopping",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.chopping-chopping-holster",
+    "type": "trait",
+    "slug": "chopping-chopping-holster",
+    "name": "Chopping Holster",
+    "sourcePage": 16,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Chopping",
+      "column": 2,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "You gain an additional belt slot that can only hold chopping weapons.",
+      "prerequisite": {
+        "tree": "Chopping",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.chopping-improved-chop",
+    "type": "trait",
+    "slug": "chopping-improved-chop",
+    "name": "Improved Chop",
+    "sourcePage": 16,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Chopping",
+      "column": 3,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "You score a crit on chopping weapon attacks when the dice without modifiers equal 17, 18, 19, or 20.",
+      "prerequisite": {
+        "tree": "Chopping",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.conjuration-lasting-conjuration",
+    "type": "trait",
+    "slug": "conjuration-lasting-conjuration",
+    "name": "Lasting Conjuration",
+    "sourcePage": 17,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Conjuration",
+      "column": 1,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "When you cast a conjuration spell with a duration listed in UD, add an additional 1 UD to the duration.",
+      "prerequisite": {
+        "tree": "Conjuration",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.conjuration-jumper",
+    "type": "trait",
+    "slug": "conjuration-jumper",
+    "name": "Jumper",
+    "sourcePage": 17,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Conjuration",
+      "column": 2,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "When you cast a conjuration spell that teleports a target, you can teleport the target an additional number of squares equal to your Mind. This trait stacks with Long Distance Jump.",
+      "prerequisite": {
+        "tree": "Conjuration",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.conjuration-summoning-ward",
+    "type": "trait",
+    "slug": "conjuration-summoning-ward",
+    "name": "Summoning Ward",
+    "sourcePage": 17,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Conjuration",
+      "column": 3,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "Creatures you summon with conjuration spells have AD equal to their power.",
+      "prerequisite": {
+        "tree": "Conjuration",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.conjuration-conjuration-mastery",
+    "type": "trait",
+    "slug": "conjuration-conjuration-mastery",
+    "name": "Conjuration Mastery",
+    "sourcePage": 17,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Conjuration",
+      "column": 1,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "Non-doom tier 1 results of rank 0 and 1 conjuration spells you cast don’t add to the chaos count. Your conjuration spells of rank 2 and higher are treated as 2 ranks lower when they trigger a backlash.",
+      "prerequisite": {
+        "tree": "Conjuration",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.conjuration-long-distance-jump",
+    "type": "trait",
+    "slug": "conjuration-long-distance-jump",
+    "name": "Long Distance Jump",
+    "sourcePage": 17,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Conjuration",
+      "column": 2,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "When you cast a conjuration spell that teleports a target, you can teleport the target an additional number of squares equal to your Mind. This trait stacks with Jumper.",
+      "prerequisite": {
+        "tree": "Conjuration",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.conjuration-blessed-summons",
+    "type": "trait",
+    "slug": "conjuration-blessed-summons",
+    "name": "Blessed Summons",
+    "sourcePage": 17,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Conjuration",
+      "column": 3,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "When you summon a creature with a conjuration spell, they are blessed.",
+      "prerequisite": {
+        "tree": "Conjuration",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.conjuration-blip",
+    "type": "trait",
+    "slug": "conjuration-blip",
+    "name": "Blip",
+    "sourcePage": 17,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Conjuration",
+      "column": 1,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "When you cast a conjuration spell, you can teleport a number of squares equal to your Mind after the spell resolves.",
+      "prerequisite": {
+        "tree": "Conjuration",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.conjuration-baleful-teleport",
+    "type": "trait",
+    "slug": "conjuration-baleful-teleport",
+    "name": "Baleful Teleport",
+    "sourcePage": 17,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Conjuration",
+      "column": 2,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "When you teleport a target with a conjuration spell, you can choose to have the target take damage equal to twice your Mind.",
+      "prerequisite": {
+        "tree": "Conjuration",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.conjuration-improved-summons",
+    "type": "trait",
+    "slug": "conjuration-improved-summons",
+    "name": "Improved Summons",
+    "sourcePage": 17,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Conjuration",
+      "column": 3,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "When you cast a conjuration spell that allows you to summon a monster, you can summon a monster with power equal to what the spell says plus your Mind.",
+      "prerequisite": {
+        "tree": "Conjuration",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.conjuration-split-conjuration",
+    "type": "trait",
+    "slug": "conjuration-split-conjuration",
+    "name": "Split Conjuration",
+    "sourcePage": 17,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Conjuration",
+      "column": 1,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "When you cast a conjuration spell that has a target of 1 creature, object, ally, enemy, or target, you can target one additional qualifying target.",
+      "prerequisite": {
+        "tree": "Conjuration",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.conjuration-portal-pocket",
+    "type": "trait",
+    "slug": "conjuration-portal-pocket",
+    "name": "Portal Pocket",
+    "sourcePage": 17,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Conjuration",
+      "column": 2,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "You gain an additional belt slot that exists in an extradimensional space only you can access. If you die, any items in that slot disappear into the void.",
+      "prerequisite": {
+        "tree": "Conjuration",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.conjuration-telepathic-connection",
+    "type": "trait",
+    "slug": "conjuration-telepathic-connection",
+    "name": "Telepathic Connection",
+    "sourcePage": 17,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Conjuration",
+      "column": 3,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "When you summon a creature with a conjuration spell, you can telepathically communicate with them and use their senses as your own (while still using yours) over any distance until the spell ends.",
+      "prerequisite": {
+        "tree": "Conjuration",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.elemental-burn-baby",
+    "type": "trait",
+    "slug": "elemental-burn-baby",
+    "name": "Burn Baby",
+    "sourcePage": 18,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Elemental",
+      "column": 1,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "When you cast an elemental spell that deals damage to a target, the target takes additional damage equal to your Mind.",
+      "prerequisite": {
+        "tree": "Elemental",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.elemental-hurl-the-storm",
+    "type": "trait",
+    "slug": "elemental-hurl-the-storm",
+    "name": "Hurl the Storm",
+    "sourcePage": 18,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Elemental",
+      "column": 2,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "When you cast a ranged elemental spell, the spell’s ran increases a number of squares equal to your Mind.",
+      "prerequisite": {
+        "tree": "Elemental",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.elemental-water-shield",
+    "type": "trait",
+    "slug": "elemental-water-shield",
+    "name": "Water Shield",
+    "sourcePage": 18,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Elemental",
+      "column": 3,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "When you cast an elemental ge   spell, you can harness the magic to surround your body in a water ward and gain AD equal to your Mind. The AD granted by this trait disappears at the end of a rest.",
+      "prerequisite": {
+        "tree": "Elemental",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.elemental-lingering-fire",
+    "type": "trait",
+    "slug": "elemental-lingering-fire",
+    "name": "Lingering Fire",
+    "sourcePage": 18,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Elemental",
+      "column": 1,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "At the start of your combat turn, you can choose a creature you dealt damage to with an elemental spell on your last turn (no action required). The creature takes damage equal to your Mind.",
+      "prerequisite": {
+        "tree": "Elemental",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.elemental-elemental-mastery",
+    "type": "trait",
+    "slug": "elemental-elemental-mastery",
+    "name": "Elemental Mastery",
+    "sourcePage": 18,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Elemental",
+      "column": 2,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "Non-doom tier 1 results of rank 0 and 1 conjuration spells you cast don’t add to the chaos count. Your conjuration spells of rank 2 and higher are treated as 2 ranks lower when they trigger a backlash.",
+      "prerequisite": {
+        "tree": "Elemental",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.elemental-water-cannon",
+    "type": "trait",
+    "slug": "elemental-water-cannon",
+    "name": "Water Cannon",
+    "sourcePage": 18,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Elemental",
+      "column": 3,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "When a Huge or smaller creature takes damage from an elemental spell you cast, you can slide the creature a number of squares equal to your Mind after the spell resolves.",
+      "prerequisite": {
+        "tree": "Elemental",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.elemental-fire-ward",
+    "type": "trait",
+    "slug": "elemental-fire-ward",
+    "name": "Fire Ward",
+    "sourcePage": 18,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Elemental",
+      "column": 1,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "When you cast an elemental spell, you gain a fire ward that lasts until the start of your next combat turn. When a creature deals damage to you with a melee attack while the ward is active, they take 1d10 damage.",
+      "prerequisite": {
+        "tree": "Elemental",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.elemental-selective-storm",
+    "type": "trait",
+    "slug": "elemental-selective-storm",
+    "name": "Selective Storm",
+    "sourcePage": 18,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Elemental",
+      "column": 2,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "When you cast an elemental spell that affects all creatur in an area of effect, you can choose a number of creatures equal to your Mind. Those creatures aren’t targeted by th spell.",
+      "prerequisite": {
+        "tree": "Elemental",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.elemental-might-of-waves",
+    "type": "trait",
+    "slug": "elemental-might-of-waves",
+    "name": "Might of Waves",
+    "sourcePage": 18,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Elemental",
+      "column": 3,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "When you force move a es   creature into an object with an elemental spell or the Water Cannon trait, the creature takes additional damage equal to the e     forced movement remaining when they collide.",
+      "prerequisite": {
+        "tree": "Elemental",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.elemental-burned-in-the-brain",
+    "type": "trait",
+    "slug": "elemental-burned-in-the-brain",
+    "name": "Burned in the Brain",
+    "sourcePage": 18,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Elemental",
+      "column": 1,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "As a rest activity, you can absorb an elemental spellbook. The book is destroyed, and you always wield it. It occupies no slots. If you use this rest activity again, you lose previously absorbed books.",
+      "prerequisite": {
+        "tree": "Elemental",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.elemental-spreading-storm",
+    "type": "trait",
+    "slug": "elemental-spreading-storm",
+    "name": "Spreading Storm",
+    "sourcePage": 18,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Elemental",
+      "column": 2,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "When you cast an elemental spell that creates an area of effect, you can increase all dimensions of the area of effec by 1.",
+      "prerequisite": {
+        "tree": "Elemental",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.elemental-split-the-sea",
+    "type": "trait",
+    "slug": "elemental-split-the-sea",
+    "name": "Split the Sea",
+    "sourcePage": 18,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Elemental",
+      "column": 3,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "When you cast an elemental spell that has a target of 1 creature, object, ally, enemy, t     or target, you can target one additional qualifying target.",
+      "prerequisite": {
+        "tree": "Elemental",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.enchantment-material-transfer",
+    "type": "trait",
+    "slug": "enchantment-material-transfer",
+    "name": "Material Transfer",
+    "sourcePage": 19,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Enchantment",
+      "column": 1,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "As a rest activity, touch two    W armors or weapons that can be crafted from the same material but are not, such as iron heavy    y armor and a steel sword. The materials used in each item are magically swapped.",
+      "prerequisite": {
+        "tree": "Enchantment",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.enchantment-twice-enchanted",
+    "type": "trait",
+    "slug": "enchantment-twice-enchanted",
+    "name": "Twice Enchanted",
+    "sourcePage": 19,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Enchantment",
+      "column": 2,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "hen you work on crafting an enchanting item as part of the Craft Equipment rest activity, ou can make two crafting rolls for the item or make a second crafting roll for a different enchanting item.",
+      "prerequisite": {
+        "tree": "Enchantment",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.enchantment-hands-for-tools",
+    "type": "trait",
+    "slug": "enchantment-hands-for-tools",
+    "name": "Hands for Tools",
+    "sourcePage": 19,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Enchantment",
+      "column": 3,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "You don’t need tools to make crafting rolls for alchemy, blacksmithing, or enchanting items.",
+      "prerequisite": {
+        "tree": "Enchantment",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.enchantment-enchantransfer",
+    "type": "trait",
+    "slug": "enchantment-enchantransfer",
+    "name": "Enchantransfer",
+    "sourcePage": 19,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Enchantment",
+      "column": 1,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "As a rest activity, choose two    W weapons or two suits of armor      f or two shields you can touch. At least one item must be magic. The magic properties of each item are swapped with the other.",
+      "prerequisite": {
+        "tree": "Enchantment",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.enchantment-enchanting-epiphany",
+    "type": "trait",
+    "slug": "enchantment-enchanting-epiphany",
+    "name": "Enchanting Epiphany",
+    "sourcePage": 19,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Enchantment",
+      "column": 2,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "hen you make a crafting roll or an enchanting item, you get     i a crit when the dice without modifiers equal 18, 19, or 20.",
+      "prerequisite": {
+        "tree": "Enchantment",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.enchantment-mind-protection",
+    "type": "trait",
+    "slug": "enchantment-mind-protection",
+    "name": "Mind Protection",
+    "sourcePage": 19,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Enchantment",
+      "column": 3,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "When you wear a magic item n your head slot, you gain a +1 bonus to Mind RRs.",
+      "prerequisite": {
+        "tree": "Enchantment",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.enchantment-most-of-magic",
+    "type": "trait",
+    "slug": "enchantment-most-of-magic",
+    "name": "Most of Magic",
+    "sourcePage": 19,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Enchantment",
+      "column": 1,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "When you finish a rest, you gain a magic charge for each magic item worn in a slot. You can spend a charge after you make a test to give it a +1 bonus. Old charges disappear when you gain new ones.",
+      "prerequisite": {
+        "tree": "Enchantment",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.enchantment-lasting-items",
+    "type": "trait",
+    "slug": "enchantment-lasting-items",
+    "name": "Lasting Items",
+    "sourcePage": 19,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Enchantment",
+      "column": 2,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "Enchanting items you create that become useless when they      i have no UD gain an additional 1 UD.",
+      "prerequisite": {
+        "tree": "Enchantment",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.enchantment-strong-back",
+    "type": "trait",
+    "slug": "enchantment-strong-back",
+    "name": "Strong Back",
+    "sourcePage": 19,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Enchantment",
+      "column": 3,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "When you wear a magic item n your waist slot, you gain a +1 bonus to Strength RRs.",
+      "prerequisite": {
+        "tree": "Enchantment",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.enchantment-energy-transfer",
+    "type": "trait",
+    "slug": "enchantment-energy-transfer",
+    "name": "Energy Transfer",
+    "sourcePage": 19,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Enchantment",
+      "column": 1,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "As a rest activity, choose a     W magic item you can touch and an item you’re crafting. You destroy the magic item, and       p the other item gains a number of crafting points equal to the destroyed item’s crafting goal.",
+      "prerequisite": {
+        "tree": "Enchantment",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.enchantment-five-steps-ahead",
+    "type": "trait",
+    "slug": "enchantment-five-steps-ahead",
+    "name": "Five Steps Ahead",
+    "sourcePage": 19,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Enchantment",
+      "column": 2,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "hen you start crafting a new enchanting item, the item         i automatically gains crafting oints equal to 5d10 multiplied by your Mind.",
+      "prerequisite": {
+        "tree": "Enchantment",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.enchantment-fast-feet",
+    "type": "trait",
+    "slug": "enchantment-fast-feet",
+    "name": "Fast Feet",
+    "sourcePage": 19,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Enchantment",
+      "column": 3,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "When you wear a magic item n your feet slot, you gain a +1 bonus to Agility RRs.",
+      "prerequisite": {
+        "tree": "Enchantment",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.illusion-lasting-illusion",
+    "type": "trait",
+    "slug": "illusion-lasting-illusion",
+    "name": "Lasting Illusion",
+    "sourcePage": 20,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Illusion",
+      "column": 1,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "When you cast an illusion spell with a duration listed in UD, add an additional 1 UD to the duration.",
+      "prerequisite": {
+        "tree": "Illusion",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.illusion-long-distance-illusion",
+    "type": "trait",
+    "slug": "illusion-long-distance-illusion",
+    "name": "Long-Distance Illusion",
+    "sourcePage": 20,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Illusion",
+      "column": 2,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "When you cast a ranged illusion spell, the spell’s range increases a number of squares equal to your Mind.",
+      "prerequisite": {
+        "tree": "Illusion",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.illusion-free-light",
+    "type": "trait",
+    "slug": "illusion-free-light",
+    "name": "Free Light",
+    "sourcePage": 20,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Illusion",
+      "column": 3,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "When you cast an illusion spell, you can choose to have an object held or carried by your or a willing ally glow with 0/5 light until the end of the DT.",
+      "prerequisite": {
+        "tree": "Illusion",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.illusion-illusion-mastery",
+    "type": "trait",
+    "slug": "illusion-illusion-mastery",
+    "name": "Illusion Mastery",
+    "sourcePage": 20,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Illusion",
+      "column": 1,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "Non-doom tier 1 results of rank 0 and 1 illusion spells you cast don’t add to the chaos count. Your illusion spells of rank 2 and higher are treated as 2 ranks lower when they trigger a backlash.",
+      "prerequisite": {
+        "tree": "Illusion",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.illusion-mind-shatter",
+    "type": "trait",
+    "slug": "illusion-mind-shatter",
+    "name": "Mind Shatter",
+    "sourcePage": 20,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Illusion",
+      "column": 2,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "When a creature makes one of your illusions created by an illusion spell you cast disappear by interacting with it, they take 1d6 damage.",
+      "prerequisite": {
+        "tree": "Illusion",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.illusion-strong-glow",
+    "type": "trait",
+    "slug": "illusion-strong-glow",
+    "name": "Strong Glow",
+    "sourcePage": 20,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Illusion",
+      "column": 3,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "The light granted by your Free Light trait becomes 5/5.",
+      "prerequisite": {
+        "tree": "Illusion",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.illusion-big-dreams",
+    "type": "trait",
+    "slug": "illusion-big-dreams",
+    "name": "Big Dreams",
+    "sourcePage": 20,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Illusion",
+      "column": 1,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "When you cast an illusion with a size (such as Small or Medium) the illusion’s size increases by 1.",
+      "prerequisite": {
+        "tree": "Illusion",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.illusion-youre-a-believer",
+    "type": "trait",
+    "slug": "illusion-youre-a-believer",
+    "name": "You’re a Believer",
+    "sourcePage": 20,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Illusion",
+      "column": 2,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "When you cast an illusion spell that targets a creature, you can choose to take 1d6 P damage before you roll to gain a +1 bonus on the casting against that creature.",
+      "prerequisite": {
+        "tree": "Illusion",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.illusion-goodbye",
+    "type": "trait",
+    "slug": "illusion-goodbye",
+    "name": "Goodbye",
+    "sourcePage": 20,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Illusion",
+      "column": 3,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "When you activate your Free Light trait, you can choose to become invisible until the end of your next combat turn instead of creating light. This invisibility ends if you attack or cast a spell.",
+      "prerequisite": {
+        "tree": "Illusion",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.illusion-split-illusion",
+    "type": "trait",
+    "slug": "illusion-split-illusion",
+    "name": "Split Illusion",
+    "sourcePage": 20,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Illusion",
+      "column": 1,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "When you cast an illusion spell that has a target of 1 creature, object, ally, enemy, or target, you can target one additional qualifying target.",
+      "prerequisite": {
+        "tree": "Illusion",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.illusion-its-real",
+    "type": "trait",
+    "slug": "illusion-its-real",
+    "name": "It’s Real",
+    "sourcePage": 20,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Illusion",
+      "column": 2,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "When you cast an illusion spell, you can choose one mundane object that is part of the illusion that becomes real until the end of the DT.",
+      "prerequisite": {
+        "tree": "Illusion",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.illusion-telepathic-connection",
+    "type": "trait",
+    "slug": "illusion-telepathic-connection",
+    "name": "Telepathic Connection",
+    "sourcePage": 20,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Illusion",
+      "column": 3,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "When you use your Goodbye trait, you can choose another creature within 5 squares of your to become invisible instead of you.",
+      "prerequisite": {
+        "tree": "Illusion",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.knowledge-cram",
+    "type": "trait",
+    "slug": "knowledge-cram",
+    "name": "Cram",
+    "sourcePage": 21,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Knowledge",
+      "column": 1,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "When you read a lore book as a rest activity, you can read a second lore book as part of the same activity.",
+      "prerequisite": {
+        "tree": "Knowledge",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.knowledge-schematics",
+    "type": "trait",
+    "slug": "knowledge-schematics",
+    "name": "Schematics",
+    "sourcePage": 21,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Knowledge",
+      "column": 2,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "You can sketch a room with a journal, quill, and inkpot. As a rest activity, you can study the sketch. You gain a +2 bonus on tests made to interact with the room. It lasts until you finish a rest.",
+      "prerequisite": {
+        "tree": "Knowledge",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.knowledge-improvised-equipment",
+    "type": "trait",
+    "slug": "knowledge-improvised-equipment",
+    "name": "Improvised Equipment",
+    "sourcePage": 21,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Knowledge",
+      "column": 3,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "As a rest activity, you create an object that can be used as any mundane item. After using the object once to complete a task (per the Ref), it is destroyed. If the item has a duration, it’s duration becomes 1 DT.",
+      "prerequisite": {
+        "tree": "Knowledge",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.knowledge-specific-research",
+    "type": "trait",
+    "slug": "knowledge-specific-research",
+    "name": "Specific Research",
+    "sourcePage": 21,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Knowledge",
+      "column": 1,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "As a rest activity, you can read a lore book. Instead of gaining its normal benefits, you can ask the Ref up to three questions about the book’s subject, which the Ref answers honestly if the answer isn’t secret.",
+      "prerequisite": {
+        "tree": "Knowledge",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.knowledge-quick-reference",
+    "type": "trait",
+    "slug": "knowledge-quick-reference",
+    "name": "Quick Reference",
+    "sourcePage": 21,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Knowledge",
+      "column": 2,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "When you fail a Mind test to recall lore and have a lore book that relates to the lore, you can attempt the test again. You can use this trait a number of times equal to your Mind, regaining all uses when you finish a rest.",
+      "prerequisite": {
+        "tree": "Knowledge",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.knowledge-labeled-inventory",
+    "type": "trait",
+    "slug": "knowledge-labeled-inventory",
+    "name": "Labeled Inventory",
+    "sourcePage": 21,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Knowledge",
+      "column": 3,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "Each of your backpack slot’s number is reduced by 1 (minimum 1), making it easier to pull equipment from your backpack.",
+      "prerequisite": {
+        "tree": "Knowledge",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.knowledge-shared-knowledge",
+    "type": "trait",
+    "slug": "knowledge-shared-knowledge",
+    "name": "Shared Knowledge",
+    "sourcePage": 21,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Knowledge",
+      "column": 1,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "When you read a lore book as a rest activity to gain an expertise, you can read the book aloud. If you do, choose one human who rests with you. They gain the benefit too.",
+      "prerequisite": {
+        "tree": "Knowledge",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.knowledge-expert-plan",
+    "type": "trait",
+    "slug": "knowledge-expert-plan",
+    "name": "Expert Plan",
+    "sourcePage": 21,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Knowledge",
+      "column": 2,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "When you take the Prepare for Task rest activity and have a journal, quill, and inkpot, you can diagram your preparations to share with your allies. Each human who rests with you gains the activity’s benefit.",
+      "prerequisite": {
+        "tree": "Knowledge",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.knowledge-improvised-bomb",
+    "type": "trait",
+    "slug": "knowledge-improvised-bomb",
+    "name": "Improvised Bomb",
+    "sourcePage": 21,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Knowledge",
+      "column": 3,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "As a rest activity, you can make 1 fire bomb without any materials or crafting rolls. The bomb becomes useless at the end of your next rest.",
+      "prerequisite": {
+        "tree": "Knowledge",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.knowledge-memorization",
+    "type": "trait",
+    "slug": "knowledge-memorization",
+    "name": "Memorization",
+    "sourcePage": 21,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Knowledge",
+      "column": 1,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "As a rest activity, choose a lore book you have to study. You gain its expertise and are always wielding it even when you don’t have it until you use this rest activity again.",
+      "prerequisite": {
+        "tree": "Knowledge",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.knowledge-monster-expert",
+    "type": "trait",
+    "slug": "knowledge-monster-expert",
+    "name": "Monster Expert",
+    "sourcePage": 21,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Knowledge",
+      "column": 2,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "When you are wielding a monster lore book and a monster is in your line of effect, you know the monster’s Stamina, power, and the names of their attacks and traits.",
+      "prerequisite": {
+        "tree": "Knowledge",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.knowledge-special-item",
+    "type": "trait",
+    "slug": "knowledge-special-item",
+    "name": "Special Item",
+    "sourcePage": 21,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Knowledge",
+      "column": 3,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "As a rest activity, choose a non- weapon, non-armor mundane item you have. You gain a +1 bonus on tests that reasonably incorporate the use of this item (per the Ref). The bonus lasts until you use this activity again.",
+      "prerequisite": {
+        "tree": "Knowledge",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.leverage-one-more-spell",
+    "type": "trait",
+    "slug": "leverage-one-more-spell",
+    "name": "One More Spell",
+    "sourcePage": 22,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Leverage",
+      "column": 1,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "You can cast a spell from a spellbook that has no UD remaining. If you do, the spellbook is destroyed after casting the spell.",
+      "prerequisite": {
+        "tree": "Leverage",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.leverage-more-for-less",
+    "type": "trait",
+    "slug": "leverage-more-for-less",
+    "name": "More for Less",
+    "sourcePage": 22,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Leverage",
+      "column": 2,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "When you roll a UD for a piece of mundane equipment that has only 1 die remaining at the start of rolling the item’s dice, then you can only lose the UD on a result of 1.",
+      "prerequisite": {
+        "tree": "Leverage",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.leverage-lasting-light",
+    "type": "trait",
+    "slug": "leverage-lasting-light",
+    "name": "Lasting Light",
+    "sourcePage": 22,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Leverage",
+      "column": 3,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "When you carry a mundane light source, its UD maximum increases by 1.",
+      "prerequisite": {
+        "tree": "Leverage",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.leverage-recycling",
+    "type": "trait",
+    "slug": "leverage-recycling",
+    "name": "Recycling",
+    "sourcePage": 22,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Leverage",
+      "column": 1,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "When a potion is consumed, you can retrieve the vial that is left behind. When you have 10 vials from the same potion, you can collect the residue into one vial to create a potion of that type as a rest activity.",
+      "prerequisite": {
+        "tree": "Leverage",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.leverage-break-it",
+    "type": "trait",
+    "slug": "leverage-break-it",
+    "name": "Break It",
+    "sourcePage": 22,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Leverage",
+      "column": 2,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "When you use a piece of mundane equipment as part of a test to overcome a goal and get a non-doom result on the test, you can destroy the equipment to improve the result of the test by 1 tier.",
+      "prerequisite": {
+        "tree": "Leverage",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.leverage-torch-warrior",
+    "type": "trait",
+    "slug": "leverage-torch-warrior",
+    "name": "Torch Warrior",
+    "sourcePage": 22,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Leverage",
+      "column": 3,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "You can wield a lit torch as a melee weapon with a range of melee 1 that deals 3 + A or S damage on a tier 2 result and 6 + A or S damage on a tier 3 result.",
+      "prerequisite": {
+        "tree": "Leverage",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.leverage-organ-harvester",
+    "type": "trait",
+    "slug": "leverage-organ-harvester",
+    "name": "Organ Harvester",
+    "sourcePage": 22,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Leverage",
+      "column": 1,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "When you harvest crafting materials from the corpse of a creature, you gain an additional number of parts equal to your Mind.",
+      "prerequisite": {
+        "tree": "Leverage",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.leverage-half-portions",
+    "type": "trait",
+    "slug": "leverage-half-portions",
+    "name": "Half Portions",
+    "sourcePage": 22,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Leverage",
+      "column": 2,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "You only need to eat half of a ration’s worth of food during a rest to get the benefit of resting.",
+      "prerequisite": {
+        "tree": "Leverage",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.leverage-lights-out",
+    "type": "trait",
+    "slug": "leverage-lights-out",
+    "name": "Lights Out",
+    "sourcePage": 22,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Leverage",
+      "column": 3,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "If you damage another creature with a torch attack, you can choose to have the torch be extinguished and destroyed in the attack. The damage is doubled.",
+      "prerequisite": {
+        "tree": "Leverage",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.leverage-drink-fully",
+    "type": "trait",
+    "slug": "leverage-drink-fully",
+    "name": "Drink Fully",
+    "sourcePage": 22,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Leverage",
+      "column": 1,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "You can consume a healing potion as an action instead of a maneuver. If you do, you don’t roll dice to determine how much Stamina you regain. Instead, you gain the maximum amount the dice allow.",
+      "prerequisite": {
+        "tree": "Leverage",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.leverage-stacks-on-stacks",
+    "type": "trait",
+    "slug": "leverage-stacks-on-stacks",
+    "name": "Stacks on Stacks",
+    "sourcePage": 22,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Leverage",
+      "column": 2,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "When you carry an item with a stack limit greater than 1, its stack limit increases by 1.",
+      "prerequisite": {
+        "tree": "Leverage",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.leverage-fire-bomb",
+    "type": "trait",
+    "slug": "leverage-fire-bomb",
+    "name": "Fire Bomb",
+    "sourcePage": 22,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Leverage",
+      "column": 3,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "You can use a lit lantern like a fire bomb. The lantern and its oil are destroyed after being used this way.",
+      "prerequisite": {
+        "tree": "Leverage",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.necromancy-soul-absorption",
+    "type": "trait",
+    "slug": "necromancy-soul-absorption",
+    "name": "Soul Absorption",
+    "sourcePage": 23,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Necromancy",
+      "column": 1,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "When you cast a necromancy spell that kills a creature, you gain AD equal to your Mind. This AD disappears when you finish a rest.",
+      "prerequisite": {
+        "tree": "Necromancy",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.necromancy-distant-necromancy",
+    "type": "trait",
+    "slug": "necromancy-distant-necromancy",
+    "name": "Distant Necromancy",
+    "sourcePage": 23,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Necromancy",
+      "column": 2,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "When you cast a ranged necromancy spell, the spell’s range increases a number of squares equal to your Mind.",
+      "prerequisite": {
+        "tree": "Necromancy",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.necromancy-undead-fortitude",
+    "type": "trait",
+    "slug": "necromancy-undead-fortitude",
+    "name": "Undead Fortitude",
+    "sourcePage": 23,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Necromancy",
+      "column": 3,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "When you cast a necromancy spell, you don’t need to breathe and can’t suffocate until the end of the DT. If you are already under this effect, you can choose a willing ally within 5 squares of you to have it.",
+      "prerequisite": {
+        "tree": "Necromancy",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.necromancy-many-curses",
+    "type": "trait",
+    "slug": "necromancy-many-curses",
+    "name": "Many Curses",
+    "sourcePage": 23,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Necromancy",
+      "column": 1,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "When you get a tier 3 result on a necromancy spell that targets a creature, you can make the target weakened. You can use this trait a number of times equal to your Mind, regaining all uses when you finish a rest.",
+      "prerequisite": {
+        "tree": "Necromancy",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.necromancy-necromancy-mastery",
+    "type": "trait",
+    "slug": "necromancy-necromancy-mastery",
+    "name": "Necromancy Mastery",
+    "sourcePage": 23,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Necromancy",
+      "column": 2,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "Non-doom tier 1 results of rank 0 and 1 necromancy spells you cast don’t add to the chaos count. Your necromancy spells of rank 2 and higher are treated as 2 ranks lower when they trigger a backlash.",
+      "prerequisite": {
+        "tree": "Necromancy",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.necromancy-flow-like-blood",
+    "type": "trait",
+    "slug": "necromancy-flow-like-blood",
+    "name": "Flow Like Blood",
+    "sourcePage": 23,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Necromancy",
+      "column": 3,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "When you cast a necromancy spell, you have an amorphous body and gear until the end of the DT. While in this state, you can fit through openings that are at least 1 inch square.",
+      "prerequisite": {
+        "tree": "Necromancy",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.necromancy-youll-suffer",
+    "type": "trait",
+    "slug": "necromancy-youll-suffer",
+    "name": "You’ll Suffer",
+    "sourcePage": 23,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Necromancy",
+      "column": 1,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "When you cast a necromancy spell that targets a creature, you can choose to take 1d6 P damage before you roll to gain a +1 bonus on the casting against that creature.",
+      "prerequisite": {
+        "tree": "Necromancy",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.necromancy-blessings-for-a-curse",
+    "type": "trait",
+    "slug": "necromancy-blessings-for-a-curse",
+    "name": "Blessings for a Curse",
+    "sourcePage": 23,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Necromancy",
+      "column": 2,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "When you cast a necromancy spell that targets a creature, you can remove the blessed condition from you and any willing ally within 5 squares of you to make the target vulnerable.",
+      "prerequisite": {
+        "tree": "Necromancy",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.necromancy-demons-sight",
+    "type": "trait",
+    "slug": "necromancy-demons-sight",
+    "name": "Demon’s Sight",
+    "sourcePage": 23,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Necromancy",
+      "column": 3,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "When you cast a necromancy spell, you treat dim light and darkness as if they were bright light until the end of the DT.",
+      "prerequisite": {
+        "tree": "Necromancy",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.necromancy-sacrifice",
+    "type": "trait",
+    "slug": "necromancy-sacrifice",
+    "name": "Sacrifice",
+    "sourcePage": 23,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Necromancy",
+      "column": 1,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "When you cast a necromancy spell that deals damage to creature, you can choose to take 1d6 P damage to deal additional damage with the spell equal to the damage you take.",
+      "prerequisite": {
+        "tree": "Necromancy",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.necromancy-split-necromancy",
+    "type": "trait",
+    "slug": "necromancy-split-necromancy",
+    "name": "Split Necromancy",
+    "sourcePage": 23,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Necromancy",
+      "column": 2,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "When you cast a necromancy spell that has a target of 1 creature, object, ally, enemy, or target, you can target one additional qualifying target.",
+      "prerequisite": {
+        "tree": "Necromancy",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.necromancy-angelic-presence",
+    "type": "trait",
+    "slug": "necromancy-angelic-presence",
+    "name": "Angelic Presence",
+    "sourcePage": 23,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Necromancy",
+      "column": 3,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "When you cast a necromancy spell, enemies who are within 2 squares of you take a -1 penalty to their RRs until the end of the DT.",
+      "prerequisite": {
+        "tree": "Necromancy",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.pets-buddy",
+    "type": "trait",
+    "slug": "pets-buddy",
+    "name": "Buddy",
+    "sourcePage": 24,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Pets",
+      "column": 1,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "As a rest activity, choose a number of pets you own equal to your Mind (minimum 1). You gain a +2 bonus on Mind tests made to interact with those pets until you use the activity again.",
+      "prerequisite": {
+        "tree": "Pets",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.pets-tricks",
+    "type": "trait",
+    "slug": "pets-tricks",
+    "name": "Tricks",
+    "sourcePage": 24,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Pets",
+      "column": 2,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "While you own a pet, they gain a two expertises from the following list: Athletics, Endurance, Lift, Search, or Stealth. This trait stacks with Extra Tricks.",
+      "prerequisite": {
+        "tree": "Pets",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.pets-mounted-speed",
+    "type": "trait",
+    "slug": "pets-mounted-speed",
+    "name": "Mounted Speed",
+    "sourcePage": 24,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Pets",
+      "column": 3,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "While you ride a pet you own, their speed is increased by 1.",
+      "prerequisite": {
+        "tree": "Pets",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.pets-pack-animals",
+    "type": "trait",
+    "slug": "pets-pack-animals",
+    "name": "Pack Animals",
+    "sourcePage": 24,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Pets",
+      "column": 1,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "The Stamina maximum of each pet affected by your Buddy trait is raised by 4 multiplied by the number of pets affected by your Buddy trait.",
+      "prerequisite": {
+        "tree": "Pets",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.pets-travel-animal",
+    "type": "trait",
+    "slug": "pets-travel-animal",
+    "name": "Travel Animal",
+    "sourcePage": 24,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Pets",
+      "column": 2,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "When you make a test related to the forager, guide, or scout travel role, you can have one pet you own help you. The test gains a +1 bonus.",
+      "prerequisite": {
+        "tree": "Pets",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.pets-dungeon-critter",
+    "type": "trait",
+    "slug": "pets-dungeon-critter",
+    "name": "Dungeon Critter",
+    "sourcePage": 24,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Pets",
+      "column": 3,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "Squeezing doesn’t halve the speed of or grant a bonus to attack the pets you own.",
+      "prerequisite": {
+        "tree": "Pets",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.pets-move-together",
+    "type": "trait",
+    "slug": "pets-move-together",
+    "name": "Move Together",
+    "sourcePage": 24,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Pets",
+      "column": 1,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "When you use the Command maneuver, you can take the Move Speed maneuver as part of the same maneuver.",
+      "prerequisite": {
+        "tree": "Pets",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.pets-extra-tricks",
+    "type": "trait",
+    "slug": "pets-extra-tricks",
+    "name": "Extra Tricks",
+    "sourcePage": 24,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Pets",
+      "column": 2,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "While you own a pet, they gain a two expertises from the following list: Athletics, Endurance, Lift, Search, or Stealth. This trait stacks with Tricks.",
+      "prerequisite": {
+        "tree": "Pets",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.pets-charge",
+    "type": "trait",
+    "slug": "pets-charge",
+    "name": "Charge",
+    "sourcePage": 24,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Pets",
+      "column": 3,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "If you hit a target with a melee weapon attack while riding a pet you own after they move at least 2 squares on the same turn, the attack gains a +2 bonus to damage.",
+      "prerequisite": {
+        "tree": "Pets",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.pets-beastheart",
+    "type": "trait",
+    "slug": "pets-beastheart",
+    "name": "Beastheart",
+    "sourcePage": 24,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Pets",
+      "column": 1,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "When you take the Command maneuver, you can command up to two pets you own.",
+      "prerequisite": {
+        "tree": "Pets",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.pets-share-food",
+    "type": "trait",
+    "slug": "pets-share-food",
+    "name": "Share Food",
+    "sourcePage": 24,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Pets",
+      "column": 2,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "You can stack rations and animal feed in the same slot. You can eat animal feed and pets you car for can eat rations.",
+      "prerequisite": {
+        "tree": "Pets",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.pets-beast-of-burden",
+    "type": "trait",
+    "slug": "pets-beast-of-burden",
+    "name": "Beast of Burden",
+    "sourcePage": 24,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Pets",
+      "column": 3,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "At the end of a rest, choose one pet you own. This pet gains two additional backpack slots. The additional slots disappear at the end of your next rest.",
+      "prerequisite": {
+        "tree": "Pets",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.reputation-call-daddy",
+    "type": "trait",
+    "slug": "reputation-call-daddy",
+    "name": "Call Daddy",
+    "sourcePage": 25,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Reputation",
+      "column": 1,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "Choose a merchant in your village. When you purchase goods from that merchant, treat their level as 1 higher. You can change your choice of merchant once every cycle.",
+      "prerequisite": {
+        "tree": "Reputation",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.reputation-discount",
+    "type": "trait",
+    "slug": "reputation-discount",
+    "name": "Discount",
+    "sourcePage": 25,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Reputation",
+      "column": 2,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "Choose a merchant in your village. You can purchase items in that merchant’s shop for 5% cheaper. You can change your choice of merchant once every cycle.",
+      "prerequisite": {
+        "tree": "Reputation",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.reputation-favorite-customer",
+    "type": "trait",
+    "slug": "reputation-favorite-customer",
+    "name": "Favorite Customer",
+    "sourcePage": 25,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Reputation",
+      "column": 3,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "Choose a merchant who crafts items in your village. When that merchant crafts an item for you, they make two crafting rolls a day instead of one. You can change your choice of merchant once every cycle.",
+      "prerequisite": {
+        "tree": "Reputation",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.reputation-also-mommy",
+    "type": "trait",
+    "slug": "reputation-also-mommy",
+    "name": "Also Mommy",
+    "sourcePage": 25,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Reputation",
+      "column": 1,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "Your Call Daddy trait can apply to two merchants of your choice. You can change one or both once every cycle.",
+      "prerequisite": {
+        "tree": "Reputation",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.reputation-heres-one-for-free",
+    "type": "trait",
+    "slug": "reputation-heres-one-for-free",
+    "name": "Here’s One for Free",
+    "sourcePage": 25,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Reputation",
+      "column": 2,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "When you purchase 5 or more a single item that is destroyed or useless after being used (such as a torch, ration, or potion) from the merchant affected by your Discount trait, you get one of that item for free.",
+      "prerequisite": {
+        "tree": "Reputation",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.reputation-vip-treatment",
+    "type": "trait",
+    "slug": "reputation-vip-treatment",
+    "name": "VIP Treatment",
+    "sourcePage": 25,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Reputation",
+      "column": 3,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "When a merchant affected by your Favorite Customer trait begins crafting an item for you, the item starts with 10% of its crafting points.",
+      "prerequisite": {
+        "tree": "Reputation",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.reputation-call-grandaddy",
+    "type": "trait",
+    "slug": "reputation-call-grandaddy",
+    "name": "Call Grandaddy",
+    "sourcePage": 25,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Reputation",
+      "column": 1,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "Your Call Daddy trait increase the merchant's level by 2 instead of 1.",
+      "prerequisite": {
+        "tree": "Reputation",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.reputation-double-discount",
+    "type": "trait",
+    "slug": "reputation-double-discount",
+    "name": "Double Discount",
+    "sourcePage": 25,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Reputation",
+      "column": 2,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "Your Discount trait can apply to two merchants of your choice. You can change one or both once every cycle.",
+      "prerequisite": {
+        "tree": "Reputation",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.reputation-have-it-in-the-back",
+    "type": "trait",
+    "slug": "reputation-have-it-in-the-back",
+    "name": "Have it in the Back",
+    "sourcePage": 25,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Reputation",
+      "column": 3,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "You can ask the merchant affected by your Favorite Customer trait to start crafting an item you don’t have the materials for. There’s a 20% they have the materials and charge you 10% for the work.",
+      "prerequisite": {
+        "tree": "Reputation",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.reputation-and-grandmommy",
+    "type": "trait",
+    "slug": "reputation-and-grandmommy",
+    "name": "And Grandmommy",
+    "sourcePage": 25,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Reputation",
+      "column": 1,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "Your Call Daddy trait applies to three merchants of your choice. You can change up to three once every cycle.",
+      "prerequisite": {
+        "tree": "Reputation",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.reputation-on-sale",
+    "type": "trait",
+    "slug": "reputation-on-sale",
+    "name": "On Sale",
+    "sourcePage": 25,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Reputation",
+      "column": 2,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "Items affect by your Discount trait are 10% cheaper for you instead of 5%.",
+      "prerequisite": {
+        "tree": "Reputation",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.reputation-building-efficiency",
+    "type": "trait",
+    "slug": "reputation-building-efficiency",
+    "name": "Building Efficiency",
+    "sourcePage": 25,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Reputation",
+      "column": 3,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "The merchant affected by your Favorite Customer trait operates as if they were 1 level higher than their actual level.",
+      "prerequisite": {
+        "tree": "Reputation",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.slashing-finesse-the-blade",
+    "type": "trait",
+    "slug": "slashing-finesse-the-blade",
+    "name": "Finesse the Blade",
+    "sourcePage": 26,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Slashing",
+      "column": 1,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "You can use Agility instead of Strength when making an attack and dealing damage with a sword.",
+      "prerequisite": {
+        "tree": "Slashing",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.slashing-quickstep",
+    "type": "trait",
+    "slug": "slashing-quickstep",
+    "name": "Quickstep",
+    "sourcePage": 26,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Slashing",
+      "column": 2,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "When you use the Shift maneuver while wielding a       t slashing weapon, you can move 3 squares instead of 2.",
+      "prerequisite": {
+        "tree": "Slashing",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.slashing-swordplay",
+    "type": "trait",
+    "slug": "slashing-swordplay",
+    "name": "Swordplay",
+    "sourcePage": 26,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Slashing",
+      "column": 3,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "You can add your Strength to he Parry quality of any slashing weapon you wield.",
+      "prerequisite": {
+        "tree": "Slashing",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.slashing-swift-block",
+    "type": "trait",
+    "slug": "slashing-swift-block",
+    "name": "Swift Block",
+    "sourcePage": 26,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Slashing",
+      "column": 1,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "You can add your Agility to the Parry quality of any slashing weapon you wield.",
+      "prerequisite": {
+        "tree": "Slashing",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.slashing-dance-away",
+    "type": "trait",
+    "slug": "slashing-dance-away",
+    "name": "Dance Away",
+    "sourcePage": 26,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Slashing",
+      "column": 2,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "When you counter, you can take the Shift maneuver as part of the reaction while you are wielding a slashing weapon.",
+      "prerequisite": {
+        "tree": "Slashing",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.slashing-interceding-blade",
+    "type": "trait",
+    "slug": "slashing-interceding-blade",
+    "name": "Interceding Blade",
+    "sourcePage": 26,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Slashing",
+      "column": 3,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "When you wield a slashing weapon and a creature makes a weapon attack against a creature adjacent to you, you can use your reaction to cause the damage to apply your weapon before the target.",
+      "prerequisite": {
+        "tree": "Slashing",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.slashing-knife-chucker",
+    "type": "trait",
+    "slug": "slashing-knife-chucker",
+    "name": "Knife Chucker",
+    "sourcePage": 26,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Slashing",
+      "column": 1,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "When you wield a knife, it’s non-melee range increases by 2 squares.",
+      "prerequisite": {
+        "tree": "Slashing",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.slashing-follow-up",
+    "type": "trait",
+    "slug": "slashing-follow-up",
+    "name": "Follow Up",
+    "sourcePage": 26,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Slashing",
+      "column": 2,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "When you push a target with the Knockback maneuver while wielding a slashing weapon, you can move into any space      d they vacated without provoking opportunity attacks as part of the maneuver.",
+      "prerequisite": {
+        "tree": "Slashing",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.slashing-break-the-blade",
+    "type": "trait",
+    "slug": "slashing-break-the-blade",
+    "name": "Break the Blade",
+    "sourcePage": 26,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Slashing",
+      "column": 3,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "When an attack reduces a slashing weapon you wield to 0 AD and there is still amage left, you can reduce the remaining damage to 0. If you do, the weapon is destroyed.",
+      "prerequisite": {
+        "tree": "Slashing",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.slashing-double-knife",
+    "type": "trait",
+    "slug": "slashing-double-knife",
+    "name": "Double Knife",
+    "sourcePage": 26,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Slashing",
+      "column": 1,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "When you are wielding two knives, you can throw both as a ranged attack, dealing double damage to the target on a hit.",
+      "prerequisite": {
+        "tree": "Slashing",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.slashing-on-the-move",
+    "type": "trait",
+    "slug": "slashing-on-the-move",
+    "name": "On the Move",
+    "sourcePage": 26,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Slashing",
+      "column": 2,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "When you deal damage to another creature with a melee slashing weapon attack you can move 1 square without provoking opportunity attacks.",
+      "prerequisite": {
+        "tree": "Slashing",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.slashing-scabbard",
+    "type": "trait",
+    "slug": "slashing-scabbard",
+    "name": "Scabbard",
+    "sourcePage": 26,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Slashing",
+      "column": 3,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "You gain an additional belt slot that can only hold slashing weapons.",
+      "prerequisite": {
+        "tree": "Slashing",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.stabbing-javelin",
+    "type": "trait",
+    "slug": "stabbing-javelin",
+    "name": "Javelin",
+    "sourcePage": 27,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Stabbing",
+      "column": 1,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "You can make a ranged attack with a spear with a range of ranged 5.",
+      "prerequisite": {
+        "tree": "Stabbing",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.stabbing-bury-the-point",
+    "type": "trait",
+    "slug": "stabbing-bury-the-point",
+    "name": "Bury the Point",
+    "sourcePage": 27,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Stabbing",
+      "column": 2,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "When you hit a creature with a melee stabbing weapon attack, you can deal twice as much damage as you normally would, but the weapon becomes useless until you use a rest activity to fix it.",
+      "prerequisite": {
+        "tree": "Stabbing",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.stabbing-stabathon",
+    "type": "trait",
+    "slug": "stabbing-stabathon",
+    "name": "Stabathon",
+    "sourcePage": 27,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Stabbing",
+      "column": 3,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "When you score a crit with a stabbing weapon, any other attacks you make on the same turn gain a +2 bonus.",
+      "prerequisite": {
+        "tree": "Stabbing",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.stabbing-grappling-spear",
+    "type": "trait",
+    "slug": "stabbing-grappling-spear",
+    "name": "Grappling Spear",
+    "sourcePage": 27,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Stabbing",
+      "column": 1,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "If you attach your spear to a rope, you can use it like a grappling hook.",
+      "prerequisite": {
+        "tree": "Stabbing",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.stabbing-spinning-shaft",
+    "type": "trait",
+    "slug": "stabbing-spinning-shaft",
+    "name": "Spinning Shaft",
+    "sourcePage": 27,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Stabbing",
+      "column": 2,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "When you get a tier 3 result on a melee stabbing weapon attack, choose another target within the weapon’s distance. That target takes damage equal to your Strength.",
+      "prerequisite": {
+        "tree": "Stabbing",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.stabbing-triple-crit",
+    "type": "trait",
+    "slug": "stabbing-triple-crit",
+    "name": "Triple Crit",
+    "sourcePage": 27,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Stabbing",
+      "column": 3,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "When you score a crit with a stabbing weapon, you deal triple the weapon’s tier 3 damage instead of double.",
+      "prerequisite": {
+        "tree": "Stabbing",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.stabbing-get-over-here",
+    "type": "trait",
+    "slug": "stabbing-get-over-here",
+    "name": "Get Over Here",
+    "sourcePage": 27,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Stabbing",
+      "column": 1,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "When you hit with a ranged attack with a stabbing weapon attached to a rope and they are your size or smaller and not further from you than the rope’s length, you can pull the target 1 square towards you.",
+      "prerequisite": {
+        "tree": "Stabbing",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.stabbing-nope",
+    "type": "trait",
+    "slug": "stabbing-nope",
+    "name": "Nope",
+    "sourcePage": 27,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Stabbing",
+      "column": 2,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "When you hit with an opportunity attack made with a stabbing weapon, the target’s speed is reduced to 0 until the end of the current combat turn.",
+      "prerequisite": {
+        "tree": "Stabbing",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.stabbing-stabbing-crit",
+    "type": "trait",
+    "slug": "stabbing-stabbing-crit",
+    "name": "Stabbing Crit",
+    "sourcePage": 27,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Stabbing",
+      "column": 3,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "You score a crit on stabbing weapon attacks when the dice without modifiers equal 18, 19, or 20.",
+      "prerequisite": {
+        "tree": "Stabbing",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.stabbing-stabbing-holster",
+    "type": "trait",
+    "slug": "stabbing-stabbing-holster",
+    "name": "Stabbing Holster",
+    "sourcePage": 27,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Stabbing",
+      "column": 1,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "You gain an additional belt slot that can only hold stabbing weapons.",
+      "prerequisite": {
+        "tree": "Stabbing",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.stabbing-wind-up",
+    "type": "trait",
+    "slug": "stabbing-wind-up",
+    "name": "Wind Up",
+    "sourcePage": 27,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Stabbing",
+      "column": 2,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "While you are wielding a stabbing weapon, you can use a maneuver to prepare an attack. If you make a melee attack with the stabbing weapon this turn, it deals additional damage equal to your Strength.",
+      "prerequisite": {
+        "tree": "Stabbing",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.stabbing-improved-stab",
+    "type": "trait",
+    "slug": "stabbing-improved-stab",
+    "name": "Improved Stab",
+    "sourcePage": 27,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Stabbing",
+      "column": 3,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "You score a crit on stabbing weapon attacks when the dice without modifiers equal 17, 18, 19, or 20.",
+      "prerequisite": {
+        "tree": "Stabbing",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.thievery-sieze-the-advantage",
+    "type": "trait",
+    "slug": "thievery-sieze-the-advantage",
+    "name": "Sieze the Advantage",
+    "sourcePage": 28,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Thievery",
+      "column": 1,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "When you hit with a weapon attack using Agility that has at least one edge and no banes, you deal additional damage equal to twice your Agility.",
+      "prerequisite": {
+        "tree": "Thievery",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.thievery-safe-cracking",
+    "type": "trait",
+    "slug": "thievery-safe-cracking",
+    "name": "Safe Cracking",
+    "sourcePage": 28,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Thievery",
+      "column": 2,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "When you use lock picks on        W a test made to pick a lock, you can roll the test twice and choose either result.       th",
+      "prerequisite": {
+        "tree": "Thievery",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.thievery-stealthy",
+    "type": "trait",
+    "slug": "thievery-stealthy",
+    "name": "Stealthy",
+    "sourcePage": 28,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Thievery",
+      "column": 3,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "hen you make a test to hide or sneak while you are not wearing armor, you can roll e test twice and choose either result.",
+      "prerequisite": {
+        "tree": "Thievery",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.thievery-from-the-shadows",
+    "type": "trait",
+    "slug": "thievery-from-the-shadows",
+    "name": "From the Shadows",
+    "sourcePage": 28,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Thievery",
+      "column": 1,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "When you make a weapon           W attack against a target you are   m hidden from using Agility, the attack gains a +3 bonus instead the normal +2 bonus for being      s hidden.                f",
+      "prerequisite": {
+        "tree": "Thievery",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.thievery-into-the-pack",
+    "type": "trait",
+    "slug": "thievery-into-the-pack",
+    "name": "Into the Pack",
+    "sourcePage": 28,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Thievery",
+      "column": 2,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "hen you use the Move Speed         Y aneuver, you can use the Pick     ma Up Item maneuver too. You         d don’t need to have a free hand lot and can put the item in any ree slot when you use the Pick Up Item maneuver.",
+      "prerequisite": {
+        "tree": "Thievery",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.thievery-above-it-all",
+    "type": "trait",
+    "slug": "thievery-above-it-all",
+    "name": "Above It All",
+    "sourcePage": 28,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Thievery",
+      "column": 3,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "ou gain a +2 bonus to tests de to climb, jump, swim, or o gymnastics while you are not wearing armor.",
+      "prerequisite": {
+        "tree": "Thievery",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.thievery-dark-senses",
+    "type": "trait",
+    "slug": "thievery-dark-senses",
+    "name": "Dark Senses",
+    "sourcePage": 28,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Thievery",
+      "column": 1,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "While you are not wearing armor and not wielding a shield, you treat dim light and darkness as if they were bright light until the end of the DT.",
+      "prerequisite": {
+        "tree": "Thievery",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.thievery-out-of-the-pack",
+    "type": "trait",
+    "slug": "thievery-out-of-the-pack",
+    "name": "Out of the Pack",
+    "sourcePage": 28,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Thievery",
+      "column": 2,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "Each of your backpack slot’s     Yo number is reduced by 1         RR (minimum 1).",
+      "prerequisite": {
+        "tree": "Thievery",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.thievery-dodgy",
+    "type": "trait",
+    "slug": "thievery-dodgy",
+    "name": "Dodgy",
+    "sourcePage": 28,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Thievery",
+      "column": 3,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "u gain a +2 bonus on Agility s while you are not wearing armor.",
+      "prerequisite": {
+        "tree": "Thievery",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.thievery-seeing-things",
+    "type": "trait",
+    "slug": "thievery-seeing-things",
+    "name": "Seeing Things",
+    "sourcePage": 28,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Thievery",
+      "column": 1,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "When you get a tier 1 or 2       Y result a test made to hide from or sneak by another creature wile you are not wearing armor, you can reroll the test but must use the new result.",
+      "prerequisite": {
+        "tree": "Thievery",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.thievery-bursting-purse",
+    "type": "trait",
+    "slug": "thievery-bursting-purse",
+    "name": "Bursting Purse",
+    "sourcePage": 28,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Thievery",
+      "column": 2,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "ou can carry an additional 500     W gc in a coin purse. u da nu A",
+      "prerequisite": {
+        "tree": "Thievery",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.thievery-tumble",
+    "type": "trait",
+    "slug": "thievery-tumble",
+    "name": "Tumble",
+    "sourcePage": 28,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Thievery",
+      "column": 3,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "hen you take damage while not wearing armor, you can se your reaction to halve the mage. You can use this trait a mber of times equal to your gility and then must finish a rest before your use it again.",
+      "prerequisite": {
+        "tree": "Thievery",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.travel-i-spy",
+    "type": "trait",
+    "slug": "travel-i-spy",
+    "name": "I Spy",
+    "sourcePage": 29,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Travel",
+      "column": 1,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "When you make a test related to the scout role while carrying a spyglass, you can roll the test twice and choose either result.",
+      "prerequisite": {
+        "tree": "Travel",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.travel-orienteering",
+    "type": "trait",
+    "slug": "travel-orienteering",
+    "name": "Orienteering",
+    "sourcePage": 29,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Travel",
+      "column": 2,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "When you make a test related to the guide role while carrying a compass, you can roll the test twice and choose either result.",
+      "prerequisite": {
+        "tree": "Travel",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.travel-foraging-expert",
+    "type": "trait",
+    "slug": "travel-foraging-expert",
+    "name": "Foraging Expert",
+    "sourcePage": 29,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Travel",
+      "column": 3,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "When you make a test related to the tracker roll and gain at least 1 ration, you gain 1 additional ration. This trait stacks with Food Finder.",
+      "prerequisite": {
+        "tree": "Travel",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.travel-fade-away",
+    "type": "trait",
+    "slug": "travel-fade-away",
+    "name": "Fade Away",
+    "sourcePage": 29,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Travel",
+      "column": 1,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "When you are in the scout role and carrying a spyglass and encounter other creatures while traveling, you can begin the encounter hidden from those creatures.",
+      "prerequisite": {
+        "tree": "Travel",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.travel-troubadour",
+    "type": "trait",
+    "slug": "travel-troubadour",
+    "name": "Troubadour",
+    "sourcePage": 29,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Travel",
+      "column": 2,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "When are in the support role while carrying a musical instrument, any test you make that grants a bonus to other travel roles has that bonus increased by 1.",
+      "prerequisite": {
+        "tree": "Travel",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.travel-hunting-expert",
+    "type": "trait",
+    "slug": "travel-hunting-expert",
+    "name": "Hunting Expert",
+    "sourcePage": 29,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Travel",
+      "column": 3,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "When you make a test in the tracker role to hunt carrying a bow weapon and ammunition for it, you can roll the test twice and choose either result.",
+      "prerequisite": {
+        "tree": "Travel",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.travel-must-go-faster",
+    "type": "trait",
+    "slug": "travel-must-go-faster",
+    "name": "Must Go Faster",
+    "sourcePage": 29,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Travel",
+      "column": 1,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "When you are in the scout role and carrying a spyglass and encounter other creatures while traveling (not resting), you and each creature in your party can take 3d6 P damage to avoid the encounter before it starts.",
+      "prerequisite": {
+        "tree": "Travel",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.travel-camp-builder",
+    "type": "trait",
+    "slug": "travel-camp-builder",
+    "name": "Camp Builder",
+    "sourcePage": 29,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Travel",
+      "column": 2,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "When you are in the support role and get a tier 3 result on the test to make camp while carrying blacksmith’s tools, you can ignore the normal benefits to create a camp that counts as resting outside of the Miasma.",
+      "prerequisite": {
+        "tree": "Travel",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.travel-food-finder",
+    "type": "trait",
+    "slug": "travel-food-finder",
+    "name": "Food Finder",
+    "sourcePage": 29,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Travel",
+      "column": 3,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "When you make a test related to the tracker role and gain at least 1 ration, you gain 1 additional ration. This trait stacks with Foraging Expert.",
+      "prerequisite": {
+        "tree": "Travel",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.travel-ambush",
+    "type": "trait",
+    "slug": "travel-ambush",
+    "name": "Ambush",
+    "sourcePage": 29,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Travel",
+      "column": 1,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "When you get a tier 3 result on a test related to the scout travel role while carrying a spyglass, any creatures you encounter while traveling are surprised by you and your allies.",
+      "prerequisite": {
+        "tree": "Travel",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.travel-this-way",
+    "type": "trait",
+    "slug": "travel-this-way",
+    "name": "This Way",
+    "sourcePage": 29,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Travel",
+      "column": 2,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "When you make a test related to the guide role while carrying a compass that doesn’t result in the group getting or remaining lost, you can increase the group’s distance traveled that day by 1 hex.",
+      "prerequisite": {
+        "tree": "Travel",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.travel-specialized-hunter",
+    "type": "trait",
+    "slug": "travel-specialized-hunter",
+    "name": "Specialized Hunter",
+    "sourcePage": 29,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Travel",
+      "column": 3,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "When you are in the tracker role while carrying a compass, you can choose two tasks in the role and make a test for both during a travel day.",
+      "prerequisite": {
+        "tree": "Travel",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.unarmed-throw-stuff",
+    "type": "trait",
+    "slug": "unarmed-throw-stuff",
+    "name": "Throw Stuff",
+    "sourcePage": 30,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Unarmed",
+      "column": 1,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "When you use an improvised       Fo weapon that occupies 1 slot, it    a has a range of melee 1/range 5.   + a re",
+      "prerequisite": {
+        "tree": "Unarmed",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.unarmed-pack-a-punch",
+    "type": "trait",
+    "slug": "unarmed-pack-a-punch",
+    "name": "Pack a Punch",
+    "sourcePage": 30,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Unarmed",
+      "column": 2,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "r you, an empty hand slot is     Whi n unarmed strike that deals 2    slo S or A dam on a tier 2 result    the nd 4 + S or A dam on a tier 3      c sult. This unarmed strike has the Light weapon property.",
+      "prerequisite": {
+        "tree": "Unarmed",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.unarmed-extra-push",
+    "type": "trait",
+    "slug": "unarmed-extra-push",
+    "name": "Extra Push",
+    "sourcePage": 30,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Unarmed",
+      "column": 3,
+      "tier": 1,
+      "xpCost": 500,
+      "starting": true,
+      "effect": "le you have at least 1 hand t free and push a target with Knockback maneuver, you an push them 1 additional square.",
+      "prerequisite": {
+        "tree": "Unarmed",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.unarmed-everythings-a-mace",
+    "type": "trait",
+    "slug": "unarmed-everythings-a-mace",
+    "name": "Everything’s a Mace",
+    "sourcePage": 30,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Unarmed",
+      "column": 1,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "When you use an improvised weapon, ask the Ref if it most     h resembles a hammer, mace, maul, or flail. The improvised     y weapon uses the same stats except that it has no weapon qualities.",
+      "prerequisite": {
+        "tree": "Unarmed",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.unarmed-wrestle-big",
+    "type": "trait",
+    "slug": "unarmed-wrestle-big",
+    "name": "Wrestle Big",
+    "sourcePage": 30,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Unarmed",
+      "column": 2,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "While you have at least 1 and slot free, you can target     ha creatures 1 size larger than     cre ou or smaller with the Grab      or maneuver.",
+      "prerequisite": {
+        "tree": "Unarmed",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.unarmed-big-push",
+    "type": "trait",
+    "slug": "unarmed-big-push",
+    "name": "Big Push",
+    "sourcePage": 30,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Unarmed",
+      "column": 3,
+      "tier": 2,
+      "xpCost": 1000,
+      "starting": false,
+      "effect": "While you have at least 1 nd slot free, you can target atures 1 size larger than you smaller with the Knockback maneuver.",
+      "prerequisite": {
+        "tree": "Unarmed",
+        "minimumOwnedTier": 1
+      }
+    }
+  },
+  {
+    "id": "trait.unarmed-break-stuff",
+    "type": "trait",
+    "slug": "unarmed-break-stuff",
+    "name": "Break Stuff",
+    "sourcePage": 30,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Unarmed",
+      "column": 1,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "When you hit with a melee       Wh attack with an improvised        s weapon, you can break the        G weapon and deal additional      tw damage equal to your Agility or    a Strength (your choice).       yo",
+      "prerequisite": {
+        "tree": "Unarmed",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.unarmed-hard-to-pin",
+    "type": "trait",
+    "slug": "unarmed-hard-to-pin",
+    "name": "Hard to Pin",
+    "sourcePage": 30,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Unarmed",
+      "column": 2,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "ile you have at least 1 hand lot free and use the Escape       cr rab maneuver, you can roll ice and choose either result       s nd if you get a tier 3 result,   add u can counter the grabber as      fo part of your escape.",
+      "prerequisite": {
+        "tree": "Unarmed",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.unarmed-to-the-walls",
+    "type": "trait",
+    "slug": "unarmed-to-the-walls",
+    "name": "To the Walls",
+    "sourcePage": 30,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Unarmed",
+      "column": 3,
+      "tier": 3,
+      "xpCost": 1500,
+      "starting": false,
+      "effect": "When you force move a eature into an object while you have at least 1 hand lot free, the creature takes itional damage equal to the rced movement remaining when they collide.",
+      "prerequisite": {
+        "tree": "Unarmed",
+        "minimumOwnedTier": 2
+      }
+    }
+  },
+  {
+    "id": "trait.unarmed-bashing-benefits",
+    "type": "trait",
+    "slug": "unarmed-bashing-benefits",
+    "name": "Bashing Benefits",
+    "sourcePage": 30,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Unarmed",
+      "column": 1,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "Any improvised weapon you        Wh wield counts as a bashing       sl weapon and has the Pummeling       d quality.",
+      "prerequisite": {
+        "tree": "Unarmed",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.unarmed-pack-a-big-punch-you",
+    "type": "trait",
+    "slug": "unarmed-pack-a-big-punch-you",
+    "name": "Pack a Big Punch                You",
+    "sourcePage": 30,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Unarmed",
+      "column": 2,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "ile you have at least 1 hand ot free, your unarmed strikes    cre eals additional damage equal       h to your Agility or Strength. eq re",
+      "prerequisite": {
+        "tree": "Unarmed",
+        "minimumOwnedTier": 3
+      }
+    }
+  },
+  {
+    "id": "trait.unarmed-are-my-weapon",
+    "type": "trait",
+    "slug": "unarmed-are-my-weapon",
+    "name": "Are My Weapon",
+    "sourcePage": 30,
+    "wikiPageRef": "alpha/Character-and-Inventory.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "tree": "Unarmed",
+      "column": 3,
+      "tier": 4,
+      "xpCost": 2000,
+      "starting": false,
+      "effect": "When you force move a ature into another while you ave at least 1 hand slot free, both creatures take damage ual to the forced movement maining when they collide.",
+      "prerequisite": {
+        "tree": "Unarmed",
+        "minimumOwnedTier": 3
+      }
+    }
+  }
+]

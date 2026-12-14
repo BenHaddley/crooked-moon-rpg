@@ -1,0 +1,204 @@
+{
+  "item.dagger": {
+    "icon": "/assets/items/weapons/knife.png",
+    "source": "OpenGameArt",
+    "pack": "CC0 Sword Icons — yd knife",
+    "license": "CC0",
+    "match": "EXACT"
+  },
+  "item.book-blank": {
+    "icon": "/assets/items/books/magical-book.png",
+    "source": "OpenGameArt",
+    "pack": "16x16 RPG Items (DB32)",
+    "license": "CC0",
+    "match": "CLOSE"
+  },
+  "item.rope-hemp-50ft": {
+    "icon": "/assets/items/gear/hemp-rope.png",
+    "source": "OpenGameArt",
+    "pack": "CC0 Tool Icons — 7Soul1",
+    "license": "CC0",
+    "match": "EXACT"
+  },
+  "item.belt-pouch": {
+    "icon": "/assets/items/gear/coin-purse.png",
+    "source": "OpenGameArt",
+    "pack": "16x16 RPG Items (DB32)",
+    "license": "CC0",
+    "match": "CLOSE"
+  },
+  "item.sack-empty": {
+    "icon": "/assets/items/gear/coin-purse.png",
+    "source": "OpenGameArt",
+    "pack": "16x16 RPG Items (DB32)",
+    "license": "CC0",
+    "match": "EXACT"
+  },
+  "item.artisan-s-outfit": {
+    "icon": "/assets/items/generated-pixel/clothing/artisans-outfit.png",
+    "source": "OpenAI built-in image generation",
+    "pack": "Crooked Moon generated pixel-art inventory icons",
+    "license": "Project-generated",
+    "match": "EXACT"
+  },
+  "item.cleric-s-outfit": {
+    "icon": "/assets/items/generated-pixel/clothing/clerics-outfit.png",
+    "source": "OpenAI built-in image generation",
+    "pack": "Crooked Moon generated pixel-art inventory icons",
+    "license": "Project-generated",
+    "match": "EXACT"
+  },
+  "item.explorer-s-outfit": {
+    "icon": "/assets/items/generated-pixel/clothing/explorers-outfit.png",
+    "source": "OpenAI built-in image generation",
+    "pack": "Crooked Moon generated pixel-art inventory icons",
+    "license": "Project-generated",
+    "match": "EXACT"
+  },
+  "item.cold-weather-outfit": {
+    "icon": "/assets/items/generated-pixel/clothing/cold-weather-outfit.png",
+    "source": "OpenAI built-in image generation",
+    "pack": "Crooked Moon generated pixel-art inventory icons",
+    "license": "Project-generated",
+    "match": "EXACT"
+  },
+  "item.hot-weather-outfit": {
+    "icon": "/assets/items/generated-pixel/clothing/hot-weather-outfit.png",
+    "source": "OpenAI built-in image generation",
+    "pack": "Crooked Moon generated pixel-art inventory icons",
+    "license": "Project-generated",
+    "match": "EXACT"
+  },
+  "item.rain-leather-coat": {
+    "icon": "/assets/items/generated-pixel/clothing/rain-leather-coat.png",
+    "source": "OpenAI built-in image generation",
+    "pack": "Crooked Moon generated pixel-art inventory icons",
+    "license": "Project-generated",
+    "match": "EXACT"
+  },
+  "item.ascetic-s-outfit": {
+    "icon": "/assets/items/generated-pixel/clothing/ascetics-outfit.png",
+    "source": "OpenAI built-in image generation",
+    "pack": "Crooked Moon generated pixel-art inventory icons",
+    "license": "Project-generated",
+    "match": "EXACT"
+  },
+  "item.noble-s-outfit": {
+    "icon": "/assets/items/generated-pixel/clothing/nobles-outfit.png",
+    "source": "OpenAI built-in image generation",
+    "pack": "Crooked Moon generated pixel-art inventory icons",
+    "license": "Project-generated",
+    "match": "EXACT"
+  },
+  "item.royal-s-outfit": {
+    "icon": "/assets/items/generated-pixel/clothing/royals-outfit.png",
+    "source": "OpenAI built-in image generation",
+    "pack": "Crooked Moon generated pixel-art inventory icons",
+    "license": "Project-generated",
+    "match": "EXACT"
+  },
+  "item.travel-s-outfit": {
+    "icon": "/assets/items/generated-pixel/clothing/travels-outfit.png",
+    "source": "OpenAI built-in image generation",
+    "pack": "Crooked Moon generated pixel-art inventory icons",
+    "license": "Project-generated",
+    "match": "EXACT"
+  },
+  "item.entertainer-s-outfit": {
+    "icon": "/assets/items/generated-pixel/clothing/entertainers-outfit.png",
+    "source": "OpenAI built-in image generation",
+    "pack": "Crooked Moon generated pixel-art inventory icons",
+    "license": "Project-generated",
+    "match": "EXACT"
+  },
+  "item.blacksmith-s-tools": {
+    "icon": "/assets/items/tools/smithing.png",
+    "source": "OpenGameArt",
+    "pack": "CC0 Tool Icons",
+    "license": "CC0",
+    "match": "EXACT"
+  },
+  "pt2.item.knife": {
+    "icon": "/assets/items/weapons/knife.png",
+    "source": "OpenGameArt",
+    "pack": "CC0 Sword Icons — yd knife",
+    "license": "CC0",
+    "match": "EXACT"
+  },
+  "pt2.item.rope": {
+    "icon": "/assets/items/gear/hemp-rope.png",
+    "source": "OpenGameArt",
+    "pack": "CC0 Tool Icons — 7Soul1",
+    "license": "CC0",
+    "match": "EXACT"
+  },
+  "pt2.item.coin-purse": {
+    "icon": "/assets/items/gear/coin-purse.png",
+    "source": "OpenGameArt",
+    "pack": "16x16 RPG Items (DB32)",
+    "license": "CC0",
+    "match": "EXACT"
+  },
+  "pt2.item.blacksmiths-tools": {
+    "icon": "/assets/items/tools/smithing.png",
+    "source": "OpenGameArt",
+    "pack": "CC0 Tool Icons",
+    "license": "CC0",
+    "match": "EXACT"
+  },
+  "pt2.item.summon-object-book": {
+    "icon": "/assets/items/books/magical-book.png",
+    "source": "OpenGameArt",
+    "pack": "16x16 RPG Items (DB32)",
+    "license": "CC0",
+    "match": "CLOSE"
+  },
+  "item.spear": {
+    "icon": "/assets/items/generated-pixel/playtest2/spear.png", "source": "OpenAI generated for Crooked Moon", "pack": "Playtest 2 pixel inventory", "license": "Project asset", "match": "EXACT"
+  },
+  "item.shortbow": {
+    "icon": "/assets/items/generated-pixel/playtest2/shortbow.png", "source": "OpenAI generated for Crooked Moon", "pack": "Playtest 2 pixel inventory", "license": "Project asset", "match": "EXACT"
+  },
+  "item.quiver-of-arrows": {
+    "icon": "/assets/items/generated-pixel/playtest2/quiver-of-arrows.png", "source": "OpenAI generated for Crooked Moon", "pack": "Playtest 2 pixel inventory", "license": "Project asset", "match": "EXACT"
+  },
+  "item.light-armor": {
+    "icon": "/assets/items/generated-pixel/playtest2/light-armor.png", "source": "OpenAI generated for Crooked Moon", "pack": "Playtest 2 pixel inventory", "license": "Project asset", "match": "EXACT"
+  },
+  "pt2.item.spear": {
+    "icon": "/assets/items/generated-pixel/playtest2/spear.png", "source": "OpenAI generated for Crooked Moon", "pack": "Playtest 2 pixel inventory", "license": "Project asset", "match": "EXACT"
+  },
+  "pt2.item.shortbow": {
+    "icon": "/assets/items/generated-pixel/playtest2/shortbow.png", "source": "OpenAI generated for Crooked Moon", "pack": "Playtest 2 pixel inventory", "license": "Project asset", "match": "EXACT"
+  },
+  "pt2.item.arrows": {
+    "icon": "/assets/items/generated-pixel/playtest2/quiver-of-arrows.png", "source": "OpenAI generated for Crooked Moon", "pack": "Playtest 2 pixel inventory", "license": "Project asset", "match": "EXACT"
+  },
+  "pt2.item.light-armor": {
+    "icon": "/assets/items/generated-pixel/playtest2/light-armor.png", "source": "OpenAI generated for Crooked Moon", "pack": "Playtest 2 pixel inventory", "license": "Project asset", "match": "EXACT"
+  },
+  "pt2.item.torch": {
+    "icon": "/assets/items/generated-pixel/playtest2/torch.png", "source": "OpenAI generated for Crooked Moon", "pack": "Playtest 2 pixel inventory", "license": "Project asset", "match": "EXACT"
+  },
+  "pt2.item.ration": {
+    "icon": "/assets/items/generated-pixel/playtest2/ration.png", "source": "OpenAI generated for Crooked Moon", "pack": "Playtest 2 pixel inventory", "license": "Project asset", "match": "EXACT"
+  },
+  "item.hammer": {
+    "icon": "/assets/items/generated-pixel/playtest2/warhammer.png", "source": "OpenAI built-in image generation", "pack": "Crooked Moon Playtest 2 pixel inventory", "license": "Project-generated", "match": "CLOSE"
+  },
+  "item.handaxe": {
+    "icon": "/assets/items/generated-pixel/playtest2/axe.png", "source": "OpenAI built-in image generation", "pack": "Crooked Moon Playtest 2 pixel inventory", "license": "Project-generated", "match": "EXACT"
+  },
+  "item.axe": {
+    "icon": "/assets/items/generated-pixel/playtest2/axe.png", "source": "OpenAI built-in image generation", "pack": "Crooked Moon Playtest 2 pixel inventory", "license": "Project-generated", "match": "EXACT"
+  },
+  "item.flail": {
+    "icon": "/assets/items/generated-pixel/playtest2/flail.png", "source": "OpenAI built-in image generation", "pack": "Crooked Moon Playtest 2 pixel inventory", "license": "Project-generated", "match": "EXACT"
+  },
+  "item.longbow": {
+    "icon": "/assets/items/generated-pixel/playtest2/longbow.png", "source": "OpenAI built-in image generation", "pack": "Crooked Moon Playtest 2 pixel inventory", "license": "Project-generated", "match": "EXACT"
+  },
+  "item.crossbow": {
+    "icon": "/assets/items/generated-pixel/playtest2/crossbow.png", "source": "OpenAI built-in image generation", "pack": "Crooked Moon Playtest 2 pixel inventory", "license": "Project-generated", "match": "EXACT"
+  }
+}

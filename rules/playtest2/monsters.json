@@ -1,0 +1,1627 @@
+[
+  {
+    "id": "monster.ape-power-4",
+    "type": "monster",
+    "slug": "ape-power-4",
+    "name": "Ape",
+    "sourcePage": 16,
+    "wikiPageRef": "alpha/Ref-Book.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "size": "Medium",
+      "power": 4,
+      "creatureType": "Animal",
+      "stamina": 10,
+      "speed": "5, climb 5",
+      "slots": 10,
+      "reactions": 1,
+      "characteristics": {
+        "agility": 1,
+        "mind": -1,
+        "strength": 2
+      },
+      "rulesText": "Size: Medium    Power: 4         Type: Animal\nStamina: 10     Speed: 5, climb 5 Slots: 10\nAgility: 1      Mind: -1         Strength: 2\nAttack          Range            12-16    17+\nPunch (+2)      Melee 1          3 dam 5 dam\nDangerous When Cornered\nWhen the ape has 0 Stamina, they deal an\nadditional 2 dam with attacks."
+    }
+  },
+  {
+    "id": "monster.bear-power-6",
+    "type": "monster",
+    "slug": "bear-power-6",
+    "name": "Bear",
+    "sourcePage": 16,
+    "wikiPageRef": "alpha/Ref-Book.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "size": "Large",
+      "power": 6,
+      "creatureType": "Animal",
+      "stamina": 20,
+      "speed": "6, climb 6",
+      "slots": 10,
+      "reactions": 1,
+      "characteristics": {
+        "agility": 0,
+        "mind": -2,
+        "strength": 2
+      },
+      "rulesText": "Size: Large     Power: 6         Type: Animal\nStamina: 20     Speed: 6, climb 6 Slots: 10\nAgility: 0      Mind: -2         Strength: 2\nAttack          Range            12-16    17+\nBite (+2)       Melee 1          4 dam 6 dam\nClaws (+2)      Melee 1 (2 tar) 2 dam 3 dam\nDangerous When Cornered\nWhen the bear has 15 or lower Stamina, they\ndeal an additional 2 dam with attacks.\nNo Dim Light Penalty\nDim light imposes no penalties for the bear.\ny"
+    }
+  },
+  {
+    "id": "monster.bear-cave-power-9",
+    "type": "monster",
+    "slug": "bear-cave-power-9",
+    "name": "Bear, Cave",
+    "sourcePage": 16,
+    "wikiPageRef": "alpha/Ref-Book.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "size": "Large",
+      "power": 9,
+      "creatureType": "Animal",
+      "stamina": 30,
+      "speed": "6",
+      "slots": 15,
+      "reactions": 1,
+      "characteristics": {
+        "agility": 0,
+        "mind": -2,
+        "strength": 3
+      },
+      "rulesText": "Size: Large     Power: 9         Type: Animal\nStamina: 30     Speed: 6         Slots: 15\nAgility: 0      Mind: -2         Strength: 3\nAttack          Range            12-16    17+\nBite (+3)       Melee 1          6 dam 6 dam\nClaws (+3)      Melee 1 (2 tar) 2 dam 3 dam\nDangerous When Cornered\nWhen the bear has 22 or lower Stamina, they\ndeal an additional 2 dam with attacks.\nNo Dim Light Penalty\nDim light imposes no penalties for the bear.\n16"
+    }
+  },
+  {
+    "id": "monster.camel-power-5",
+    "type": "monster",
+    "slug": "camel-power-5",
+    "name": "Camel",
+    "sourcePage": 17,
+    "wikiPageRef": "alpha/Ref-Book.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "size": "Large",
+      "power": 5,
+      "creatureType": "Animal",
+      "stamina": 15,
+      "speed": "8",
+      "slots": 10,
+      "reactions": 1,
+      "characteristics": {
+        "agility": 0,
+        "mind": -2,
+        "strength": 2
+      },
+      "rulesText": "Size: Large       Power: 5         Type: Animal\nStamina: 15       Speed: 8         Slots: 10\nAgility: 0        Mind: -2         Strength: 2\nAttack            Range            12-16       17+\nKick (+2)         Melee 1          3 dam 6 dam\nSustained\nThe camel can gain the benefits of a rest without\neating or drinking anything for up to three days\nin a row. They also can go for three days without\nfood and water before beginning to starve."
+    }
+  },
+  {
+    "id": "monster.cat-power-1",
+    "type": "monster",
+    "slug": "cat-power-1",
+    "name": "Cat",
+    "sourcePage": 17,
+    "wikiPageRef": "alpha/Ref-Book.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "size": "Tiny",
+      "power": 1,
+      "creatureType": "Animal",
+      "stamina": 4,
+      "speed": "5, climb 5",
+      "slots": 1,
+      "reactions": 1,
+      "characteristics": {
+        "agility": 1,
+        "mind": -2,
+        "strength": -3
+      },
+      "rulesText": "Size: Tiny        Power: 1         Type: Animal\nStamina: 4        Speed: 5, climb 5 Slots: 1\nAgility: 1        Mind: -2         Strength: -3\nAttack            Range            12-16       17+\nScratch (+1)      Melee 1          2 dam 3 dam\nNo Dim Light Penalty\nDim light imposes no penalties for the cat."
+    }
+  },
+  {
+    "id": "monster.cat-big-power-7",
+    "type": "monster",
+    "slug": "cat-big-power-7",
+    "name": "Cat, Big",
+    "sourcePage": 17,
+    "wikiPageRef": "alpha/Ref-Book.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "size": "Large",
+      "power": 7,
+      "creatureType": "Animal",
+      "stamina": 25,
+      "speed": "6, climb 6",
+      "slots": 10,
+      "reactions": 1,
+      "characteristics": {
+        "agility": 2,
+        "mind": -2,
+        "strength": 2
+      },
+      "rulesText": "Size: Large       Power: 7         Type: Animal\nStamina: 25       Speed: 6, climb 6 Slots: 10\nAgility: 2        Mind: -2         Strength: 2\nAttack            Range            12-16       17+\nBite (+2)         Melee 1          4 dam 7 dam\nScratch (+2)      Melee 1 (2 tar) 2 dam 4 dam\nCharge\nIf the cat moves at least 4 squares before making\nan attack on the same turn, the attack deals an\nadditional 3 dam.\nNo Dim Light Penalty\nDim light imposes no penalties for the cat."
+    }
+  },
+  {
+    "id": "monster.wildcat-power-2",
+    "type": "monster",
+    "slug": "wildcat-power-2",
+    "name": "Wildcat",
+    "sourcePage": 17,
+    "wikiPageRef": "alpha/Ref-Book.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "size": "Small",
+      "power": 2,
+      "creatureType": "Animal",
+      "stamina": 9,
+      "speed": "6, climb 6",
+      "slots": 1,
+      "reactions": 1,
+      "characteristics": {
+        "agility": 1,
+        "mind": -2,
+        "strength": 0
+      },
+      "rulesText": "Size: Small      Power: 2          Type: Animal\nStamina: 9       Speed: 6, climb 6 Slots: 1\nAgility: 1       Mind: -2          Strength: 0\nAttack           Range             12-16      17+\nBite (+1)        Melee 1           2 dam 4 dam\nScratch (+1)     Melee 1 (2 tar) 1 dam 2 dam\nCharge\nIf the cat moves at least 4 squares before making\nan attack on the same turn, the attack deals an\nadditional 2 dam.\nNo Dim Light Penalty\nDim light imposes no penalties for the cat."
+    }
+  },
+  {
+    "id": "monster.chicken-power-0",
+    "type": "monster",
+    "slug": "chicken-power-0",
+    "name": "Chicken",
+    "sourcePage": 17,
+    "wikiPageRef": "alpha/Ref-Book.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "size": "Tiny",
+      "power": 0,
+      "creatureType": "Animal",
+      "stamina": 2,
+      "speed": "2, fly 3",
+      "slots": 0,
+      "reactions": 1,
+      "characteristics": {
+        "agility": 1,
+        "mind": -2,
+        "strength": -4
+      },
+      "rulesText": "Size: Tiny       Power: 0          Type: Animal\nStamina: 2       Speed: 2, fly 3 Slots: 0\nAgility: 1       Mind: -2          Strength: -4\nAttack           Range             12-16      17+\nPeck (+1)        Melee 1           1 dam 2 dam\nClumsy Flyer\nIf the chicken is still in the air when they stop\nflying, they fall."
+    }
+  },
+  {
+    "id": "monster.crocodile-power-6",
+    "type": "monster",
+    "slug": "crocodile-power-6",
+    "name": "Crocodile",
+    "sourcePage": 17,
+    "wikiPageRef": "alpha/Ref-Book.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "size": "Large",
+      "power": 6,
+      "creatureType": "Animal",
+      "stamina": 20,
+      "speed": "4, swim 6",
+      "slots": 10,
+      "reactions": 1,
+      "characteristics": {
+        "agility": 1,
+        "mind": -3,
+        "strength": 2
+      },
+      "rulesText": "Size: Large      Power: 6          Type: Animal\nStamina: 20      Speed: 4, swim 6 Slots: 10\nAgility: 1       Mind: -3          Strength: 2\nAttack           Range             12-16      17+\nBite (+2)        Melee 1           4 dam 6 dam*\n*Vise Grip\nWhen the crocodile gets a tier 3 result with their\nbite against a Medium or smaller target, the\ntarget is grabbed. While grabbed this way, the\ncrocodile can’t bite another target. While they\nhave a target grabbed this way, the crocodile can\nuse a maneuver to deal 3 P dam to the target.\nNo Darkness Penalty\nDim light and darkness imposes no penalties for\nthe crocodile.\n17"
+    }
+  },
+  {
+    "id": "monster.crow-power-0",
+    "type": "monster",
+    "slug": "crow-power-0",
+    "name": "Crow",
+    "sourcePage": 18,
+    "wikiPageRef": "alpha/Ref-Book.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "size": "Tiny",
+      "power": 0,
+      "creatureType": "Animal",
+      "stamina": 2,
+      "speed": "2, fly 8",
+      "slots": 0,
+      "reactions": 1,
+      "characteristics": {
+        "agility": 1,
+        "mind": -2,
+        "strength": -4
+      },
+      "rulesText": "Size: Tiny        Power: 0        Type: Animal\nStamina: 2        Speed: 2, fly 8 Slots: 0\nAgility: 1        Mind: -2        Strength: -4\nAttack            Range           12-16      17+\nPeck (+1)         Melee 1         1 dam 2 dam\nMessenger\nThe crow can carry a single sheet of paper\nwithout penalty. When outside, a pet crow\nalways knows how to return to their owner’s\nvillage and does so if their owner commands it."
+    }
+  },
+  {
+    "id": "monster.crow-giant-power-5",
+    "type": "monster",
+    "slug": "crow-giant-power-5",
+    "name": "Crow, Giant",
+    "sourcePage": 18,
+    "wikiPageRef": "alpha/Ref-Book.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "size": "Large",
+      "power": 5,
+      "creatureType": "Animal",
+      "stamina": 15,
+      "speed": "2, fly 10",
+      "slots": 10,
+      "reactions": 1,
+      "characteristics": {
+        "agility": 2,
+        "mind": -2,
+        "strength": 2
+      },
+      "rulesText": "Size: Large       Power: 5        Type: Animal\nStamina: 15       Speed: 2, fly 10 Slots: 10\nAgility: 2        Mind: -2        Strength: 2\nAttack            Range           12-16      17+\nPeck (+2)         Melee 1         3 dam 6 dam\nGrabber\nWhile flying, the crow has an edge on attempts\nmade to grab other creatures, and other creatures\ntake a bane on tests made to escape being grabbed\nby the crow."
+    }
+  },
+  {
+    "id": "monster.deer-power-2",
+    "type": "monster",
+    "slug": "deer-power-2",
+    "name": "Deer",
+    "sourcePage": 18,
+    "wikiPageRef": "alpha/Ref-Book.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "size": "Medium",
+      "power": 2,
+      "creatureType": "Animal",
+      "stamina": 5,
+      "speed": "8",
+      "slots": 5,
+      "reactions": 1,
+      "characteristics": {
+        "agility": 1,
+        "mind": -2,
+        "strength": 0
+      },
+      "rulesText": "Size: Medium      Power: 2        Type: Animal\nStamina: 5        Speed: 8        Slots: 5\nAgility: 1        Mind: -2        Strength: 0\nAttack            Range           12-16      17+\nRam (+2)          Melee 1         2 dam 4 dam\nCharge\nIf the deer moves at least 4 squares before making\nan attack on the same turn, the attack deals an\nadditional 2 dam.\nNo Dim Light Penalty\nDim light imposes no penalties for the deer."
+    }
+  },
+  {
+    "id": "monster.dog-power-2",
+    "type": "monster",
+    "slug": "dog-power-2",
+    "name": "Dog",
+    "sourcePage": 18,
+    "wikiPageRef": "alpha/Ref-Book.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "size": "Medium",
+      "power": 2,
+      "creatureType": "Animal",
+      "stamina": 9,
+      "speed": "7",
+      "slots": 1,
+      "reactions": 1,
+      "characteristics": {
+        "agility": 1,
+        "mind": -2,
+        "strength": 0
+      },
+      "rulesText": "Size: Medium    Power: 2         Type: Animal\nStamina: 9      Speed: 7         Slots: 1\nAgility: 1      Mind: -2         Strength: 0\nAttack          Range            12-16      17+\nBite (+1)       Melee 1          2 dam 4 dam\nNo Dim Light Penalty\nDim light imposes no penalties for the dog."
+    }
+  },
+  {
+    "id": "monster.donkey-power-3",
+    "type": "monster",
+    "slug": "donkey-power-3",
+    "name": "Donkey",
+    "sourcePage": 18,
+    "wikiPageRef": "alpha/Ref-Book.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "size": "Medium",
+      "power": 3,
+      "creatureType": "Animal",
+      "stamina": 5,
+      "speed": "6",
+      "slots": 10,
+      "reactions": 1,
+      "characteristics": {
+        "agility": 0,
+        "mind": -2,
+        "strength": 1
+      },
+      "rulesText": "Size: Medium    Power: 3         Type: Animal\nStamina: 5      Speed: 6         Slots: 10\nAgility: 0      Mind: -2         Strength: 1\nAttack          Range            12-16      17+\nKick (+1)       Melee 1          3 dam 4 dam"
+    }
+  },
+  {
+    "id": "monster.elephant-power-10",
+    "type": "monster",
+    "slug": "elephant-power-10",
+    "name": "Elephant",
+    "sourcePage": 18,
+    "wikiPageRef": "alpha/Ref-Book.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "size": "Huge",
+      "power": 10,
+      "creatureType": "Animal",
+      "stamina": 25,
+      "speed": "5",
+      "slots": 25,
+      "reactions": 1,
+      "characteristics": {
+        "agility": -1,
+        "mind": -2,
+        "strength": 3
+      },
+      "rulesText": "Size: Huge      Power: 10        Type: Animal\nStamina: 25     Speed: 5         Slots: 25\nAgility: -1     Mind: -2         Strength: 3\nAttack          Range            12-16      17+\nStomp (+3)      Melee 1          5 dam 9 dam*\nDraft Animal\nWhen hauling a vehicle, the elephant has 15\nopen slots that can be used to carry equipment."
+    }
+  },
+  {
+    "id": "monster.goat-power-2",
+    "type": "monster",
+    "slug": "goat-power-2",
+    "name": "Goat",
+    "sourcePage": 18,
+    "wikiPageRef": "alpha/Ref-Book.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "size": "Medium",
+      "power": 2,
+      "creatureType": "Animal",
+      "stamina": 8,
+      "speed": "5",
+      "slots": 2,
+      "reactions": 1,
+      "characteristics": {
+        "agility": 0,
+        "mind": -2,
+        "strength": 1
+      },
+      "rulesText": "Size: Medium    Power: 2         Type: Animal\nStamina: 8      Speed: 5         Slots: 2\nAgility: 0      Mind: -2         Strength: 1\nAttack          Range            12-16      17+\nGore (+1)       Melee 1          2 dam 4 dam\nNo Dim Light Penalty\nDim light imposes no penalties for the goat.\n18"
+    }
+  },
+  {
+    "id": "monster.hawk-power-1",
+    "type": "monster",
+    "slug": "hawk-power-1",
+    "name": "Hawk",
+    "sourcePage": 19,
+    "wikiPageRef": "alpha/Ref-Book.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "size": "Small",
+      "power": 1,
+      "creatureType": "Animal",
+      "stamina": 5,
+      "speed": "2, fly 8",
+      "slots": 0,
+      "reactions": 1,
+      "characteristics": {
+        "agility": 1,
+        "mind": -2,
+        "strength": -1
+      },
+      "rulesText": "Size: Small       Power: 1        Type: Animal\nStamina: 5        Speed: 2, fly 8 Slots: 0\nAgility: 1        Mind: -2        Strength: -1\nAttack            Range           12-16      17+\nRake (+1)         Melee 1         2 dam 3 dam\nCarrier\nThis creature can carry one Tiny object."
+    }
+  },
+  {
+    "id": "monster.horse-draft-power-5",
+    "type": "monster",
+    "slug": "horse-draft-power-5",
+    "name": "Horse, Draft",
+    "sourcePage": 19,
+    "wikiPageRef": "alpha/Ref-Book.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "size": "Large",
+      "power": 5,
+      "creatureType": "Animal",
+      "stamina": 10,
+      "speed": "8",
+      "slots": 15,
+      "reactions": 1,
+      "characteristics": {
+        "agility": 0,
+        "mind": -2,
+        "strength": 2
+      },
+      "rulesText": "Size: Large       Power: 5        Type: Animal\nStamina: 10       Speed: 8        Slots: 15\nAgility: 0        Mind: -2        Strength: 2\nAttack            Range           12-16      17+\nKick (+2)         Melee 1         3 dam 6 dam\nDraft Animal\nWhen hauling a vehicle, the horse has 5 open\nslots that can be used to carry equipment."
+    }
+  },
+  {
+    "id": "monster.horse-riding-power-5",
+    "type": "monster",
+    "slug": "horse-riding-power-5",
+    "name": "Horse, Riding",
+    "sourcePage": 19,
+    "wikiPageRef": "alpha/Ref-Book.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "size": "Large",
+      "power": 5,
+      "creatureType": "Animal",
+      "stamina": 15,
+      "speed": "10",
+      "slots": 10,
+      "reactions": 1,
+      "characteristics": {
+        "agility": 2,
+        "mind": -2,
+        "strength": 2
+      },
+      "rulesText": "Size: Large       Power: 5        Type: Animal\nStamina: 15       Speed: 10       Slots: 10\nAgility: 2        Mind: -2        Strength: 2\nAttack            Range           12-16      17+\nKick (+2)         Melee 1         3 dam 6 dam"
+    }
+  },
+  {
+    "id": "monster.horse-war-power-6",
+    "type": "monster",
+    "slug": "horse-war-power-6",
+    "name": "Horse, War",
+    "sourcePage": 19,
+    "wikiPageRef": "alpha/Ref-Book.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "size": "Large",
+      "power": 6,
+      "creatureType": "Animal",
+      "stamina": 20,
+      "speed": "8",
+      "slots": 10,
+      "reactions": 1,
+      "characteristics": {
+        "agility": 0,
+        "mind": -2,
+        "strength": 2
+      },
+      "rulesText": "Size: Large       Power: 6        Type: Animal\nStamina: 20       Speed: 8        Slots: 10\nAgility: 0        Mind: -2        Strength: 2\nAttack            Range           12-16      17+\nKick (+2)         Melee 1         4 dam 6 dam\nMounted Charge\nIf the horse moves at least 4 squares before their\nrider makes an attack on the same turn, the\nrider’s attack deals an additional 2 damage."
+    }
+  },
+  {
+    "id": "monster.monitor-lizard-power-4",
+    "type": "monster",
+    "slug": "monitor-lizard-power-4",
+    "name": "Monitor Lizard",
+    "sourcePage": 19,
+    "wikiPageRef": "alpha/Ref-Book.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "size": "Medium",
+      "power": 4,
+      "creatureType": "Animal",
+      "stamina": 15,
+      "speed": "4, swim 4",
+      "slots": 5,
+      "reactions": 1,
+      "characteristics": {
+        "agility": 2,
+        "mind": -3,
+        "strength": 1
+      },
+      "rulesText": "Size: Medium     Power: 4         Type: Animal\nStamina: 15      Speed: 4, swim 4 Slots: 5\nAgility: 2       Mind: -3         Strength: 1\nAttack           Range            12-16       17+\nBite (+2)        Melee 1          3 dam 5 dam*\n*Lacerate\nWhen the lizard gets a tier 3 result with their bite\nagainst a creature and damages their Stamina or\ngives them a wound, the target gains a laceration\nuntil they regain Stamina. When the target takes\na maneuver and an action on their turn, they take\n1 P dam for each laceration they have.\nMule"
+    }
+  },
+  {
+    "id": "monster.mule-power-4",
+    "type": "monster",
+    "slug": "mule-power-4",
+    "name": "Mule",
+    "sourcePage": 19,
+    "wikiPageRef": "alpha/Ref-Book.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "size": "Large",
+      "power": 4,
+      "creatureType": "Animal",
+      "stamina": 10,
+      "speed": "7",
+      "slots": 10,
+      "reactions": 1,
+      "characteristics": {
+        "agility": 1,
+        "mind": -2,
+        "strength": 2
+      },
+      "rulesText": "Size: Large      Power: 4         Type: Animal\nStamina: 10      Speed: 7         Slots: 10\nAgility: 1       Mind: -2         Strength: 2\nAttack           Range            12-16       17+\nKick (+2)        Melee 1          3 dam 5 dam"
+    }
+  },
+  {
+    "id": "monster.ox-power-8",
+    "type": "monster",
+    "slug": "ox-power-8",
+    "name": "Ox",
+    "sourcePage": 19,
+    "wikiPageRef": "alpha/Ref-Book.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "size": "Large",
+      "power": 8,
+      "creatureType": "Animal",
+      "stamina": 20,
+      "speed": "5",
+      "slots": 20,
+      "reactions": 1,
+      "characteristics": {
+        "agility": -1,
+        "mind": -2,
+        "strength": 3
+      },
+      "rulesText": "Size: Large      Power: 8         Type: Animal\nStamina: 20      Speed: 5         Slots: 20\nAgility: -1      Mind: -2         Strength: 3\nAttack           Range            12-16       17+\nKick (+3)        Melee 1          4 dam 8 dam\nDraft Animal\nWhen hauling a vehicle, the ox has 10 open slots\nthat can be used to carry equipment.\nRat"
+    }
+  },
+  {
+    "id": "monster.rat-power-0",
+    "type": "monster",
+    "slug": "rat-power-0",
+    "name": "Rat",
+    "sourcePage": 19,
+    "wikiPageRef": "alpha/Ref-Book.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "size": "Tiny",
+      "power": 0,
+      "creatureType": "Animal",
+      "stamina": 2,
+      "speed": "4, climb 4",
+      "slots": 0,
+      "reactions": 1,
+      "characteristics": {
+        "agility": 1,
+        "mind": -3,
+        "strength": -5
+      },
+      "rulesText": "Size: Tiny       Power: 0         Type: Animal\nStamina: 2       Speed: 4, climb 4 Slots: 0\nAgility: 1       Mind: -3         Strength: -5\nAttack           Range            12-16       17+\nBite (+1)        Melee 1          1 dam 2 dam\nNo Dim Light Penalty\nDim light imposes no penalties for the rat.\n19"
+    }
+  },
+  {
+    "id": "monster.scorpion-giant-power-7",
+    "type": "monster",
+    "slug": "scorpion-giant-power-7",
+    "name": "Scorpion, Giant",
+    "sourcePage": 20,
+    "wikiPageRef": "alpha/Ref-Book.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "size": "Large",
+      "power": 7,
+      "creatureType": "Animal",
+      "stamina": 25,
+      "speed": "6, climb 6 (U)",
+      "slots": 10,
+      "reactions": 1,
+      "characteristics": {
+        "agility": 2,
+        "mind": -4,
+        "strength": 2
+      },
+      "rulesText": "Size: Large       Power: 7         Type: Animal\nStamina: 25       Speed: 6, climb 6 (U) Slots: 10\nAgility: 2        Mind: -4         Strength: 2\nAttack            Range            12-16    17+\nPince (+2)        Melee 1 (2 tar) 2 dam 4 dam*\nSting (+2)**      Melee 2          4 dam 7 dam\n*Vise Grip\nWhen the scorpion gets a tier 3 result with\ntheir pince against a Medium or smaller target,\nthe target is grabbed. The scorpion can use a\nmaneuver to deal 3 P dam to all targets grabbed\nthis way. The scorpion can have two creatures\ngrabbed this way.\n**Highly Venomous\nWhen the scorpion gets a tier 2 result with their\nsting, the target is weakened, or vulnerable and\nweakened on a tier 3 result.\nVibration Sense\nThe scorpion is aware of the exact location of any\ncreature within 2 squares and suffers no penalties\non attacks against or tests made to observe them.\nSnake, Constrictor"
+    }
+  },
+  {
+    "id": "monster.snake-constrictor-power-5",
+    "type": "monster",
+    "slug": "snake-constrictor-power-5",
+    "name": "Snake, Constrictor",
+    "sourcePage": 20,
+    "wikiPageRef": "alpha/Ref-Book.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "size": "Huge",
+      "power": 5,
+      "creatureType": "Animal",
+      "stamina": 15,
+      "speed": "6, climb 6",
+      "slots": 10,
+      "reactions": 1,
+      "characteristics": {
+        "agility": 2,
+        "mind": -3,
+        "strength": 2
+      },
+      "rulesText": "Size: Huge        Power: 5         Type: Animal\nStamina: 15       Speed: 6, climb 6 Slots: 10\nAgility: 2        Mind: -3         Strength: 2\nAttack            Range            12-16    17+\nBite (+2)*        Melee 1          3 dam 6 dam\nGrabber\nThe snake has an edge on attempts made to grab\nother creatures, and other creatures take a bane\non tests made to escape being grabbed by the\nsnake. While they have a target grabbed this\nway, the snake can use a maneuver to deal 2 P\ndam to the target.\nHeat Sense\nThe snake is aware of the exact location of\nany human, blood creature, demon, or bird or\nmammal animal within 2 squares and suffers\nno penalties on attacks against or tests made to\nobserve them."
+    }
+  },
+  {
+    "id": "monster.snake-venomous-power-1",
+    "type": "monster",
+    "slug": "snake-venomous-power-1",
+    "name": "Snake, Venomous",
+    "sourcePage": 20,
+    "wikiPageRef": "alpha/Ref-Book.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "size": "Tiny",
+      "power": 1,
+      "creatureType": "Animal",
+      "stamina": 5,
+      "speed": "6, climb 6",
+      "slots": 0,
+      "reactions": 1,
+      "characteristics": {
+        "agility": 1,
+        "mind": -3,
+        "strength": -4
+      },
+      "rulesText": "Size: Tiny      Power: 1         Type: Animal\nStamina: 5      Speed: 6, climb 6 Slots: 0\nAgility: 1      Mind: -3         Strength: -4\nAttack          Range            12-16       17+\nBite (+1)       Melee 1          1 dam 2 dam*\nVenomous\nWhen the snake gets a tier 3 result with their\nbite, the target is weakened.\nHeat Sense\nThe snake is aware of the exact location of\nany human, blood creature, demon, or bird or\nmammal animal within 2 squares and suffers\nno penalties on attacks against or tests made to\nobserve them."
+    }
+  },
+  {
+    "id": "monster.snake-venomous-giant-power-4",
+    "type": "monster",
+    "slug": "snake-venomous-giant-power-4",
+    "name": "Snake, Venomous Giant",
+    "sourcePage": 20,
+    "wikiPageRef": "alpha/Ref-Book.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "size": "Large",
+      "power": 4,
+      "creatureType": "Animal",
+      "stamina": 15,
+      "speed": "6, climb 6",
+      "slots": 5,
+      "reactions": 1,
+      "characteristics": {
+        "agility": 2,
+        "mind": -4,
+        "strength": 1
+      },
+      "rulesText": "Size: Large     Power: 4         Type: Animal\nStamina: 15     Speed: 6, climb 6 Slots: 5\nAgility: 2      Mind: -4         Strength: 1\nAttack          Range            12-16       17+\nBite (+2)*      Melee 1          3 dam 5 dam\nHighly Venomous\nWhen the snake gets a tier 2 result with their\nbite, the target is weakened, or vulnerable and\nweakened on a tier 3 result.\nHeat Sense\nThe snake is aware of the exact location of\nany human, blood creature, demon, or bird or\nmammal animal within 2 squares and suffers\nno penalties on attacks against or tests made to\nobserve them.\n20"
+    }
+  },
+  {
+    "id": "monster.spider-power-0",
+    "type": "monster",
+    "slug": "spider-power-0",
+    "name": "Spider",
+    "sourcePage": 21,
+    "wikiPageRef": "alpha/Ref-Book.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "size": "Tiny",
+      "power": 0,
+      "creatureType": "Animal",
+      "stamina": 2,
+      "speed": "5, climb 5 (U)",
+      "slots": 0,
+      "reactions": 1,
+      "characteristics": {
+        "agility": 1,
+        "mind": -4,
+        "strength": -5
+      },
+      "rulesText": "Size: Tiny        Power: 0         Type: Animal\nStamina: 2        Speed: 5, climb 5 (U) Slots: 0\nAgility: 1        Mind: -4         Strength: -5\nAttack            Range            12-16    17+\nBite (+1)         Melee 1          1 dam 2 dam\nVibration Sense\nThe spider is aware of the exact location of any\ncreature within 2 squares and suffers no penalties\non attacks against or tests made to observe them."
+    }
+  },
+  {
+    "id": "monster.spider-giant-power-10",
+    "type": "monster",
+    "slug": "spider-giant-power-10",
+    "name": "Spider, Giant",
+    "sourcePage": 21,
+    "wikiPageRef": "alpha/Ref-Book.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "size": "Huge",
+      "power": 10,
+      "creatureType": "Animal",
+      "stamina": 30,
+      "speed": "8, climb 8 (U)",
+      "slots": 20,
+      "reactions": 1,
+      "characteristics": {
+        "agility": 2,
+        "mind": -4,
+        "strength": 3
+      },
+      "rulesText": "Size: Huge        Power: 10        Type: Animal\nStamina: 30       Speed: 8, climb 8 (U) Slots: 20\nAgility: 2        Mind: -4         Strength: 3\nAttack            Range            12-16    17+\nBite (+3)*        Melee 1          5 dam 9 dam\nHighly Venomous\nWhen the spider gets a tier 2 result with their\nbite, the target is weakened, or vulnerable and\nweakened on a tier 3 result.\nWeb\nAs an action, the spider showers a 3 square area\nwithin 1 square of them with web. The web\nhas 10 Stamina. Each creature in the area must\nmake an Agility RR.\n1 The creature is grabbed by the web.\n2 The creature’s speed is halved until the end\nof their next turn.\n3 No effect.\nVibration Sense\nThe spider is aware of the exact location of any\ncreature within 2 squares and suffers no penalties\non attacks against or tests made to observe them."
+    }
+  },
+  {
+    "id": "monster.wolf-power-3",
+    "type": "monster",
+    "slug": "wolf-power-3",
+    "name": "Wolf",
+    "sourcePage": 21,
+    "wikiPageRef": "alpha/Ref-Book.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "size": "Medium",
+      "power": 3,
+      "creatureType": "Animal",
+      "stamina": 10,
+      "speed": "7",
+      "slots": 5,
+      "reactions": 1,
+      "characteristics": {
+        "agility": 1,
+        "mind": -2,
+        "strength": 0
+      },
+      "rulesText": "Size: Medium    Power: 3         Type: Animal\nStamina: 10     Speed: 7         Slots: 5\nAgility: 1      Mind: -2         Strength: 0\nAttack          Range            12-16      17+\nBite (+1)       Melee 1          3 dam 4 dam\nPack Hunter\nThe wolf gains a total +3 bonus to attacks\n(instead of +2) for flanking with another wolf.\nNo Dim Light Penalty\nDim light imposes no penalties for the wolf."
+    }
+  },
+  {
+    "id": "monster.wolf-dire-power-5",
+    "type": "monster",
+    "slug": "wolf-dire-power-5",
+    "name": "Wolf, Dire",
+    "sourcePage": 21,
+    "wikiPageRef": "alpha/Ref-Book.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "size": "Large",
+      "power": 5,
+      "creatureType": "Animal",
+      "stamina": 15,
+      "speed": "7",
+      "slots": 10,
+      "reactions": 1,
+      "characteristics": {
+        "agility": 2,
+        "mind": -2,
+        "strength": 2
+      },
+      "rulesText": "Size: Large     Power: 5         Type: Animal\nStamina: 15     Speed: 7         Slots: 10\nAgility: 2      Mind: -2         Strength: 2\nAttack          Range            12-16      17+\nBite (+2)       Melee 1          3 dam 6 dam*\nPull Down*\nWhen the wolf gets a tier 3 result on a bite\nagainst a Medium or smaller creature, the target\nis knocked prone.\nPack Hunter\nThe wolf gains a total +3 bonus to attacks\n(instead of +2) for flanking with another wolf.\nNo Dim Light Penalty\nDim light imposes no penalties for the wolf.\n21"
+    }
+  },
+  {
+    "id": "monster.alchemist-power-3",
+    "type": "monster",
+    "slug": "alchemist-power-3",
+    "name": "Alchemist",
+    "sourcePage": 22,
+    "wikiPageRef": "alpha/Ref-Book.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "size": "Medium",
+      "power": 3,
+      "creatureType": "Human",
+      "stamina": 5,
+      "speed": "5",
+      "slots": 10,
+      "reactions": 1,
+      "characteristics": {
+        "agility": 1,
+        "mind": 1,
+        "strength": -1
+      },
+      "rulesText": "Size: Medium    Power: 3         Type: Human\nStamina: 5      Speed: 5         Slots: 10\nAgility: 1      Mind: 1          Strength: -1\nExpertises: Alchemy (3 uses), Magic Lore,\nMonster Lore\nEquipment: Acid vial (5), alchemist’s tools, fire\nbomb, poison vial (5)\nAttack          Range            12-16      17+\nUnarmed (+1) Melee 1             2 dam 3 dam\nAcid Vial (+1) Ranged 5          5 dam 9 dam\nFire Bomb\nThe alchemist hurls a bomb up to 10 squares. It\nexplodes in a 3 cube. Each creature in the cube\nmust make an Agility RR.\n≤11             12-16            17+\n10 dam          5 dam            0 dam"
+    }
+  },
+  {
+    "id": "monster.archer-power-4-power-4",
+    "type": "monster",
+    "slug": "archer-power-4-power-4",
+    "name": "Archer (Power 4)",
+    "sourcePage": 22,
+    "wikiPageRef": "alpha/Ref-Book.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "size": "Medium",
+      "power": 4,
+      "creatureType": "Human",
+      "stamina": 10,
+      "speed": "5",
+      "slots": 10,
+      "reactions": 1,
+      "characteristics": {
+        "agility": 1,
+        "mind": 0,
+        "strength": 0
+      },
+      "rulesText": "Size: Medium    Power: 4         Type: Human\nStamina: 10     Speed: 5         Slots: 10\nAgility: 1      Mind: 0          Strength: 0\nAD: 2 (from knife)\nExpertises: Athletics, Stealth, Bow\nEquipment: Quiver of 20 arrows, shortbow\nAttack          Range            12-16      17+\nShortbow (+2) Ranged 12          3 dam 5 dam"
+    }
+  },
+  {
+    "id": "monster.archer-power-7-power-7",
+    "type": "monster",
+    "slug": "archer-power-7-power-7",
+    "name": "Archer (Power 7)",
+    "sourcePage": 22,
+    "wikiPageRef": "alpha/Ref-Book.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "size": "Medium",
+      "power": 7,
+      "creatureType": "Human",
+      "stamina": 25,
+      "speed": "5",
+      "slots": 10,
+      "reactions": 1,
+      "characteristics": {
+        "agility": 2,
+        "mind": 1,
+        "strength": 0
+      },
+      "rulesText": "Size: Medium    Power: 7         Type: Human\nStamina: 25     Speed: 5         Slots: 10\nAgility: 2      Mind: 1          Strength: 0\nExpertises: Athletics, Stealth, Bow (2 uses)\nEquipment: longbow, quiver of 20 arrows\nAttack          Range            12-16      17+\nLongbow (+4)* Ranged 22          5 dam 8 dam\n*Walls Cannot Save You\nThe archer’s longbow attacks ignore cover.\n22"
+    }
+  },
+  {
+    "id": "monster.archer-power-10-co-power-10",
+    "type": "monster",
+    "slug": "archer-power-10-co-power-10",
+    "name": "Archer (Power 10)                                  Co",
+    "sourcePage": 23,
+    "wikiPageRef": "alpha/Ref-Book.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "size": "Medium",
+      "power": 10,
+      "creatureType": "Human       Si",
+      "stamina": 40,
+      "speed": "5",
+      "slots": 10,
+      "reactions": 1,
+      "characteristics": {
+        "agility": 3,
+        "mind": 1,
+        "strength": 0
+      },
+      "rulesText": "Size: Medium      Power: 10      Type: Human       Si\nStamina: 40       Speed: 5       Slots: 10         St\nAgility: 3        Mind: 1        Strength: 0       Ag\nExpertises: Athletics, Stealth, Bow (2 uses)       Ex\nEquipment: Longbow, quiver of 20 arrows            Eq\nte\nAttack            Range          12-16   17+\nLongbow (+5)* Ranged 22          6 dam 9 dam       At\nUn\n*Split Shot\nWhen the archer makes a longbow attack, they       Ju\ncan use 2 arrows and pick 2 targets.               Wh\nca\n*Walls Cannot Save You                             ta\nThe archer’s longbow attacks ignore cover.\nCu"
+    }
+  },
+  {
+    "id": "monster.blacksmith-si-power-3",
+    "type": "monster",
+    "slug": "blacksmith-si-power-3",
+    "name": "Blacksmith                                         Si",
+    "sourcePage": 23,
+    "wikiPageRef": "alpha/Ref-Book.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "size": "Medium",
+      "power": 3,
+      "creatureType": "Human",
+      "stamina": 5,
+      "speed": "5",
+      "slots": 10,
+      "reactions": 1,
+      "characteristics": {
+        "agility": 0,
+        "mind": 0,
+        "strength": 1
+      },
+      "rulesText": "Size: Medium      Power: 3       Type: Human\nSt\nStamina: 5        Speed: 5       Slots: 10\nAg\nAgility: 0        Mind: 0        Strength: 1\nEx\nExpertises: Blacksmithing (3 uses), Bashing\nEq\nEquipment: Blacksmith’s tools, hammer              mo\nAttack            Range          12-16   17+       At\nHammer (+2)* Melee 1/Ranged 5 3 dam 5 dam          Bo\nPummeling                                          *K\nWhen the blacksmith gets a tier 3 result on a      Wh\nhammer attack against a Medium or smaller          ca\ntarget, the target is pushed 1 square. If the\nblacksmith gets a crit on a hammer attacks\nagainst a Medium or smaller creature, the target\nis knocked prone.                                  El\nSi\nSt"
+    }
+  },
+  {
+    "id": "monster.commoner-ag-power-0",
+    "type": "monster",
+    "slug": "commoner-ag-power-0",
+    "name": "Commoner                                           Ag",
+    "sourcePage": 23,
+    "wikiPageRef": "alpha/Ref-Book.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "size": "Medium",
+      "power": 0,
+      "creatureType": "Human       Ex",
+      "stamina": 5,
+      "speed": "5",
+      "slots": 10,
+      "reactions": 1,
+      "characteristics": {
+        "agility": 0,
+        "mind": 0,
+        "strength": 0
+      },
+      "rulesText": "Size: Medium      Power: 0       Type: Human       Ex\nStamina: 5        Speed: 5       Slots: 10         Eq\nAgility: 0        Mind: 0        Strength: 0       fi\nAttack            Range          12-16   17+       At\nUnarmed (+0) Melee 1             1 dam 2 dam       Fi\nFi\nBu\nWh\nth"
+    }
+  },
+  {
+    "id": "monster.enchanter-power-3",
+    "type": "monster",
+    "slug": "enchanter-power-3",
+    "name": "Enchanter",
+    "sourcePage": 24,
+    "wikiPageRef": "alpha/Ref-Book.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "size": "Medium",
+      "power": 3,
+      "creatureType": "Human",
+      "stamina": 5,
+      "speed": "5",
+      "slots": 10,
+      "reactions": 1,
+      "characteristics": {
+        "agility": 0,
+        "mind": 1,
+        "strength": 0
+      },
+      "rulesText": "Size: Medium      Power: 3         Type: Human\nStamina: 5        Speed: 5         Slots: 10\nAgility: 0        Mind: 1          Strength: 0\nExpertises: Enchanting (3 uses), Magic Lore\nEquipment: Enchanter’s tools\nAttack            Range            12-16   17+\nUnarmed (+1) Melee 1               1 dam 2 dam\nMaterial Transfer\nAs a rest activity, the enchanter can choose two\nitems that can be weapons or armor that can be\ncrafted from the same materials, but are made of\ndifferent ones. The items swap materials."
+    }
+  },
+  {
+    "id": "monster.guide-power-5",
+    "type": "monster",
+    "slug": "guide-power-5",
+    "name": "Guide",
+    "sourcePage": 24,
+    "wikiPageRef": "alpha/Ref-Book.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "size": "Medium",
+      "power": 5,
+      "creatureType": "Human",
+      "stamina": 15,
+      "speed": "5",
+      "slots": 10,
+      "reactions": 1,
+      "characteristics": {
+        "agility": 1,
+        "mind": 2,
+        "strength": 0
+      },
+      "rulesText": "Size: Medium      Power: 5         Type: Human\nStamina: 15       Speed: 5         Slots: 10\nAgility: 1        Mind: 2          Strength: 0\nExpertises: Historical Lore, Nature Lore,\nNavigate (2 uses), Stealth\nEquipment: Compass, longbow, quiver of 20\narrows, torch\nAttack            Range            12-16   17+\nLongbow (+1) Ranged 20             4 dam 7 dam\nTravel Expert\nWhen the guide makes a test related to a travel\nrole, they can roll twice and choose either result."
+    }
+  },
+  {
+    "id": "monster.illusionist-power-3",
+    "type": "monster",
+    "slug": "illusionist-power-3",
+    "name": "Illusionist",
+    "sourcePage": 24,
+    "wikiPageRef": "alpha/Ref-Book.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "size": "Medium",
+      "power": 3,
+      "creatureType": "Human",
+      "stamina": 5,
+      "speed": "5",
+      "slots": 10,
+      "reactions": 1,
+      "characteristics": {
+        "agility": 0,
+        "mind": 1,
+        "strength": 0
+      },
+      "rulesText": "Size: Medium      Power: 3         Type: Human\nStamina: 5        Speed: 5         Slots: 10\nAgility: 0        Mind: 1          Strength: 0\nExpertises: Magic Lore, Illusion\nEquipment: Spellbooks: cacophony, light, minor\nphantasm\nAttack            Range            12-16   17+\nUnarmed (+1) Melee 1               1 dam 2 dam\nLasting Illusion\nWhen the illusionist casts an illusion spell with\na duration listed in UD, the duration gains 1\nadditional UD."
+    }
+  },
+  {
+    "id": "monster.priest-power-3",
+    "type": "monster",
+    "slug": "priest-power-3",
+    "name": "Priest",
+    "sourcePage": 24,
+    "wikiPageRef": "alpha/Ref-Book.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "size": "Medium",
+      "power": 3,
+      "creatureType": "Human",
+      "stamina": 5,
+      "speed": "5",
+      "slots": 10,
+      "reactions": 1,
+      "characteristics": {
+        "agility": 0,
+        "mind": 1,
+        "strength": 0
+      },
+      "rulesText": "Size: Medium     Power: 3         Type: Human\nStamina: 5       Speed: 5         Slots: 10\nAgility: 0       Mind: 1          Strength: 0\nExpertises: Religious Lore, Benefaction\nEquipment: Spellbooks: minor blessing, minor\nhealing, minor ward\nAttack           Range            12-16    17+\nUnarmed (+1) Melee 1              1 dam 2 dam\nEnhanced Healing\nWhen the priest restores Stamina to another\ncreature with a benefaction spell, the creature\nregains an additional 1 Stamina."
+    }
+  },
+  {
+    "id": "monster.sage-power-3-power-3",
+    "type": "monster",
+    "slug": "sage-power-3-power-3",
+    "name": "Sage (Power 3)",
+    "sourcePage": 24,
+    "wikiPageRef": "alpha/Ref-Book.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "size": "Medium",
+      "power": 3,
+      "creatureType": "Human",
+      "stamina": 5,
+      "speed": "5",
+      "slots": 10,
+      "reactions": 1,
+      "characteristics": {
+        "agility": 0,
+        "mind": 2,
+        "strength": 0
+      },
+      "rulesText": "Size: Medium     Power: 3         Type: Human\nStamina: 5       Speed: 5         Slots: 10\nAgility: 0       Mind: 2          Strength: 0\nExpertises: Historical Lore, Magic Lore,\nMonster Lore, Nature Lore, Religious Lore\nEquipment: Journal, lore book (4; Historical\nLore, Magic Lore, Monster Lore, Nature Lore,\nReligious Lore), quill and ink pot, spellbooks: fire\nlance\nAttack           Range            12-16    17+\nFire Lance (+2) Ranged 10         4 dam 6 dam\nShared Knowledge\nWhen the sage reads a lore book as a rest activity,\nthey can choose one other human resting with\nthem who also gains the activity’s benefits.\n24"
+    }
+  },
+  {
+    "id": "monster.sage-power-6-power-6",
+    "type": "monster",
+    "slug": "sage-power-6-power-6",
+    "name": "Sage (Power 6)",
+    "sourcePage": 25,
+    "wikiPageRef": "alpha/Ref-Book.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "size": "Medium",
+      "power": 6,
+      "creatureType": "Human",
+      "stamina": 20,
+      "speed": "5",
+      "slots": 10,
+      "reactions": 1,
+      "characteristics": {
+        "agility": 1,
+        "mind": 3,
+        "strength": 0
+      },
+      "rulesText": "Size: Medium      Power: 6        Type: Human\nStamina: 20       Speed: 5        Slots: 10\nAgility: 1        Mind: 3         Strength: 0\nExpertises: Historical Lore (2 uses), Magic Lore\n(2 uses), Monster Lore (2 uses), Nature Lore (2\nuses), Religious Lore (2 uses)\nEquipment: Journal, lore book (4; Historical\nLore, Magic Lore, Monster Lore, Nature Lore,\nReligious Lore), quill and ink pot, spellbooks: fire\nlance\nAttack            Range           12-16    17+\nFire Lance (+3) Ranged 10         5 dam 7 dam\nLecture\nWhen the sage reads a lore book as a rest activity,\nthey can choose up to two other humans resting\nwith them who also gains the activity’s benefits."
+    }
+  },
+  {
+    "id": "monster.thief-power-3-power-3",
+    "type": "monster",
+    "slug": "thief-power-3-power-3",
+    "name": "Thief (Power 3)",
+    "sourcePage": 25,
+    "wikiPageRef": "alpha/Ref-Book.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "size": "Medium",
+      "power": 3,
+      "creatureType": "Human",
+      "stamina": 5,
+      "speed": "5",
+      "slots": 10,
+      "reactions": 1,
+      "characteristics": {
+        "agility": 1,
+        "mind": 0,
+        "strength": 0
+      },
+      "rulesText": "Size: Medium      Power: 3        Type: Human\nStamina: 5        Speed: 5        Slots: 10\nAgility: 1        Mind: 0         Strength: 0\nAD: 2 (from knife)\nExpertises: Stealth (2 uses), Thievery (2 uses)\nEquipment: Crowbar, knife, lock pick set\nAttack            Range           12-16    17+\nKnife (+1)        Melee 1/Ranged 5 3 dam 5 dam\nDisengage\nWhen the thief uses the Shift maneuver while\nwielding a knife, they can shift 1 additional\nsquare.\nStealthy\nWhen the thief makes a test to hide or sneak\nwhile not wearing armor, they can roll twice and\nchoose either result."
+    }
+  },
+  {
+    "id": "monster.thief-power-6-power-6",
+    "type": "monster",
+    "slug": "thief-power-6-power-6",
+    "name": "Thief (Power 6)",
+    "sourcePage": 25,
+    "wikiPageRef": "alpha/Ref-Book.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "size": "Medium",
+      "power": 6,
+      "creatureType": "Human",
+      "stamina": 20,
+      "speed": "5",
+      "slots": 10,
+      "reactions": 1,
+      "characteristics": {
+        "agility": 2,
+        "mind": 1,
+        "strength": 0
+      },
+      "rulesText": "Size: Medium    Power: 6         Type: Human\nStamina: 20     Speed: 5         Slots: 10\nAgility: 2      Mind: 1          Strength: 0\nAD: 2 (from knife)\nExpertises: Stealth (3 uses), Thievery (3 uses)\nEquipment: Crowbar, knife, lock pick set\nAttack          Range            12-16    17+\nKnife (+2)      Melee 1/Ranged 5 4 dam 6 dam\nDisengage\nWhen the thief uses the Shift maneuver while\nwielding a knife, they can shift 1 additional\nsquare.\nStealthy Safe Cracker\nWhen the thief makes a test to hide or sneak or\npick a lock while not wearing armor, they can\nroll twice and choose either result."
+    }
+  },
+  {
+    "id": "monster.thief-power-9-power-6",
+    "type": "monster",
+    "slug": "thief-power-9-power-6",
+    "name": "Thief (Power 9)",
+    "sourcePage": 25,
+    "wikiPageRef": "alpha/Ref-Book.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "size": "Medium",
+      "power": 6,
+      "creatureType": "Human",
+      "stamina": 35,
+      "speed": "5",
+      "slots": 10,
+      "reactions": 1,
+      "characteristics": {
+        "agility": 3,
+        "mind": 1,
+        "strength": 1
+      },
+      "rulesText": "Size: Medium    Power: 6         Type: Human\nStamina: 35     Speed: 5         Slots: 10\nAgility: 3      Mind: 1          Strength: 1\nAD: 2 (from knife)\nExpertises: Stealth (4 uses), Thievery (4 uses)\nEquipment: Crowbar, knife, lock pick set (fine)\nAttack          Range            12-16    17+\nKnife (+3)      Melee 1/Ranged 5 5 dam 7 dam\nDisengage\nWhen the thief uses the Shift maneuver while\nwielding a knife, they can shift 1 additional\nsquare.\nMaster Thief\nWhen the thief makes an Agility RR or a test to\nhide or sneak or pick a lock while not wearing\narmor, they can roll twice and choose either\nresult.\n25"
+    }
+  },
+  {
+    "id": "monster.torchbearer-power-3",
+    "type": "monster",
+    "slug": "torchbearer-power-3",
+    "name": "Torchbearer",
+    "sourcePage": 26,
+    "wikiPageRef": "alpha/Ref-Book.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "size": "Medium",
+      "power": 3,
+      "creatureType": "Human",
+      "stamina": 5,
+      "speed": "5",
+      "slots": 10,
+      "reactions": 1,
+      "characteristics": {
+        "agility": 1,
+        "mind": 0,
+        "strength": 0
+      },
+      "rulesText": "Size: Medium      Power: 3       Type: Human\nStamina: 5        Speed: 5       Slots: 10\nAgility: 1        Mind: 0        Strength: 0\nAD: 2 (from knife)\nExpertises: Search (1 use), Stealth (1 use)\nEquipment: Knife, torches (6)\nAttack            Range          12-16    17+\nKnife (+1)        Melee 1/Ranged 5 3 dam 5 dam\nDisengage\nWhen the torchbearer uses the Shift maneuver\nwhile wielding the knife, they can shift 1\nadditional square.\nLasting Light\nWhile the torchbearer holds a torch, its UD\nmaximum is 2."
+    }
+  },
+  {
+    "id": "monster.transmuter-power-3",
+    "type": "monster",
+    "slug": "transmuter-power-3",
+    "name": "Transmuter",
+    "sourcePage": 26,
+    "wikiPageRef": "alpha/Ref-Book.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "size": "Medium",
+      "power": 3,
+      "creatureType": "Human",
+      "stamina": 5,
+      "speed": "5",
+      "slots": 10,
+      "reactions": 1,
+      "characteristics": {
+        "agility": 0,
+        "mind": 1,
+        "strength": 0
+      },
+      "rulesText": "Size: Medium      Power: 3       Type: Human\nStamina: 5        Speed: 5       Slots: 10\nAgility: 0        Mind: 1        Strength: 0\nExpertises: Magic Lore, Alteration\nEquipment: Spellbooks: animal form, repair, take\nshape\nAttack            Range          12-16    17+\nUnarmed (+1) Melee 1             1 dam 2 dam\nLasting Alteration\nWhen the transmuter casts an alteration spell\nwith a duration listed in UD, the duration gains 1\nadditional UD."
+    }
+  },
+  {
+    "id": "monster.trapper-power-5",
+    "type": "monster",
+    "slug": "trapper-power-5",
+    "name": "Trapper",
+    "sourcePage": 26,
+    "wikiPageRef": "alpha/Ref-Book.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "size": "Medium",
+      "power": 5,
+      "creatureType": "Human",
+      "stamina": 15,
+      "speed": "5",
+      "slots": 10,
+      "reactions": 1,
+      "characteristics": {
+        "agility": 2,
+        "mind": 1,
+        "strength": 1
+      },
+      "rulesText": "Size: Medium     Power: 5         Type: Human\nStamina: 15      Speed: 5         Slots: 10\nAgility: 2       Mind: 1          Strength: 1\nExpertises: Nature Lore (2 uses), Navigate,\nStealth\nEquipment: Bear trap (2), caltrops (2), knife,\nlantern, longbow, oil pint (2), quiver of 20\narrows\nAttack           Range            12-16      17+\nLongbow (+2) Ranged 20            5 dam 8 dam\nTrap Master\nOther creatures take a bane on RRs made to\nresist terrain effects created by the trapper."
+    }
+  },
+  {
+    "id": "monster.warrior-pike-power-4-power-4",
+    "type": "monster",
+    "slug": "warrior-pike-power-4-power-4",
+    "name": "Warrior, Pike (Power 4)",
+    "sourcePage": 26,
+    "wikiPageRef": "alpha/Ref-Book.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "size": "Medium",
+      "power": 4,
+      "creatureType": "Human",
+      "stamina": 10,
+      "speed": "5",
+      "slots": 10,
+      "reactions": 1,
+      "characteristics": {
+        "agility": 1,
+        "mind": 0,
+        "strength": 1
+      },
+      "rulesText": "Size: Medium     Power: 4         Type: Human\nStamina: 10      Speed: 5         Slots: 10\nAgility: 1       Mind: 0          Strength: 1\nAD: 5 (light armor)\nExpertises: Athletics, Lift, Stabbing\nEquipment: Light armor, pike\nAttack           Range            12-16      17+\nPike (+2)*       Melee 2          4 dam 8 dam\n*Brutal\nThe warrior scores a crit with a pike attack when\nthe dice total 18, 19, or 20 without modifiers.\nWhen the warrior scores a crit with a pike attack,\nit deals 16 dam.\n26"
+    }
+  },
+  {
+    "id": "monster.warrior-pike-power-7-power-7",
+    "type": "monster",
+    "slug": "warrior-pike-power-7-power-7",
+    "name": "Warrior, Pike (Power 7)",
+    "sourcePage": 27,
+    "wikiPageRef": "alpha/Ref-Book.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "size": "Medium",
+      "power": 7,
+      "creatureType": "Human",
+      "stamina": 25,
+      "speed": "5",
+      "slots": 10,
+      "reactions": 1,
+      "characteristics": {
+        "agility": 1,
+        "mind": 0,
+        "strength": 2
+      },
+      "rulesText": "Size: Medium      Power: 7        Type: Human\nStamina: 25       Speed: 5        Slots: 10\nAgility: 1        Mind: 0         Strength: 2\nAD: 10 (medium armor)\nExpertises: Athletics, Lift, Stabbing (2 uses)\nEquipment: Medium armor, pike\nAttack            Range           12-16   17+\nPike (+4)*        Melee 2         5 dam 9 dam\n*Brutal\nThe warrior scores a crit with a pike attack when\nthe dice total 18, 19, or 20 without modifiers.\nWhen the warrior scores a crit with a pike attack,\nit deals 18 dam.\n*Spinning Shaft\nWhen the warrior gets a tier 3 result with a pike\nattack, they can deal 2 dam to another target\nwithin range."
+    }
+  },
+  {
+    "id": "monster.warrior-pike-power-10-power-10",
+    "type": "monster",
+    "slug": "warrior-pike-power-10-power-10",
+    "name": "Warrior, Pike (Power 10)",
+    "sourcePage": 27,
+    "wikiPageRef": "alpha/Ref-Book.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "size": "Medium",
+      "power": 10,
+      "creatureType": "Human",
+      "stamina": 40,
+      "speed": "5",
+      "slots": 10,
+      "reactions": 1,
+      "characteristics": {
+        "agility": 1,
+        "mind": 0,
+        "strength": 3
+      },
+      "rulesText": "Size: Medium      Power: 10       Type: Human\nStamina: 40       Speed: 5        Slots: 10\nAgility: 1        Mind: 0         Strength: 3\nAD: 15 (heavy armor)\nExpertises (2 uses all): Athletics, Lift, Stabbing\nEquipment: Heavy armor, pike\nAttack            Range           12-16   17+\nPike (+5)*        Melee 2         6 dam 10 dam\n*Brutal\nThe warrior scores a crit with a pike attack when\nthe dice total 18, 19, or 20 without modifiers.\nWhen the warrior scores a crit with a pike attack,\nit deals 20 dam.\n*Spinning Shaft\nWhen the warrior gets a tier 3 result with a pike\nattack, they can deal 3 dam to another target\nwithin range."
+    }
+  },
+  {
+    "id": "monster.warrior-sword-power-4-power-4",
+    "type": "monster",
+    "slug": "warrior-sword-power-4-power-4",
+    "name": "Warrior, Sword (Power 4)",
+    "sourcePage": 27,
+    "wikiPageRef": "alpha/Ref-Book.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "size": "Medium",
+      "power": 4,
+      "creatureType": "Human",
+      "stamina": 10,
+      "speed": "5",
+      "slots": 10,
+      "reactions": 1,
+      "characteristics": {
+        "agility": 1,
+        "mind": 0,
+        "strength": 1
+      },
+      "rulesText": "Size: Medium     Power: 4         Type: Human\nStamina: 10      Speed: 5         Slots: 10\nAgility: 1       Mind: 0          Strength: 1\nAD: 14 (light armor, shield, sword)\nExpertises: Endurance, Lift, Slashing\nEquipment: Light armor, shield, sword\nAttack           Range            12-16    17+\nSword (+2)       Melee 1          4 dam 7 dam\nDisengage\nWhen the warrior uses the Shift maneuver while\nwielding a sword, they can shift 2 additional\nsquares."
+    }
+  },
+  {
+    "id": "monster.warrior-sword-power-7-power-7",
+    "type": "monster",
+    "slug": "warrior-sword-power-7-power-7",
+    "name": "Warrior, Sword (Power 7)",
+    "sourcePage": 27,
+    "wikiPageRef": "alpha/Ref-Book.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "size": "Medium",
+      "power": 7,
+      "creatureType": "Human",
+      "stamina": 25,
+      "speed": "5",
+      "slots": 10,
+      "reactions": 1,
+      "characteristics": {
+        "agility": 1,
+        "mind": 0,
+        "strength": 2
+      },
+      "rulesText": "Size: Medium     Power: 7         Type: Human\nStamina: 25      Speed: 5         Slots: 10\nAgility: 1       Mind: 0          Strength: 2\nAD: 19 (medium armor, shield, sword)\nExpertises: Endurance, Lift, Slashing (2 uses)\nEquipment: Medium armor, shield, sword\nAttack           Range            12-16    17+\nSword (+4)       Melee 1          5 dam 8 dam\nDisengage\nWhen the warrior uses the Shift maneuver while\nwielding a sword, they can shift 2 additional\nsquares.\nInterposing Arm\nWhen a creature within 1 square of the warrior\nis hit with an attack while the warrior wields a\nshield, the warrior can use their reaction to have\nthe damage dealt to the shield as if the target\nwere wielding it.\n27"
+    }
+  },
+  {
+    "id": "monster.warrior-sword-power-10-power-10",
+    "type": "monster",
+    "slug": "warrior-sword-power-10-power-10",
+    "name": "Warrior, Sword (Power 10)",
+    "sourcePage": 28,
+    "wikiPageRef": "alpha/Ref-Book.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "size": "Medium",
+      "power": 10,
+      "creatureType": "Human",
+      "stamina": 40,
+      "speed": "5",
+      "slots": 10,
+      "reactions": 1,
+      "characteristics": {
+        "agility": 1,
+        "mind": 0,
+        "strength": 3
+      },
+      "rulesText": "Size: Medium      Power: 10       Type: Human\nStamina: 40       Speed: 5        Slots: 10\nAgility: 1        Mind: 0         Strength: 3\nAD: 24 (heavy armor, shield, sword)\nExpertises (2 uses all): Endurance, Lift, Slashing\nEquipment: Heavy armor, shield, sword\nAttack            Range           12-16   17+\nSword (+5)        Melee 1         6 dam 9 dam\nDisengage\nWhen the warrior uses the Shift maneuver while\nwielding a sword, they can shift 2 additional\nsquares.\nInterposing Arm\nWhen a creature within 1 square of the warrior\nis hit with an attack while the warrior wields a\nshield, the warrior can use their reaction to have\nthe damage dealt to the shield as if the target\nwere wielding it."
+    }
+  },
+  {
+    "id": "monster.blood-creature-a-power-1",
+    "type": "monster",
+    "slug": "blood-creature-a-power-1",
+    "name": "Blood Creature A",
+    "sourcePage": 32,
+    "wikiPageRef": "alpha/Ref-Book.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "size": "Small",
+      "power": 1,
+      "creatureType": "Blood",
+      "stamina": 5,
+      "speed": "6, climb 6",
+      "slots": 0,
+      "reactions": 1,
+      "characteristics": {
+        "agility": 2,
+        "mind": -2,
+        "strength": 0
+      },
+      "rulesText": "Size: Small      Power: 1         Type: Blood\nStamina: 5       Speed: 6, climb 6\nAgility: 2       Mind: -2         Strength: 0\nAttack           Range            12-16   17+\nClaws (+2)       Melee 1          2 dam 3 dam\nDrop Attack\nThis blood creature treats falls as 10 squares\nshorter when calculating fall damage. After\nfalling and taking no damage, they gain an edge\non attacks and damage until the end of the turn.\nBlood Creature B\nColloquial names: blood spider, mouth eyes\nAn orb of tendrils split by a toothy maw that\nparts to reveal glowing red eyes, this blood\ncreature clings to surfaces and their enemies."
+    }
+  },
+  {
+    "id": "monster.blood-creature-b-power-3",
+    "type": "monster",
+    "slug": "blood-creature-b-power-3",
+    "name": "Blood Creature B",
+    "sourcePage": 32,
+    "wikiPageRef": "alpha/Ref-Book.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "size": "Small",
+      "power": 3,
+      "creatureType": "Blood",
+      "stamina": 15,
+      "speed": "6, climb 6 (U)",
+      "slots": 0,
+      "reactions": 1,
+      "characteristics": {
+        "agility": 2,
+        "mind": -1,
+        "strength": 1
+      },
+      "rulesText": "Size: Small      Power: 3         Type: Blood\nStamina: 15      Speed: 6, climb 6 (U)\nAgility: 2       Mind: -1         Strength: 1\nAttack           Range            12-16   17+\nBite (+2)        Melee 1          3 dam* 4 dam*\nTendril (+2)     Melee 1          3 dam 4 dam*\n*Tendril Snare\nWhen this creature gets a tier 3 result on a\ntendril attack against a Medium or smaller target,\nthe target is grabbed. While the target is grabbed\nthis way, this creature’s bite attack deals an\nadditional 2 dam to them, and this creature can\nuse a maneuver to deal 2 dam to the target.\n32"
+    }
+  },
+  {
+    "id": "monster.blood-creature-c-na-power-8",
+    "type": "monster",
+    "slug": "blood-creature-c-na-power-8",
+    "name": "Blood Creature C                                   Na",
+    "sourcePage": 33,
+    "wikiPageRef": "alpha/Ref-Book.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "size": "Large",
+      "power": 8,
+      "creatureType": "Blood        be",
+      "stamina": 40,
+      "speed": "5",
+      "slots": 0,
+      "reactions": 1,
+      "characteristics": {
+        "agility": 0,
+        "mind": 0,
+        "strength": 2
+      },
+      "rulesText": "Size: Large       Power: 8      Type: Blood        be\nStamina: 40       Speed: 5                         le\nNa\nAgility: 0        Mind: 0       Strength: 2\nma\nAttack            Range         12-16   17+        ne\nPunch (+2)        Melee 1       4 dam 8 dam        Na\nan\nClot (+2)         Ranged 10     3 dam 7 dam\nne\nMalleable                                          co\nThis blood creature can fit through spaces as      in\nsmall as 1 inch wide and never needs to squeeze.\nThey can’t be grabbed or knocked prone.            Ri\nSi\nSt\nAg\nAt\nKn\nSw\nPu\n*L\nWh\nKn\n**\nWh\ncr\nto\nEx\nTh\nma\nVa\nTh\nlo\nli\nRi\nTh\nma\nof"
+    }
+  },
+  {
+    "id": "monster.undead-b-s-power-4",
+    "type": "monster",
+    "slug": "undead-b-s-power-4",
+    "name": "Undead B                                            S",
+    "sourcePage": 35,
+    "wikiPageRef": "alpha/Ref-Book.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "size": "Medium",
+      "power": 4,
+      "creatureType": "Undead",
+      "stamina": 20,
+      "speed": "6",
+      "slots": 0,
+      "reactions": 1,
+      "characteristics": {
+        "agility": 2,
+        "mind": -2,
+        "strength": 2
+      },
+      "rulesText": "Size: Medium      Power: 4       Type: Undead\nA\nStamina: 20       Speed: 6\nAgility: 2        Mind: -2       Strength: 2        A\nC\nAttack            Range          12-16   17+\nB\nClaws (+2)*       Melee 1        3 dam 5 dam\nSpine (+2)        Ranged 10      2 dam 4 dam        *\nW\n*Lacerate                                           C\nWhen the undead hits with their claws against       c\na creature and damages their Stamina or gives       l\nthem a wound, the target gains a laceration until\nthey regain Stamina. When the target takes a        *\nmaneuver and an action on their turn, they take     W\n1 P dam for each laceration they have.              b\nS\nLeap\nThe undead can jump a distance equal to their       A\nspeed as a maneuver.                                c\nSpiked Counter\nWhen the undead counters, they deal 5 dam."
+    }
+  },
+  {
+    "id": "monster.undead-creature-d-power-10",
+    "type": "monster",
+    "slug": "undead-creature-d-power-10",
+    "name": "Undead Creature D",
+    "sourcePage": 36,
+    "wikiPageRef": "alpha/Ref-Book.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "size": "Huge",
+      "power": 10,
+      "creatureType": "Undead",
+      "stamina": 50,
+      "speed": "5",
+      "slots": 0,
+      "reactions": 2,
+      "characteristics": {
+        "agility": -2,
+        "mind": 0,
+        "strength": 3
+      },
+      "rulesText": "Size: Huge       Power: 10         Type: Undead\nStamina: 50      Speed: 5          Reactions: 2\nAgility: -2      Mind: 0           Strength: 3\nAttack           Range             12-16   17+\nClaws (+3)       Melee 2 (2 tar) 3 dam 5 dam\nRend (+3)        Melee 2           5 dam 9 dam\nFire Beam (1/Day)\nAs an action, the undead shoots fire in a 10 x 2\nline within 1 square of them. Each creature in\nthe area must make an Agility RR.\n1 10 dam\n2 5 dam\n3 No effect\nAbsorb\nAs a maneuver, the undead can grab the corpse\nof a human who has died within the last 24 hours\nthat is within 2 squares of them and incorporate\nit into their form. The corpse and any mundane\nequipment it carries are destroyed, and the\nundead regains 10 Stamina."
+    }
+  },
+  {
+    "id": "monster.undead-creature-e-power-12",
+    "type": "monster",
+    "slug": "undead-creature-e-power-12",
+    "name": "Undead Creature E",
+    "sourcePage": 36,
+    "wikiPageRef": "alpha/Ref-Book.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "size": "Large",
+      "power": 12,
+      "creatureType": "Undead",
+      "stamina": 60,
+      "speed": "4",
+      "slots": 0,
+      "reactions": 2,
+      "characteristics": {
+        "agility": -2,
+        "mind": 0,
+        "strength": 3
+      },
+      "rulesText": "Size: Large      Power: 12        Type: Undead\nStamina: 60      Speed: 4         Reactions: 2\nAgility: -2      Mind: 0          Strength: 3\nAttack           Range            12-16    17+\nFist (+3)        Melee 1 (2 tar) 3 dam 5 dam*\nBite (+3)        Melee 1          6 dam 10 dam\n*Grabbing Fist\nWhen the undead gets a tier 3 result with their\nfist against a Medium or smaller target, the\ntarget is grabbed. The undead can grab up to\ntwo targets at a time, and deals an additional 3\ndamage to targets they have grabbed with melee\nattacks.\nBite Frenzy (1/Day)\nAs an action, the undead makes a bite attack that\ntargets against each enemy within 1 square of\nthem.\nHorrid Gnashing\nWhen a non-undead creature with a Mind score\nof 1 or lower starts their turn within 1 square of\nthe undead, they take a bane on all tests until the\nstart of their next turn.\n36"
+    }
+  },
+  {
+    "id": "monster.undead-creature-f-power-15",
+    "type": "monster",
+    "slug": "undead-creature-f-power-15",
+    "name": "Undead Creature F",
+    "sourcePage": 37,
+    "wikiPageRef": "alpha/Ref-Book.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "size": "Large",
+      "power": 15,
+      "creatureType": "Undead",
+      "stamina": 75,
+      "speed": "4, climb 4",
+      "slots": 0,
+      "reactions": 3,
+      "characteristics": {
+        "agility": -2,
+        "mind": 1,
+        "strength": 4
+      },
+      "rulesText": "Size: Large     Power: 15        Type: Undead\nStamina: 75     Speed: 4, climb 4 Reactions: 3\nAgility: -2     Mind: 1          Strength: 4\nAttack          Range            12-16   17+\nBoneshard (+4)Melee 2/Ranged 5 7 dam 12 dam\nExploding Mote (2/Day)\nAs an action, the undead hurls a chunk of\ntheir flesh that explodes into gas in a 4 cube\nwithin 10 squares of them. Each non-undead\ncreature in the area must make an Strength\nRR.\n1 15 dam\n2 7 dam\n3 No effect\nGlorp Through (3/Day)\nAs a maneuver, the undead moves their speed\nwithout provoking opportunity attacks and\nwhile entering other creature’s spaces at no speed\npenalty. Each creature’s space they enter takes\n1d6 dam. If they end this movement in another\ncreature’s space, the undead slides the creature\ninto the nearest unoccupied space of their choice.\nLiquid Death\nWhen the undead is reduced to 0 Stamina, their\nbody explodes in a fountain of acidic gore. Each\ncreature within 2 squares of them takes 1d10\ndam."
+    }
+  },
+  {
+    "id": "monster.undead-creature-g-power-20",
+    "type": "monster",
+    "slug": "undead-creature-g-power-20",
+    "name": "Undead Creature G",
+    "sourcePage": 37,
+    "wikiPageRef": "alpha/Ref-Book.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "size": "Medium",
+      "power": 20,
+      "creatureType": "Undead",
+      "stamina": 100,
+      "speed": "6, fly 6",
+      "slots": 0,
+      "reactions": 4,
+      "characteristics": {
+        "agility": 2,
+        "mind": 5,
+        "strength": 5
+      },
+      "rulesText": "Size: Medium     Power: 20         Type: Undead\nStamina: 100     Speed: 6, fly 6 Reactions: 4\nAgility: 2       Mind: 5           Strength: 5\nAttack           Range             12-16    17+\nRustswords (+5)* Melee 1           8 dam 16 dam\nBegone (+5)** Ranged 10            8 dam 14 dam\n*Rust\nWhen the undead deals damage to a creature\nwearing metal armor or wielding a sword or a\nshield with Rustswords, each item has its AD\nreduced by 5 after the attack.\n**Hurl Away\nWhen the undead hits with Begone, they can\nvertically slide the target 3 squares on a tier 2\nresult, or 5 squares on a tier 3.\nExtra Action\nThe undead can take one additional action or\nmaneuver on their combat turn.\nInsect Breath (3/day; only once per turn)\nAs an action, the undead breathes a plague of\nstinging insects in a 5 cube within 1 square of\nthem. Each enemy in the cube must make an\nAgility RR.\n1 20 dam\n2 10 dam\n3 No effect\nRise!\nA human killed by this undead rises as an\nundead creature A 1d6 rounds after death.\n37"
+    }
+  },
+  {
+    "id": "monster.undead-creature-h-power-25",
+    "type": "monster",
+    "slug": "undead-creature-h-power-25",
+    "name": "Undead Creature H",
+    "sourcePage": 38,
+    "wikiPageRef": "alpha/Ref-Book.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "size": "Huge",
+      "power": 25,
+      "creatureType": "Undead",
+      "stamina": 120,
+      "speed": "7",
+      "slots": 0,
+      "reactions": 4,
+      "characteristics": {
+        "agility": 3,
+        "mind": 4,
+        "strength": 5
+      },
+      "rulesText": "Size: Huge        Power: 25       Type: Undead\nStamina: 120      Speed: 7        Reactions: 4\nAgility: 3        Mind: 4         Strength: 5\nAttack            Range           12-16   17+\nSpineswords (+5)* Melee 2/Ranged 5 10 dam 19 dam\nBites (+5)**      Melee 1 (2 tar) 5 dam 10 dam\n*Weakening Blade\nWhen the undead damages a creature with their\nspineswords, the creature is weakened.\n**Vorpal Bite\nWhen the undead scores a crit with their bite\nattack against a Large or smaller creature, the\ncreature’s head is removed.\nExtra Action\nThe undead can take one additional action or\nmaneuver on their combat turn.\nWhirlwind (3/day; only once per turn)\nAs an action, the undead moves up to their\nspeed without provoking opportunity attacks.\nEach enemy they come within 2 squares of\nat the start of, end of, and during the move takes\n1d10 dam.\nDamned Shriek (2/day; only once per turn)\nAs a maneuver, the undead’s many mouths\nopen in a hideous, discordant scream. Each\nenemy within 5 squares of the undead must\nmake a Mind RR.\n1 Prone and vulnerable\n2 Prone\n3 No effect"
+    }
+  }
+]

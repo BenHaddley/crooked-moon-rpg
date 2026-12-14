@@ -1,0 +1,18 @@
+{
+  "name": "crooked-moon-rpg",
+  "private": true,
+  "version": "0.0.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev:server": "pnpm --filter @crooked-moon/server dev",
+    "test": "pnpm --filter @crooked-moon/server test",
+    "build": "pnpm --filter @crooked-moon/schema build && pnpm --filter @crooked-moon/server build",
+    "db:generate": "pnpm --filter @crooked-moon/server db:generate",
+    "db:migrate": "pnpm --filter @crooked-moon/server db:migrate",
+    "seed:rules": "pnpm --filter @crooked-moon/server seed:rules",
+    "server:backup": "pnpm --filter @crooked-moon/server backup"
+  },
+  "packageManager": "pnpm@9.15.4+sha512.b2dc20e2fc72b3e18848459b37359a32064663e5627a51e4c74b2c29dd8e8e0491483c3abb40789cfd578bf362fb6ba8261b05f0387d76792ed6e23ea3b1b6a0"
+}

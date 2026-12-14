@@ -1,0 +1,62 @@
+[
+  {
+    "id": "encounter.travel", "type": "encounter", "slug": "travel-encounters", "name": "Travel Encounters", "sourcePage": 1, "wikiPageRef": "alpha/Ref-Book.md", "grants": [], "choices": [],
+    "data": { "die": "d100", "description": "Roll when an encounter check indicates a random encounter while the PCs travel or rest outdoors.", "results": [
+      { "range": "01-20", "result": "Any Monster" }, { "range": "21-25", "result": "Bad Weather" }, { "range": "26-30", "result": "Merchant" }, { "range": "31-50", "result": "Miasma-Touched" }, { "range": "51-70", "result": "Monster from Nearby" }, { "range": "71-75", "result": "Strong Miasma" }, { "range": "76-80", "result": "Traveler" }, { "range": "81-100", "result": "Wild Animal" }
+    ] }
+  },
+  {
+    "id": "encounter.any-monster", "type": "encounter", "slug": "any-monster", "name": "Any Monster Encounter", "sourcePage": 1, "wikiPageRef": "alpha/Ref-Book.md", "grants": [], "choices": [],
+    "data": { "die": "d10", "description": "Choose which monster dungeon encounter table to use. The playtest notes that only Blood and Undead tables currently exist and remain incomplete.", "results": [
+      { "range": "01-02", "result": "Angel Dungeon Encounters" }, { "range": "03-04", "result": "Blood Dungeon Encounters" }, { "range": "05-06", "result": "Demon Dungeon Encounters" }, { "range": "07-08", "result": "Plant Dungeon Encounters" }, { "range": "09-10", "result": "Undead Dungeon Encounters" }
+    ] }
+  },
+  {
+    "id": "encounter.merchant-guards", "type": "encounter", "slug": "merchant-guards", "name": "Merchant Guards", "sourcePage": 3, "wikiPageRef": "alpha/Ref-Book.md", "grants": [], "choices": [],
+    "data": { "die": "d10", "description": "The caravan includes 1d6 guards for each party member.", "results": [
+      { "range": "1", "result": "Archer (Power 4)" }, { "range": "2", "result": "Archer (Power 7)" }, { "range": "3", "result": "Archer (Power 8)" }, { "range": "4", "result": "Elementalist" }, { "range": "5", "result": "Pike Warrior (Power 4)" }, { "range": "6", "result": "Pike Warrior (Power 7)" }, { "range": "7", "result": "Pike Warrior (Power 10)" }, { "range": "8", "result": "Sword Warrior (Power 4)" }, { "range": "9", "result": "Sword Warrior (Power 7)" }, { "range": "10", "result": "Sword Warrior (Power 10)" }
+    ] }
+  },
+  {
+    "id": "encounter.animals-coastal", "type": "encounter", "slug": "coastal-animal-encounters", "name": "Coastal Animal Encounters", "sourcePage": 9, "wikiPageRef": "alpha/Ref-Book.md", "grants": [], "choices": [],
+    "data": { "die": "d10", "habitat": "Coastal", "results": [
+      {"range":"1","result":"1 crocodile"},{"range":"2","result":"2 crocodiles"},{"range":"3","result":"1d6 giant crows"},{"range":"4","result":"1 hawk"},{"range":"5","result":"1 monitor lizard"},{"range":"6","result":"2 monitor lizards"},{"range":"7","result":"1 constrictor snake"},{"range":"8","result":"1 venomous snake"},{"range":"9","result":"1 giant venomous snake"},{"range":"10","result":"1 giant spider"}
+    ] }
+  },
+  {
+    "id": "encounter.animals-cold", "type": "encounter", "slug": "cold-climate-animal-encounters", "name": "Cold Climate Animal Encounters", "sourcePage": 9, "wikiPageRef": "alpha/Ref-Book.md", "grants": [], "choices": [],
+    "data": { "die": "d10", "habitat": "Cold", "results": [
+      {"range":"1","result":"1 bear"},{"range":"2","result":"2 bears"},{"range":"3","result":"1 cave bear"},{"range":"4","result":"2 cave bears"},{"range":"5","result":"2d6 deer"},{"range":"6","result":"1d6 oxen"},{"range":"7","result":"2d6 oxen"},{"range":"8","result":"1d6 wolves"},{"range":"9","result":"1 dire wolf"},{"range":"10","result":"1 dire wolf and 1d6 wolves"}
+    ] }
+  },
+  {
+    "id": "encounter.animals-marsh", "type": "encounter", "slug": "marsh-swamp-animal-encounters", "name": "Marsh/Swamp Animal Encounters", "sourcePage": 10, "wikiPageRef": "alpha/Ref-Book.md", "grants": [], "choices": [],
+    "data": { "die": "d10", "habitat": "Marsh/Swamp", "results": [
+      {"range":"1","result":"1 bear"},{"range":"2","result":"1d6 crocodiles"},{"range":"3","result":"1d6 giant crows"},{"range":"4","result":"1 monitor lizard"},{"range":"5","result":"2 monitor lizards"},{"range":"6","result":"1 constrictor snake"},{"range":"7","result":"1 venomous snake"},{"range":"8","result":"1 giant venomous snake"},{"range":"9","result":"1 giant venomous snake and 1d6 venomous snakes"},{"range":"10","result":"1 giant spider"}
+    ] }
+  },
+  {
+    "id": "encounter.animals-desert", "type": "encounter", "slug": "desert-animal-encounters", "name": "Desert Animal Encounters", "sourcePage": 9, "wikiPageRef": "alpha/Ref-Book.md", "grants": [], "choices": [],
+    "data": { "die": "d100", "habitat": "Desert", "results": [
+      {"range":"01-07","result":"1 big cat"},{"range":"08-13","result":"1d6 big cats"},{"range":"14-20","result":"2d6 dogs"},{"range":"21-27","result":"1 elephant"},{"range":"28-33","result":"2d6 elephants"},{"range":"34-40","result":"1 monitor lizard"},{"range":"41-46","result":"2 monitor lizards"},{"range":"47-53","result":"1 giant scorpion"},{"range":"54-59","result":"2 giant scorpions"},{"range":"60-66","result":"1 constrictor snake"},{"range":"67-73","result":"1 venomous snake"},{"range":"74-80","result":"1 giant venomous snake"},{"range":"81-87","result":"2d6 venomous snakes"},{"range":"88-94","result":"1 giant spider"},{"range":"95-100","result":"2 giant spiders"}
+    ] }
+  },
+  {
+    "id": "encounter.animals-forest", "type": "encounter", "slug": "forest-animal-encounters", "name": "Forest Animal Encounters", "sourcePage": 9, "wikiPageRef": "alpha/Ref-Book.md", "grants": [], "choices": [],
+    "data": { "die": "d100", "habitat": "Forest", "results": [
+      {"range":"01-05","result":"1 ape"},{"range":"06-10","result":"1d6 apes"},{"range":"11-15","result":"1 bear"},{"range":"16-20","result":"2 bears"},{"range":"21-25","result":"1 big cat"},{"range":"26-30","result":"1 wildcat"},{"range":"31-35","result":"1d6 giant crows"},{"range":"36-40","result":"2d6 deer"},{"range":"41-45","result":"2d6 dogs"},{"range":"46-50","result":"1 elephant"},{"range":"51-55","result":"2d6 elephants"},{"range":"56-60","result":"1 hawk"},{"range":"61-65","result":"1 constrictor snake"},{"range":"66-70","result":"1 venomous snake"},{"range":"71-75","result":"1 giant venomous snake"},{"range":"76-80","result":"1 giant venomous snake and 1d6 venomous snakes"},{"range":"81-85","result":"1 giant spider"},{"range":"86-90","result":"2 giant spiders"},{"range":"91-95","result":"1d6 wolves"},{"range":"96-100","result":"1 dire wolf and 1d6 wolves"}
+    ] }
+  },
+  {
+    "id": "encounter.animals-grassland", "type": "encounter", "slug": "grassland-animal-encounters", "name": "Grassland Animal Encounters", "sourcePage": 10, "wikiPageRef": "alpha/Ref-Book.md", "grants": [], "choices": [],
+    "data": { "die": "d100", "habitat": "Grassland", "results": [
+      {"range":"01-05","result":"1 bear"},{"range":"06-10","result":"2 bears"},{"range":"11-15","result":"1 big cat"},{"range":"16-20","result":"1d6 big cats"},{"range":"21-25","result":"1 wildcat"},{"range":"26-30","result":"1d6 deer"},{"range":"31-35","result":"2d6 deer"},{"range":"36-40","result":"1 dog"},{"range":"41-45","result":"2d6 dogs"},{"range":"46-50","result":"1 elephant"},{"range":"51-55","result":"2d6 elephants"},{"range":"56-60","result":"1 hawk"},{"range":"61-65","result":"2 hawks"},{"range":"66-70","result":"1 constrictor snake"},{"range":"71-75","result":"1 venomous snake"},{"range":"76-80","result":"1 giant venomous snake"},{"range":"81-85","result":"1 giant venomous snake and 1d6 venomous snakes"},{"range":"86-90","result":"1d6 wolves"},{"range":"91-95","result":"1 dire wolf"},{"range":"96-100","result":"1 dire wolf and 1d6 wolves"}
+    ] }
+  },
+  {
+    "id": "encounter.animals-hill-mountain", "type": "encounter", "slug": "hill-mountain-animal-encounters", "name": "Hill/Mountain Animal Encounters", "sourcePage": 10, "wikiPageRef": "alpha/Ref-Book.md", "grants": [], "choices": [],
+    "data": { "die": "d100", "habitat": "Hill/Mountain", "results": [
+      {"range":"01-05","result":"1 bear"},{"range":"06-10","result":"2 bears"},{"range":"11-15","result":"1 cave bear"},{"range":"16-20","result":"1 big cat"},{"range":"21-25","result":"1d6 big cats"},{"range":"26-30","result":"1 wildcat"},{"range":"31-35","result":"1d6 deer"},{"range":"36-40","result":"2d6 deer"},{"range":"41-45","result":"1 dog"},{"range":"46-50","result":"2d6 dogs"},{"range":"51-55","result":"2d6 goats"},{"range":"56-60","result":"1 hawk"},{"range":"61-65","result":"1 giant scorpion"},{"range":"66-70","result":"1 constrictor snake"},{"range":"71-75","result":"1 venomous snake"},{"range":"76-80","result":"1 giant venomous snake"},{"range":"81-85","result":"1 giant venomous snake and 1d6 venomous snakes"},{"range":"86-90","result":"1 giant spider"},{"range":"91-95","result":"1d6 wolves"},{"range":"96-100","result":"1 dire wolf and 1d6 wolves"}
+    ] }
+  }
+]

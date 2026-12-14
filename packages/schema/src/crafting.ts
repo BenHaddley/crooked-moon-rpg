@@ -1,0 +1,9 @@
+import { z } from "zod";
+export const CompanionKindSchema=z.enum(["pet","hireling","vehicle"]);
+export const CompanionSchema=z.object({id:z.string().uuid(),campaignId:z.string().uuid(),ownerCharacterId:z.string().uuid().nullable(),kind:CompanionKindSchema,name:z.string(),definitionId:z.string().nullable(),power:z.number().int(),currentStamina:z.number().int(),maxStamina:z.number().int(),slots:z.number().int(),dailyCostGc:z.number().int(),status:z.enum(["active","dismissed","dead"]),data:z.record(z.string(),z.unknown())});
+export type Companion=z.infer<typeof CompanionSchema>;
+export const CreateCompanionInputSchema=z.object({ownerCharacterId:z.string().uuid().nullable().default(null),kind:CompanionKindSchema,name:z.string().min(1).max(80),definitionId:z.string().nullable().default(null),power:z.number().int().min(0).max(10).default(0),maxStamina:z.number().int().min(0).default(0),slots:z.number().int().min(0).default(0),data:z.record(z.string(),z.unknown()).default({})});
+export const CraftingProjectSchema=z.object({id:z.string().uuid(),campaignId:z.string().uuid().nullable(),characterId:z.string().uuid(),recipeId:z.string(),targetInventoryItemId:z.string().uuid().nullable(),progress:z.number().int(),goal:z.number().int().positive(),status:z.enum(["active","complete","cancelled"]),source:z.enum(["personal","institution"]),rush:z.boolean(),createdAt:z.string().datetime(),completedAt:z.string().datetime().nullable()});
+export type CraftingProject=z.infer<typeof CraftingProjectSchema>;
+export const StartCraftingProjectInputSchema=z.object({recipeId:z.string(),targetInventoryItemId:z.string().uuid().nullable().default(null),source:z.enum(["personal","institution"]).default("personal"),rush:z.boolean().default(false)});
+export const AddCraftingMaterialInputSchema=z.object({materialId:z.string(),quantity:z.number().int()});

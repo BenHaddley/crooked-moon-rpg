@@ -1,0 +1,30 @@
+[
+  {
+    "id": "reaction.counter",
+    "type": "reaction",
+    "slug": "counter",
+    "name": "Counter",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Core-Rules.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "trigger": "A melee attacker within your reach makes an attack against you.",
+      "effect": "Make an attack of your own in response."
+    }
+  },
+  {
+    "id": "reaction.opportunity-attack",
+    "type": "reaction",
+    "slug": "opportunity-attack",
+    "name": "Opportunity Attack",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Core-Rules.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "trigger": "A creature leaves your reach without using the Shift maneuver.",
+      "effect": "Make an attack against the departing creature."
+    }
+  }
+]

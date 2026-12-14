@@ -1,0 +1,77 @@
+Name,Stack Capacity,Description,Raw Card
+Animal Feed,Stack 0/6,"A day’s worth of food for a pet. Must be consumed during a rest to get the benefit of resting.
+1 gc","A day’s worth of food for a pet. Must be consumed during a rest to get the benefit of resting.
+1 gc"
+Ball Bearings,Stack 0/2,"A bag of 1,000. Maneuver: Spread over a 2 x 2 area of ground. Creatures entering must make an Agility RR.
+≤11
+12-16
+17+
+Prone & 4 dam
+Prone
+No effect
+5 gc","A bag of 1,000. Maneuver: Spread over a 2 x 2 area of ground. Creatures entering must make an Agility RR.
+≤11
+12-16
+17+
+Prone & 4 dam
+Prone
+No effect
+5 gc"
+Bedroll,Stack 1,"You must rest on a bedroll if you don’t have a bed available.
+5 gc","You must rest on a bedroll if you don’t have a bed available.
+5 gc"
+Bucket,Stack 1,"Can hold up to 3 gallons of liquid.
+2 gc","Can hold up to 3 gallons of liquid.
+2 gc"
+Caltrops,Stack 0/2,"A bag of 1,000. Maneuver: Spread over a 2 x 2 area of ground. Creatures entering must make an Agility RR.
+≤11
+12-16
+4 dam & -2 speed until healed
+2 dam
+5 gc","A bag of 1,000. Maneuver: Spread over a 2 x 2 area of ground. Creatures entering must make an Agility RR.
+≤11
+12-16
+4 dam & -2 speed until healed
+2 dam
+5 gc"
+Card Deck,Stack 0/5,,
+Chalk,Stack 0/5,,
+Coin Purse,Stack 1,,
+Compass,Stack 0/3,,
+Cook's Utensils,Stack 1,,
+Crowbar,Stack 1,An iron bar that can be used for prying.,An iron bar that can be used for prying.
+Grappling Hook,Stack 1,Can be added to rope to create an item that takes up 2 slots. Makes hurling and securing rope easier.,Can be added to rope to create an item that takes up 2 slots. Makes hurling and securing rope easier.
+Holy Symbol,Stack 0/2,"A symbol of your god. Can be worn in the neck slot, but isn’t magic.","A symbol of your god. Can be worn in the neck slot, but isn’t magic."
+Journal,Stack 1,"A bound journal of 200 pages that are blank. Don't worry, you'll fill them!","A bound journal of 200 pages that are blank. Don't worry, you'll fill them!"
+Ladder,Stack 1 (Occupies 2 Slots),,
+Lantern,Stack 0/2,"UD: 2 (Refuel w oil; DT)
+Maneuver: Light 10/10","UD: 2 (Refuel w oil; DT)
+Maneuver: Light 10/10"
+Lore Book,Stack 1,Study this book as a rest activity and gain a +1 bonus to x lore until the end of your next rest.,Study this book as a rest activity and gain a +1 bonus to x lore until the end of your next rest.
+Magnifying Glass,Stack 0/2,Can be used to better inspect the minute visual details of nearby creatures and objects.,Can be used to better inspect the minute visual details of nearby creatures and objects.
+Mirror,Stack 0/2,"A hand mirror, useful for looking around corners and at your own mug.","A hand mirror, useful for looking around corners and at your own mug."
+Musical Instrument,Stack 1,"This is a portable musical instrument, like a lute, lyre, mandolin, drum, or fife. To play it, it must occupy both your hand slots.","This is a portable musical instrument, like a lute, lyre, mandolin, drum, or fife. To play it, it must occupy both your hand slots."
+Quill & Inkpot,Stack 0/5,Used to write stuff down.,Used to write stuff down.
+Ration,Stack 0/6,A day’s worth of food. Can be consumed to avoid starvation and get the benefits of a rest.,A day’s worth of food. Can be consumed to avoid starvation and get the benefits of a rest.
+Hearty Ration,Stack 0/6,"When you consume this rations during a rest, you remove 1 additional wound.","When you consume this rations during a rest, you remove 1 additional wound."
+Rope,Stack 1,"50ft of rope. If secured, no test is required to climb.","50ft of rope. If secured, no test is required to climb."
+Soothing Candy,Stack 10,Maneuver: Consume this candy to remove 1 level of boned from yourself.,Maneuver: Consume this candy to remove 1 level of boned from yourself.
+Spyglass,Stack 0/2,"Can be used to make things appear 3 times closer
+Fine (500 gc): Makes things appear 6 times closer.
+Masterwork (1,000 gc): Makes things appear 10 times closer.
+2 gc","Can be used to make things appear 3 times closer
+Fine (500 gc): Makes things appear 6 times closer.
+Masterwork (1,000 gc): Makes things appear 10 times closer.
+2 gc"
+String,Stack 1,"1,000 feet of string.
+1 gc","1,000 feet of string.
+1 gc"
+Ten-Foot Pole,Stack 1 (Occupies 2 Slots),"A 10-foot-long wooden pole. For poking. Also prodding!
+5 gc","A 10-foot-long wooden pole. For poking. Also prodding!
+5 gc"
+Tent,Stack 1 (Occupies 2 Slots),"A canvas tent that sleeps up to 3 humans comfortably.
+100 gc","A canvas tent that sleeps up to 3 humans comfortably.
+100 gc"
+Whistle,Stack 0/5,"Maneuver: You create a loud noise that can be heard from 20 squares away.
+5 gc","Maneuver: You create a loud noise that can be heard from 20 squares away.
+5 gc"

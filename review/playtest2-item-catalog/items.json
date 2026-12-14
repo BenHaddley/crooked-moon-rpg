@@ -1,0 +1,3700 @@
+[
+  {
+    "id": "pt2.item.shield",
+    "type": "item",
+    "slug": "pt2-item-shield",
+    "name": "Shield",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Armor Weapons",
+      "category": "armor-weapon",
+      "description": "AD 5\nBlacksmithing +1 | 2 iron bars | 15 15 gc",
+      "stackCapacity": 1,
+      "raw": {
+        "name": "Shield",
+        "stack capacity": "Stack 1",
+        "description": "AD 5\nBlacksmithing +1 | 2 iron bars | 15 15 gc",
+        "raw card": "AD 5\nBlacksmithing +1 | 2 iron bars | 15 15 gc"
+      },
+      "sourceTabs": [
+        "Armor Weapons",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Shield",
+          "stack capacity": "Stack 1",
+          "description": "AD 5\nBlacksmithing +1 | 2 iron bars | 15 15 gc",
+          "raw card": "AD 5\nBlacksmithing +1 | 2 iron bars | 15 15 gc"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.light-armor",
+    "type": "item",
+    "slug": "pt2-item-light-armor",
+    "name": "Light Armor",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Armor Weapons",
+      "category": "armor-weapon",
+      "description": "equipped\nFalse\nAD 5\nBlacksmithing +1 | 1 Medium animal hide | 10 50 gc",
+      "stackCapacity": 12,
+      "raw": {
+        "name": "Light Armor",
+        "stack capacity": "Stack 1 (Occupies 2 Slots)",
+        "description": "equipped\nFalse\nAD 5\nBlacksmithing +1 | 1 Medium animal hide | 10 50 gc",
+        "raw card": "equipped\nFalse\nAD 5\nBlacksmithing +1 | 1 Medium animal hide | 10 50 gc"
+      },
+      "sourceTabs": [
+        "Armor Weapons",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Light Armor",
+          "stack capacity": "Stack 1 (Occupies 2 Slots)",
+          "description": "equipped\nFalse\nAD 5\nBlacksmithing +1 | 1 Medium animal hide | 10 50 gc",
+          "raw card": "equipped\nFalse\nAD 5\nBlacksmithing +1 | 1 Medium animal hide | 10 50 gc"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.medium-armor",
+    "type": "item",
+    "slug": "pt2-item-medium-armor",
+    "name": "Medium Armor",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Armor Weapons",
+      "category": "armor-weapon",
+      "description": "equipped\nFalse\nAD 10\nBlacksmithing +1 | 4 iron bars | 30 150 gc",
+      "stackCapacity": 13,
+      "raw": {
+        "name": "Medium Armor",
+        "stack capacity": "Stack 1 (Occupies 3 Slots)",
+        "description": "equipped\nFalse\nAD 10\nBlacksmithing +1 | 4 iron bars | 30 150 gc",
+        "raw card": "equipped\nFalse\nAD 10\nBlacksmithing +1 | 4 iron bars | 30 150 gc"
+      }
+    }
+  },
+  {
+    "id": "pt2.item.heavy-armor",
+    "type": "item",
+    "slug": "pt2-item-heavy-armor",
+    "name": "Heavy Armor",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Armor Weapons",
+      "category": "armor-weapon",
+      "description": "equipped\nFalse\nAD 15\nBlacksmithing +1 | 9 iron bars | 80 400 gc",
+      "stackCapacity": 14,
+      "raw": {
+        "name": "Heavy Armor",
+        "stack capacity": "Stack 1 (Occupies 4 Slots)",
+        "description": "equipped\nFalse\nAD 15\nBlacksmithing +1 | 9 iron bars | 80 400 gc",
+        "raw card": "equipped\nFalse\nAD 15\nBlacksmithing +1 | 9 iron bars | 80 400 gc"
+      }
+    }
+  },
+  {
+    "id": "pt2.item.hammer",
+    "type": "item",
+    "slug": "pt2-item-hammer",
+    "name": "Hammer",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Armor Weapons",
+      "category": "armor-weapon",
+      "description": "Melee 1 / Ranged 5\nAttack 2d10 + S\n12-16\n17+\n2 + A or S\n4 + A or S\nBashing Light, Pummeling\nBlacksmithing +1 | 1 iron bar | 5 10 gc",
+      "stackCapacity": 2,
+      "raw": {
+        "name": "Hammer",
+        "stack capacity": "Stack 0/2",
+        "description": "Melee 1 / Ranged 5\nAttack 2d10 + S\n12-16\n17+\n2 + A or S\n4 + A or S\nBashing Light, Pummeling\nBlacksmithing +1 | 1 iron bar | 5 10 gc",
+        "raw card": "Melee 1 / Ranged 5\nAttack 2d10 + S\n12-16\n17+\n2 + A or S\n4 + A or S\nBashing Light, Pummeling\nBlacksmithing +1 | 1 iron bar | 5 10 gc"
+      }
+    }
+  },
+  {
+    "id": "pt2.item.mace",
+    "type": "item",
+    "slug": "pt2-item-mace",
+    "name": "Mace",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Armor Weapons",
+      "category": "armor-weapon",
+      "description": "Melee 1\nAttack 2d10 + S\n12-16\n17+\n3 + S\n6 + S\nBashing Pummeling\nBlacksmithing +1 | 1 iron bar | 10 12 gc",
+      "stackCapacity": 1,
+      "raw": {
+        "name": "Mace",
+        "stack capacity": "Stack 1",
+        "description": "Melee 1\nAttack 2d10 + S\n12-16\n17+\n3 + S\n6 + S\nBashing Pummeling\nBlacksmithing +1 | 1 iron bar | 10 12 gc",
+        "raw card": "Melee 1\nAttack 2d10 + S\n12-16\n17+\n3 + S\n6 + S\nBashing Pummeling\nBlacksmithing +1 | 1 iron bar | 10 12 gc"
+      },
+      "sourceTabs": [
+        "Armor Weapons",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Mace",
+          "stack capacity": "Stack 1",
+          "description": "Melee 1\nAttack 2d10 + S\n12-16\n17+\n3 + S\n6 + S\nBashing Pummeling\nBlacksmithing +1 | 1 iron bar | 10 12 gc",
+          "raw card": "Melee 1\nAttack 2d10 + S\n12-16\n17+\n3 + S\n6 + S\nBashing Pummeling\nBlacksmithing +1 | 1 iron bar | 10 12 gc"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.knife",
+    "type": "item",
+    "slug": "pt2-item-knife",
+    "name": "Knife",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Armor Weapons",
+      "category": "armor-weapon",
+      "description": "Melee 1 / Ranged 5\nAttack 2d10 + A or S\n12-16\n17+\n2 + A or S\n4 + A or S\nSlashing Light, Disengage, Parry 2\nBlacksmithing +1 | 1 iron bar | 5 10 gc",
+      "stackCapacity": 2,
+      "raw": {
+        "name": "Knife",
+        "stack capacity": "Stack 0/2",
+        "description": "Melee 1 / Ranged 5\nAttack 2d10 + A or S\n12-16\n17+\n2 + A or S\n4 + A or S\nSlashing Light, Disengage, Parry 2\nBlacksmithing +1 | 1 iron bar | 5 10 gc",
+        "raw card": "Melee 1 / Ranged 5\nAttack 2d10 + A or S\n12-16\n17+\n2 + A or S\n4 + A or S\nSlashing Light, Disengage, Parry 2\nBlacksmithing +1 | 1 iron bar | 5 10 gc"
+      },
+      "icon": "/assets/items/weapons/knife.png",
+      "sourceTabs": [
+        "Armor Weapons",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Knife",
+          "stack capacity": "Stack 0/2",
+          "description": "Melee 1 / Ranged 5\nAttack 2d10 + A or S\n12-16\n17+\n2 + A or S\n4 + A or S\nSlashing Light, Disengage, Parry 2\nBlacksmithing +1 | 1 iron bar | 5 10 gc",
+          "raw card": "Melee 1 / Ranged 5\nAttack 2d10 + A or S\n12-16\n17+\n2 + A or S\n4 + A or S\nSlashing Light, Disengage, Parry 2\nBlacksmithing +1 | 1 iron bar | 5 10 gc"
+        },
+        {
+          "name": "Knife",
+          "stack capacity": "Stack /2",
+          "description": "Melee 1 / Ranged 5\nAttack 2d10 + A or S\n12-16\n17+\n2 + A or S\n4 + A or S\nSlashing, Light, Disengage, Parry 2\nBlacksmithing +1 | 1 iron bar | 5 10 gc",
+          "raw card": "Melee 1 / Ranged 5\nAttack 2d10 + A or S\n12-16\n17+\n2 + A or S\n4 + A or S\nSlashing, Light, Disengage, Parry 2\nBlacksmithing +1 | 1 iron bar | 5 10 gc"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.sword",
+    "type": "item",
+    "slug": "pt2-item-sword",
+    "name": "Sword",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Armor Weapons",
+      "category": "armor-weapon",
+      "description": "Melee 1\nAttack 2d10 + S\n12-16\n17+\n3 + S\n6 + S\nSlashing Disengage, Parry 4\nBlacksmithing +1 | 1 iron bar | 10 12 gc",
+      "stackCapacity": 1,
+      "raw": {
+        "name": "Sword",
+        "stack capacity": "Stack 1",
+        "description": "Melee 1\nAttack 2d10 + S\n12-16\n17+\n3 + S\n6 + S\nSlashing Disengage, Parry 4\nBlacksmithing +1 | 1 iron bar | 10 12 gc",
+        "raw card": "Melee 1\nAttack 2d10 + S\n12-16\n17+\n3 + S\n6 + S\nSlashing Disengage, Parry 4\nBlacksmithing +1 | 1 iron bar | 10 12 gc"
+      },
+      "sourceTabs": [
+        "Armor Weapons",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Sword",
+          "stack capacity": "Stack 1",
+          "description": "Melee 1\nAttack 2d10 + S\n12-16\n17+\n3 + S\n6 + S\nSlashing Disengage, Parry 4\nBlacksmithing +1 | 1 iron bar | 10 12 gc",
+          "raw card": "Melee 1\nAttack 2d10 + S\n12-16\n17+\n3 + S\n6 + S\nSlashing Disengage, Parry 4\nBlacksmithing +1 | 1 iron bar | 10 12 gc"
+        },
+        {
+          "name": "Sword",
+          "stack capacity": "Stack 1",
+          "description": "Melee 1\nAttack 2d10 + S\n12-16\n17+\n3 + S\n6 + S\nSlashing Disengage, Parry 4\nBlacksmithing +1 | 1 iron bar | 10 12 gc\nConjurer",
+          "raw card": "Melee 1\nAttack 2d10 + S\n12-16\n17+\n3 + S\n6 + S\nSlashing Disengage, Parry 4\nBlacksmithing +1 | 1 iron bar | 10 12 gc\nConjurer"
+        },
+        {
+          "name": "Sword",
+          "stack capacity": "Stack 1",
+          "description": "Melee 1\nAttack 2d10 + S\n12-16\n17+\n3 + S\n6 + S\nSlashing Disengage, Parry 4\nBlacksmithing +1 | 1 iron bar | 10 12 gc\nExecutioner",
+          "raw card": "Melee 1\nAttack 2d10 + S\n12-16\n17+\n3 + S\n6 + S\nSlashing Disengage, Parry 4\nBlacksmithing +1 | 1 iron bar | 10 12 gc\nExecutioner"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.handaxe",
+    "type": "item",
+    "slug": "pt2-item-handaxe",
+    "name": "Handaxe",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Armor Weapons",
+      "category": "armor-weapon",
+      "description": "Melee 1 / Ranged 5\nAttack 2d10 + A or S\n12-16\n17+\n2 + A or S\n5 + A or S\nChopping Light, Dismember\nBlacksmithing +1 | 1 iron bar | 5 10 gc",
+      "stackCapacity": 2,
+      "raw": {
+        "name": "Handaxe",
+        "stack capacity": "Stack 0/2",
+        "description": "Melee 1 / Ranged 5\nAttack 2d10 + A or S\n12-16\n17+\n2 + A or S\n5 + A or S\nChopping Light, Dismember\nBlacksmithing +1 | 1 iron bar | 5 10 gc",
+        "raw card": "Melee 1 / Ranged 5\nAttack 2d10 + A or S\n12-16\n17+\n2 + A or S\n5 + A or S\nChopping Light, Dismember\nBlacksmithing +1 | 1 iron bar | 5 10 gc"
+      },
+      "sourceTabs": [
+        "Armor Weapons",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Handaxe",
+          "stack capacity": "Stack 0/2",
+          "description": "Melee 1 / Ranged 5\nAttack 2d10 + A or S\n12-16\n17+\n2 + A or S\n5 + A or S\nChopping Light, Dismember\nBlacksmithing +1 | 1 iron bar | 5 10 gc",
+          "raw card": "Melee 1 / Ranged 5\nAttack 2d10 + A or S\n12-16\n17+\n2 + A or S\n5 + A or S\nChopping Light, Dismember\nBlacksmithing +1 | 1 iron bar | 5 10 gc"
+        },
+        {
+          "name": "Handaxe",
+          "stack capacity": "Stack /2",
+          "description": "Melee 1 / Ranged 5\nAttack 2d10 + A or S\n12-16\n17+\n2 + A or S\n5 + A or S\nChopping Light, Dismember\nBlacksmithing +1 | 1 iron bar | 5 10 gc",
+          "raw card": "Melee 1 / Ranged 5\nAttack 2d10 + A or S\n12-16\n17+\n2 + A or S\n5 + A or S\nChopping Light, Dismember\nBlacksmithing +1 | 1 iron bar | 5 10 gc"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.axe",
+    "type": "item",
+    "slug": "pt2-item-axe",
+    "name": "Axe",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Armor Weapons",
+      "category": "armor-weapon",
+      "description": "Melee 1\nAttack 2d10 + S\n12-16\n17+\n3 + S\n7 + S\nChopping Dismember\nBlacksmithing +1 | 1 iron bar | 10 12 gc",
+      "stackCapacity": 1,
+      "raw": {
+        "name": "Axe",
+        "stack capacity": "Stack 1",
+        "description": "Melee 1\nAttack 2d10 + S\n12-16\n17+\n3 + S\n7 + S\nChopping Dismember\nBlacksmithing +1 | 1 iron bar | 10 12 gc",
+        "raw card": "Melee 1\nAttack 2d10 + S\n12-16\n17+\n3 + S\n7 + S\nChopping Dismember\nBlacksmithing +1 | 1 iron bar | 10 12 gc"
+      },
+      "sourceTabs": [
+        "Armor Weapons",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Axe",
+          "stack capacity": "Stack 1",
+          "description": "Melee 1\nAttack 2d10 + S\n12-16\n17+\n3 + S\n7 + S\nChopping Dismember\nBlacksmithing +1 | 1 iron bar | 10 12 gc",
+          "raw card": "Melee 1\nAttack 2d10 + S\n12-16\n17+\n3 + S\n7 + S\nChopping Dismember\nBlacksmithing +1 | 1 iron bar | 10 12 gc"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.stiletto",
+    "type": "item",
+    "slug": "pt2-item-stiletto",
+    "name": "Stiletto",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Armor Weapons",
+      "category": "armor-weapon",
+      "description": "Melee 1 / Ranged 5\nAttack 2d10 + A or S\n12-16\n17+\n2 + A or S\n5 + A or S\nStabbing Light, Brutal\nBlacksmithing +1 | 1 iron bar | 5 10 gc",
+      "stackCapacity": 2,
+      "raw": {
+        "name": "Stiletto",
+        "stack capacity": "Stack 0/2",
+        "description": "Melee 1 / Ranged 5\nAttack 2d10 + A or S\n12-16\n17+\n2 + A or S\n5 + A or S\nStabbing Light, Brutal\nBlacksmithing +1 | 1 iron bar | 5 10 gc",
+        "raw card": "Melee 1 / Ranged 5\nAttack 2d10 + A or S\n12-16\n17+\n2 + A or S\n5 + A or S\nStabbing Light, Brutal\nBlacksmithing +1 | 1 iron bar | 5 10 gc"
+      }
+    }
+  },
+  {
+    "id": "pt2.item.spear",
+    "type": "item",
+    "slug": "pt2-item-spear",
+    "name": "Spear",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Armor Weapons",
+      "category": "armor-weapon",
+      "description": "Melee 1\nAttack 2d10 + S\n12-16\n17+\n3 + S\n7 + S\nStabbing Brutal\nBlacksmithing +1 | 1 iron bar | 10 12 gc",
+      "stackCapacity": 1,
+      "raw": {
+        "name": "Spear",
+        "stack capacity": "Stack 1",
+        "description": "Melee 1\nAttack 2d10 + S\n12-16\n17+\n3 + S\n7 + S\nStabbing Brutal\nBlacksmithing +1 | 1 iron bar | 10 12 gc",
+        "raw card": "Melee 1\nAttack 2d10 + S\n12-16\n17+\n3 + S\n7 + S\nStabbing Brutal\nBlacksmithing +1 | 1 iron bar | 10 12 gc"
+      },
+      "sourceTabs": [
+        "Armor Weapons",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Spear",
+          "stack capacity": "Stack 1",
+          "description": "Melee 1\nAttack 2d10 + S\n12-16\n17+\n3 + S\n7 + S\nStabbing Brutal\nBlacksmithing +1 | 1 iron bar | 10 12 gc",
+          "raw card": "Melee 1\nAttack 2d10 + S\n12-16\n17+\n3 + S\n7 + S\nStabbing Brutal\nBlacksmithing +1 | 1 iron bar | 10 12 gc"
+        },
+        {
+          "name": "Spear",
+          "stack capacity": "Stack 1",
+          "description": "Melee 1\nAttack 2d10 + S\n12-16\n17+\n3 + S\n7 + S\nStabbing Brutal\nBlacksmithing +1 | 1 iron bar | 10 12 gc\nTinkerer",
+          "raw card": "Melee 1\nAttack 2d10 + S\n12-16\n17+\n3 + S\n7 + S\nStabbing Brutal\nBlacksmithing +1 | 1 iron bar | 10 12 gc\nTinkerer"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.flail",
+    "type": "item",
+    "slug": "pt2-item-flail",
+    "name": "Flail",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Armor Weapons",
+      "category": "armor-weapon",
+      "description": "Melee 2\nAttack 2d10 + S\n12-16\n17+\n3 + S\n6 + S\nBashing Pummeling\nBlacksmithing +1 | 1 iron bar | 10 15 gc",
+      "stackCapacity": 12,
+      "raw": {
+        "name": "Flail",
+        "stack capacity": "Stack 1 (Occupies 2 Slots)",
+        "description": "Melee 2\nAttack 2d10 + S\n12-16\n17+\n3 + S\n6 + S\nBashing Pummeling\nBlacksmithing +1 | 1 iron bar | 10 15 gc",
+        "raw card": "Melee 2\nAttack 2d10 + S\n12-16\n17+\n3 + S\n6 + S\nBashing Pummeling\nBlacksmithing +1 | 1 iron bar | 10 15 gc"
+      }
+    }
+  },
+  {
+    "id": "pt2.item.maul",
+    "type": "item",
+    "slug": "pt2-item-maul",
+    "name": "Maul",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Armor Weapons",
+      "category": "armor-weapon",
+      "description": "Melee 1\nAttack 2d10 + S\n12-16\n17+\n4 + S\n8 + S\nBashing Pummeling\nBlacksmithing +1 | 1 iron bar | 10 15 gc",
+      "stackCapacity": 12,
+      "raw": {
+        "name": "Maul",
+        "stack capacity": "Stack 1 (Occupies 2 Slots)",
+        "description": "Melee 1\nAttack 2d10 + S\n12-16\n17+\n4 + S\n8 + S\nBashing Pummeling\nBlacksmithing +1 | 1 iron bar | 10 15 gc",
+        "raw card": "Melee 1\nAttack 2d10 + S\n12-16\n17+\n4 + S\n8 + S\nBashing Pummeling\nBlacksmithing +1 | 1 iron bar | 10 15 gc"
+      },
+      "sourceTabs": [
+        "Armor Weapons",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Maul",
+          "stack capacity": "Stack 1 (Occupies 2 Slots)",
+          "description": "Melee 1\nAttack 2d10 + S\n12-16\n17+\n4 + S\n8 + S\nBashing Pummeling\nBlacksmithing +1 | 1 iron bar | 10 15 gc",
+          "raw card": "Melee 1\nAttack 2d10 + S\n12-16\n17+\n4 + S\n8 + S\nBashing Pummeling\nBlacksmithing +1 | 1 iron bar | 10 15 gc"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.glaive",
+    "type": "item",
+    "slug": "pt2-item-glaive",
+    "name": "Glaive",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Armor Weapons",
+      "category": "armor-weapon",
+      "description": "Melee 2\nAttack 2d10 + S\n12-16\n17+\n3 + S\n6 + S\nSlashing Disengage, Parry 6\nBlacksmithing +1 | 1 iron bar | 10 15 gc",
+      "stackCapacity": 12,
+      "raw": {
+        "name": "Glaive",
+        "stack capacity": "Stack 1 (Occupies 2 Slots)",
+        "description": "Melee 2\nAttack 2d10 + S\n12-16\n17+\n3 + S\n6 + S\nSlashing Disengage, Parry 6\nBlacksmithing +1 | 1 iron bar | 10 15 gc",
+        "raw card": "Melee 2\nAttack 2d10 + S\n12-16\n17+\n3 + S\n6 + S\nSlashing Disengage, Parry 6\nBlacksmithing +1 | 1 iron bar | 10 15 gc"
+      }
+    }
+  },
+  {
+    "id": "pt2.item.greatsword",
+    "type": "item",
+    "slug": "pt2-item-greatsword",
+    "name": "Greatsword",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Armor Weapons",
+      "category": "armor-weapon",
+      "description": "Melee 1\nAttack 2d10 + S\n12-16\n17+\n4 + S\n8 + S\nSlashing Disengage, Parry 6\nBlacksmithing +1 | 1 iron bar | 10 15 gc",
+      "stackCapacity": 12,
+      "raw": {
+        "name": "Greatsword",
+        "stack capacity": "Stack 1 (Occupies 2 Slots)",
+        "description": "Melee 1\nAttack 2d10 + S\n12-16\n17+\n4 + S\n8 + S\nSlashing Disengage, Parry 6\nBlacksmithing +1 | 1 iron bar | 10 15 gc",
+        "raw card": "Melee 1\nAttack 2d10 + S\n12-16\n17+\n4 + S\n8 + S\nSlashing Disengage, Parry 6\nBlacksmithing +1 | 1 iron bar | 10 15 gc"
+      }
+    }
+  },
+  {
+    "id": "pt2.item.halberd",
+    "type": "item",
+    "slug": "pt2-item-halberd",
+    "name": "Halberd",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Armor Weapons",
+      "category": "armor-weapon",
+      "description": "Melee 2\nAttack 2d10 + S\n12-16\n17+\n3 + S\n7 + S\nChopping Dismember\nBlacksmithing +1 | 1 iron bar | 10 15 gc",
+      "stackCapacity": 12,
+      "raw": {
+        "name": "Halberd",
+        "stack capacity": "Stack 1 (Occupies 2 Slots)",
+        "description": "Melee 2\nAttack 2d10 + S\n12-16\n17+\n3 + S\n7 + S\nChopping Dismember\nBlacksmithing +1 | 1 iron bar | 10 15 gc",
+        "raw card": "Melee 2\nAttack 2d10 + S\n12-16\n17+\n3 + S\n7 + S\nChopping Dismember\nBlacksmithing +1 | 1 iron bar | 10 15 gc"
+      }
+    }
+  },
+  {
+    "id": "pt2.item.greataxe",
+    "type": "item",
+    "slug": "pt2-item-greataxe",
+    "name": "Greataxe",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Armor Weapons",
+      "category": "armor-weapon",
+      "description": "Melee 1\nAttack 2d10 + S\n12-16\n17+\n4 + S\n9 + S\nChopping Dismember\nBlacksmithing +1 | 1 iron bar | 10 15 gc",
+      "stackCapacity": 12,
+      "raw": {
+        "name": "Greataxe",
+        "stack capacity": "Stack 1 (Occupies 2 Slots)",
+        "description": "Melee 1\nAttack 2d10 + S\n12-16\n17+\n4 + S\n9 + S\nChopping Dismember\nBlacksmithing +1 | 1 iron bar | 10 15 gc",
+        "raw card": "Melee 1\nAttack 2d10 + S\n12-16\n17+\n4 + S\n9 + S\nChopping Dismember\nBlacksmithing +1 | 1 iron bar | 10 15 gc"
+      },
+      "sourceTabs": [
+        "Armor Weapons",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Greataxe",
+          "stack capacity": "Stack 1 (Occupies 2 Slots)",
+          "description": "Melee 1\nAttack 2d10 + S\n12-16\n17+\n4 + S\n9 + S\nChopping Dismember\nBlacksmithing +1 | 1 iron bar | 10 15 gc",
+          "raw card": "Melee 1\nAttack 2d10 + S\n12-16\n17+\n4 + S\n9 + S\nChopping Dismember\nBlacksmithing +1 | 1 iron bar | 10 15 gc"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.pike",
+    "type": "item",
+    "slug": "pt2-item-pike",
+    "name": "Pike",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Armor Weapons",
+      "category": "armor-weapon",
+      "description": "Melee 2\nAttack 2d10 + S\n12-16\n17+\n3 + S\n7 + S\nStabbing Brutal\nBlacksmithing +1 | 1 iron bar | 10 15 gc",
+      "stackCapacity": 12,
+      "raw": {
+        "name": "Pike",
+        "stack capacity": "Stack 1 (Occupies 2 Slots)",
+        "description": "Melee 2\nAttack 2d10 + S\n12-16\n17+\n3 + S\n7 + S\nStabbing Brutal\nBlacksmithing +1 | 1 iron bar | 10 15 gc",
+        "raw card": "Melee 2\nAttack 2d10 + S\n12-16\n17+\n3 + S\n7 + S\nStabbing Brutal\nBlacksmithing +1 | 1 iron bar | 10 15 gc"
+      },
+      "sourceTabs": [
+        "Armor Weapons",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Pike",
+          "stack capacity": "Stack 1 (Occupies 2 Slots)",
+          "description": "Melee 2\nAttack 2d10 + S\n12-16\n17+\n3 + S\n7 + S\nStabbing Brutal\nBlacksmithing +1 | 1 iron bar | 10 15 gc",
+          "raw card": "Melee 2\nAttack 2d10 + S\n12-16\n17+\n3 + S\n7 + S\nStabbing Brutal\nBlacksmithing +1 | 1 iron bar | 10 15 gc"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.warpick",
+    "type": "item",
+    "slug": "pt2-item-warpick",
+    "name": "Warpick",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Armor Weapons",
+      "category": "armor-weapon",
+      "description": "Melee 1\nAttack 2d10 + X\n12-16\n17+\n4 + S\n9 + S\nStabbing Brutal\nBlacksmithing +1 | 1 iron bar | 10 15 gc",
+      "stackCapacity": 12,
+      "raw": {
+        "name": "Warpick",
+        "stack capacity": "Stack 1 (Occupies 2 Slots)",
+        "description": "Melee 1\nAttack 2d10 + X\n12-16\n17+\n4 + S\n9 + S\nStabbing Brutal\nBlacksmithing +1 | 1 iron bar | 10 15 gc",
+        "raw card": "Melee 1\nAttack 2d10 + X\n12-16\n17+\n4 + S\n9 + S\nStabbing Brutal\nBlacksmithing +1 | 1 iron bar | 10 15 gc"
+      },
+      "sourceTabs": [
+        "Armor Weapons",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Warpick",
+          "stack capacity": "Stack 1 (Occupies 2 Slots)",
+          "description": "Melee 1\nAttack 2d10 + X\n12-16\n17+\n4 + S\n9 + S\nStabbing Brutal\nBlacksmithing +1 | 1 iron bar | 10 15 gc",
+          "raw card": "Melee 1\nAttack 2d10 + X\n12-16\n17+\n4 + S\n9 + S\nStabbing Brutal\nBlacksmithing +1 | 1 iron bar | 10 15 gc"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.shortbow",
+    "type": "item",
+    "slug": "pt2-item-shortbow",
+    "name": "Shortbow",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Armor Weapons",
+      "category": "armor-weapon",
+      "description": "Ranged 10\nAttack 2d10 + A\n12-16\n17+\n1 + A\n2 + A\nBow Cumbersome\nBlacksmithing +1 | 1 hickory log| 5 10 gc",
+      "stackCapacity": 1,
+      "raw": {
+        "name": "Shortbow",
+        "stack capacity": "Stack 1",
+        "description": "Ranged 10\nAttack 2d10 + A\n12-16\n17+\n1 + A\n2 + A\nBow Cumbersome\nBlacksmithing +1 | 1 hickory log| 5 10 gc",
+        "raw card": "Ranged 10\nAttack 2d10 + A\n12-16\n17+\n1 + A\n2 + A\nBow Cumbersome\nBlacksmithing +1 | 1 hickory log| 5 10 gc"
+      },
+      "sourceTabs": [
+        "Armor Weapons",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Shortbow",
+          "stack capacity": "Stack 1",
+          "description": "Ranged 10\nAttack 2d10 + A\n12-16\n17+\n1 + A\n2 + A\nBow Cumbersome\nBlacksmithing +1 | 1 hickory log| 5 10 gc",
+          "raw card": "Ranged 10\nAttack 2d10 + A\n12-16\n17+\n1 + A\n2 + A\nBow Cumbersome\nBlacksmithing +1 | 1 hickory log| 5 10 gc"
+        },
+        {
+          "name": "Shortbow",
+          "stack capacity": "Stack 1",
+          "description": "Ranged 10\nAttack 2d10 + A\n12-16\n17+\n1 + A\n2 + A\nBow Cumbersome\nBlacksmithing +1 | 1 hickory log| 5 10 gc\nBlacksmith",
+          "raw card": "Ranged 10\nAttack 2d10 + A\n12-16\n17+\n1 + A\n2 + A\nBow Cumbersome\nBlacksmithing +1 | 1 hickory log| 5 10 gc\nBlacksmith"
+        },
+        {
+          "name": "Shortbow",
+          "stack capacity": "Stack 1",
+          "description": "Ranged 10\nAttack 2d10 + A\n12-16\n17+\n1 + A\n2 + A\nBow Cumbersome\nBlacksmithing +1 | 1 hickory log| 5 10 gc\nIllusionist",
+          "raw card": "Ranged 10\nAttack 2d10 + A\n12-16\n17+\n1 + A\n2 + A\nBow Cumbersome\nBlacksmithing +1 | 1 hickory log| 5 10 gc\nIllusionist"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.longbow",
+    "type": "item",
+    "slug": "pt2-item-longbow",
+    "name": "Longbow",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Armor Weapons",
+      "category": "armor-weapon",
+      "description": "Ranged 20\nAttack 2d10 + A\n12-16\n17+\n2 + A\n3 + A\nBow\nBlacksmithing +1 | 1 hickory log| 10 12 gc",
+      "stackCapacity": 12,
+      "raw": {
+        "name": "Longbow",
+        "stack capacity": "Stack 1 (Occupies 2 Slots)",
+        "description": "Ranged 20\nAttack 2d10 + A\n12-16\n17+\n2 + A\n3 + A\nBow\nBlacksmithing +1 | 1 hickory log| 10 12 gc",
+        "raw card": "Ranged 20\nAttack 2d10 + A\n12-16\n17+\n2 + A\n3 + A\nBow\nBlacksmithing +1 | 1 hickory log| 10 12 gc"
+      }
+    }
+  },
+  {
+    "id": "pt2.item.crossbow",
+    "type": "item",
+    "slug": "pt2-item-crossbow",
+    "name": "Crossbow",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Armor Weapons",
+      "category": "armor-weapon",
+      "description": "Ranged 15\nAttack 2d10 + A\n12-16\n17+\n3 + A\n6 + A\nBow Reload\nBlacksmithing +1 | 1 hickory log| 10 15 gc",
+      "stackCapacity": 12,
+      "raw": {
+        "name": "Crossbow",
+        "stack capacity": "Stack 1 (Occupies 2 Slots)",
+        "description": "Ranged 15\nAttack 2d10 + A\n12-16\n17+\n3 + A\n6 + A\nBow Reload\nBlacksmithing +1 | 1 hickory log| 10 15 gc",
+        "raw card": "Ranged 15\nAttack 2d10 + A\n12-16\n17+\n3 + A\n6 + A\nBow Reload\nBlacksmithing +1 | 1 hickory log| 10 15 gc"
+      }
+    }
+  },
+  {
+    "id": "pt2.item.arrows",
+    "type": "item",
+    "slug": "pt2-item-arrows",
+    "name": "Arrows",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Armor Weapons",
+      "category": "armor-weapon",
+      "description": "Ammunition for shortbows and longbows\nBlacksmithing +1 | 1 hickory log | 5 5 gc",
+      "stackCapacity": 20,
+      "raw": {
+        "name": "Arrows",
+        "stack capacity": "Stack 0/20",
+        "description": "Ammunition for shortbows and longbows\nBlacksmithing +1 | 1 hickory log | 5 5 gc",
+        "raw card": "Ammunition for shortbows and longbows\nBlacksmithing +1 | 1 hickory log | 5 5 gc"
+      },
+      "sourceTabs": [
+        "Armor Weapons",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Arrows",
+          "stack capacity": "Stack 0/20",
+          "description": "Ammunition for shortbows and longbows\nBlacksmithing +1 | 1 hickory log | 5 5 gc",
+          "raw card": "Ammunition for shortbows and longbows\nBlacksmithing +1 | 1 hickory log | 5 5 gc"
+        },
+        {
+          "name": "Arrows",
+          "stack capacity": "Stack /20",
+          "description": "Ammunition for shortbows and longbows\nBlacksmithing +1 | 1 hickory log | 5 5 gc",
+          "raw card": "Ammunition for shortbows and longbows\nBlacksmithing +1 | 1 hickory log | 5 5 gc"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.bolts",
+    "type": "item",
+    "slug": "pt2-item-bolts",
+    "name": "Bolts",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Armor Weapons",
+      "category": "armor-weapon",
+      "description": "Ammunition for crossbows\nBlacksmithing +1 | 1 hickory log | 5 5 gc",
+      "stackCapacity": 20,
+      "raw": {
+        "name": "Bolts",
+        "stack capacity": "Stack 0/20",
+        "description": "Ammunition for crossbows\nBlacksmithing +1 | 1 hickory log | 5 5 gc",
+        "raw card": "Ammunition for crossbows\nBlacksmithing +1 | 1 hickory log | 5 5 gc"
+      }
+    }
+  },
+  {
+    "id": "pt2.item.alchemists-tools",
+    "type": "item",
+    "slug": "pt2-item-alchemists-tools",
+    "name": "Alchemist's Tools",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Crafting",
+      "category": "crafting",
+      "description": "Required to make crafting rolls for alchemy items.\nFine (500 gc): Alchemy crafting rolls gain a +1 bonus.\nMasterwork (1,000 gc): Alchemy crafting rolls gain a +2 bonus.\n15 gc",
+      "stackCapacity": 1,
+      "raw": {
+        "name": "Alchemist's Tools",
+        "stack capacity": "Stack 1",
+        "description": "Required to make crafting rolls for alchemy items.\nFine (500 gc): Alchemy crafting rolls gain a +1 bonus.\nMasterwork (1,000 gc): Alchemy crafting rolls gain a +2 bonus.\n15 gc",
+        "raw card": "Required to make crafting rolls for alchemy items.\nFine (500 gc): Alchemy crafting rolls gain a +1 bonus.\nMasterwork (1,000 gc): Alchemy crafting rolls gain a +2 bonus.\n15 gc"
+      },
+      "sourceTabs": [
+        "Crafting",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Alchemist's Tools",
+          "stack capacity": "Stack 1",
+          "description": "Required to make crafting rolls for alchemy items.\nFine (500 gc): Alchemy crafting rolls gain a +1 bonus.\nMasterwork (1,000 gc): Alchemy crafting rolls gain a +2 bonus.\n15 gc",
+          "raw card": "Required to make crafting rolls for alchemy items.\nFine (500 gc): Alchemy crafting rolls gain a +1 bonus.\nMasterwork (1,000 gc): Alchemy crafting rolls gain a +2 bonus.\n15 gc"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.acid-vial",
+    "type": "item",
+    "slug": "pt2-item-acid-vial",
+    "name": "Acid Vial",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Crafting",
+      "category": "crafting",
+      "description": "Maneuver: Pouring the vial onto a surface destroys up to 1 cubic foot of mundane matter. Action: You can make a ranged 5 attack with it using Agility.\n12-16\n17+\n4 + A\n8 + A\nAlchemy +1 | 1 vial of any monster's blood | 5 10 gc",
+      "stackCapacity": 5,
+      "raw": {
+        "name": "Acid Vial",
+        "stack capacity": "Stack 0/5",
+        "description": "Maneuver: Pouring the vial onto a surface destroys up to 1 cubic foot of mundane matter. Action: You can make a ranged 5 attack with it using Agility.\n12-16\n17+\n4 + A\n8 + A\nAlchemy +1 | 1 vial of any monster's blood | 5 10 gc",
+        "raw card": "Maneuver: Pouring the vial onto a surface destroys up to 1 cubic foot of mundane matter. Action: You can make a ranged 5 attack with it using Agility.\n12-16\n17+\n4 + A\n8 + A\nAlchemy +1 | 1 vial of any monster's blood | 5 10 gc"
+      },
+      "sourceTabs": [
+        "Crafting",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Acid Vial",
+          "stack capacity": "Stack 0/5",
+          "description": "Maneuver: Pouring the vial onto a surface destroys up to 1 cubic foot of mundane matter. Action: You can make a ranged 5 attack with it using Agility.\n12-16\n17+\n4 + A\n8 + A\nAlchemy +1 | 1 vial of any monster's blood | 5 10 gc",
+          "raw card": "Maneuver: Pouring the vial onto a surface destroys up to 1 cubic foot of mundane matter. Action: You can make a ranged 5 attack with it using Agility.\n12-16\n17+\n4 + A\n8 + A\nAlchemy +1 | 1 vial of any monster's blood | 5 10 gc"
+        },
+        {
+          "name": "Acid Vial",
+          "stack capacity": "Stack /5",
+          "description": "Maneuver: Pouring the vial onto a surface destroys up to 1 cubic foot of mundane matter. Action: You can make a ranged 5 attack with it using Agility.\n12-16\n17+\n4 + A\n8 + A\nAlchemy +1 | 1 vial of any monster's blood | 5 10 gc",
+          "raw card": "Maneuver: Pouring the vial onto a surface destroys up to 1 cubic foot of mundane matter. Action: You can make a ranged 5 attack with it using Agility.\n12-16\n17+\n4 + A\n8 + A\nAlchemy +1 | 1 vial of any monster's blood | 5 10 gc"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.strong-acid-vial",
+    "type": "item",
+    "slug": "pt2-item-strong-acid-vial",
+    "name": "Strong Acid Vial",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Crafting",
+      "category": "crafting",
+      "description": "Maneuver: Pouring the vial onto a surface destroys up to 5 cubic feet of mundane matter. Action: You can make a ranged 5 attack with it using Agility.\n12-16\n17+\n7 + A\n14 + A\nAlchemy +1 | 1 vial of any monster's blood | 5 250 gc",
+      "stackCapacity": 5,
+      "raw": {
+        "name": "Strong Acid Vial",
+        "stack capacity": "Stack 0/5",
+        "description": "Maneuver: Pouring the vial onto a surface destroys up to 5 cubic feet of mundane matter. Action: You can make a ranged 5 attack with it using Agility.\n12-16\n17+\n7 + A\n14 + A\nAlchemy +1 | 1 vial of any monster's blood | 5 250 gc",
+        "raw card": "Maneuver: Pouring the vial onto a surface destroys up to 5 cubic feet of mundane matter. Action: You can make a ranged 5 attack with it using Agility.\n12-16\n17+\n7 + A\n14 + A\nAlchemy +1 | 1 vial of any monster's blood | 5 250 gc"
+      }
+    }
+  },
+  {
+    "id": "pt2.item.healing-potion",
+    "type": "item",
+    "slug": "pt2-item-healing-potion",
+    "name": "Healing Potion",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Crafting",
+      "category": "crafting",
+      "description": "Maneuver: Consume to regain 1d6 Stamina or remove 1 wound if Stamina is already at maximum.\nAlchemy +1 | 1 vial of any monster’s blood | 20 100 gc",
+      "stackCapacity": 5,
+      "raw": {
+        "name": "Healing Potion",
+        "stack capacity": "Stack 0/5",
+        "description": "Maneuver: Consume to regain 1d6 Stamina or remove 1 wound if Stamina is already at maximum.\nAlchemy +1 | 1 vial of any monster’s blood | 20 100 gc",
+        "raw card": "Maneuver: Consume to regain 1d6 Stamina or remove 1 wound if Stamina is already at maximum.\nAlchemy +1 | 1 vial of any monster’s blood | 20 100 gc"
+      },
+      "sourceTabs": [
+        "Crafting",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Healing Potion",
+          "stack capacity": "Stack 0/5",
+          "description": "Maneuver: Consume to regain 1d6 Stamina or remove 1 wound if Stamina is already at maximum.\nAlchemy +1 | 1 vial of any monster’s blood | 20 100 gc",
+          "raw card": "Maneuver: Consume to regain 1d6 Stamina or remove 1 wound if Stamina is already at maximum.\nAlchemy +1 | 1 vial of any monster’s blood | 20 100 gc"
+        },
+        {
+          "name": "Healing Potion",
+          "stack capacity": "Stack /5",
+          "description": "Maneuver: Consume to regain 1d6 Stamina or remove 1 wound if Stamina is already at maximum.\nAlchemy +1 | 1 vial of any monster’s blood | 20 100 gc\nArcher",
+          "raw card": "Maneuver: Consume to regain 1d6 Stamina or remove 1 wound if Stamina is already at maximum.\nAlchemy +1 | 1 vial of any monster’s blood | 20 100 gc\nArcher"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.oil-flask",
+    "type": "item",
+    "slug": "pt2-item-oil-flask",
+    "name": "Oil Flask",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Crafting",
+      "category": "crafting",
+      "description": "Pint of oil. Consume to refuel a lantern.\nAlchemy +1 | Vial of any Small or larger creature's fat | 5 5 gc",
+      "stackCapacity": 2,
+      "raw": {
+        "name": "Oil Flask",
+        "stack capacity": "Stack 0/2",
+        "description": "Pint of oil. Consume to refuel a lantern.\nAlchemy +1 | Vial of any Small or larger creature's fat | 5 5 gc",
+        "raw card": "Pint of oil. Consume to refuel a lantern.\nAlchemy +1 | Vial of any Small or larger creature's fat | 5 5 gc"
+      },
+      "sourceTabs": [
+        "Crafting",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Oil Flask",
+          "stack capacity": "Stack 0/2",
+          "description": "Pint of oil. Consume to refuel a lantern.\nAlchemy +1 | Vial of any Small or larger creature's fat | 5 5 gc",
+          "raw card": "Pint of oil. Consume to refuel a lantern.\nAlchemy +1 | Vial of any Small or larger creature's fat | 5 5 gc"
+        },
+        {
+          "name": "Oil Flask",
+          "stack capacity": "Stack /2",
+          "description": "Pint of oil. Consume to refuel a lantern.\nAlchemy +1 | Vial of any Small or larger creature's fat | 5 5 gc\nAcolyte of the Three",
+          "raw card": "Pint of oil. Consume to refuel a lantern.\nAlchemy +1 | Vial of any Small or larger creature's fat | 5 5 gc\nAcolyte of the Three"
+        },
+        {
+          "name": "Oil Flask",
+          "stack capacity": "Stack /2",
+          "description": "Pint of oil. Consume to refuel a lantern.\nAlchemy +1 | Vial of any Small or larger creature's fat | 5 5 gc",
+          "raw card": "Pint of oil. Consume to refuel a lantern.\nAlchemy +1 | Vial of any Small or larger creature's fat | 5 5 gc"
+        },
+        {
+          "name": "Oil Flask",
+          "stack capacity": "Stack /2",
+          "description": "Pint of oil. Consume to refuel a lantern.\nAlchemy +1 | Vial of any Small or larger creature's fat | 5 5 gc\nNoble",
+          "raw card": "Pint of oil. Consume to refuel a lantern.\nAlchemy +1 | Vial of any Small or larger creature's fat | 5 5 gc\nNoble"
+        },
+        {
+          "name": "Oil Flask",
+          "stack capacity": "Stack /2",
+          "description": "Pint of oil. Consume to refuel a lantern.\nAlchemy +1 | Vial of any Small or larger creature's fat | 5 5 gc\nPugilist",
+          "raw card": "Pint of oil. Consume to refuel a lantern.\nAlchemy +1 | Vial of any Small or larger creature's fat | 5 5 gc\nPugilist"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.poison-vial",
+    "type": "item",
+    "slug": "pt2-item-poison-vial",
+    "name": "Poison Vial",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Crafting",
+      "category": "crafting",
+      "description": "Maneuver: Apply to a weapon or 1 ammo. Next time it deals damage to a creature before DT’s end, they make a Strength RR.\n≤11\n12-16\n17+\nTwice Boned\nBoned\nNo effect\nAlchemy +1 | 1 vial of any monster’s blood | 5 10 gc",
+      "stackCapacity": 5,
+      "raw": {
+        "name": "Poison Vial",
+        "stack capacity": "Stack 0/5",
+        "description": "Maneuver: Apply to a weapon or 1 ammo. Next time it deals damage to a creature before DT’s end, they make a Strength RR.\n≤11\n12-16\n17+\nTwice Boned\nBoned\nNo effect\nAlchemy +1 | 1 vial of any monster’s blood | 5 10 gc",
+        "raw card": "Maneuver: Apply to a weapon or 1 ammo. Next time it deals damage to a creature before DT’s end, they make a Strength RR.\n≤11\n12-16\n17+\nTwice Boned\nBoned\nNo effect\nAlchemy +1 | 1 vial of any monster’s blood | 5 10 gc"
+      },
+      "sourceTabs": [
+        "Crafting",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Poison Vial",
+          "stack capacity": "Stack 0/5",
+          "description": "Maneuver: Apply to a weapon or 1 ammo. Next time it deals damage to a creature before DT’s end, they make a Strength RR.\n≤11\n12-16\n17+\nTwice Boned\nBoned\nNo effect\nAlchemy +1 | 1 vial of any monster’s blood | 5 10 gc",
+          "raw card": "Maneuver: Apply to a weapon or 1 ammo. Next time it deals damage to a creature before DT’s end, they make a Strength RR.\n≤11\n12-16\n17+\nTwice Boned\nBoned\nNo effect\nAlchemy +1 | 1 vial of any monster’s blood | 5 10 gc"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.strong-poison-vial",
+    "type": "item",
+    "slug": "pt2-item-strong-poison-vial",
+    "name": "Strong Poison Vial",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Crafting",
+      "category": "crafting",
+      "description": "Maneuver: Apply to a weapon or 1 ammo. Next time it deals damage to a creature before DT’s end, they make a Strength RR.\n≤11\n12-16\n17+\nThrice Boned\nTwice Boned\nNo effect\nAlchemy +1 | 1 vial of any monster’s blood | 5 250 gc",
+      "stackCapacity": 5,
+      "raw": {
+        "name": "Strong Poison Vial",
+        "stack capacity": "Stack 0/5",
+        "description": "Maneuver: Apply to a weapon or 1 ammo. Next time it deals damage to a creature before DT’s end, they make a Strength RR.\n≤11\n12-16\n17+\nThrice Boned\nTwice Boned\nNo effect\nAlchemy +1 | 1 vial of any monster’s blood | 5 250 gc",
+        "raw card": "Maneuver: Apply to a weapon or 1 ammo. Next time it deals damage to a creature before DT’s end, they make a Strength RR.\n≤11\n12-16\n17+\nThrice Boned\nTwice Boned\nNo effect\nAlchemy +1 | 1 vial of any monster’s blood | 5 250 gc"
+      }
+    }
+  },
+  {
+    "id": "pt2.item.rage-potion",
+    "type": "item",
+    "slug": "pt2-item-rage-potion",
+    "name": "Rage Potion",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Crafting",
+      "category": "crafting",
+      "description": "Maneuver: Consume to gain +5 AD and deal additional 2 damage with melee attacks. Lasts as long as you keep making attacks against creatures each round.\nAlchemy +1 | 1 vial of any monster’s blood | 20 250 gc",
+      "stackCapacity": 5,
+      "raw": {
+        "name": "Rage Potion",
+        "stack capacity": "Stack 0/5",
+        "description": "Maneuver: Consume to gain +5 AD and deal additional 2 damage with melee attacks. Lasts as long as you keep making attacks against creatures each round.\nAlchemy +1 | 1 vial of any monster’s blood | 20 250 gc",
+        "raw card": "Maneuver: Consume to gain +5 AD and deal additional 2 damage with melee attacks. Lasts as long as you keep making attacks against creatures each round.\nAlchemy +1 | 1 vial of any monster’s blood | 20 250 gc"
+      },
+      "sourceTabs": [
+        "Crafting",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Rage Potion",
+          "stack capacity": "Stack 0/5",
+          "description": "Maneuver: Consume to gain +5 AD and deal additional 2 damage with melee attacks. Lasts as long as you keep making attacks against creatures each round.\nAlchemy +1 | 1 vial of any monster’s blood | 20 250 gc",
+          "raw card": "Maneuver: Consume to gain +5 AD and deal additional 2 damage with melee attacks. Lasts as long as you keep making attacks against creatures each round.\nAlchemy +1 | 1 vial of any monster’s blood | 20 250 gc"
+        },
+        {
+          "name": "Rage Potion",
+          "stack capacity": "Stack /5",
+          "description": "Maneuver: Consume to gain +5 AD and deal additional 2 damage with melee attacks. Lasts as long as you keep making attacks against creatures each round.\nAlchemy +1 | 1 vial of any monster’s blood | 20 250 gc\nHydromancer",
+          "raw card": "Maneuver: Consume to gain +5 AD and deal additional 2 damage with melee attacks. Lasts as long as you keep making attacks against creatures each round.\nAlchemy +1 | 1 vial of any monster’s blood | 20 250 gc\nHydromancer"
+        },
+        {
+          "name": "Rage Potion",
+          "stack capacity": "Stack /5",
+          "description": "Maneuver: Consume to gain +5 AD and deal additional 2 damage with melee attacks. Lasts as long as you keep making attacks against creatures each round.\nAlchemy +1 | 1 vial of any monster’s blood | 20 250 gc\nSage",
+          "raw card": "Maneuver: Consume to gain +5 AD and deal additional 2 damage with melee attacks. Lasts as long as you keep making attacks against creatures each round.\nAlchemy +1 | 1 vial of any monster’s blood | 20 250 gc\nSage"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.fire-bomb",
+    "type": "item",
+    "slug": "pt2-item-fire-bomb",
+    "name": "Fire Bomb",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Crafting",
+      "category": "crafting",
+      "description": "Action: You throw the bomb up to 10 squares. It explodes in a 3 cube. Each creature in the cube must make an Agility RR.\n≤11\n12-16\n17+\n10 dam\n5 dam\n0 dam\nAlchemy +1 | 1 monster heart | 50 250 gc",
+      "stackCapacity": 2,
+      "raw": {
+        "name": "Fire Bomb",
+        "stack capacity": "Stack 0/2",
+        "description": "Action: You throw the bomb up to 10 squares. It explodes in a 3 cube. Each creature in the cube must make an Agility RR.\n≤11\n12-16\n17+\n10 dam\n5 dam\n0 dam\nAlchemy +1 | 1 monster heart | 50 250 gc",
+        "raw card": "Action: You throw the bomb up to 10 squares. It explodes in a 3 cube. Each creature in the cube must make an Agility RR.\n≤11\n12-16\n17+\n10 dam\n5 dam\n0 dam\nAlchemy +1 | 1 monster heart | 50 250 gc"
+      }
+    }
+  },
+  {
+    "id": "pt2.item.speed-potion",
+    "type": "item",
+    "slug": "pt2-item-speed-potion",
+    "name": "Speed Potion",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Crafting",
+      "category": "crafting",
+      "description": "Maneuver: Consume to increase your speed by 1. Duration: 1 UD\nAlchemy +1 | 1 vial of any monster’s blood | 20 100 gc",
+      "stackCapacity": 5,
+      "raw": {
+        "name": "Speed Potion",
+        "stack capacity": "Stack 0/5",
+        "description": "Maneuver: Consume to increase your speed by 1. Duration: 1 UD\nAlchemy +1 | 1 vial of any monster’s blood | 20 100 gc",
+        "raw card": "Maneuver: Consume to increase your speed by 1. Duration: 1 UD\nAlchemy +1 | 1 vial of any monster’s blood | 20 100 gc"
+      }
+    }
+  },
+  {
+    "id": "pt2.item.torch",
+    "type": "item",
+    "slug": "pt2-item-torch",
+    "name": "Torch",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Crafting",
+      "category": "crafting",
+      "description": "UD: 1 (Useless; DT)\nManeuver: Light 5/5\nFine (100 gc): 2 UD\nMasterwork (200 gc): 3 UD.\nAlchemy +1 | 1 hickory log | 5/20/40 2 gc\nBlacksmithing",
+      "stackCapacity": 2,
+      "raw": {
+        "name": "Torch",
+        "stack capacity": "Stack 0/2",
+        "description": "UD: 1 (Useless; DT)\nManeuver: Light 5/5\nFine (100 gc): 2 UD\nMasterwork (200 gc): 3 UD.\nAlchemy +1 | 1 hickory log | 5/20/40 2 gc\nBlacksmithing",
+        "raw card": "UD: 1 (Useless; DT)\nManeuver: Light 5/5\nFine (100 gc): 2 UD\nMasterwork (200 gc): 3 UD.\nAlchemy +1 | 1 hickory log | 5/20/40 2 gc\nBlacksmithing"
+      },
+      "sourceTabs": [
+        "Crafting",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Torch",
+          "stack capacity": "Stack 0/2",
+          "description": "UD: 1 (Useless; DT)\nManeuver: Light 5/5\nFine (100 gc): 2 UD\nMasterwork (200 gc): 3 UD.\nAlchemy +1 | 1 hickory log | 5/20/40 2 gc\nBlacksmithing",
+          "raw card": "UD: 1 (Useless; DT)\nManeuver: Light 5/5\nFine (100 gc): 2 UD\nMasterwork (200 gc): 3 UD.\nAlchemy +1 | 1 hickory log | 5/20/40 2 gc\nBlacksmithing"
+        },
+        {
+          "name": "Torch",
+          "stack capacity": "Stack /2",
+          "description": "UD: 1 (Useless; DT)\nManeuver: Light 5/5\nFine (100 gc): 2 UD\nMasterwork (200 gc): 3 UD.\nAlchemy +1 | 1 hickory log | 5/20/40 2 gc",
+          "raw card": "UD: 1 (Useless; DT)\nManeuver: Light 5/5\nFine (100 gc): 2 UD\nMasterwork (200 gc): 3 UD.\nAlchemy +1 | 1 hickory log | 5/20/40 2 gc"
+        },
+        {
+          "name": "Torch",
+          "stack capacity": "Stack /2",
+          "description": "UD: 1 (Useless; DT)\nManeuver: Light 5/5\nFine (100 gc): 2 UD\nMasterwork (200 gc): 3 UD\nAlchemy +1 | 1 hickory log | 5/20/40 2 gc",
+          "raw card": "UD: 1 (Useless; DT)\nManeuver: Light 5/5\nFine (100 gc): 2 UD\nMasterwork (200 gc): 3 UD\nAlchemy +1 | 1 hickory log | 5/20/40 2 gc"
+        },
+        {
+          "name": "Torch",
+          "stack capacity": "Stack /2",
+          "description": "UD: 1 (Useless; DT)\nManeuver: Light 5/5\nFine (100 gc): 2 UD\nMasterwork (200 gc): 3 UD\nAlchemy +1 | 1 hickory log | 5/20/40 2 gc\nBeggar",
+          "raw card": "UD: 1 (Useless; DT)\nManeuver: Light 5/5\nFine (100 gc): 2 UD\nMasterwork (200 gc): 3 UD\nAlchemy +1 | 1 hickory log | 5/20/40 2 gc\nBeggar"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.blacksmiths-tools",
+    "type": "item",
+    "slug": "pt2-item-blacksmiths-tools",
+    "name": "Blacksmith's Tools",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Crafting",
+      "category": "crafting",
+      "description": "Required to make crafting rolls for blacksmithing items.\nFine (500 gc): Blacksmithing crafting rolls gain a +1 bonus.\nMasterwork (1,000 gc): Blacksmithing crafting rolls gain a +2 bonus.\n15 gc",
+      "stackCapacity": 1,
+      "raw": {
+        "name": "Blacksmith's Tools",
+        "stack capacity": "Stack 1",
+        "description": "Required to make crafting rolls for blacksmithing items.\nFine (500 gc): Blacksmithing crafting rolls gain a +1 bonus.\nMasterwork (1,000 gc): Blacksmithing crafting rolls gain a +2 bonus.\n15 gc",
+        "raw card": "Required to make crafting rolls for blacksmithing items.\nFine (500 gc): Blacksmithing crafting rolls gain a +1 bonus.\nMasterwork (1,000 gc): Blacksmithing crafting rolls gain a +2 bonus.\n15 gc"
+      },
+      "icon": "/assets/items/tools/smithing.png",
+      "sourceTabs": [
+        "Crafting",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Blacksmith's Tools",
+          "stack capacity": "Stack 1",
+          "description": "Required to make crafting rolls for blacksmithing items.\nFine (500 gc): Blacksmithing crafting rolls gain a +1 bonus.\nMasterwork (1,000 gc): Blacksmithing crafting rolls gain a +2 bonus.\n15 gc",
+          "raw card": "Required to make crafting rolls for blacksmithing items.\nFine (500 gc): Blacksmithing crafting rolls gain a +1 bonus.\nMasterwork (1,000 gc): Blacksmithing crafting rolls gain a +2 bonus.\n15 gc"
+        },
+        {
+          "name": "Blacksmith's Tools",
+          "stack capacity": "Stack 1",
+          "description": "Required to make crafting rolls for blacksmithing items.\nFine (500 gc): Blacksmithing crafting rolls gain a +1 bonus.\nMasterwork (1,000 gc): Blacksmithing crafting rolls gain a +2 bonus.\n15 gc\nCartographer",
+          "raw card": "Required to make crafting rolls for blacksmithing items.\nFine (500 gc): Blacksmithing crafting rolls gain a +1 bonus.\nMasterwork (1,000 gc): Blacksmithing crafting rolls gain a +2 bonus.\n15 gc\nCartographer"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.chain",
+    "type": "item",
+    "slug": "pt2-item-chain",
+    "name": "Chain",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Crafting",
+      "category": "crafting",
+      "description": "A 10-foot length of iron chain.\nBlacksmithing +1 | 1 iron bar | 5 5 gc",
+      "stackCapacity": 1,
+      "raw": {
+        "name": "Chain",
+        "stack capacity": "Stack 1",
+        "description": "A 10-foot length of iron chain.\nBlacksmithing +1 | 1 iron bar | 5 5 gc",
+        "raw card": "A 10-foot length of iron chain.\nBlacksmithing +1 | 1 iron bar | 5 5 gc"
+      },
+      "sourceTabs": [
+        "Crafting",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Chain",
+          "stack capacity": "Stack 1",
+          "description": "A 10-foot length of iron chain.\nBlacksmithing +1 | 1 iron bar | 5 5 gc",
+          "raw card": "A 10-foot length of iron chain.\nBlacksmithing +1 | 1 iron bar | 5 5 gc"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.lockpick-set",
+    "type": "item",
+    "slug": "pt2-item-lockpick-set",
+    "name": "Lockpick Set",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Crafting",
+      "category": "crafting",
+      "description": "Without this, you take a -1 penalty on tests made to pick locks\nFine (750 gc): Grants a +1 bonus on tests to pick locks.\nMasterwork (1,500 gc): Grants a +2 bonus on tests to pick locks.\nBlacksmithing +1 | 1 iron bar | 10/150/300 100 gc",
+      "stackCapacity": 1,
+      "raw": {
+        "name": "Lockpick Set",
+        "stack capacity": "Stack 1",
+        "description": "Without this, you take a -1 penalty on tests made to pick locks\nFine (750 gc): Grants a +1 bonus on tests to pick locks.\nMasterwork (1,500 gc): Grants a +2 bonus on tests to pick locks.\nBlacksmithing +1 | 1 iron bar | 10/150/300 100 gc",
+        "raw card": "Without this, you take a -1 penalty on tests made to pick locks\nFine (750 gc): Grants a +1 bonus on tests to pick locks.\nMasterwork (1,500 gc): Grants a +2 bonus on tests to pick locks.\nBlacksmithing +1 | 1 iron bar | 10/150/300 100 gc"
+      },
+      "sourceTabs": [
+        "Crafting",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Lockpick Set",
+          "stack capacity": "Stack 1",
+          "description": "Without this, you take a -1 penalty on tests made to pick locks\nFine (750 gc): Grants a +1 bonus on tests to pick locks.\nMasterwork (1,500 gc): Grants a +2 bonus on tests to pick locks.\nBlacksmithing +1 | 1 iron bar | 10/150/300 100 gc",
+          "raw card": "Without this, you take a -1 penalty on tests made to pick locks\nFine (750 gc): Grants a +1 bonus on tests to pick locks.\nMasterwork (1,500 gc): Grants a +2 bonus on tests to pick locks.\nBlacksmithing +1 | 1 iron bar | 10/150/300 100 gc"
+        },
+        {
+          "name": "Lockpick Set",
+          "stack capacity": "Stack 1",
+          "description": "Without this, you take a -1 penalty on tests made to pick locks\nFine (750 gc): Grants a +1 bonus on tests to pick locks.\nMasterwork (1,500 gc): Grants a +2 bonus on tests to pick locks.\nBlacksmithing +1 | 1 iron bar | 10/150/300 100 gc\nTransmuter",
+          "raw card": "Without this, you take a -1 penalty on tests made to pick locks\nFine (750 gc): Grants a +1 bonus on tests to pick locks.\nMasterwork (1,500 gc): Grants a +2 bonus on tests to pick locks.\nBlacksmithing +1 | 1 iron bar | 10/150/300 100 gc\nTransmuter"
+        },
+        {
+          "name": "Lockpick Set",
+          "stack capacity": "Stack 1",
+          "description": "Without this, you take a -1 penalty on tests made to pick locks\nFine (750 gc): Grants a +1 bonus on tests to pick locks.\nMasterwork (1,500 gc): Grants a +2 bonus on tests to pick locks.\nBlacksmithing +1 | 1 iron bar | 10/150/300 100 gc\nVillage Watch",
+          "raw card": "Without this, you take a -1 penalty on tests made to pick locks\nFine (750 gc): Grants a +1 bonus on tests to pick locks.\nMasterwork (1,500 gc): Grants a +2 bonus on tests to pick locks.\nBlacksmithing +1 | 1 iron bar | 10/150/300 100 gc\nVillage Watch"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.padlock",
+    "type": "item",
+    "slug": "pt2-item-padlock",
+    "name": "Padlock",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Crafting",
+      "category": "crafting",
+      "description": "Iron padlock. Includes a key.\nFine (750 gc): Tests to pick or break the lock take a -1 penalty.\nMasterwork (1,500 gc): Tests to pick or break the lock take a -2 penalty.\nBlacksmithing +1 | 1 iron bar | 10/150/300 25 gc",
+      "stackCapacity": 3,
+      "raw": {
+        "name": "Padlock",
+        "stack capacity": "Stack 0/3",
+        "description": "Iron padlock. Includes a key.\nFine (750 gc): Tests to pick or break the lock take a -1 penalty.\nMasterwork (1,500 gc): Tests to pick or break the lock take a -2 penalty.\nBlacksmithing +1 | 1 iron bar | 10/150/300 25 gc",
+        "raw card": "Iron padlock. Includes a key.\nFine (750 gc): Tests to pick or break the lock take a -1 penalty.\nMasterwork (1,500 gc): Tests to pick or break the lock take a -2 penalty.\nBlacksmithing +1 | 1 iron bar | 10/150/300 25 gc"
+      },
+      "sourceTabs": [
+        "Crafting",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Padlock",
+          "stack capacity": "Stack 0/3",
+          "description": "Iron padlock. Includes a key.\nFine (750 gc): Tests to pick or break the lock take a -1 penalty.\nMasterwork (1,500 gc): Tests to pick or break the lock take a -2 penalty.\nBlacksmithing +1 | 1 iron bar | 10/150/300 25 gc",
+          "raw card": "Iron padlock. Includes a key.\nFine (750 gc): Tests to pick or break the lock take a -1 penalty.\nMasterwork (1,500 gc): Tests to pick or break the lock take a -2 penalty.\nBlacksmithing +1 | 1 iron bar | 10/150/300 25 gc"
+        },
+        {
+          "name": "Padlock",
+          "stack capacity": "Stack /3",
+          "description": "Iron padlock. Includes a key.\nFine (750 gc): Tests to pick or break the lock take a -1 penalty.\nMasterwork (1,500 gc): Tests to pick or break the lock take a -2 penalty.\nBlacksmithing +1 | 1 iron bar | 10/150/300 25 gc",
+          "raw card": "Iron padlock. Includes a key.\nFine (750 gc): Tests to pick or break the lock take a -1 penalty.\nMasterwork (1,500 gc): Tests to pick or break the lock take a -2 penalty.\nBlacksmithing +1 | 1 iron bar | 10/150/300 25 gc"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.pitons",
+    "type": "item",
+    "slug": "pt2-item-pitons",
+    "name": "Pitons",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Crafting",
+      "category": "crafting",
+      "description": "Iron spikes used to secure ropes.\nBlacksmithing +1 | 1 iron bar | 5 5 gc",
+      "stackCapacity": 20,
+      "raw": {
+        "name": "Pitons",
+        "stack capacity": "Stack 0/20",
+        "description": "Iron spikes used to secure ropes.\nBlacksmithing +1 | 1 iron bar | 5 5 gc",
+        "raw card": "Iron spikes used to secure ropes.\nBlacksmithing +1 | 1 iron bar | 5 5 gc"
+      }
+    }
+  },
+  {
+    "id": "pt2.item.pot",
+    "type": "item",
+    "slug": "pt2-item-pot",
+    "name": "Pot",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Crafting",
+      "category": "crafting",
+      "description": "Iron pot for cooking. Makes great scrambled eggs and soup!\nBlacksmithing +1 | 1 iron bar | 5 5 gc\nEnchanting",
+      "stackCapacity": 1,
+      "raw": {
+        "name": "Pot",
+        "stack capacity": "Stack 1",
+        "description": "Iron pot for cooking. Makes great scrambled eggs and soup!\nBlacksmithing +1 | 1 iron bar | 5 5 gc\nEnchanting",
+        "raw card": "Iron pot for cooking. Makes great scrambled eggs and soup!\nBlacksmithing +1 | 1 iron bar | 5 5 gc\nEnchanting"
+      },
+      "sourceTabs": [
+        "Crafting",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Pot",
+          "stack capacity": "Stack 1",
+          "description": "Iron pot for cooking. Makes great scrambled eggs and soup!\nBlacksmithing +1 | 1 iron bar | 5 5 gc\nEnchanting",
+          "raw card": "Iron pot for cooking. Makes great scrambled eggs and soup!\nBlacksmithing +1 | 1 iron bar | 5 5 gc\nEnchanting"
+        },
+        {
+          "name": "Pot",
+          "stack capacity": "Stack 1",
+          "description": "Iron pot for cooking. Makes great scrambled eggs and soup!\nBlacksmithing +1 | 1 iron bar | 5 5 gc",
+          "raw card": "Iron pot for cooking. Makes great scrambled eggs and soup!\nBlacksmithing +1 | 1 iron bar | 5 5 gc"
+        },
+        {
+          "name": "Pot",
+          "stack capacity": "Stack 1",
+          "description": "Iron pot for cooking. Makes great scrambled eggs and soup!\nBlacksmithing +1 | 1 iron bar | 5 5 gc\nEntertainer",
+          "raw card": "Iron pot for cooking. Makes great scrambled eggs and soup!\nBlacksmithing +1 | 1 iron bar | 5 5 gc\nEntertainer"
+        },
+        {
+          "name": "Pot",
+          "stack capacity": "Stack 1",
+          "description": "Iron pot for cooking. Makes great scrambled eggs and soup!\nBlacksmithing +1 | 1 iron bar | 5 5 gc\nHunter",
+          "raw card": "Iron pot for cooking. Makes great scrambled eggs and soup!\nBlacksmithing +1 | 1 iron bar | 5 5 gc\nHunter"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.enchanters-tools",
+    "type": "item",
+    "slug": "pt2-item-enchanters-tools",
+    "name": "Enchanter's Tools",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Crafting",
+      "category": "crafting",
+      "description": "Required to make crafting rolls for enchanting items.\nFine (500 gc): Enchanting crafting rolls gain a +1 bonus.\nMasterwork (1,000 gc): Enchanting crafting rolls gain a +2 bonus.\n15 gc\nMaterials",
+      "stackCapacity": 1,
+      "raw": {
+        "name": "Enchanter's Tools",
+        "stack capacity": "Stack 1",
+        "description": "Required to make crafting rolls for enchanting items.\nFine (500 gc): Enchanting crafting rolls gain a +1 bonus.\nMasterwork (1,000 gc): Enchanting crafting rolls gain a +2 bonus.\n15 gc\nMaterials",
+        "raw card": "Required to make crafting rolls for enchanting items.\nFine (500 gc): Enchanting crafting rolls gain a +1 bonus.\nMasterwork (1,000 gc): Enchanting crafting rolls gain a +2 bonus.\n15 gc\nMaterials"
+      }
+    }
+  },
+  {
+    "id": "pt2.item.crafting-materials-tiny",
+    "type": "item",
+    "slug": "pt2-item-crafting-materials-tiny",
+    "name": "Crafting Materials, Tiny",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Crafting",
+      "category": "crafting",
+      "description": "Exact crafting material is determined by the Ref.",
+      "stackCapacity": 5,
+      "raw": {
+        "name": "Crafting Materials, Tiny",
+        "stack capacity": "Stack 0/5",
+        "description": "Exact crafting material is determined by the Ref.",
+        "raw card": "Exact crafting material is determined by the Ref."
+      }
+    }
+  },
+  {
+    "id": "pt2.item.crafting-materials-small",
+    "type": "item",
+    "slug": "pt2-item-crafting-materials-small",
+    "name": "Crafting Materials, Small",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Crafting",
+      "category": "crafting",
+      "description": "Exact crafting material is determined by the Ref.",
+      "stackCapacity": 1,
+      "raw": {
+        "name": "Crafting Materials, Small",
+        "stack capacity": "Stack 1",
+        "description": "Exact crafting material is determined by the Ref.",
+        "raw card": "Exact crafting material is determined by the Ref."
+      }
+    }
+  },
+  {
+    "id": "pt2.item.crafting-materials-medium",
+    "type": "item",
+    "slug": "pt2-item-crafting-materials-medium",
+    "name": "Crafting Materials, Medium",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Crafting",
+      "category": "crafting",
+      "description": "Exact crafting material is determined by the Ref.",
+      "stackCapacity": 12,
+      "raw": {
+        "name": "Crafting Materials, Medium",
+        "stack capacity": "Stack 1 (Occupies 2 Slots)",
+        "description": "Exact crafting material is determined by the Ref.",
+        "raw card": "Exact crafting material is determined by the Ref."
+      }
+    }
+  },
+  {
+    "id": "pt2.item.crafting-materials-large",
+    "type": "item",
+    "slug": "pt2-item-crafting-materials-large",
+    "name": "Crafting Materials, Large",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Crafting",
+      "category": "crafting",
+      "description": "Exact crafting material is determined by the Ref.",
+      "stackCapacity": 14,
+      "raw": {
+        "name": "Crafting Materials, Large",
+        "stack capacity": "Stack 1 (Occupies 4 Slots)",
+        "description": "Exact crafting material is determined by the Ref.",
+        "raw card": "Exact crafting material is determined by the Ref."
+      }
+    }
+  },
+  {
+    "id": "pt2.item.alteration-stone",
+    "type": "item",
+    "slug": "pt2-item-alteration-stone",
+    "name": "Alteration Stone",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Magic",
+      "category": "magic",
+      "description": "Choose one benefit when you make the stone. The creature carrying it gains it: - You don’t need to eat or drink to live. - You don’t need to breathe to live. - The stone sheds light 5/5.",
+      "stackCapacity": 1,
+      "raw": {
+        "name": "Alteration Stone",
+        "stack capacity": "Stack 1",
+        "description": "Choose one benefit when you make the stone. The creature carrying it gains it: - You don’t need to eat or drink to live. - You don’t need to breathe to live. - The stone sheds light 5/5.",
+        "raw card": "Choose one benefit when you make the stone. The creature carrying it gains it: - You don’t need to eat or drink to live. - You don’t need to breathe to live. - The stone sheds light 5/5."
+      }
+    }
+  },
+  {
+    "id": "pt2.item.animal-form-book",
+    "type": "item",
+    "slug": "pt2-item-animal-form-book",
+    "name": "Animal Form Book",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Magic",
+      "category": "magic",
+      "description": "R0\nAlteration\nManuever\nUD 1 (Rest; Activate)\nSelf\nDur. 1 UD\nYou gain the stats and form of an animal. Your gear is assumed by your form. If you die, you rever back. Your animal form's maximum power is based on the casting.\n≤11\n12-16\n17+\n0.0\n2.0\n4.0\n250 gc",
+      "stackCapacity": 1,
+      "raw": {
+        "name": "Animal Form Book",
+        "stack capacity": "Stack 1",
+        "description": "R0\nAlteration\nManuever\nUD 1 (Rest; Activate)\nSelf\nDur. 1 UD\nYou gain the stats and form of an animal. Your gear is assumed by your form. If you die, you rever back. Your animal form's maximum power is based on the casting.\n≤11\n12-16\n17+\n0.0\n2.0\n4.0\n250 gc",
+        "raw card": "R0\nAlteration\nManuever\nUD 1 (Rest; Activate)\nSelf\nDur. 1 UD\nYou gain the stats and form of an animal. Your gear is assumed by your form. If you die, you rever back. Your animal form's maximum power is based on the casting.\n≤11\n12-16\n17+\n0.0\n2.0\n4.0\n250 gc"
+      },
+      "sourceTabs": [
+        "Magic",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Animal Form Book",
+          "stack capacity": "Stack 1",
+          "description": "R0\nAlteration\nManuever\nUD 1 (Rest; Activate)\nSelf\nDur. 1 UD\nYou gain the stats and form of an animal. Your gear is assumed by your form. If you die, you rever back. Your animal form's maximum power is based on the casting.\n≤11\n12-16\n17+\n0.0\n2.0\n4.0\n250 gc",
+          "raw card": "R0\nAlteration\nManuever\nUD 1 (Rest; Activate)\nSelf\nDur. 1 UD\nYou gain the stats and form of an animal. Your gear is assumed by your form. If you die, you rever back. Your animal form's maximum power is based on the casting.\n≤11\n12-16\n17+\n0.0\n2.0\n4.0\n250 gc"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.repair-book",
+    "type": "item",
+    "slug": "pt2-item-repair-book",
+    "name": "Repair Book",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Magic",
+      "category": "magic",
+      "description": "R0\nAlteration\nManuever\nUD 1 (Rest; Activate)\nMelee 1\nDur. 1 UD\nTarget 1 object\nYou touch a damaged object and cause it to regain Stamina based on the casting.\n≤11\n12-16\n17+\n1 + M\n4 + M\n8 + M\n250 gc",
+      "stackCapacity": 1,
+      "raw": {
+        "name": "Repair Book",
+        "stack capacity": "Stack 1",
+        "description": "R0\nAlteration\nManuever\nUD 1 (Rest; Activate)\nMelee 1\nDur. 1 UD\nTarget 1 object\nYou touch a damaged object and cause it to regain Stamina based on the casting.\n≤11\n12-16\n17+\n1 + M\n4 + M\n8 + M\n250 gc",
+        "raw card": "R0\nAlteration\nManuever\nUD 1 (Rest; Activate)\nMelee 1\nDur. 1 UD\nTarget 1 object\nYou touch a damaged object and cause it to regain Stamina based on the casting.\n≤11\n12-16\n17+\n1 + M\n4 + M\n8 + M\n250 gc"
+      },
+      "sourceTabs": [
+        "Magic",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Repair Book",
+          "stack capacity": "Stack 1",
+          "description": "R0\nAlteration\nManuever\nUD 1 (Rest; Activate)\nMelee 1\nDur. 1 UD\nTarget 1 object\nYou touch a damaged object and cause it to regain Stamina based on the casting.\n≤11\n12-16\n17+\n1 + M\n4 + M\n8 + M\n250 gc",
+          "raw card": "R0\nAlteration\nManuever\nUD 1 (Rest; Activate)\nMelee 1\nDur. 1 UD\nTarget 1 object\nYou touch a damaged object and cause it to regain Stamina based on the casting.\n≤11\n12-16\n17+\n1 + M\n4 + M\n8 + M\n250 gc"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.take-shape-book",
+    "type": "item",
+    "slug": "pt2-item-take-shape-book",
+    "name": "Take Shape Book",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Magic",
+      "category": "magic",
+      "description": "R0\nAlteration\nManuever\nUD 1 (Rest; Activate)\nSelf\nDur. 1 UD\nYou attempt to change your form to match a creature.\n≤11\n12-16\n17+\nNo effect\nYou look like them but gain no stats other than their size\nYou gain their size, speed, and Stamina\n250 gc",
+      "stackCapacity": 1,
+      "raw": {
+        "name": "Take Shape Book",
+        "stack capacity": "Stack 1",
+        "description": "R0\nAlteration\nManuever\nUD 1 (Rest; Activate)\nSelf\nDur. 1 UD\nYou attempt to change your form to match a creature.\n≤11\n12-16\n17+\nNo effect\nYou look like them but gain no stats other than their size\nYou gain their size, speed, and Stamina\n250 gc",
+        "raw card": "R0\nAlteration\nManuever\nUD 1 (Rest; Activate)\nSelf\nDur. 1 UD\nYou attempt to change your form to match a creature.\n≤11\n12-16\n17+\nNo effect\nYou look like them but gain no stats other than their size\nYou gain their size, speed, and Stamina\n250 gc"
+      },
+      "sourceTabs": [
+        "Magic",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Take Shape Book",
+          "stack capacity": "Stack 1",
+          "description": "R0\nAlteration\nManuever\nUD 1 (Rest; Activate)\nSelf\nDur. 1 UD\nYou attempt to change your form to match a creature.\n≤11\n12-16\n17+\nNo effect\nYou look like them but gain no stats other than their size\nYou gain their size, speed, and Stamina\n250 gc",
+          "raw card": "R0\nAlteration\nManuever\nUD 1 (Rest; Activate)\nSelf\nDur. 1 UD\nYou attempt to change your form to match a creature.\n≤11\n12-16\n17+\nNo effect\nYou look like them but gain no stats other than their size\nYou gain their size, speed, and Stamina\n250 gc"
+        },
+        {
+          "name": "Take Shape Book",
+          "stack capacity": "Stack 1",
+          "description": "R0\nAlteration\nManuever\nUD 1 (Rest; Activate)\nSelf\nDur. 1 UD\nYou attempt to change your form to match a creature.\n≤11\n12-16\n17+\nNo effect\nYou look like them but gain no stats other than their size\nYou gain their size, speed, and Stamina\n250 gc\nAssassin",
+          "raw card": "R0\nAlteration\nManuever\nUD 1 (Rest; Activate)\nSelf\nDur. 1 UD\nYou attempt to change your form to match a creature.\n≤11\n12-16\n17+\nNo effect\nYou look like them but gain no stats other than their size\nYou gain their size, speed, and Stamina\n250 gc\nAssassin"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.minor-blessing-book",
+    "type": "item",
+    "slug": "pt2-item-minor-blessing-book",
+    "name": "Minor Blessing Book",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Magic",
+      "category": "magic",
+      "description": "R0\nBenefaction\nAction\nUD 1 (Rest; Activate)\nMelee 1\nDur. Instant\nTarget 1 creature\n≤11\n12-16\n17+\nNo effect\nBlessed\nTwice Blessed\n250 gc",
+      "stackCapacity": 1,
+      "raw": {
+        "name": "Minor Blessing Book",
+        "stack capacity": "Stack 1",
+        "description": "R0\nBenefaction\nAction\nUD 1 (Rest; Activate)\nMelee 1\nDur. Instant\nTarget 1 creature\n≤11\n12-16\n17+\nNo effect\nBlessed\nTwice Blessed\n250 gc",
+        "raw card": "R0\nBenefaction\nAction\nUD 1 (Rest; Activate)\nMelee 1\nDur. Instant\nTarget 1 creature\n≤11\n12-16\n17+\nNo effect\nBlessed\nTwice Blessed\n250 gc"
+      },
+      "sourceTabs": [
+        "Magic",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Minor Blessing Book",
+          "stack capacity": "Stack 1",
+          "description": "R0\nBenefaction\nAction\nUD 1 (Rest; Activate)\nMelee 1\nDur. Instant\nTarget 1 creature\n≤11\n12-16\n17+\nNo effect\nBlessed\nTwice Blessed\n250 gc",
+          "raw card": "R0\nBenefaction\nAction\nUD 1 (Rest; Activate)\nMelee 1\nDur. Instant\nTarget 1 creature\n≤11\n12-16\n17+\nNo effect\nBlessed\nTwice Blessed\n250 gc"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.minor-healing-book",
+    "type": "item",
+    "slug": "pt2-item-minor-healing-book",
+    "name": "Minor Healing Book",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Magic",
+      "category": "magic",
+      "description": "R0\nBenefaction\nManuever\nUD 1 (Rest; Activate)\nMelee 1\nDur. Instant\nTarget 1 creature\nThe target regains Stamina based on the casting.\n≤11\n12-16\n17+\n1 + M\n2 + M\n4 + M\n250 gc",
+      "stackCapacity": 1,
+      "raw": {
+        "name": "Minor Healing Book",
+        "stack capacity": "Stack 1",
+        "description": "R0\nBenefaction\nManuever\nUD 1 (Rest; Activate)\nMelee 1\nDur. Instant\nTarget 1 creature\nThe target regains Stamina based on the casting.\n≤11\n12-16\n17+\n1 + M\n2 + M\n4 + M\n250 gc",
+        "raw card": "R0\nBenefaction\nManuever\nUD 1 (Rest; Activate)\nMelee 1\nDur. Instant\nTarget 1 creature\nThe target regains Stamina based on the casting.\n≤11\n12-16\n17+\n1 + M\n2 + M\n4 + M\n250 gc"
+      },
+      "sourceTabs": [
+        "Magic",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Minor Healing Book",
+          "stack capacity": "Stack 1",
+          "description": "R0\nBenefaction\nManuever\nUD 1 (Rest; Activate)\nMelee 1\nDur. Instant\nTarget 1 creature\nThe target regains Stamina based on the casting.\n≤11\n12-16\n17+\n1 + M\n2 + M\n4 + M\n250 gc",
+          "raw card": "R0\nBenefaction\nManuever\nUD 1 (Rest; Activate)\nMelee 1\nDur. Instant\nTarget 1 creature\nThe target regains Stamina based on the casting.\n≤11\n12-16\n17+\n1 + M\n2 + M\n4 + M\n250 gc"
+        },
+        {
+          "name": "Minor Healing Book",
+          "stack capacity": "Stack 1",
+          "description": "R0\nBenefaction\nManuever\nUD 1 (Rest; Activate)\nMelee 1\nDur. Instant\nTarget 1 creature\nThe target regains Stamina based on the casting.\n≤11\n12-16\n17+\n1 + M\n2 + M\n4 + M\n250 gc\nAcolyte of the Smith",
+          "raw card": "R0\nBenefaction\nManuever\nUD 1 (Rest; Activate)\nMelee 1\nDur. Instant\nTarget 1 creature\nThe target regains Stamina based on the casting.\n≤11\n12-16\n17+\n1 + M\n2 + M\n4 + M\n250 gc\nAcolyte of the Smith"
+        },
+        {
+          "name": "Minor Healing Book",
+          "stack capacity": "Stack 1",
+          "description": "R0\nBenefaction\nManuever\nUD 1 (Rest; Activate)\nMelee 1\nDur. Instant\nTarget 1 creature\nThe target regains Stamina based on the casting.\n≤11\n12-16\n17+\n1 + M\n2 + M\n4 + M\n250 gc\nAcolyte of the Warrior",
+          "raw card": "R0\nBenefaction\nManuever\nUD 1 (Rest; Activate)\nMelee 1\nDur. Instant\nTarget 1 creature\nThe target regains Stamina based on the casting.\n≤11\n12-16\n17+\n1 + M\n2 + M\n4 + M\n250 gc\nAcolyte of the Warrior"
+        },
+        {
+          "name": "Minor Healing Book",
+          "stack capacity": "Stack 1",
+          "description": "R0\nBenefaction\nManuever\nUD 1 (Rest; Activate)\nMelee 1\nDur. Instant\nTarget 1 creature\nThe target regains Stamina based on the casting.\n≤11\n12-16\n17+\n1 + M\n2 + M\n4 + M\n250 gc\nApprentice Mage",
+          "raw card": "R0\nBenefaction\nManuever\nUD 1 (Rest; Activate)\nMelee 1\nDur. Instant\nTarget 1 creature\nThe target regains Stamina based on the casting.\n≤11\n12-16\n17+\n1 + M\n2 + M\n4 + M\n250 gc\nApprentice Mage"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.minor-ward-book",
+    "type": "item",
+    "slug": "pt2-item-minor-ward-book",
+    "name": "Minor Ward Book",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Magic",
+      "category": "magic",
+      "description": "R0\nBenefaction\nManuever\nUD 1 (Rest; Activate)\nMelee 1\nDur. Instant\nTarget 1 creature\nThe target gains AD based on the casting.\n≤11\n12-16\n17+\nNo effect\n1 + M\n3 + M\n250 gc",
+      "stackCapacity": 1,
+      "raw": {
+        "name": "Minor Ward Book",
+        "stack capacity": "Stack 1",
+        "description": "R0\nBenefaction\nManuever\nUD 1 (Rest; Activate)\nMelee 1\nDur. Instant\nTarget 1 creature\nThe target gains AD based on the casting.\n≤11\n12-16\n17+\nNo effect\n1 + M\n3 + M\n250 gc",
+        "raw card": "R0\nBenefaction\nManuever\nUD 1 (Rest; Activate)\nMelee 1\nDur. Instant\nTarget 1 creature\nThe target gains AD based on the casting.\n≤11\n12-16\n17+\nNo effect\n1 + M\n3 + M\n250 gc"
+      },
+      "sourceTabs": [
+        "Magic",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Minor Ward Book",
+          "stack capacity": "Stack 1",
+          "description": "R0\nBenefaction\nManuever\nUD 1 (Rest; Activate)\nMelee 1\nDur. Instant\nTarget 1 creature\nThe target gains AD based on the casting.\n≤11\n12-16\n17+\nNo effect\n1 + M\n3 + M\n250 gc",
+          "raw card": "R0\nBenefaction\nManuever\nUD 1 (Rest; Activate)\nMelee 1\nDur. Instant\nTarget 1 creature\nThe target gains AD based on the casting.\n≤11\n12-16\n17+\nNo effect\n1 + M\n3 + M\n250 gc"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.jaunt-book",
+    "type": "item",
+    "slug": "pt2-item-jaunt-book",
+    "name": "Jaunt Book",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Magic",
+      "category": "magic",
+      "description": "R0\nConjuration\nManuever\nUD 1 (Rest; Activate)\nSelf\nDur. Instant\nYou teleport a number of squares based on the casting.\n≤11\n12-16\n17+\nNo effect\n5 + M\n10 + M\n250 gc",
+      "stackCapacity": 1,
+      "raw": {
+        "name": "Jaunt Book",
+        "stack capacity": "Stack 1",
+        "description": "R0\nConjuration\nManuever\nUD 1 (Rest; Activate)\nSelf\nDur. Instant\nYou teleport a number of squares based on the casting.\n≤11\n12-16\n17+\nNo effect\n5 + M\n10 + M\n250 gc",
+        "raw card": "R0\nConjuration\nManuever\nUD 1 (Rest; Activate)\nSelf\nDur. Instant\nYou teleport a number of squares based on the casting.\n≤11\n12-16\n17+\nNo effect\n5 + M\n10 + M\n250 gc"
+      },
+      "sourceTabs": [
+        "Magic",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Jaunt Book",
+          "stack capacity": "Stack 1",
+          "description": "R0\nConjuration\nManuever\nUD 1 (Rest; Activate)\nSelf\nDur. Instant\nYou teleport a number of squares based on the casting.\n≤11\n12-16\n17+\nNo effect\n5 + M\n10 + M\n250 gc",
+          "raw card": "R0\nConjuration\nManuever\nUD 1 (Rest; Activate)\nSelf\nDur. Instant\nYou teleport a number of squares based on the casting.\n≤11\n12-16\n17+\nNo effect\n5 + M\n10 + M\n250 gc"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.teleport-object-book",
+    "type": "item",
+    "slug": "pt2-item-teleport-object-book",
+    "name": "Teleport Object Book",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Magic",
+      "category": "magic",
+      "description": "R0\nConjuration\nManuever\nUD 1 (Rest; Activate)\nRanged 10\nDur. Instant\nTarget 1 object\nYou teleport the target a number of squares based on the casting. You can teleport it into a willing creature’s open hand slot, including yours.\n≤11\n12-16\n17+\nNo effect\n5 + M\n10 + M\n250 gc",
+      "stackCapacity": 1,
+      "raw": {
+        "name": "Teleport Object Book",
+        "stack capacity": "Stack 1",
+        "description": "R0\nConjuration\nManuever\nUD 1 (Rest; Activate)\nRanged 10\nDur. Instant\nTarget 1 object\nYou teleport the target a number of squares based on the casting. You can teleport it into a willing creature’s open hand slot, including yours.\n≤11\n12-16\n17+\nNo effect\n5 + M\n10 + M\n250 gc",
+        "raw card": "R0\nConjuration\nManuever\nUD 1 (Rest; Activate)\nRanged 10\nDur. Instant\nTarget 1 object\nYou teleport the target a number of squares based on the casting. You can teleport it into a willing creature’s open hand slot, including yours.\n≤11\n12-16\n17+\nNo effect\n5 + M\n10 + M\n250 gc"
+      }
+    }
+  },
+  {
+    "id": "pt2.item.summon-object-book",
+    "type": "item",
+    "slug": "pt2-item-summon-object-book",
+    "name": "Summon Object Book",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Magic",
+      "category": "magic",
+      "description": "R0\nConjuration\nManuever\nUD 1 (Rest; Activate)\nSelf\nDur. 1 UD\nYou create a mundane object that appears in any open slot in your inventory of your choice and lasts for the duration. The value of the object in gc is based on the casting.\n≤11\n12-16\n17+\n10.0\n50.0\n100.0\n250 gc",
+      "stackCapacity": 1,
+      "raw": {
+        "name": "Summon Object Book",
+        "stack capacity": "Stack 1",
+        "description": "R0\nConjuration\nManuever\nUD 1 (Rest; Activate)\nSelf\nDur. 1 UD\nYou create a mundane object that appears in any open slot in your inventory of your choice and lasts for the duration. The value of the object in gc is based on the casting.\n≤11\n12-16\n17+\n10.0\n50.0\n100.0\n250 gc",
+        "raw card": "R0\nConjuration\nManuever\nUD 1 (Rest; Activate)\nSelf\nDur. 1 UD\nYou create a mundane object that appears in any open slot in your inventory of your choice and lasts for the duration. The value of the object in gc is based on the casting.\n≤11\n12-16\n17+\n10.0\n50.0\n100.0\n250 gc"
+      },
+      "icon": "/assets/items/books/magical-book.png",
+      "sourceTabs": [
+        "Magic",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Summon Object Book",
+          "stack capacity": "Stack 1",
+          "description": "R0\nConjuration\nManuever\nUD 1 (Rest; Activate)\nSelf\nDur. 1 UD\nYou create a mundane object that appears in any open slot in your inventory of your choice and lasts for the duration. The value of the object in gc is based on the casting.\n≤11\n12-16\n17+\n10.0\n50.0\n100.0\n250 gc",
+          "raw card": "R0\nConjuration\nManuever\nUD 1 (Rest; Activate)\nSelf\nDur. 1 UD\nYou create a mundane object that appears in any open slot in your inventory of your choice and lasts for the duration. The value of the object in gc is based on the casting.\n≤11\n12-16\n17+\n10.0\n50.0\n100.0\n250 gc"
+        },
+        {
+          "name": "Summon Object Book",
+          "stack capacity": "Stack 1",
+          "description": "R0\nConjuration\nManuever\nUD 1 (Rest; Activate)\nSelf\nDur. 1 UD\nYou create a mundane object that appears in any open slot in your inventory of your choice and lasts for the duration. The value of the object in gc is based on the casting.\n≤11\n12-16\n17+\n10.0\n50.0\n100.0\n250 gc\nDuelist",
+          "raw card": "R0\nConjuration\nManuever\nUD 1 (Rest; Activate)\nSelf\nDur. 1 UD\nYou create a mundane object that appears in any open slot in your inventory of your choice and lasts for the duration. The value of the object in gc is based on the casting.\n≤11\n12-16\n17+\n10.0\n50.0\n100.0\n250 gc\nDuelist"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.create-water-book",
+    "type": "item",
+    "slug": "pt2-item-create-water-book",
+    "name": "Create Water Book",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Magic",
+      "category": "magic",
+      "description": "R0\nElemental\nManuever\nUD 1 (Rest; Activate)\nRanged 10\nDur. Instant\nYou make water that fills a vessel or falls from the air. The amount you make is based on the casting.\n≤11\n12-16\n17+\n1 gal\n5 gals\n10 gals\n250 gc",
+      "stackCapacity": 1,
+      "raw": {
+        "name": "Create Water Book",
+        "stack capacity": "Stack 1",
+        "description": "R0\nElemental\nManuever\nUD 1 (Rest; Activate)\nRanged 10\nDur. Instant\nYou make water that fills a vessel or falls from the air. The amount you make is based on the casting.\n≤11\n12-16\n17+\n1 gal\n5 gals\n10 gals\n250 gc",
+        "raw card": "R0\nElemental\nManuever\nUD 1 (Rest; Activate)\nRanged 10\nDur. Instant\nYou make water that fills a vessel or falls from the air. The amount you make is based on the casting.\n≤11\n12-16\n17+\n1 gal\n5 gals\n10 gals\n250 gc"
+      },
+      "sourceTabs": [
+        "Magic",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Create Water Book",
+          "stack capacity": "Stack 1",
+          "description": "R0\nElemental\nManuever\nUD 1 (Rest; Activate)\nRanged 10\nDur. Instant\nYou make water that fills a vessel or falls from the air. The amount you make is based on the casting.\n≤11\n12-16\n17+\n1 gal\n5 gals\n10 gals\n250 gc",
+          "raw card": "R0\nElemental\nManuever\nUD 1 (Rest; Activate)\nRanged 10\nDur. Instant\nYou make water that fills a vessel or falls from the air. The amount you make is based on the casting.\n≤11\n12-16\n17+\n1 gal\n5 gals\n10 gals\n250 gc"
+        },
+        {
+          "name": "Create Water Book",
+          "stack capacity": "Stack 1",
+          "description": "R0\nElemental\nManuever\nUD 1 (Rest; Activate)\nRanged 10\nDur. Instant\nYou make water that fills a vessel or falls from the air. The amount you make is based on the casting.\n≤11\n12-16\n17+\n1 gal\n5 gals\n10 gals\n250 gc\nKeraunomancer",
+          "raw card": "R0\nElemental\nManuever\nUD 1 (Rest; Activate)\nRanged 10\nDur. Instant\nYou make water that fills a vessel or falls from the air. The amount you make is based on the casting.\n≤11\n12-16\n17+\n1 gal\n5 gals\n10 gals\n250 gc\nKeraunomancer"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.fire-hands-book",
+    "type": "item",
+    "slug": "pt2-item-fire-hands-book",
+    "name": "Fire Hands Book",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Magic",
+      "category": "magic",
+      "description": "R0\nElemental\nAttack\nUD 1 (Rest; Activate)\nMelee 1\nDur. Instant\nTarget 1 creature\n≤11\n12-16\n17+\nMiss!\n4 + M\n8 + M\n250 gc",
+      "stackCapacity": 1,
+      "raw": {
+        "name": "Fire Hands Book",
+        "stack capacity": "Stack 1",
+        "description": "R0\nElemental\nAttack\nUD 1 (Rest; Activate)\nMelee 1\nDur. Instant\nTarget 1 creature\n≤11\n12-16\n17+\nMiss!\n4 + M\n8 + M\n250 gc",
+        "raw card": "R0\nElemental\nAttack\nUD 1 (Rest; Activate)\nMelee 1\nDur. Instant\nTarget 1 creature\n≤11\n12-16\n17+\nMiss!\n4 + M\n8 + M\n250 gc"
+      },
+      "sourceTabs": [
+        "Magic",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Fire Hands Book",
+          "stack capacity": "Stack 1",
+          "description": "R0\nElemental\nAttack\nUD 1 (Rest; Activate)\nMelee 1\nDur. Instant\nTarget 1 creature\n≤11\n12-16\n17+\nMiss!\n4 + M\n8 + M\n250 gc",
+          "raw card": "R0\nElemental\nAttack\nUD 1 (Rest; Activate)\nMelee 1\nDur. Instant\nTarget 1 creature\n≤11\n12-16\n17+\nMiss!\n4 + M\n8 + M\n250 gc"
+        },
+        {
+          "name": "Fire Hands Book",
+          "stack capacity": "Stack 1",
+          "description": "R0\nElemental\nAttack\nUD 1 (Rest; Activate)\nMelee 1\nDur. Instant\nTarget 1 creature\n≤11\n12-16\n17+\nMiss!\n4 + M\n8 + M\n250 gc\nSoldier",
+          "raw card": "R0\nElemental\nAttack\nUD 1 (Rest; Activate)\nMelee 1\nDur. Instant\nTarget 1 creature\n≤11\n12-16\n17+\nMiss!\n4 + M\n8 + M\n250 gc\nSoldier"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.fire-lance-book",
+    "type": "item",
+    "slug": "pt2-item-fire-lance-book",
+    "name": "Fire Lance Book",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Magic",
+      "category": "magic",
+      "description": "R0\nElemental\nAttack\nUD 1 (Rest; Activate)\nRanged 10\nDur. Instant\nTarget 1 creature\n≤11\n12-16\n17+\nMiss!\n2 + M\n4 + M\n250 gc",
+      "stackCapacity": 1,
+      "raw": {
+        "name": "Fire Lance Book",
+        "stack capacity": "Stack 1",
+        "description": "R0\nElemental\nAttack\nUD 1 (Rest; Activate)\nRanged 10\nDur. Instant\nTarget 1 creature\n≤11\n12-16\n17+\nMiss!\n2 + M\n4 + M\n250 gc",
+        "raw card": "R0\nElemental\nAttack\nUD 1 (Rest; Activate)\nRanged 10\nDur. Instant\nTarget 1 creature\n≤11\n12-16\n17+\nMiss!\n2 + M\n4 + M\n250 gc"
+      },
+      "sourceTabs": [
+        "Magic",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Fire Lance Book",
+          "stack capacity": "Stack 1",
+          "description": "R0\nElemental\nAttack\nUD 1 (Rest; Activate)\nRanged 10\nDur. Instant\nTarget 1 creature\n≤11\n12-16\n17+\nMiss!\n2 + M\n4 + M\n250 gc",
+          "raw card": "R0\nElemental\nAttack\nUD 1 (Rest; Activate)\nRanged 10\nDur. Instant\nTarget 1 creature\n≤11\n12-16\n17+\nMiss!\n2 + M\n4 + M\n250 gc"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.spark-book",
+    "type": "item",
+    "slug": "pt2-item-spark-book",
+    "name": "Spark Book",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Magic",
+      "category": "magic",
+      "description": "R0\nElemental\nAttack\nUD 1 (Rest; Activate)\nRanged 5\nDur. Instant\nTarget 2 creatures\n≤11\n12-16\n17+\nMiss!\n1 + M\n3 + M\n250 gc",
+      "stackCapacity": 1,
+      "raw": {
+        "name": "Spark Book",
+        "stack capacity": "Stack 1",
+        "description": "R0\nElemental\nAttack\nUD 1 (Rest; Activate)\nRanged 5\nDur. Instant\nTarget 2 creatures\n≤11\n12-16\n17+\nMiss!\n1 + M\n3 + M\n250 gc",
+        "raw card": "R0\nElemental\nAttack\nUD 1 (Rest; Activate)\nRanged 5\nDur. Instant\nTarget 2 creatures\n≤11\n12-16\n17+\nMiss!\n1 + M\n3 + M\n250 gc"
+      },
+      "sourceTabs": [
+        "Magic",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Spark Book",
+          "stack capacity": "Stack 1",
+          "description": "R0\nElemental\nAttack\nUD 1 (Rest; Activate)\nRanged 5\nDur. Instant\nTarget 2 creatures\n≤11\n12-16\n17+\nMiss!\n1 + M\n3 + M\n250 gc",
+          "raw card": "R0\nElemental\nAttack\nUD 1 (Rest; Activate)\nRanged 5\nDur. Instant\nTarget 2 creatures\n≤11\n12-16\n17+\nMiss!\n1 + M\n3 + M\n250 gc"
+        },
+        {
+          "name": "Spark Book",
+          "stack capacity": "Stack 1",
+          "description": "R0\nElemental\nAttack\nUD 1 (Rest; Activate)\nRanged 5\nDur. Instant\nTarget 2 creatures\n≤11\n12-16\n17+\nMiss!\n1 + M\n3 + M\n250 gc\nMerchant",
+          "raw card": "R0\nElemental\nAttack\nUD 1 (Rest; Activate)\nRanged 5\nDur. Instant\nTarget 2 creatures\n≤11\n12-16\n17+\nMiss!\n1 + M\n3 + M\n250 gc\nMerchant"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.stream-book",
+    "type": "item",
+    "slug": "pt2-item-stream-book",
+    "name": "Stream Book",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Magic",
+      "category": "magic",
+      "description": "R0\nElemental\nAttack\nUD 1 (Rest; Activate)\n5 x 1 line\nDur. Instant\nTarget All creature in line\n≤11\n12-16\n17+\nMiss!\n2 + M\n4 + M\n250 gc",
+      "stackCapacity": 1,
+      "raw": {
+        "name": "Stream Book",
+        "stack capacity": "Stack 1",
+        "description": "R0\nElemental\nAttack\nUD 1 (Rest; Activate)\n5 x 1 line\nDur. Instant\nTarget All creature in line\n≤11\n12-16\n17+\nMiss!\n2 + M\n4 + M\n250 gc",
+        "raw card": "R0\nElemental\nAttack\nUD 1 (Rest; Activate)\n5 x 1 line\nDur. Instant\nTarget All creature in line\n≤11\n12-16\n17+\nMiss!\n2 + M\n4 + M\n250 gc"
+      },
+      "sourceTabs": [
+        "Magic",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Stream Book",
+          "stack capacity": "Stack 1",
+          "description": "R0\nElemental\nAttack\nUD 1 (Rest; Activate)\n5 x 1 line\nDur. Instant\nTarget All creature in line\n≤11\n12-16\n17+\nMiss!\n2 + M\n4 + M\n250 gc",
+          "raw card": "R0\nElemental\nAttack\nUD 1 (Rest; Activate)\n5 x 1 line\nDur. Instant\nTarget All creature in line\n≤11\n12-16\n17+\nMiss!\n2 + M\n4 + M\n250 gc"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.thunder-book",
+    "type": "item",
+    "slug": "pt2-item-thunder-book",
+    "name": "Thunder Book",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Magic",
+      "category": "magic",
+      "description": "R0\nElemental\nAttack\nUD 1 (Rest; Activate)\nRanged 5\nDur. Instant\nTarget 1 creature\n≤11\n12-16\n17+\nMiss!\n2 + M push 1\n4 + M push 2\n250 gc",
+      "stackCapacity": 1,
+      "raw": {
+        "name": "Thunder Book",
+        "stack capacity": "Stack 1",
+        "description": "R0\nElemental\nAttack\nUD 1 (Rest; Activate)\nRanged 5\nDur. Instant\nTarget 1 creature\n≤11\n12-16\n17+\nMiss!\n2 + M push 1\n4 + M push 2\n250 gc",
+        "raw card": "R0\nElemental\nAttack\nUD 1 (Rest; Activate)\nRanged 5\nDur. Instant\nTarget 1 creature\n≤11\n12-16\n17+\nMiss!\n2 + M push 1\n4 + M push 2\n250 gc"
+      },
+      "sourceTabs": [
+        "Magic",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Thunder Book",
+          "stack capacity": "Stack 1",
+          "description": "R0\nElemental\nAttack\nUD 1 (Rest; Activate)\nRanged 5\nDur. Instant\nTarget 1 creature\n≤11\n12-16\n17+\nMiss!\n2 + M push 1\n4 + M push 2\n250 gc",
+          "raw card": "R0\nElemental\nAttack\nUD 1 (Rest; Activate)\nRanged 5\nDur. Instant\nTarget 1 creature\n≤11\n12-16\n17+\nMiss!\n2 + M push 1\n4 + M push 2\n250 gc"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.cacophony-book",
+    "type": "item",
+    "slug": "pt2-item-cacophony-book",
+    "name": "Cacophony Book",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Magic",
+      "category": "magic",
+      "description": "R0\nIllusion\nManuever\nUD 1 (Rest; Activate)\nRanged 10\nDur. 1 UD\nYou create a phantom noise of your choice for the duration that emanates from a square within range. The distance at which it can be heard in squares is based on the casting.\n≤11\n12-16\n17+\nNo effect\n5 + M\n10 + M\n250 gc",
+      "stackCapacity": 1,
+      "raw": {
+        "name": "Cacophony Book",
+        "stack capacity": "Stack 1",
+        "description": "R0\nIllusion\nManuever\nUD 1 (Rest; Activate)\nRanged 10\nDur. 1 UD\nYou create a phantom noise of your choice for the duration that emanates from a square within range. The distance at which it can be heard in squares is based on the casting.\n≤11\n12-16\n17+\nNo effect\n5 + M\n10 + M\n250 gc",
+        "raw card": "R0\nIllusion\nManuever\nUD 1 (Rest; Activate)\nRanged 10\nDur. 1 UD\nYou create a phantom noise of your choice for the duration that emanates from a square within range. The distance at which it can be heard in squares is based on the casting.\n≤11\n12-16\n17+\nNo effect\n5 + M\n10 + M\n250 gc"
+      },
+      "sourceTabs": [
+        "Magic",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Cacophony Book",
+          "stack capacity": "Stack 1",
+          "description": "R0\nIllusion\nManuever\nUD 1 (Rest; Activate)\nRanged 10\nDur. 1 UD\nYou create a phantom noise of your choice for the duration that emanates from a square within range. The distance at which it can be heard in squares is based on the casting.\n≤11\n12-16\n17+\nNo effect\n5 + M\n10 + M\n250 gc",
+          "raw card": "R0\nIllusion\nManuever\nUD 1 (Rest; Activate)\nRanged 10\nDur. 1 UD\nYou create a phantom noise of your choice for the duration that emanates from a square within range. The distance at which it can be heard in squares is based on the casting.\n≤11\n12-16\n17+\nNo effect\n5 + M\n10 + M\n250 gc"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.light-book",
+    "type": "item",
+    "slug": "pt2-item-light-book",
+    "name": "Light Book",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Magic",
+      "category": "magic",
+      "description": "R0\nIllusion\nManuever\nUD 1 (Rest; Activate)\nMelee 1\nDur. 1 UD\nTarget 1 object\nThe object sheds light. The brightness of the light depends on the casting.\n≤11\n12-16\n17+\n0/5\n2026-05-05 00:00:00\n2026-10-10 00:00:00\n250 gc",
+      "stackCapacity": 1,
+      "raw": {
+        "name": "Light Book",
+        "stack capacity": "Stack 1",
+        "description": "R0\nIllusion\nManuever\nUD 1 (Rest; Activate)\nMelee 1\nDur. 1 UD\nTarget 1 object\nThe object sheds light. The brightness of the light depends on the casting.\n≤11\n12-16\n17+\n0/5\n2026-05-05 00:00:00\n2026-10-10 00:00:00\n250 gc",
+        "raw card": "R0\nIllusion\nManuever\nUD 1 (Rest; Activate)\nMelee 1\nDur. 1 UD\nTarget 1 object\nThe object sheds light. The brightness of the light depends on the casting.\n≤11\n12-16\n17+\n0/5\n2026-05-05 00:00:00\n2026-10-10 00:00:00\n250 gc"
+      },
+      "sourceTabs": [
+        "Magic",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Light Book",
+          "stack capacity": "Stack 1",
+          "description": "R0\nIllusion\nManuever\nUD 1 (Rest; Activate)\nMelee 1\nDur. 1 UD\nTarget 1 object\nThe object sheds light. The brightness of the light depends on the casting.\n≤11\n12-16\n17+\n0/5\n2026-05-05 00:00:00\n2026-10-10 00:00:00\n250 gc",
+          "raw card": "R0\nIllusion\nManuever\nUD 1 (Rest; Activate)\nMelee 1\nDur. 1 UD\nTarget 1 object\nThe object sheds light. The brightness of the light depends on the casting.\n≤11\n12-16\n17+\n0/5\n2026-05-05 00:00:00\n2026-10-10 00:00:00\n250 gc"
+        },
+        {
+          "name": "Light Book",
+          "stack capacity": "Stack 1",
+          "description": "R0\nIllusion\nManuever\nUD 1 (Rest; Activate)\nMelee 1\nDur. 1 UD\nTarget 1 object\nThe object sheds light. The brightness of the light depends on the casting.\n≤11\n12-16\n17+\n0/5\n2026-05-05 00:00:00\n2026-10-10 00:00:00\n250 gc\nKnight",
+          "raw card": "R0\nIllusion\nManuever\nUD 1 (Rest; Activate)\nMelee 1\nDur. 1 UD\nTarget 1 object\nThe object sheds light. The brightness of the light depends on the casting.\n≤11\n12-16\n17+\n0/5\n2026-05-05 00:00:00\n2026-10-10 00:00:00\n250 gc\nKnight"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.minor-phantasm-book",
+    "type": "item",
+    "slug": "pt2-item-minor-phantasm-book",
+    "name": "Minor Phantasm Book",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Magic",
+      "category": "magic",
+      "description": "R0\nIllusion\nManuever\nUD 1 (Rest; Activate)\nRanged 10\nDur. 1 UD\nYou create a silent phantom image of your choice for the duration within a space within range. The maximum size of the image is based on the casting.\n≤11\n12-16\n17+\nTiny\nSmall\nMedium\n250 gc",
+      "stackCapacity": 1,
+      "raw": {
+        "name": "Minor Phantasm Book",
+        "stack capacity": "Stack 1",
+        "description": "R0\nIllusion\nManuever\nUD 1 (Rest; Activate)\nRanged 10\nDur. 1 UD\nYou create a silent phantom image of your choice for the duration within a space within range. The maximum size of the image is based on the casting.\n≤11\n12-16\n17+\nTiny\nSmall\nMedium\n250 gc",
+        "raw card": "R0\nIllusion\nManuever\nUD 1 (Rest; Activate)\nRanged 10\nDur. 1 UD\nYou create a silent phantom image of your choice for the duration within a space within range. The maximum size of the image is based on the casting.\n≤11\n12-16\n17+\nTiny\nSmall\nMedium\n250 gc"
+      },
+      "sourceTabs": [
+        "Magic",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Minor Phantasm Book",
+          "stack capacity": "Stack 1",
+          "description": "R0\nIllusion\nManuever\nUD 1 (Rest; Activate)\nRanged 10\nDur. 1 UD\nYou create a silent phantom image of your choice for the duration within a space within range. The maximum size of the image is based on the casting.\n≤11\n12-16\n17+\nTiny\nSmall\nMedium\n250 gc",
+          "raw card": "R0\nIllusion\nManuever\nUD 1 (Rest; Activate)\nRanged 10\nDur. 1 UD\nYou create a silent phantom image of your choice for the duration within a space within range. The maximum size of the image is based on the casting.\n≤11\n12-16\n17+\nTiny\nSmall\nMedium\n250 gc"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.bone-capture-book",
+    "type": "item",
+    "slug": "pt2-item-bone-capture-book",
+    "name": "Bone Capture Book",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Magic",
+      "category": "magic",
+      "description": "R0\nNecromancy\nAttack\nUD 1 (Rest; Activate)\nMelee 1\nDur. Instant\nTarget 1 creature\n≤11\n12-16\n17+\nMiss!\n2 + M\n4 + M\n250 gc",
+      "stackCapacity": 1,
+      "raw": {
+        "name": "Bone Capture Book",
+        "stack capacity": "Stack 1",
+        "description": "R0\nNecromancy\nAttack\nUD 1 (Rest; Activate)\nMelee 1\nDur. Instant\nTarget 1 creature\n≤11\n12-16\n17+\nMiss!\n2 + M\n4 + M\n250 gc",
+        "raw card": "R0\nNecromancy\nAttack\nUD 1 (Rest; Activate)\nMelee 1\nDur. Instant\nTarget 1 creature\n≤11\n12-16\n17+\nMiss!\n2 + M\n4 + M\n250 gc"
+      },
+      "sourceTabs": [
+        "Magic",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Bone Capture Book",
+          "stack capacity": "Stack 1",
+          "description": "R0\nNecromancy\nAttack\nUD 1 (Rest; Activate)\nMelee 1\nDur. Instant\nTarget 1 creature\n≤11\n12-16\n17+\nMiss!\n2 + M\n4 + M\n250 gc",
+          "raw card": "R0\nNecromancy\nAttack\nUD 1 (Rest; Activate)\nMelee 1\nDur. Instant\nTarget 1 creature\n≤11\n12-16\n17+\nMiss!\n2 + M\n4 + M\n250 gc"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.minor-curse-book",
+    "type": "item",
+    "slug": "pt2-item-minor-curse-book",
+    "name": "Minor Curse Book",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Magic",
+      "category": "magic",
+      "description": "R0\nNecromancy\nAction\nUD 1 (Rest; Activate)\nMelee 1\nDur. Instant\nTarget 1 creature\n≤11\n12-16\n17+\nNo effect\nBoned\nTwice Boned\n250 gc",
+      "stackCapacity": 1,
+      "raw": {
+        "name": "Minor Curse Book",
+        "stack capacity": "Stack 1",
+        "description": "R0\nNecromancy\nAction\nUD 1 (Rest; Activate)\nMelee 1\nDur. Instant\nTarget 1 creature\n≤11\n12-16\n17+\nNo effect\nBoned\nTwice Boned\n250 gc",
+        "raw card": "R0\nNecromancy\nAction\nUD 1 (Rest; Activate)\nMelee 1\nDur. Instant\nTarget 1 creature\n≤11\n12-16\n17+\nNo effect\nBoned\nTwice Boned\n250 gc"
+      },
+      "sourceTabs": [
+        "Magic",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Minor Curse Book",
+          "stack capacity": "Stack 1",
+          "description": "R0\nNecromancy\nAction\nUD 1 (Rest; Activate)\nMelee 1\nDur. Instant\nTarget 1 creature\n≤11\n12-16\n17+\nNo effect\nBoned\nTwice Boned\n250 gc",
+          "raw card": "R0\nNecromancy\nAction\nUD 1 (Rest; Activate)\nMelee 1\nDur. Instant\nTarget 1 creature\n≤11\n12-16\n17+\nNo effect\nBoned\nTwice Boned\n250 gc"
+        },
+        {
+          "name": "Minor Curse Book",
+          "stack capacity": "Stack 1",
+          "description": "R0\nNecromancy\nAction\nUD 1 (Rest; Activate)\nMelee 1\nDur. Instant\nTarget 1 creature\n≤11\n12-16\n17+\nNo effect\nBoned\nTwice Boned\n250 gc\nAlchemist",
+          "raw card": "R0\nNecromancy\nAction\nUD 1 (Rest; Activate)\nMelee 1\nDur. Instant\nTarget 1 creature\n≤11\n12-16\n17+\nNo effect\nBoned\nTwice Boned\n250 gc\nAlchemist"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.monster-sense-book",
+    "type": "item",
+    "slug": "pt2-item-monster-sense-book",
+    "name": "Monster Sense Book",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Magic",
+      "category": "magic",
+      "description": "R0\nNecromancy\nManuever\nUD 1 (Rest; Activate)\nSelf\nDur. 1 UD\nYou know the exact location of creatures who aren’t humans or animals within a number of squares of you based on the casting. You can detect them through walls, floors, and ceilings.\n≤11\n12-16\n17+\n1.0\n5.0\n10.0\n250 gc",
+      "stackCapacity": 1,
+      "raw": {
+        "name": "Monster Sense Book",
+        "stack capacity": "Stack 1",
+        "description": "R0\nNecromancy\nManuever\nUD 1 (Rest; Activate)\nSelf\nDur. 1 UD\nYou know the exact location of creatures who aren’t humans or animals within a number of squares of you based on the casting. You can detect them through walls, floors, and ceilings.\n≤11\n12-16\n17+\n1.0\n5.0\n10.0\n250 gc",
+        "raw card": "R0\nNecromancy\nManuever\nUD 1 (Rest; Activate)\nSelf\nDur. 1 UD\nYou know the exact location of creatures who aren’t humans or animals within a number of squares of you based on the casting. You can detect them through walls, floors, and ceilings.\n≤11\n12-16\n17+\n1.0\n5.0\n10.0\n250 gc"
+      },
+      "sourceTabs": [
+        "Magic",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Monster Sense Book",
+          "stack capacity": "Stack 1",
+          "description": "R0\nNecromancy\nManuever\nUD 1 (Rest; Activate)\nSelf\nDur. 1 UD\nYou know the exact location of creatures who aren’t humans or animals within a number of squares of you based on the casting. You can detect them through walls, floors, and ceilings.\n≤11\n12-16\n17+\n1.0\n5.0\n10.0\n250 gc",
+          "raw card": "R0\nNecromancy\nManuever\nUD 1 (Rest; Activate)\nSelf\nDur. 1 UD\nYou know the exact location of creatures who aren’t humans or animals within a number of squares of you based on the casting. You can detect them through walls, floors, and ceilings.\n≤11\n12-16\n17+\n1.0\n5.0\n10.0\n250 gc"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.animal-feed",
+    "type": "item",
+    "slug": "pt2-item-animal-feed",
+    "name": "Animal Feed",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Misc Gear",
+      "category": "gear",
+      "description": "A day’s worth of food for a pet. Must be consumed during a rest to get the benefit of resting.\n1 gc",
+      "stackCapacity": 6,
+      "raw": {
+        "name": "Animal Feed",
+        "stack capacity": "Stack 0/6",
+        "description": "A day’s worth of food for a pet. Must be consumed during a rest to get the benefit of resting.\n1 gc",
+        "raw card": "A day’s worth of food for a pet. Must be consumed during a rest to get the benefit of resting.\n1 gc"
+      },
+      "sourceTabs": [
+        "Misc Gear",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Animal Feed",
+          "stack capacity": "Stack 0/6",
+          "description": "A day’s worth of food for a pet. Must be consumed during a rest to get the benefit of resting.\n1 gc",
+          "raw card": "A day’s worth of food for a pet. Must be consumed during a rest to get the benefit of resting.\n1 gc"
+        },
+        {
+          "name": "Animal Feed",
+          "stack capacity": "Stack /6",
+          "description": "A day’s worth of food for a pet. Must be consumed during a rest to get the benefit of resting.\n1 gc",
+          "raw card": "A day’s worth of food for a pet. Must be consumed during a rest to get the benefit of resting.\n1 gc"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.ball-bearings",
+    "type": "item",
+    "slug": "pt2-item-ball-bearings",
+    "name": "Ball Bearings",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Misc Gear",
+      "category": "gear",
+      "description": "A bag of 1,000. Maneuver: Spread over a 2 x 2 area of ground. Creatures entering must make an Agility RR.\n≤11\n12-16\n17+\nProne & 4 dam\nProne\nNo effect\n5 gc",
+      "stackCapacity": 2,
+      "raw": {
+        "name": "Ball Bearings",
+        "stack capacity": "Stack 0/2",
+        "description": "A bag of 1,000. Maneuver: Spread over a 2 x 2 area of ground. Creatures entering must make an Agility RR.\n≤11\n12-16\n17+\nProne & 4 dam\nProne\nNo effect\n5 gc",
+        "raw card": "A bag of 1,000. Maneuver: Spread over a 2 x 2 area of ground. Creatures entering must make an Agility RR.\n≤11\n12-16\n17+\nProne & 4 dam\nProne\nNo effect\n5 gc"
+      },
+      "sourceTabs": [
+        "Misc Gear",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Ball Bearings",
+          "stack capacity": "Stack 0/2",
+          "description": "A bag of 1,000. Maneuver: Spread over a 2 x 2 area of ground. Creatures entering must make an Agility RR.\n≤11\n12-16\n17+\nProne & 4 dam\nProne\nNo effect\n5 gc",
+          "raw card": "A bag of 1,000. Maneuver: Spread over a 2 x 2 area of ground. Creatures entering must make an Agility RR.\n≤11\n12-16\n17+\nProne & 4 dam\nProne\nNo effect\n5 gc"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.bedroll",
+    "type": "item",
+    "slug": "pt2-item-bedroll",
+    "name": "Bedroll",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Misc Gear",
+      "category": "gear",
+      "description": "You must rest on a bedroll if you don’t have a bed available.\n5 gc",
+      "stackCapacity": 1,
+      "raw": {
+        "name": "Bedroll",
+        "stack capacity": "Stack 1",
+        "description": "You must rest on a bedroll if you don’t have a bed available.\n5 gc",
+        "raw card": "You must rest on a bedroll if you don’t have a bed available.\n5 gc"
+      },
+      "sourceTabs": [
+        "Misc Gear",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Bedroll",
+          "stack capacity": "Stack 1",
+          "description": "You must rest on a bedroll if you don’t have a bed available.\n5 gc",
+          "raw card": "You must rest on a bedroll if you don’t have a bed available.\n5 gc"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.bucket",
+    "type": "item",
+    "slug": "pt2-item-bucket",
+    "name": "Bucket",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Misc Gear",
+      "category": "gear",
+      "description": "Can hold up to 3 gallons of liquid.\n2 gc",
+      "stackCapacity": 1,
+      "raw": {
+        "name": "Bucket",
+        "stack capacity": "Stack 1",
+        "description": "Can hold up to 3 gallons of liquid.\n2 gc",
+        "raw card": "Can hold up to 3 gallons of liquid.\n2 gc"
+      },
+      "sourceTabs": [
+        "Misc Gear",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Bucket",
+          "stack capacity": "Stack 1",
+          "description": "Can hold up to 3 gallons of liquid.\n2 gc",
+          "raw card": "Can hold up to 3 gallons of liquid.\n2 gc"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.caltrops",
+    "type": "item",
+    "slug": "pt2-item-caltrops",
+    "name": "Caltrops",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Misc Gear",
+      "category": "gear",
+      "description": "A bag of 1,000. Maneuver: Spread over a 2 x 2 area of ground. Creatures entering must make an Agility RR.\n≤11\n12-16\n4 dam & -2 speed until healed\n2 dam\n5 gc",
+      "stackCapacity": 2,
+      "raw": {
+        "name": "Caltrops",
+        "stack capacity": "Stack 0/2",
+        "description": "A bag of 1,000. Maneuver: Spread over a 2 x 2 area of ground. Creatures entering must make an Agility RR.\n≤11\n12-16\n4 dam & -2 speed until healed\n2 dam\n5 gc",
+        "raw card": "A bag of 1,000. Maneuver: Spread over a 2 x 2 area of ground. Creatures entering must make an Agility RR.\n≤11\n12-16\n4 dam & -2 speed until healed\n2 dam\n5 gc"
+      }
+    }
+  },
+  {
+    "id": "pt2.item.card-deck",
+    "type": "item",
+    "slug": "pt2-item-card-deck",
+    "name": "Card Deck",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Misc Gear",
+      "category": "gear",
+      "stackCapacity": 5,
+      "raw": {
+        "name": "Card Deck",
+        "stack capacity": "Stack 0/5",
+        "description": "",
+        "raw card": ""
+      },
+      "sourceTabs": [
+        "Misc Gear",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Card Deck",
+          "stack capacity": "Stack 0/5",
+          "description": "",
+          "raw card": ""
+        },
+        {
+          "name": "Card Deck",
+          "stack capacity": "Stack 0/5",
+          "description": "Standard deck of 54 playing cards, including 2 jokers.\n1 gc",
+          "raw card": "Standard deck of 54 playing cards, including 2 jokers.\n1 gc"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.chalk",
+    "type": "item",
+    "slug": "pt2-item-chalk",
+    "name": "Chalk",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Misc Gear",
+      "category": "gear",
+      "stackCapacity": 5,
+      "raw": {
+        "name": "Chalk",
+        "stack capacity": "Stack 0/5",
+        "description": "",
+        "raw card": ""
+      },
+      "sourceTabs": [
+        "Misc Gear",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Chalk",
+          "stack capacity": "Stack 0/5",
+          "description": "",
+          "raw card": ""
+        },
+        {
+          "name": "Chalk",
+          "stack capacity": "Stack 0/5",
+          "description": "A piece of chalk, available in blue, white, and yellow.\n1 gc",
+          "raw card": "A piece of chalk, available in blue, white, and yellow.\n1 gc"
+        },
+        {
+          "name": "Chalk",
+          "stack capacity": "Stack /5",
+          "description": "A piece of chalk, available in blue, white, and yellow.\n1 gc",
+          "raw card": "A piece of chalk, available in blue, white, and yellow.\n1 gc"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.coin-purse",
+    "type": "item",
+    "slug": "pt2-item-coin-purse",
+    "name": "Coin Purse",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Misc Gear",
+      "category": "gear",
+      "stackCapacity": 1,
+      "raw": {
+        "name": "Coin Purse",
+        "stack capacity": "Stack 1",
+        "description": "",
+        "raw card": ""
+      },
+      "icon": "/assets/items/gear/coin-purse.png",
+      "sourceTabs": [
+        "Misc Gear",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Coin Purse",
+          "stack capacity": "Stack 1",
+          "description": "",
+          "raw card": ""
+        },
+        {
+          "name": "Coin Purse",
+          "stack capacity": "Stack 1",
+          "description": "Holds up to 500 coins\n0 / 500\nFine (500 gc): Holds up to 750 gc\nMasterwork (1,000 gc): Holds up to 1,000 gc\n1 gc",
+          "raw card": "Holds up to 500 coins\n0 / 500\nFine (500 gc): Holds up to 750 gc\nMasterwork (1,000 gc): Holds up to 1,000 gc\n1 gc"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.compass",
+    "type": "item",
+    "slug": "pt2-item-compass",
+    "name": "Compass",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Misc Gear",
+      "category": "gear",
+      "stackCapacity": 3,
+      "raw": {
+        "name": "Compass",
+        "stack capacity": "Stack 0/3",
+        "description": "",
+        "raw card": ""
+      },
+      "sourceTabs": [
+        "Misc Gear",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Compass",
+          "stack capacity": "Stack 0/3",
+          "description": "",
+          "raw card": ""
+        },
+        {
+          "name": "Compass",
+          "stack capacity": "Stack /3",
+          "description": "When you make a test related to the guide travel role and carry a compass, the test gains a +1 bonus.\nFine (1,000 gc): The bonus rises to +2.\nMasterwork (2,000 gc): The bonus rises to +3.\n10 gc",
+          "raw card": "When you make a test related to the guide travel role and carry a compass, the test gains a +1 bonus.\nFine (1,000 gc): The bonus rises to +2.\nMasterwork (2,000 gc): The bonus rises to +3.\n10 gc"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.cooks-utensils",
+    "type": "item",
+    "slug": "pt2-item-cooks-utensils",
+    "name": "Cook's Utensils",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Misc Gear",
+      "category": "gear",
+      "stackCapacity": 1,
+      "raw": {
+        "name": "Cook's Utensils",
+        "stack capacity": "Stack 1",
+        "description": "",
+        "raw card": ""
+      },
+      "sourceTabs": [
+        "Misc Gear",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Cook's Utensils",
+          "stack capacity": "Stack 1",
+          "description": "",
+          "raw card": ""
+        },
+        {
+          "name": "Cook's Utensils",
+          "stack capacity": "Stack 1",
+          "description": "Required for some special rest activities as part of the Travel trait tree.\n15 gc",
+          "raw card": "Required for some special rest activities as part of the Travel trait tree.\n15 gc"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.crowbar",
+    "type": "item",
+    "slug": "pt2-item-crowbar",
+    "name": "Crowbar",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Misc Gear",
+      "category": "gear",
+      "description": "An iron bar that can be used for prying.",
+      "stackCapacity": 1,
+      "raw": {
+        "name": "Crowbar",
+        "stack capacity": "Stack 1",
+        "description": "An iron bar that can be used for prying.",
+        "raw card": "An iron bar that can be used for prying."
+      },
+      "sourceTabs": [
+        "Misc Gear",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Crowbar",
+          "stack capacity": "Stack 1",
+          "description": "An iron bar that can be used for prying.",
+          "raw card": "An iron bar that can be used for prying."
+        },
+        {
+          "name": "Crowbar",
+          "stack capacity": "Stack 1",
+          "description": "An iron bar that can be used for prying.\nFine (750 gc): Gives a +1 bonus on tests that use the crowbar.\nMasterwork (1,500 gc): Gives a +2 bonus on tests that use the crowbar.\n10 gc",
+          "raw card": "An iron bar that can be used for prying.\nFine (750 gc): Gives a +1 bonus on tests that use the crowbar.\nMasterwork (1,500 gc): Gives a +2 bonus on tests that use the crowbar.\n10 gc"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.grappling-hook",
+    "type": "item",
+    "slug": "pt2-item-grappling-hook",
+    "name": "Grappling Hook",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Misc Gear",
+      "category": "gear",
+      "description": "Can be added to rope to create an item that takes up 2 slots. Makes hurling and securing rope easier.",
+      "stackCapacity": 1,
+      "raw": {
+        "name": "Grappling Hook",
+        "stack capacity": "Stack 1",
+        "description": "Can be added to rope to create an item that takes up 2 slots. Makes hurling and securing rope easier.",
+        "raw card": "Can be added to rope to create an item that takes up 2 slots. Makes hurling and securing rope easier."
+      },
+      "sourceTabs": [
+        "Misc Gear",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Grappling Hook",
+          "stack capacity": "Stack 1",
+          "description": "Can be added to rope to create an item that takes up 2 slots. Makes hurling and securing rope easier.",
+          "raw card": "Can be added to rope to create an item that takes up 2 slots. Makes hurling and securing rope easier."
+        },
+        {
+          "name": "Grappling Hook",
+          "stack capacity": "Stack 1",
+          "description": "Can be added to rope to create an item that takes up 2 slots. Makes hurling and securing rope easier.\n10 gc",
+          "raw card": "Can be added to rope to create an item that takes up 2 slots. Makes hurling and securing rope easier.\n10 gc"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.holy-symbol",
+    "type": "item",
+    "slug": "pt2-item-holy-symbol",
+    "name": "Holy Symbol",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Misc Gear",
+      "category": "gear",
+      "description": "A symbol of your god. Can be worn in the neck slot, but isn’t magic.",
+      "stackCapacity": 2,
+      "raw": {
+        "name": "Holy Symbol",
+        "stack capacity": "Stack 0/2",
+        "description": "A symbol of your god. Can be worn in the neck slot, but isn’t magic.",
+        "raw card": "A symbol of your god. Can be worn in the neck slot, but isn’t magic."
+      },
+      "sourceTabs": [
+        "Misc Gear",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Holy Symbol",
+          "stack capacity": "Stack 0/2",
+          "description": "A symbol of your god. Can be worn in the neck slot, but isn’t magic.",
+          "raw card": "A symbol of your god. Can be worn in the neck slot, but isn’t magic."
+        },
+        {
+          "name": "Holy Symbol",
+          "stack capacity": "Stack /2",
+          "description": "A symbol of your god. Can be worn in the neck slot, but isn’t magic.\n15 gc",
+          "raw card": "A symbol of your god. Can be worn in the neck slot, but isn’t magic.\n15 gc"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.journal",
+    "type": "item",
+    "slug": "pt2-item-journal",
+    "name": "Journal",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Misc Gear",
+      "category": "gear",
+      "description": "A bound journal of 200 pages that are blank. Don't worry, you'll fill them!",
+      "stackCapacity": 1,
+      "raw": {
+        "name": "Journal",
+        "stack capacity": "Stack 1",
+        "description": "A bound journal of 200 pages that are blank. Don't worry, you'll fill them!",
+        "raw card": "A bound journal of 200 pages that are blank. Don't worry, you'll fill them!"
+      },
+      "sourceTabs": [
+        "Misc Gear",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Journal",
+          "stack capacity": "Stack 1",
+          "description": "A bound journal of 200 pages that are blank. Don't worry, you'll fill them!",
+          "raw card": "A bound journal of 200 pages that are blank. Don't worry, you'll fill them!"
+        },
+        {
+          "name": "Journal",
+          "stack capacity": "Stack 1",
+          "description": "A bound journal of 200 pages that are blank. Don't worry, you'll fill them!\n2 gc",
+          "raw card": "A bound journal of 200 pages that are blank. Don't worry, you'll fill them!\n2 gc"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.ladder",
+    "type": "item",
+    "slug": "pt2-item-ladder",
+    "name": "Ladder",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Misc Gear",
+      "category": "gear",
+      "stackCapacity": 12,
+      "raw": {
+        "name": "Ladder",
+        "stack capacity": "Stack 1 (Occupies 2 Slots)",
+        "description": "",
+        "raw card": ""
+      },
+      "sourceTabs": [
+        "Misc Gear",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Ladder",
+          "stack capacity": "Stack 1 (Occupies 2 Slots)",
+          "description": "",
+          "raw card": ""
+        },
+        {
+          "name": "Ladder",
+          "stack capacity": "Stack 1 (Occupies 2 Slots)",
+          "description": "A collapsable ladder. Maneuver: The ladder expands 10 feet.\nFine (500 gc): The ladder expands 20 feet.\nMasterwork (1,000 gc): The ladder expands 30ft\n30 gc\nGladiator",
+          "raw card": "A collapsable ladder. Maneuver: The ladder expands 10 feet.\nFine (500 gc): The ladder expands 20 feet.\nMasterwork (1,000 gc): The ladder expands 30ft\n30 gc\nGladiator"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.lantern",
+    "type": "item",
+    "slug": "pt2-item-lantern",
+    "name": "Lantern",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Misc Gear",
+      "category": "gear",
+      "description": "UD: 2 (Refuel w oil; DT)\nManeuver: Light 10/10",
+      "stackCapacity": 2,
+      "raw": {
+        "name": "Lantern",
+        "stack capacity": "Stack 0/2",
+        "description": "UD: 2 (Refuel w oil; DT)\nManeuver: Light 10/10",
+        "raw card": "UD: 2 (Refuel w oil; DT)\nManeuver: Light 10/10"
+      },
+      "sourceTabs": [
+        "Misc Gear",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Lantern",
+          "stack capacity": "Stack 0/2",
+          "description": "UD: 2 (Refuel w oil; DT)\nManeuver: Light 10/10",
+          "raw card": "UD: 2 (Refuel w oil; DT)\nManeuver: Light 10/10"
+        },
+        {
+          "name": "Lantern",
+          "stack capacity": "Stack /2",
+          "description": "UD: 2 (Refuel w oil; DT)\nManeuver: Light 10/10\nFine (1000 gc): 3 UD\nMasterwork (2,000 gc): 4 UD\n25 gc",
+          "raw card": "UD: 2 (Refuel w oil; DT)\nManeuver: Light 10/10\nFine (1000 gc): 3 UD\nMasterwork (2,000 gc): 4 UD\n25 gc"
+        },
+        {
+          "name": "Lantern",
+          "stack capacity": "Stack /2",
+          "description": "UD: 2 (Refuel w oil; DT)\nManeuver: Light 10/10\nFine (1000 gc): 3 UD\nMasterwork (2,000 gc): 4 UD\n25 gc\nMiner",
+          "raw card": "UD: 2 (Refuel w oil; DT)\nManeuver: Light 10/10\nFine (1000 gc): 3 UD\nMasterwork (2,000 gc): 4 UD\n25 gc\nMiner"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.lore-book",
+    "type": "item",
+    "slug": "pt2-item-lore-book",
+    "name": "Lore Book",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Misc Gear",
+      "category": "gear",
+      "description": "Study this book as a rest activity and gain a +1 bonus to x lore until the end of your next rest.",
+      "stackCapacity": 1,
+      "raw": {
+        "name": "Lore Book",
+        "stack capacity": "Stack 1",
+        "description": "Study this book as a rest activity and gain a +1 bonus to x lore until the end of your next rest.",
+        "raw card": "Study this book as a rest activity and gain a +1 bonus to x lore until the end of your next rest."
+      },
+      "sourceTabs": [
+        "Misc Gear",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Lore Book",
+          "stack capacity": "Stack 1",
+          "description": "Study this book as a rest activity and gain a +1 bonus to x lore until the end of your next rest.",
+          "raw card": "Study this book as a rest activity and gain a +1 bonus to x lore until the end of your next rest."
+        },
+        {
+          "name": "Lore Book",
+          "stack capacity": "Stack 1",
+          "description": "Study this book as a rest activity and gain a +1 bonus to historical lore until the end of your next rest.\nFine (1,000 gc): The bonus rises to +2.\nMasterwork (2,000 gc): The bonus rises to +3.\n50 gc\nCook",
+          "raw card": "Study this book as a rest activity and gain a +1 bonus to historical lore until the end of your next rest.\nFine (1,000 gc): The bonus rises to +2.\nMasterwork (2,000 gc): The bonus rises to +3.\n50 gc\nCook"
+        },
+        {
+          "name": "Lore Book",
+          "stack capacity": "Stack 1",
+          "description": "Study this book as a rest activity and gain a +1 bonus to historical lore until the end of your next rest.\nFine (1,000 gc): The bonus rises to +2.\nMasterwork (2,000 gc): The bonus rises to +3.\n50 gc",
+          "raw card": "Study this book as a rest activity and gain a +1 bonus to historical lore until the end of your next rest.\nFine (1,000 gc): The bonus rises to +2.\nMasterwork (2,000 gc): The bonus rises to +3.\n50 gc"
+        },
+        {
+          "name": "Lore Book",
+          "stack capacity": "Stack 1",
+          "description": "Study this book as a rest activity and gain a +1 bonus to historical lore until the end of your next rest.\nFine (1,000 gc): The bonus rises to +2.\nMasterwork (2,000 gc): The bonus rises to +3.\n50 gc\nPyromancer",
+          "raw card": "Study this book as a rest activity and gain a +1 bonus to historical lore until the end of your next rest.\nFine (1,000 gc): The bonus rises to +2.\nMasterwork (2,000 gc): The bonus rises to +3.\n50 gc\nPyromancer"
+        },
+        {
+          "name": "Lore Book",
+          "stack capacity": "Stack 1",
+          "description": "Study this book as a rest activity and gain a +1 bonus to monster lore until the end of your next rest.\nFine (1,000 gc): The bonus rises to +2.\nMasterwork (2,000 gc): The bonus rises to +3.\n50 gc",
+          "raw card": "Study this book as a rest activity and gain a +1 bonus to monster lore until the end of your next rest.\nFine (1,000 gc): The bonus rises to +2.\nMasterwork (2,000 gc): The bonus rises to +3.\n50 gc"
+        },
+        {
+          "name": "Lore Book",
+          "stack capacity": "Stack 1",
+          "description": "Study this book as a rest activity and gain a +1 bonus to nature lore until the end of your next rest.\nFine (1,000 gc): The bonus rises to +2.\nMasterwork (2,000 gc): The bonus rises to +3.\n50 gc",
+          "raw card": "Study this book as a rest activity and gain a +1 bonus to nature lore until the end of your next rest.\nFine (1,000 gc): The bonus rises to +2.\nMasterwork (2,000 gc): The bonus rises to +3.\n50 gc"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.magnifying-glass",
+    "type": "item",
+    "slug": "pt2-item-magnifying-glass",
+    "name": "Magnifying Glass",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Misc Gear",
+      "category": "gear",
+      "description": "Can be used to better inspect the minute visual details of nearby creatures and objects.",
+      "stackCapacity": 2,
+      "raw": {
+        "name": "Magnifying Glass",
+        "stack capacity": "Stack 0/2",
+        "description": "Can be used to better inspect the minute visual details of nearby creatures and objects.",
+        "raw card": "Can be used to better inspect the minute visual details of nearby creatures and objects."
+      },
+      "sourceTabs": [
+        "Misc Gear",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Magnifying Glass",
+          "stack capacity": "Stack 0/2",
+          "description": "Can be used to better inspect the minute visual details of nearby creatures and objects.",
+          "raw card": "Can be used to better inspect the minute visual details of nearby creatures and objects."
+        },
+        {
+          "name": "Magnifying Glass",
+          "stack capacity": "Stack /2",
+          "description": "Can be used to better inspect the minute visual details of nearby creatures and objects.\n100 gc",
+          "raw card": "Can be used to better inspect the minute visual details of nearby creatures and objects.\n100 gc"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.mirror",
+    "type": "item",
+    "slug": "pt2-item-mirror",
+    "name": "Mirror",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Misc Gear",
+      "category": "gear",
+      "description": "A hand mirror, useful for looking around corners and at your own mug.",
+      "stackCapacity": 2,
+      "raw": {
+        "name": "Mirror",
+        "stack capacity": "Stack 0/2",
+        "description": "A hand mirror, useful for looking around corners and at your own mug.",
+        "raw card": "A hand mirror, useful for looking around corners and at your own mug."
+      },
+      "sourceTabs": [
+        "Misc Gear",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Mirror",
+          "stack capacity": "Stack 0/2",
+          "description": "A hand mirror, useful for looking around corners and at your own mug.",
+          "raw card": "A hand mirror, useful for looking around corners and at your own mug."
+        },
+        {
+          "name": "Mirror",
+          "stack capacity": "Stack /2",
+          "description": "A hand mirror, useful for looking around corners and at your own mug.\n100 gc",
+          "raw card": "A hand mirror, useful for looking around corners and at your own mug.\n100 gc"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.musical-instrument",
+    "type": "item",
+    "slug": "pt2-item-musical-instrument",
+    "name": "Musical Instrument",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Misc Gear",
+      "category": "gear",
+      "description": "This is a portable musical instrument, like a lute, lyre, mandolin, drum, or fife. To play it, it must occupy both your hand slots.",
+      "stackCapacity": 1,
+      "raw": {
+        "name": "Musical Instrument",
+        "stack capacity": "Stack 1",
+        "description": "This is a portable musical instrument, like a lute, lyre, mandolin, drum, or fife. To play it, it must occupy both your hand slots.",
+        "raw card": "This is a portable musical instrument, like a lute, lyre, mandolin, drum, or fife. To play it, it must occupy both your hand slots."
+      },
+      "sourceTabs": [
+        "Misc Gear",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Musical Instrument",
+          "stack capacity": "Stack 1",
+          "description": "This is a portable musical instrument, like a lute, lyre, mandolin, drum, or fife. To play it, it must occupy both your hand slots.",
+          "raw card": "This is a portable musical instrument, like a lute, lyre, mandolin, drum, or fife. To play it, it must occupy both your hand slots."
+        },
+        {
+          "name": "Musical Instrument",
+          "stack capacity": "Stack 1",
+          "description": "This portable musical instrument is a lyre. To play it, it must occupy both your hand slots.\n100 gc\nFarmer",
+          "raw card": "This portable musical instrument is a lyre. To play it, it must occupy both your hand slots.\n100 gc\nFarmer"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.quill-inkpot",
+    "type": "item",
+    "slug": "pt2-item-quill-inkpot",
+    "name": "Quill & Inkpot",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Misc Gear",
+      "category": "gear",
+      "description": "Used to write stuff down.",
+      "stackCapacity": 5,
+      "raw": {
+        "name": "Quill & Inkpot",
+        "stack capacity": "Stack 0/5",
+        "description": "Used to write stuff down.",
+        "raw card": "Used to write stuff down."
+      },
+      "sourceTabs": [
+        "Misc Gear",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Quill & Inkpot",
+          "stack capacity": "Stack 0/5",
+          "description": "Used to write stuff down.",
+          "raw card": "Used to write stuff down."
+        },
+        {
+          "name": "Quill & Inkpot",
+          "stack capacity": "Stack /5",
+          "description": "Used to write stuff down.\n5 gc",
+          "raw card": "Used to write stuff down.\n5 gc"
+        },
+        {
+          "name": "Quill & Inkpot",
+          "stack capacity": "Stack /5",
+          "description": "Used to write stuff down.\n5 gc\nThief",
+          "raw card": "Used to write stuff down.\n5 gc\nThief"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.ration",
+    "type": "item",
+    "slug": "pt2-item-ration",
+    "name": "Ration",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Misc Gear",
+      "category": "gear",
+      "description": "A day’s worth of food. Can be consumed to avoid starvation and get the benefits of a rest.",
+      "stackCapacity": 6,
+      "raw": {
+        "name": "Ration",
+        "stack capacity": "Stack 0/6",
+        "description": "A day’s worth of food. Can be consumed to avoid starvation and get the benefits of a rest.",
+        "raw card": "A day’s worth of food. Can be consumed to avoid starvation and get the benefits of a rest."
+      },
+      "sourceTabs": [
+        "Misc Gear",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Ration",
+          "stack capacity": "Stack 0/6",
+          "description": "A day’s worth of food. Can be consumed to avoid starvation and get the benefits of a rest.",
+          "raw card": "A day’s worth of food. Can be consumed to avoid starvation and get the benefits of a rest."
+        },
+        {
+          "name": "Ration",
+          "stack capacity": "Stack /6",
+          "description": "A day’s worth of food. Can be consumed to avoid starvation and get the benefits of a rest.\n2 gc\nAcolyte of the Gardner",
+          "raw card": "A day’s worth of food. Can be consumed to avoid starvation and get the benefits of a rest.\n2 gc\nAcolyte of the Gardner"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.hearty-ration",
+    "type": "item",
+    "slug": "pt2-item-hearty-ration",
+    "name": "Hearty Ration",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Misc Gear",
+      "category": "gear",
+      "description": "When you consume this rations during a rest, you remove 1 additional wound.",
+      "stackCapacity": 6,
+      "raw": {
+        "name": "Hearty Ration",
+        "stack capacity": "Stack 0/6",
+        "description": "When you consume this rations during a rest, you remove 1 additional wound.",
+        "raw card": "When you consume this rations during a rest, you remove 1 additional wound."
+      },
+      "sourceTabs": [
+        "Misc Gear",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Hearty Ration",
+          "stack capacity": "Stack 0/6",
+          "description": "When you consume this rations during a rest, you remove 1 additional wound.",
+          "raw card": "When you consume this rations during a rest, you remove 1 additional wound."
+        },
+        {
+          "name": "Hearty Ration",
+          "stack capacity": "Stack /6",
+          "description": "When you consume this rations during a rest, you remove 1 additional wound.",
+          "raw card": "When you consume this rations during a rest, you remove 1 additional wound."
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.rope",
+    "type": "item",
+    "slug": "pt2-item-rope",
+    "name": "Rope",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Misc Gear",
+      "category": "gear",
+      "description": "50ft of rope. If secured, no test is required to climb.",
+      "stackCapacity": 1,
+      "raw": {
+        "name": "Rope",
+        "stack capacity": "Stack 1",
+        "description": "50ft of rope. If secured, no test is required to climb.",
+        "raw card": "50ft of rope. If secured, no test is required to climb."
+      },
+      "icon": "/assets/items/gear/hemp-rope.png",
+      "sourceTabs": [
+        "Misc Gear",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Rope",
+          "stack capacity": "Stack 1",
+          "description": "50ft of rope. If secured, no test is required to climb.",
+          "raw card": "50ft of rope. If secured, no test is required to climb."
+        },
+        {
+          "name": "Rope",
+          "stack capacity": "Stack 1",
+          "description": "50ft of rope. If secured, no test is required to climb.\nFine (500 gc): 100ft of strong, light rope.\nMasterwork (1,000 gc): 150ft of strong, light rope.\n2 gc",
+          "raw card": "50ft of rope. If secured, no test is required to climb.\nFine (500 gc): 100ft of strong, light rope.\nMasterwork (1,000 gc): 150ft of strong, light rope.\n2 gc"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.soothing-candy",
+    "type": "item",
+    "slug": "pt2-item-soothing-candy",
+    "name": "Soothing Candy",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Misc Gear",
+      "category": "gear",
+      "description": "Maneuver: Consume this candy to remove 1 level of boned from yourself.",
+      "stackCapacity": 10,
+      "raw": {
+        "name": "Soothing Candy",
+        "stack capacity": "Stack 10",
+        "description": "Maneuver: Consume this candy to remove 1 level of boned from yourself.",
+        "raw card": "Maneuver: Consume this candy to remove 1 level of boned from yourself."
+      }
+    }
+  },
+  {
+    "id": "pt2.item.spyglass",
+    "type": "item",
+    "slug": "pt2-item-spyglass",
+    "name": "Spyglass",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Misc Gear",
+      "category": "gear",
+      "description": "Can be used to make things appear 3 times closer\nFine (500 gc): Makes things appear 6 times closer.\nMasterwork (1,000 gc): Makes things appear 10 times closer.\n2 gc",
+      "stackCapacity": 2,
+      "raw": {
+        "name": "Spyglass",
+        "stack capacity": "Stack 0/2",
+        "description": "Can be used to make things appear 3 times closer\nFine (500 gc): Makes things appear 6 times closer.\nMasterwork (1,000 gc): Makes things appear 10 times closer.\n2 gc",
+        "raw card": "Can be used to make things appear 3 times closer\nFine (500 gc): Makes things appear 6 times closer.\nMasterwork (1,000 gc): Makes things appear 10 times closer.\n2 gc"
+      },
+      "sourceTabs": [
+        "Misc Gear",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Spyglass",
+          "stack capacity": "Stack 0/2",
+          "description": "Can be used to make things appear 3 times closer\nFine (500 gc): Makes things appear 6 times closer.\nMasterwork (1,000 gc): Makes things appear 10 times closer.\n2 gc",
+          "raw card": "Can be used to make things appear 3 times closer\nFine (500 gc): Makes things appear 6 times closer.\nMasterwork (1,000 gc): Makes things appear 10 times closer.\n2 gc"
+        },
+        {
+          "name": "Spyglass",
+          "stack capacity": "Stack /2",
+          "description": "Can be used to make things appear 3 times closer\nFine (500 gc): Makes things appear 6 times closer.\nMasterwork (1,000 gc): Makes things appear 10 times closer.\n2 gc",
+          "raw card": "Can be used to make things appear 3 times closer\nFine (500 gc): Makes things appear 6 times closer.\nMasterwork (1,000 gc): Makes things appear 10 times closer.\n2 gc"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.string",
+    "type": "item",
+    "slug": "pt2-item-string",
+    "name": "String",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Misc Gear",
+      "category": "gear",
+      "description": "1,000 feet of string.\n1 gc",
+      "stackCapacity": 1,
+      "raw": {
+        "name": "String",
+        "stack capacity": "Stack 1",
+        "description": "1,000 feet of string.\n1 gc",
+        "raw card": "1,000 feet of string.\n1 gc"
+      },
+      "sourceTabs": [
+        "Misc Gear",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "String",
+          "stack capacity": "Stack 1",
+          "description": "1,000 feet of string.\n1 gc",
+          "raw card": "1,000 feet of string.\n1 gc"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.ten-foot-pole",
+    "type": "item",
+    "slug": "pt2-item-ten-foot-pole",
+    "name": "Ten-Foot Pole",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Misc Gear",
+      "category": "gear",
+      "description": "A 10-foot-long wooden pole. For poking. Also prodding!\n5 gc",
+      "stackCapacity": 12,
+      "raw": {
+        "name": "Ten-Foot Pole",
+        "stack capacity": "Stack 1 (Occupies 2 Slots)",
+        "description": "A 10-foot-long wooden pole. For poking. Also prodding!\n5 gc",
+        "raw card": "A 10-foot-long wooden pole. For poking. Also prodding!\n5 gc"
+      },
+      "sourceTabs": [
+        "Misc Gear",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Ten-Foot Pole",
+          "stack capacity": "Stack 1 (Occupies 2 Slots)",
+          "description": "A 10-foot-long wooden pole. For poking. Also prodding!\n5 gc",
+          "raw card": "A 10-foot-long wooden pole. For poking. Also prodding!\n5 gc"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.tent",
+    "type": "item",
+    "slug": "pt2-item-tent",
+    "name": "Tent",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Misc Gear",
+      "category": "gear",
+      "description": "A canvas tent that sleeps up to 3 humans comfortably.\n100 gc",
+      "stackCapacity": 12,
+      "raw": {
+        "name": "Tent",
+        "stack capacity": "Stack 1 (Occupies 2 Slots)",
+        "description": "A canvas tent that sleeps up to 3 humans comfortably.\n100 gc",
+        "raw card": "A canvas tent that sleeps up to 3 humans comfortably.\n100 gc"
+      },
+      "sourceTabs": [
+        "Misc Gear",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Tent",
+          "stack capacity": "Stack 1 (Occupies 2 Slots)",
+          "description": "A canvas tent that sleeps up to 3 humans comfortably.\n100 gc",
+          "raw card": "A canvas tent that sleeps up to 3 humans comfortably.\n100 gc"
+        },
+        {
+          "name": "Tent",
+          "stack capacity": "Stack 1 (Occupies 2 Slots)",
+          "description": "A canvas tent that sleeps up to 3 humans comfortably.\n100 gc\nBodyguard",
+          "raw card": "A canvas tent that sleeps up to 3 humans comfortably.\n100 gc\nBodyguard"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.whistle",
+    "type": "item",
+    "slug": "pt2-item-whistle",
+    "name": "Whistle",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Misc Gear",
+      "category": "gear",
+      "description": "Maneuver: You create a loud noise that can be heard from 20 squares away.\n5 gc",
+      "stackCapacity": 5,
+      "raw": {
+        "name": "Whistle",
+        "stack capacity": "Stack 0/5",
+        "description": "Maneuver: You create a loud noise that can be heard from 20 squares away.\n5 gc",
+        "raw card": "Maneuver: You create a loud noise that can be heard from 20 squares away.\n5 gc"
+      },
+      "sourceTabs": [
+        "Misc Gear",
+        "Starting Items"
+      ],
+      "sourceCards": [
+        {
+          "name": "Whistle",
+          "stack capacity": "Stack 0/5",
+          "description": "Maneuver: You create a loud noise that can be heard from 20 squares away.\n5 gc",
+          "raw card": "Maneuver: You create a loud noise that can be heard from 20 squares away.\n5 gc"
+        },
+        {
+          "name": "Whistle",
+          "stack capacity": "Stack /5",
+          "description": "Maneuver: You create a loud noise that can be heard from 20 squares away.\n5 gc",
+          "raw card": "Maneuver: You create a loud noise that can be heard from 20 squares away.\n5 gc"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pt2.item.gem",
+    "type": "item",
+    "slug": "pt2-item-gem",
+    "name": "Gem",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Treasure",
+      "category": "treasure",
+      "description": "A shiny rock. Exact gem type and value are determined by the Ref.",
+      "stackCapacity": 5,
+      "raw": {
+        "name": "Gem",
+        "stack capacity": "Stack 0/5",
+        "description": "A shiny rock. Exact gem type and value are determined by the Ref.",
+        "raw card": "A shiny rock. Exact gem type and value are determined by the Ref."
+      }
+    }
+  },
+  {
+    "id": "pt2.item.art-object-tiny",
+    "type": "item",
+    "slug": "pt2-item-art-object-tiny",
+    "name": "Art Object, Tiny",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Treasure",
+      "category": "treasure",
+      "description": "A valuable treasure. Specific work of art and value are determined by the Ref",
+      "stackCapacity": 0,
+      "raw": {
+        "name": "Art Object, Tiny",
+        "stack capacity": "Stack 0/X",
+        "description": "A valuable treasure. Specific work of art and value are determined by the Ref",
+        "raw card": "A valuable treasure. Specific work of art and value are determined by the Ref"
+      }
+    }
+  },
+  {
+    "id": "pt2.item.art-object-small",
+    "type": "item",
+    "slug": "pt2-item-art-object-small",
+    "name": "Art Object, Small",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Treasure",
+      "category": "treasure",
+      "description": "A valuable treasure. Specific work of art and value are determined by the Ref",
+      "stackCapacity": 0,
+      "raw": {
+        "name": "Art Object, Small",
+        "stack capacity": "Stack X",
+        "description": "A valuable treasure. Specific work of art and value are determined by the Ref",
+        "raw card": "A valuable treasure. Specific work of art and value are determined by the Ref"
+      }
+    }
+  },
+  {
+    "id": "pt2.item.art-object-medium",
+    "type": "item",
+    "slug": "pt2-item-art-object-medium",
+    "name": "Art Object, Medium",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Treasure",
+      "category": "treasure",
+      "description": "A valuable treasure. Specific work of art and value are determined by the Ref.",
+      "stackCapacity": 0,
+      "raw": {
+        "name": "Art Object, Medium",
+        "stack capacity": "Stack X (Occupies X Slots)",
+        "description": "A valuable treasure. Specific work of art and value are determined by the Ref.",
+        "raw card": "A valuable treasure. Specific work of art and value are determined by the Ref."
+      }
+    }
+  },
+  {
+    "id": "pt2.item.merchants-scales",
+    "type": "item",
+    "slug": "pt2-item-merchants-scales",
+    "name": "Merchant's Scales",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Starting Items",
+      "category": "starting-item",
+      "description": "Used to determine the weight of Tiny objects and creatures that sit still.\n50 gc",
+      "stackCapacity": 1,
+      "raw": {
+        "name": "Merchant's Scales",
+        "stack capacity": "Stack 1",
+        "description": "Used to determine the weight of Tiny objects and creatures that sit still.\n50 gc",
+        "raw card": "Used to determine the weight of Tiny objects and creatures that sit still.\n50 gc"
+      }
+    }
+  },
+  {
+    "id": "pt2.item.shovel",
+    "type": "item",
+    "slug": "pt2-item-shovel",
+    "name": "Shovel",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Item-Catalog.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "rulesetVersion": "playtest2",
+      "sourceTab": "Starting Items",
+      "category": "starting-item",
+      "description": "A tool used for digging soft earth.\n5 gc",
+      "stackCapacity": 1,
+      "raw": {
+        "name": "Shovel",
+        "stack capacity": "Stack 1",
+        "description": "A tool used for digging soft earth.\n5 gc",
+        "raw card": "A tool used for digging soft earth.\n5 gc"
+      }
+    }
+  }
+]

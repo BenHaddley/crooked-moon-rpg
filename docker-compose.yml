@@ -1,0 +1,13 @@
+services:
+  crooked-moon:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      SESSION_SECRET: ${SESSION_SECRET:?set SESSION_SECRET in your .env file}
+      DATABASE_PATH: /data/crooked-moon.sqlite
+    volumes:
+      - crooked-moon-data:/data
+
+volumes:
+  crooked-moon-data:

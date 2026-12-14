@@ -1,0 +1,80 @@
+[
+  {
+    "id": "condition.blessed",
+    "type": "condition",
+    "slug": "blessed",
+    "name": "Blessed",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Core-Rules.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "effect": "Edge on tests and attacks, plus bonus damage on a hit."
+    }
+  },
+  {
+    "id": "condition.grabbed",
+    "type": "condition",
+    "slug": "grabbed",
+    "name": "Grabbed",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Core-Rules.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "effect": "Speed 0, can't flank, and the creature holding the grab has edge on attacks against you."
+    }
+  },
+  {
+    "id": "condition.prone",
+    "type": "condition",
+    "slug": "prone",
+    "name": "Prone",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Core-Rules.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "effect": "Bane on melee attacks you make. Melee attackers against you have edge; ranged attackers against you have bane. Speed is halved."
+    }
+  },
+  {
+    "id": "condition.vulnerable",
+    "type": "condition",
+    "slug": "vulnerable",
+    "name": "Vulnerable",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Core-Rules.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "effect": "Takes an extra 1d6 damage per hit."
+    }
+  },
+  {
+    "id": "condition.unconscious",
+    "type": "condition",
+    "slug": "unconscious",
+    "name": "Unconscious",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Core-Rules.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "effect": "Also counts as Prone, speed 0, automatically loses (and can be critted) when attacked."
+    }
+  },
+  {
+    "id": "condition.weakened",
+    "type": "condition",
+    "slug": "weakened",
+    "name": "Weakened",
+    "sourcePage": null,
+    "wikiPageRef": "alpha/Core-Rules.md",
+    "grants": [],
+    "choices": [],
+    "data": {
+      "effect": "Bane on all tests."
+    }
+  }
+]

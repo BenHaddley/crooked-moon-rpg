@@ -1,0 +1,1 @@
+ALTER TABLE `character_inventory_items` ADD `ac_bonus` integer DEFAULT 0 NOT NULL;

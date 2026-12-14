@@ -1,0 +1,283 @@
+import type { FastifyInstance } from "fastify";
+import { randomUUID } from "node:crypto";
+import { and, desc, eq } from "drizzle-orm";
+import {
+  CreateSceneInputSchema,
+  CreateTokenInputSchema,
+  UpdateWallsInputSchema,
+  UpdateGridInputSchema,
+  UpdateSceneInputSchema,
+  UpdateFogInputSchema,
+  PickUpItemInputSchema,
+  INVENTORY_SLOT_IDS,
+  backpackSlotIndex,
+  type Scene,
+  type Token,
+  type DroppedItem,
+  type InventoryItem,
+} from "@crooked-moon/schema";
+import { scenes, tokens, sceneDroppedItems, characters, characterInventoryItems } from "../db/schema.js";
+import { resolveItemDefinitions, resolveItemDefinition } from "../services/items.js";
+import { requireAuth } from "../auth/plugin.js";
+import { getMembershipRole } from "../services/campaigns.js";
+import { getSceneCampaignId, playerCanAccessScene } from "../services/scenes.js";
+import { revealFromToken } from "../services/fog.js";
+import { broadcastToScene, broadcastToSceneByRole } from "./game-socket.js";
+import { loadCharacterWithClasses, loadCharacterSheet } from "../services/characters.js";
+import { canManage } from "./characters.js";
+
+const INVENTORY_SLOT_SET = new Set<string>(INVENTORY_SLOT_IDS);
+
+export default async function sceneRoutes(fastify: FastifyInstance) {
+  fastify.post("/api/campaigns/:campaignId/scenes", { preHandler: requireAuth }, async (request, reply) => {
+    const { campaignId } = request.params as { campaignId: string };
+    const role = await getMembershipRole(fastify, campaignId, request.user!.id);
+    if (!role) return reply.code(404).send({ error: "Campaign not found" });
+    if (role !== "gm") return reply.code(403).send({ error: "Only a GM can create scenes" });
+
+    const parsed = CreateSceneInputSchema.safeParse(request.body);
+    if (!parsed.success) return reply.code(400).send({ error: "Invalid input", details: parsed.error.flatten() });
+
+    const scene: Scene = {
+      id: randomUUID(),
+      campaignId,
+      createdAt: new Date().toISOString(),
+      walls: [],
+      revealedCells: [],
+      gridOffsetX: 0,
+      gridOffsetY: 0,
+      gridOpacity: 100,
+      gridVisible: true,
+      snapToGrid: true,
+      feetPerCell: 5,
+      ...parsed.data,
+    };
+    await fastify.db.insert(scenes).values(scene);
+    return reply.code(201).send(scene);
+  });
+
+  fastify.patch("/api/scenes/:id", { preHandler: requireAuth }, async (request, reply) => {
+    const { id } = request.params as { id: string };
+    const campaignId = await getSceneCampaignId(fastify, id);
+    if (!campaignId) return reply.code(404).send({ error: "Scene not found" });
+    const role = await getMembershipRole(fastify, campaignId, request.user!.id);
+    if (!role) return reply.code(404).send({ error: "Scene not found" });
+    if (role !== "gm") return reply.code(403).send({ error: "Only a GM can edit scene settings" });
+
+    const parsed = UpdateSceneInputSchema.safeParse(request.body);
+    if (!parsed.success) return reply.code(400).send({ error: "Invalid input", details: parsed.error.flatten() });
+    if (Object.keys(parsed.data).length === 0) return reply.code(400).send({ error: "No fields to update" });
+
+    await fastify.db.update(scenes).set(parsed.data).where(eq(scenes.id, id));
+    broadcastToScene(id, { type: "scene:updated", ...parsed.data });
+    return reply.send(parsed.data);
+  });
+
+  fastify.get("/api/campaigns/:campaignId/scenes", { preHandler: requireAuth }, async (request, reply) => {
+    const { campaignId } = request.params as { campaignId: string };
+    const role = await getMembershipRole(fastify, campaignId, request.user!.id);
+    if (!role) return reply.code(404).send({ error: "Campaign not found" });
+
+    const rows = role === "gm"
+      ? await fastify.db.select().from(scenes).where(eq(scenes.campaignId, campaignId))
+      : await fastify.db
+          .select({ scene: scenes })
+          .from(scenes)
+          .innerJoin(tokens, and(eq(tokens.sceneId, scenes.id), eq(tokens.ownerUserId, request.user!.id)))
+          .where(eq(scenes.campaignId, campaignId))
+          .orderBy(desc(scenes.createdAt))
+          .limit(1)
+          .then((matches) => matches.map(({ scene }) => scene));
+    return reply.send(rows);
+  });
+
+  fastify.get("/api/scenes/:id", { preHandler: requireAuth }, async (request, reply) => {
+    const { id } = request.params as { id: string };
+    const campaignId = await getSceneCampaignId(fastify, id);
+    if (!campaignId) return reply.code(404).send({ error: "Scene not found" });
+    const role = await getMembershipRole(fastify, campaignId, request.user!.id);
+    if (!role) return reply.code(404).send({ error: "Scene not found" });
+    if (role !== "gm" && !(await playerCanAccessScene(fastify, id, request.user!.id))) {
+      return reply.code(404).send({ error: "Scene not found" });
+    }
+
+    const [scene] = await fastify.db.select().from(scenes).where(eq(scenes.id, id)).limit(1);
+    const tokenRows = await fastify.db.select().from(tokens).where(eq(tokens.sceneId, id));
+    // GM-only tokens (hidden monsters, etc.) are invisible to everyone else.
+    const visibleTokens = role === "gm" ? tokenRows : tokenRows.filter((t) => !t.gmOnly);
+
+    return reply.send({ ...scene, role, tokens: visibleTokens });
+  });
+
+  fastify.post("/api/scenes/:id/tokens", { preHandler: requireAuth }, async (request, reply) => {
+    const { id } = request.params as { id: string };
+    const campaignId = await getSceneCampaignId(fastify, id);
+    if (!campaignId) return reply.code(404).send({ error: "Scene not found" });
+    const role = await getMembershipRole(fastify, campaignId, request.user!.id);
+    if (!role) return reply.code(404).send({ error: "Scene not found" });
+    if (role !== "gm") return reply.code(403).send({ error: "Only a GM can add tokens" });
+
+    const parsed = CreateTokenInputSchema.safeParse(request.body);
+    if (!parsed.success) return reply.code(400).send({ error: "Invalid input", details: parsed.error.flatten() });
+
+    let ownerUserId = parsed.data.ownerUserId;
+    if (parsed.data.characterId) {
+      const [character] = await fastify.db
+        .select({ ownerUserId: characters.ownerUserId, campaignId: characters.campaignId, image: characters.image })
+        .from(characters)
+        .where(eq(characters.id, parsed.data.characterId))
+        .limit(1);
+      if (!character || character.campaignId !== campaignId) {
+        return reply.code(400).send({ error: "Character does not belong to this campaign" });
+      }
+      // Character ownership is authoritative. A GM browser can retain stale
+      // party data after an account transfer; trusting its ownerUserId would
+      // create a correctly linked token that the real player still cannot see.
+      ownerUserId = character.ownerUserId;
+      parsed.data.image = character.image;
+    }
+
+    const token: Token = { id: randomUUID(), sceneId: id, ...parsed.data, ownerUserId };
+    await fastify.db.insert(tokens).values(token);
+    // A GM always learns about a new token (hidden or not); a player only
+    // if it's visible to them - mirrors the GET /scenes/:id filter.
+    broadcastToSceneByRole(id, (viewerRole) => (viewerRole === "gm" || !token.gmOnly ? { type: "token:created", token } : null));
+
+    const revealedCells = await revealFromToken(fastify, id, token);
+    if (revealedCells) broadcastToScene(id, { type: "fog:updated", revealedCells });
+
+    return reply.code(201).send(token);
+  });
+
+  fastify.patch("/api/scenes/:id/walls", { preHandler: requireAuth }, async (request, reply) => {
+    const { id } = request.params as { id: string };
+    const campaignId = await getSceneCampaignId(fastify, id);
+    if (!campaignId) return reply.code(404).send({ error: "Scene not found" });
+    const role = await getMembershipRole(fastify, campaignId, request.user!.id);
+    if (!role) return reply.code(404).send({ error: "Scene not found" });
+    if (role !== "gm") return reply.code(403).send({ error: "Only a GM can edit walls" });
+
+    const parsed = UpdateWallsInputSchema.safeParse(request.body);
+    if (!parsed.success) return reply.code(400).send({ error: "Invalid input", details: parsed.error.flatten() });
+
+    await fastify.db.update(scenes).set({ walls: parsed.data.walls }).where(eq(scenes.id, id));
+    broadcastToScene(id, { type: "walls:updated", walls: parsed.data.walls });
+    return reply.send({ walls: parsed.data.walls });
+  });
+
+  fastify.patch("/api/scenes/:id/fog", { preHandler: requireAuth }, async (request, reply) => {
+    const { id } = request.params as { id: string };
+    const campaignId = await getSceneCampaignId(fastify, id);
+    if (!campaignId) return reply.code(404).send({ error: "Scene not found" });
+    const role = await getMembershipRole(fastify, campaignId, request.user!.id);
+    if (!role) return reply.code(404).send({ error: "Scene not found" });
+    if (role !== "gm") return reply.code(403).send({ error: "Only a GM can edit fog" });
+
+    const parsed = UpdateFogInputSchema.safeParse(request.body);
+    if (!parsed.success) return reply.code(400).send({ error: "Invalid input", details: parsed.error.flatten() });
+
+    await fastify.db.update(scenes).set({ revealedCells: parsed.data.revealedCells }).where(eq(scenes.id, id));
+    broadcastToScene(id, { type: "fog:updated", revealedCells: parsed.data.revealedCells });
+    return reply.send({ revealedCells: parsed.data.revealedCells });
+  });
+
+  fastify.patch("/api/scenes/:id/grid", { preHandler: requireAuth }, async (request, reply) => {
+    const { id } = request.params as { id: string };
+    const campaignId = await getSceneCampaignId(fastify, id);
+    if (!campaignId) return reply.code(404).send({ error: "Scene not found" });
+    const role = await getMembershipRole(fastify, campaignId, request.user!.id);
+    if (!role) return reply.code(404).send({ error: "Scene not found" });
+    if (role !== "gm") return reply.code(403).send({ error: "Only a GM can edit the grid" });
+
+    const parsed = UpdateGridInputSchema.safeParse(request.body);
+    if (!parsed.success) return reply.code(400).send({ error: "Invalid input", details: parsed.error.flatten() });
+    if (Object.keys(parsed.data).length === 0) return reply.code(400).send({ error: "No fields to update" });
+
+    await fastify.db.update(scenes).set(parsed.data).where(eq(scenes.id, id));
+    broadcastToScene(id, { type: "scene:updated", ...parsed.data });
+    return reply.send(parsed.data);
+  });
+
+  fastify.get("/api/scenes/:id/dropped-items", { preHandler: requireAuth }, async (request, reply) => {
+    const { id } = request.params as { id: string };
+    const campaignId = await getSceneCampaignId(fastify, id);
+    if (!campaignId) return reply.code(404).send({ error: "Scene not found" });
+    const role = await getMembershipRole(fastify, campaignId, request.user!.id);
+    if (!role) return reply.code(404).send({ error: "Scene not found" });
+    if (role !== "gm" && !(await playerCanAccessScene(fastify, id, request.user!.id))) {
+      return reply.code(404).send({ error: "Scene not found" });
+    }
+
+    const items: DroppedItem[] = await fastify.db.select().from(sceneDroppedItems).where(eq(sceneDroppedItems.sceneId, id));
+    return reply.send(await resolveItemDefinitions(fastify, items));
+  });
+
+  // Moves world loot back into a character's inventory. The acting user
+  // must control the destination character (owner or campaign GM, the same
+  // rule as every other inventory mutation) - otherwise anyone in the scene
+  // could stuff items into someone else's backpack.
+  fastify.post("/api/scenes/:id/dropped-items/:itemId/pickup", { preHandler: requireAuth }, async (request, reply) => {
+    const { id, itemId } = request.params as { id: string; itemId: string };
+    const campaignId = await getSceneCampaignId(fastify, id);
+    if (!campaignId) return reply.code(404).send({ error: "Scene not found" });
+    const role = await getMembershipRole(fastify, campaignId, request.user!.id);
+    if (!role) return reply.code(404).send({ error: "Scene not found" });
+
+    const parsed = PickUpItemInputSchema.safeParse(request.body);
+    if (!parsed.success) return reply.code(400).send({ error: "Invalid input", details: parsed.error.flatten() });
+    if (!INVENTORY_SLOT_SET.has(parsed.data.slot)) return reply.code(400).send({ error: `Unknown inventory slot '${parsed.data.slot}'` });
+
+    const character = await loadCharacterWithClasses(fastify, parsed.data.characterId);
+    if (!character || !(await canManage(fastify, request.user!.id, character))) {
+      return reply.code(404).send({ error: "Character not found" });
+    }
+
+    const slotIndex = backpackSlotIndex(parsed.data.slot);
+    if (slotIndex !== null && character.woundedBackpackSlots.includes(slotIndex)) {
+      return reply.code(400).send({ error: "That Backpack slot is wounded and can't hold items" });
+    }
+
+    const [existingAtSlot] = await fastify.db
+      .select({ id: characterInventoryItems.id })
+      .from(characterInventoryItems)
+      .where(and(eq(characterInventoryItems.characterId, parsed.data.characterId), eq(characterInventoryItems.slot, parsed.data.slot)))
+      .limit(1);
+    if (existingAtSlot) return reply.code(409).send({ error: "That slot is already occupied" });
+
+    const [item] = await fastify.db.select().from(sceneDroppedItems).where(and(eq(sceneDroppedItems.id, itemId), eq(sceneDroppedItems.sceneId, id))).limit(1);
+    if (!item) return reply.code(404).send({ error: "Dropped item not found" });
+
+    const inventoryItem: InventoryItem = {
+      id: randomUUID(),
+      itemId: item.itemId,
+      characterId: parsed.data.characterId,
+      slot: parsed.data.slot as InventoryItem["slot"],
+      label: item.label,
+      charges: item.charges,
+      maxCharges: item.maxCharges,
+      quantity: item.quantity,
+      bulk: item.bulk,
+      acBonus: item.acBonus,
+    };
+    await fastify.db.insert(characterInventoryItems).values(inventoryItem);
+    await fastify.db.delete(sceneDroppedItems).where(eq(sceneDroppedItems.id, itemId));
+
+    broadcastToScene(id, { type: "dropped-item:removed", itemId });
+    return reply.send({ ...inventoryItem, item: await resolveItemDefinition(fastify, inventoryItem.itemId) });
+  });
+
+  // GM cleanup - discard a dropped item entirely (e.g. it fell somewhere
+  // nobody can reach, or the GM wants to tidy up after a fight).
+  fastify.delete("/api/scenes/:id/dropped-items/:itemId", { preHandler: requireAuth }, async (request, reply) => {
+    const { id, itemId } = request.params as { id: string; itemId: string };
+    const campaignId = await getSceneCampaignId(fastify, id);
+    if (!campaignId) return reply.code(404).send({ error: "Scene not found" });
+    const role = await getMembershipRole(fastify, campaignId, request.user!.id);
+    if (!role) return reply.code(404).send({ error: "Scene not found" });
+    if (role !== "gm") return reply.code(403).send({ error: "Only a GM can remove dropped items" });
+
+    await fastify.db.delete(sceneDroppedItems).where(and(eq(sceneDroppedItems.id, itemId), eq(sceneDroppedItems.sceneId, id)));
+    broadcastToScene(id, { type: "dropped-item:removed", itemId });
+    return reply.code(204).send();
+  });
+}

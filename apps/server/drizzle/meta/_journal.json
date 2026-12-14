@@ -1,0 +1,223 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1787363934822,
+      "tag": "0000_fluffy_spitfire",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1787365605329,
+      "tag": "0001_absent_serpent_society",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1787365855909,
+      "tag": "0002_quiet_aaron_stack",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1787366413053,
+      "tag": "0003_keen_maverick",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1787366829904,
+      "tag": "0004_white_hercules",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1787412094840,
+      "tag": "0005_deep_scalphunter",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1787413924327,
+      "tag": "0006_tense_cannonball",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1787443853181,
+      "tag": "0007_strange_cerise",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1787444236348,
+      "tag": "0008_slimy_william_stryker",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "6",
+      "when": 1787447391685,
+      "tag": "0009_huge_fixer",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "6",
+      "when": 1787448187822,
+      "tag": "0010_youthful_the_fury",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "6",
+      "when": 1787450019925,
+      "tag": "0011_flat_lady_deathstrike",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "6",
+      "when": 1787455319189,
+      "tag": "0012_stiff_lilandra",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "6",
+      "when": 1787455846837,
+      "tag": "0013_happy_mentor",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "6",
+      "when": 1787459228384,
+      "tag": "0014_optimal_tattoo",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "6",
+      "when": 1787461346232,
+      "tag": "0015_supreme_scarlet_spider",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "6",
+      "when": 1787491640808,
+      "tag": "0016_abnormal_nightcrawler",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "6",
+      "when": 1787497132251,
+      "tag": "0017_married_colleen_wing",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "6",
+      "when": 1787502525064,
+      "tag": "0018_goofy_silver_samurai",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "6",
+      "when": 1787516908088,
+      "tag": "0019_demonic_solo",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "6",
+      "when": 1787603308088,
+      "tag": "0020_faithful_puppet_master",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "6",
+      "when": 1787610000000,
+      "tag": "0021_ruleset_version",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "6",
+      "when": 1787610001000,
+      "tag": "0022_condemned_prodigy",
+      "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "6",
+      "when": 1787610002000,
+      "tag": "0023_tan_marauders",
+      "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "6",
+      "when": 1787610003000,
+      "tag": "0024_map_asset_transforms",
+      "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "6",
+      "when": 1787610004000,
+      "tag": "0025_character_expertises",
+      "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "6",
+      "when": 1787610005000,
+      "tag": "0026_character_lifecycle",
+      "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "6",
+      "when": 1787610006000,
+      "tag": "0027_replacement_background_offers",
+      "breakpoints": true
+    },
+    {
+      "idx": 28,
+      "version": "6",
+      "when": 1787610007000,
+      "tag": "0028_character_traits",
+      "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "6",
+      "when": 1787610008000,
+      "tag": "0029_village",
+      "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "6",
+      "when": 1787610009000,
+      "tag": "0030_crafting_companions",
+      "breakpoints": true
+    }
+  ]
+}

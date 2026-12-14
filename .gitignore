@@ -1,0 +1,52 @@
+node_modules/
+dist/
+build/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+.turbo/
+coverage/
+*.tsbuildinfo
+
+# Local runtime data (any depth - a bare "data/*.sqlite" pattern only
+# matches at the repo root, not apps/server/data/, which is where this
+# actually lives; **/ makes it depth-independent). Covers the sqlite db +
+# WAL/SHM files, user-uploaded images, DB backups, and any local cache -
+# none of this belongs in the repo, and all of it was previously slipping
+# through and getting committed.
+**/data/*.sqlite
+**/data/*.sqlite-*
+**/data/uploads/
+**/data/backups/
+**/data/cache/
+**/data/.migration.lock
+
+# Belt-and-suspenders beyond the data/-scoped rules above: catch a stray
+# .sqlite/.sqlite-wal/.sqlite-shm anywhere, in case a database ever gets
+# created outside data/ by mistake. apps/server/data/crooked-moon.sqlite itself
+# was previously committed before these rules existed - see
+# docs/playtest2-production-migration.md for the untracking note.
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite.bak-*
+# ...except deliberate, immutable, committed test fixtures - not a live
+# development database.
+!apps/server/test/fixtures/*.sqlite
+
+# Large Playtest 2 reference bundle. Keep the local source material available
+# to importers, but do not publish the archive or its print-resolution maps in
+# the application repository (individual optimized web assets live elsewhere).
+/docs/MCDM Crows Public Playtest August-Sept 2026.zip
+/docs/MCDM Crows Public Playtest August-Sept 2026/
+
+# Imported third-party asset libraries (e.g. Forgotten Adventures) - these
+# live under ~/CrookedMoon-Assets/ outside the repo by default and are never
+# meant to be committed, but ignore defensively in case ASSET_LIBRARY_DIR
+# is ever pointed inside the working tree.
+CrookedMoon-Assets/
+
+# Claude Code session/plan state - local to this machine, not project config.
+.claude/
