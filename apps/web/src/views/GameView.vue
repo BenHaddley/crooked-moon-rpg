@@ -2,8 +2,8 @@
 import { ref, computed, watch, onMounted, onBeforeUnmount, nextTick } from "vue";
 import { useRouter } from "vue-router";
 import { Application, BlurFilter, Container, Graphics, Text, Sprite, Assets, Texture } from "pixi.js";
-import type { Scene, Token, ServerGameEvent, CharacterSheet, AdvancementState, CombatEncounterWithParticipants, Wall, WallType, RollMode, CompendiumEntry, Npc, PublicNpc, DroppedItem, InventoryItem, InventorySlotId, SceneMapAsset, StorageHealth } from "@crooked-moon/schema";
-import { BELT_SLOT_IDS, BACKPACK_SLOT_IDS, HAND_SLOT_IDS, inventoryItemIconUrl, UNARMED_STRIKE_WEAPON_ID } from "@crooked-moon/schema";
+import type { Scene, Token, ServerGameEvent, CharacterSheet, CombatEncounterWithParticipants, Wall, WallType, RollMode, CompendiumEntry, Npc, PublicNpc, DroppedItem, SceneMapAsset, StorageHealth, AbilityName, SkillName } from "@crooked-moon/schema";
+import { ABILITY_ABBREVIATIONS, ABILITY_NAMES, SKILLS, SKILL_NAMES, inventoryItemIconUrl, UNARMED_STRIKE_WEAPON_ID } from "@crooked-moon/schema";
 import { api } from "../api/client.js";
 import { apiUrl, backendAssetUrl, publicAssetUrl } from "../api/urls.js";
 import { GameSocket, type GameSocketStatus } from "../api/gameSocket.js";
@@ -174,32 +174,51 @@ const targetedToken = computed(() => scene.value?.tokens.find((t) => t.id === ta
 type LogEntry =
   | { kind: "chat"; authorName: string; text: string; at: string }
   | { kind: "roll"; authorName: string; expression: string; mode: RollMode; rolls: number[]; total: number; at: string }
-  | { kind: "test"; characterName: string; label: string; characteristic: "strength" | "agility" | "mind"; expertiseName: string | null; rolls: [number, number]; total: number; tier: 1 | 2 | 3; isCrit: boolean; isDoom: boolean; at: string }
+  | {
+      kind: "check";
+      characterName: string;
+      label: string;
+      ability: AbilityName;
+      skill: string | null;
+      savingThrow: boolean;
+      bonus: number;
+      rolls: number[];
+      total: number;
+      isNatural20: boolean;
+      isNatural1: boolean;
+      at: string;
+    }
   | {
       kind: "attack";
       attackerName: string;
       targetName: string;
       targetTokenId: string;
       weaponName: string;
-      characteristic: "agility" | "strength";
-      expertiseName: string | null;
-      rolls: [number, number];
-      total: number;
-      tier: 1 | 2 | 3;
-      isCrit: boolean;
-      isDoom: boolean;
+      mode: RollMode;
+      d20Rolls: number[];
+      attackBonus: number;
+      attackTotal: number;
+      targetAc: number;
+      hit: boolean;
+      critical: boolean;
+      damageExpression: string | null;
+      damageRolls: number[];
+      damageTotal: number;
+      damageType: string | null;
       at: string;
     }
   | {
       kind: "damage";
       targetName: string;
-      source: { kind: "weapon"; weaponName: string } | { kind: "expression"; expression: string; rolls: number[] };
-      rawDamage: number;
-      armorAbsorbed: number;
-      staminaLost: number;
-      previousStamina: number;
-      newStamina: number;
-      maxStamina: number;
+      source: { kind: "attack"; weaponName: string } | { kind: "expression"; expression: string; rolls: number[] };
+      healing: boolean;
+      amount: number;
+      adjustedAmount: number;
+      temporaryHpLost: number;
+      damageType: string | null;
+      previousHp: number;
+      newHp: number;
+      maxHp: number;
       at: string;
     }
   | { kind: "error"; message: string };
@@ -213,23 +232,28 @@ const diceExpression = ref("1d20");
 const rollMode = ref<RollMode>("normal");
 const showDicePopover = ref(false);
 const sidebarTab = ref<"combat" | "inventory" | "chat" | "journal">("inventory");
-const sidebarCollapsed = ref(false);
+// On a phone the side panel is a bottom sheet over the map (see the
+// max-width: 900px block in main.css), so start with it closed and let the
+// map have the screen.
+const PHONE_LAYOUT_QUERY = "(max-width: 900px)";
+const sidebarCollapsed = ref(typeof window !== "undefined" && window.matchMedia?.(PHONE_LAYOUT_QUERY).matches === true);
 const showInventoryBag = ref(false);
 const inventoryRevision = ref(0);
-// Attacks are wielded-weapon-driven (see rules/alpha/damage.ts) - this
-// holds the selected token's wielded weapons (fetched fresh whenever the
-// selected token's character changes) so the Attack Roll panel can offer a
-// real weapon picker instead of a freeform expression the server ignores.
-const selectedTokenWeapons = ref<InventoryItem[]>([]);
-const attackWeaponItemId = ref<string | null>(null);
-const attackCharacteristicChoice = ref<"agility" | "strength" | null>(null);
-const selectedAdvancement = ref<AdvancementState | null>(null);
-const attackExpertiseId = ref<string | null>(null);
-const generalTestLabel = ref("General test");
-const generalTestCharacteristic = ref<"strength" | "agility" | "mind">("mind");
-const generalTestExpertiseId = ref<string | null>(null);
+// Attack picker for the Actions panel: a character's sheet attacks (keyed
+// by inventory item id, or the Unarmed Strike sentinel) or a monster's stat
+// block attack actions (keyed by action name). See attackOptionsFor().
+const attackChoice = ref<string | null>(null);
+// Advantage/disadvantage for the attack and check buttons in the Actions
+// panel (the dice popover keeps its own rollMode for freeform rolls).
+const actionRollMode = ref<RollMode>("normal");
+type CheckKind = "skill" | "ability" | "save";
+const checkKind = ref<CheckKind>("skill");
+const checkAbility = ref<AbilityName>("strength");
+const checkSkill = ref<SkillName>("perception");
 const gmDamageExpression = ref("1d8+3");
-const gmDamagePiercing = ref(false);
+const gmDamageType = ref("");
+const SRD_CONDITION_NAMES = ["Blinded", "Charmed", "Deafened", "Exhaustion", "Frightened", "Grappled", "Incapacitated", "Invisible", "Paralyzed", "Petrified", "Poisoned", "Prone", "Restrained", "Stunned", "Unconscious"];
+const DAMAGE_TYPES = ["acid", "bludgeoning", "cold", "fire", "force", "lightning", "necrotic", "piercing", "poison", "psychic", "radiant", "slashing", "thunder"];
 
 const showAddToken = ref(false);
 const newTokenName = ref("");
@@ -459,23 +483,23 @@ function onAlignDragMove(e: MouseEvent) {
 }
 function onAlignDragUp() {
   alignDragMode = null;
-  window.removeEventListener("mousemove", onAlignDragMove);
-  window.removeEventListener("mouseup", onAlignDragUp);
+  window.removeEventListener("pointermove", onAlignDragMove);
+  window.removeEventListener("pointerup", onAlignDragUp);
 }
 function onAlignBoxMouseDown(e: MouseEvent) {
   e.preventDefault();
   alignDragMode = "move";
   alignDragStart = { mouseX: e.clientX, mouseY: e.clientY, offsetX: gridForm.value.gridOffsetX, offsetY: gridForm.value.gridOffsetY, size: gridForm.value.gridSize };
-  window.addEventListener("mousemove", onAlignDragMove);
-  window.addEventListener("mouseup", onAlignDragUp);
+  window.addEventListener("pointermove", onAlignDragMove);
+  window.addEventListener("pointerup", onAlignDragUp);
 }
 function onAlignHandleMouseDown(e: MouseEvent) {
   e.preventDefault();
   e.stopPropagation();
   alignDragMode = "resize";
   alignDragStart = { mouseX: e.clientX, mouseY: e.clientY, offsetX: gridForm.value.gridOffsetX, offsetY: gridForm.value.gridOffsetY, size: gridForm.value.gridSize };
-  window.addEventListener("mousemove", onAlignDragMove);
-  window.addEventListener("mouseup", onAlignDragUp);
+  window.addEventListener("pointermove", onAlignDragMove);
+  window.addEventListener("pointerup", onAlignDragUp);
 }
 
 const selectedTokenId = ref<string | null>(null);
@@ -485,96 +509,149 @@ function characterForToken(token: Token): CharacterSheet | null {
 const selectedToken = computed(() => scene.value?.tokens.find((t) => t.id === selectedTokenId.value) ?? null);
 const selectedTokenCharacter = computed(() => (selectedToken.value ? characterForToken(selectedToken.value) : null));
 
-// Refetches the attacker's wielded-weapon options whenever the selected
-// token's character changes - the Attack Roll panel needs real inventory
-// items to attack with (see combat:attack in packages/schema/src/scene.ts).
+// --- Attacks: a character's sheet attacks, or a monster's stat block ---
+// Normalised so the Actions panel, the Attack quick action's range overlay
+// and the combat:attack message all read the same shape. `reachFeet` is
+// null for a purely ranged attack; `range` is normal/long range in feet.
+type AttackOption = {
+  key: string;
+  kind: "weapon" | "monster-action";
+  name: string;
+  attackBonus: number;
+  damage: string;
+  reachFeet: number | null;
+  range: { normal: number; long: number } | null;
+};
+
+function parseRangeText(text: string | null | undefined): { normal: number; long: number } | null {
+  const m = /(\d+)\s*\/\s*(\d+)/.exec(text ?? "");
+  return m ? { normal: Number(m[1]), long: Number(m[2]) } : null;
+}
+
+function monsterForToken(token: Token | null | undefined): CompendiumEntry | null {
+  if (!token?.monsterId) return null;
+  return monsterCompendium.value.find((m) => m.id === token.monsterId) ?? null;
+}
+
+type StatBlockAction = { name: string; text: string };
+// Same parse the server does for a 2024 stat block attack line:
+// "Melee Attack Roll: +4, reach 5 ft. 5 (1d6 + 2) Slashing damage."
+function monsterAttackOptions(monster: CompendiumEntry): AttackOption[] {
+  const data = monster.data as { actions?: StatBlockAction[]; bonusActions?: StatBlockAction[] };
+  const options: AttackOption[] = [];
+  for (const action of [...(data.actions ?? []), ...(data.bonusActions ?? [])]) {
+    if (typeof action?.text !== "string") continue;
+    const head = /(Melee or Ranged|Melee|Ranged) Attack Roll:\s*([+\-\u2212]\s*\d+)/i.exec(action.text);
+    if (!head) continue;
+    const kind = head[1].toLowerCase();
+    const attackBonus = Number(head[2].replace(/\s/g, "").replace("\u2212", "-"));
+    const reach = /reach (\d+) ft/i.exec(action.text);
+    const range = parseRangeText(/range ([\d/ ]+) ft/i.exec(action.text)?.[1]);
+    const damage = /\d+\s*\(([^)]+)\)\s+([A-Za-z]+)(?: or [A-Za-z]+)? damage/.exec(action.text.slice(head.index + head[0].length));
+    options.push({
+      key: action.name,
+      kind: "monster-action",
+      name: action.name,
+      attackBonus,
+      damage: damage ? `${damage[1]} ${damage[2].toLowerCase()}` : "",
+      reachFeet: kind === "ranged" ? null : reach ? Number(reach[1]) : 5,
+      range,
+    });
+  }
+  return options;
+}
+
+function attackOptionsFor(token: Token | null | undefined): AttackOption[] {
+  if (!token) return [];
+  const character = characterForToken(token);
+  if (character) {
+    return character.computed.attacks.map((attack) => {
+      const range = parseRangeText(attack.range);
+      const ranged = attack.properties.includes("ammunition") || (range !== null && !attack.properties.includes("thrown"));
+      return {
+        key: attack.inventoryItemId ?? UNARMED_STRIKE_WEAPON_ID,
+        kind: "weapon",
+        name: attack.name,
+        attackBonus: attack.attackBonus,
+        damage: `${attack.damage}${attack.damageType ? ` ${attack.damageType}` : ""}`,
+        reachFeet: ranged ? null : attack.properties.includes("reach") ? 10 : 5,
+        range,
+      } satisfies AttackOption;
+    });
+  }
+  const monster = monsterForToken(token);
+  return monster ? monsterAttackOptions(monster) : [];
+}
+
+const selectedTokenMonster = computed(() => monsterForToken(selectedToken.value));
+const selectedTokenAttacks = computed(() => attackOptionsFor(selectedToken.value));
+const selectedAttack = computed(() => selectedTokenAttacks.value.find((option) => option.key === attackChoice.value) ?? null);
+// Default to the first listed attack (the sheet lists equipped weapons
+// before Unarmed Strike) whenever the selected token or its options change.
 watch(
-  () => selectedTokenCharacter.value?.id,
-  async (characterId) => {
-    attackWeaponItemId.value = null;
-    attackCharacteristicChoice.value = null;
-    attackExpertiseId.value = null;
-    generalTestExpertiseId.value = null;
-    if (!characterId) {
-      selectedTokenWeapons.value = [];
-      selectedAdvancement.value = null;
-      return;
+  () => [selectedToken.value?.id, selectedTokenAttacks.value.map((option) => option.key).join("|")],
+  () => {
+    if (!selectedTokenAttacks.value.some((option) => option.key === attackChoice.value)) {
+      attackChoice.value = selectedTokenAttacks.value[0]?.key ?? null;
     }
-    const [items, advancement] = await Promise.all([
-      api.get<InventoryItem[]>(`/characters/${characterId}/inventory`),
-      api.get<AdvancementState>(`/characters/${characterId}/advancement`),
-    ]);
-    selectedAdvancement.value = advancement;
-    selectedTokenWeapons.value = items.filter((item) => item.item?.data && (item.item.data as Record<string, unknown>).category === "weapon");
-    // Default to a weapon actually equipped in a hand slot (never one
-    // sitting unused in the belt/backpack) so the on-map Strike button
-    // matches what the character is holding; falls back to whichever
-    // weapon is first if none are hand-equipped, then Unarmed Strike if
-    // there's no weapon at all. The Attack Roll panel's dropdown is still
-    // there to switch it.
-    const wielded = selectedTokenWeapons.value.find((item) => (HAND_SLOT_IDS as readonly string[]).includes(item.slot));
-    if (wielded) attackWeaponItemId.value = wielded.id;
-    else if (selectedTokenWeapons.value.length > 0) attackWeaponItemId.value = selectedTokenWeapons.value[0].id;
-    else attackWeaponItemId.value = UNARMED_STRIKE_WEAPON_ID;
   },
   { immediate: true },
 );
-// Every character can always attack unarmed regardless of inventory (Rules
-// Book §6.3) - never a real character_inventory_items row (there's nothing
-// to carry/drop), so this is a synthetic stand-in matching the same shape
-// selectedAttackWeapon's other consumers read (.item?.data.*, .item?.name).
-// id/slot are placeholder values structurally valid for InventoryItem but
-// never actually sent anywhere - only UNARMED_STRIKE_WEAPON_ID (the
-// sentinel in message.weaponItemId) matters for combat:attack server-side.
-const UNARMED_STRIKE_WEAPON: InventoryItem = {
-  id: UNARMED_STRIKE_WEAPON_ID,
-  itemId: "item.unarmed-strike",
-  characterId: "",
-  slot: "hand:0",
-  label: "Unarmed Strike",
-  charges: null,
-  maxCharges: null,
-  quantity: 1,
-  bulk: 0,
-  acBonus: 0,
-  item: {
-    id: "item.unarmed-strike",
-    type: "item",
-    slug: "unarmed-strike",
-    name: "Unarmed Strike",
-    sourcePage: null,
-    wikiPageRef: "alpha/Core-Rules.md",
-    grants: [],
-    choices: [],
-    data: { category: "weapon", weaponType: "unarmed", meleeRange: 1, attackCharacteristics: ["agility", "strength"], tier2Damage: 1, tier3Damage: 2, qualities: [], slots: 0, price: 0 },
-  },
-};
-const selectedAttackWeapon = computed(() => {
-  if (attackWeaponItemId.value === UNARMED_STRIKE_WEAPON_ID) return UNARMED_STRIKE_WEAPON;
-  return selectedTokenWeapons.value.find((item) => item.id === attackWeaponItemId.value) ?? null;
+// Confirming an Attack with no attack chosen sets this exact message - clear
+// it once one is picked so it doesn't linger as a stale blocker.
+watch(attackChoice, (key) => {
+  if (key && pendingActionError.value === NO_ATTACK_CHOSEN) pendingActionError.value = null;
 });
-const selectedAttackWeaponCharacteristics = computed(() => {
-  const data = selectedAttackWeapon.value?.item?.data as Record<string, unknown> | undefined;
-  return Array.isArray(data?.attackCharacteristics) ? (data.attackCharacteristics as string[]) : [];
-});
-const selectedWeaponType = computed(() => String((selectedAttackWeapon.value?.item?.data as Record<string, unknown> | undefined)?.weaponType ?? ""));
-const matchingWeaponExpertises = computed(() => selectedAdvancement.value?.expertises.filter((entry) => entry.category === "weapon" && entry.name.toLowerCase() === selectedWeaponType.value.toLowerCase()) ?? []);
-const availableGeneralExpertises = computed(() => selectedAdvancement.value?.expertises.filter((entry) => entry.category === "general") ?? []);
-// Confirming a Strike with no weapon selected sets this exact message
-// (confirmPendingAction, "Pick a weapon in the Attack Roll panel first.") -
-// it's set imperatively on a failed click, not derived from current state,
-// so without this it sits there looking like a persistent blocker even
-// after the GM actually picks a weapon (confirming again would already
-// succeed at that point - confirmPendingAction re-checks fresh every
-// click - the stale text is a display bug, not a functional one).
-watch(attackWeaponItemId, (id) => {
-  if (id && pendingActionError.value === "Pick a weapon in the Attack Roll panel first.") pendingActionError.value = null;
-});
-watch(selectedAttackWeapon, (weapon) => {
-  const options = selectedAttackWeaponCharacteristics.value;
-  attackCharacteristicChoice.value = weapon && options.length === 1 ? (options[0] as "agility" | "strength") : null;
-  attackExpertiseId.value = null;
-});
+const NO_ATTACK_CHOSEN = "Choose an attack in the Actions panel first.";
+
+function attackReachFeet(option: AttackOption | null): number {
+  if (!option) return 5;
+  return Math.max(option.reachFeet ?? 0, option.range?.long ?? 0) || 5;
+}
+
+// Distance in feet between two tokens, edge to edge, the same way the
+// server measures attack range (rules/dnd/combat.ts tokenDistanceFeet).
+function tokenDistanceFeet(a: Token, b: Token): number {
+  const feetPerCell = scene.value?.feetPerCell ?? 5;
+  const gapX = Math.max(0, Math.max(a.x, b.x) - Math.min(a.x + a.size, b.x + b.size));
+  const gapY = Math.max(0, Math.max(a.y, b.y) - Math.min(a.y + a.size, b.y + b.size));
+  return (Math.max(Math.ceil(gapX), Math.ceil(gapY)) + 1) * feetPerCell;
+}
+
+function formatBonus(n: number): string {
+  return `${n >= 0 ? "+" : ""}${n}`;
+}
+function abilityModifier(score: number): number {
+  return Math.floor((score - 10) / 2);
+}
+function skillLabel(skill: string): string {
+  return skill.split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+}
+function abilityLabel(ability: AbilityName): string {
+  return ability.charAt(0).toUpperCase() + ability.slice(1);
+}
+function classSummary(character: CharacterSheet): string {
+  return character.classLevels.map((cl) => `${skillLabel(cl.classId.split(".").pop() ?? cl.classId)} ${cl.levels}`).join(" / ") || `Level ${character.computed.level}`;
+}
+function monsterSummary(monster: CompendiumEntry): string {
+  const data = monster.data as { size?: string; creatureType?: string; challengeRating?: string };
+  return `${data.size ?? ""} ${data.creatureType ?? "creature"} · CR ${data.challengeRating ?? "—"}`.trim();
+}
+
+// HP for any token: a character token reads its sheet, a monster token its
+// own currentHp/maxHp. null when the token tracks no HP at all (a prop).
+function tokenHp(token: Token): { current: number; max: number; temp: number } | null {
+  const character = characterForToken(token);
+  if (character) return { current: character.currentHp, max: character.maxHp, temp: character.temporaryHp };
+  if (token.maxHp !== null) return { current: token.currentHp ?? token.maxHp, max: token.maxHp, temp: 0 };
+  return null;
+}
+function tokenArmorClass(token: Token): number | null {
+  const character = characterForToken(token);
+  if (character) return character.computed.armorClass;
+  return token.armorClass;
+}
+
 const ownedCharacterTokens = computed(() =>
   (scene.value?.tokens ?? []).filter((token) => !!token.characterId && token.ownerUserId === auth.user?.id),
 );
@@ -589,7 +666,7 @@ const controlledToken = computed(() => {
 const isMyTurn = computed(() =>
   !combat.value || ownedCharacterTokens.value.some((token) => token.id === activeCombatantTokenId.value),
 );
-const canAct = computed(() => (scene.value?.role === "gm" || isMyTurn.value) && selectedTokenCharacter.value?.lifecycleStatus !== "dead" && selectedTokenCharacter.value?.lifecycleStatus !== "retired");
+const canAct = computed(() => (scene.value?.role === "gm" || isMyTurn.value) && selectedTokenCharacter.value?.lifecycleStatus !== "dead");
 const canReact = computed(() => !!combat.value && reactionAvailable.value);
 
 // The character the right-side inventory panel and bottom status widget
@@ -597,10 +674,6 @@ const canReact = computed(() => !!combat.value && reactionAvailable.value);
 // logged-in player's own character so the panel isn't just blank before
 // anything's been clicked. GMs with no character of their own see the
 // panel's empty state until they select a token.
-// The old "1d20 + PB + Strength" attack-expression auto-fill is retired -
-// Alpha attacks are 2d10 + a characteristic through the WS combat:attack
-// message, not a freeform expression (see the "STOPGAP" combat:attack
-// send sites above and docs/playtest2-migration.md Phase 6/7).
 
 const activeCharacter = computed(
   () =>
@@ -609,10 +682,11 @@ const activeCharacter = computed(
     (scene.value?.role === "gm" ? partyCharacters.value[0] ?? null : null),
 );
 function hpStatus(character: CharacterSheet): { text: string; klass: string } {
-  const fraction = character.maxStamina > 0 ? character.currentStamina / character.maxStamina : 0;
-  if (character.currentStamina <= 0) return { text: "Down", klass: "status-critical" };
-  if (fraction <= 0.33) return { text: "Badly Wounded", klass: "status-critical" };
-  if (fraction <= 0.66) return { text: "Wounded", klass: "status-wounded" };
+  if (character.computed.isDead || character.lifecycleStatus === "dead") return { text: "Dead", klass: "status-critical" };
+  if (character.currentHp <= 0) return { text: character.computed.isStable ? "Stable" : "Dying", klass: "status-critical" };
+  const fraction = character.maxHp > 0 ? character.currentHp / character.maxHp : 0;
+  if (fraction <= 0.5) return { text: "Bloodied", klass: "status-critical" };
+  if (fraction < 1) return { text: "Hurt", klass: "status-wounded" };
   return { text: "Healthy", klass: "status-healthy" };
 }
 function initials(name: string): string {
@@ -621,29 +695,46 @@ function initials(name: string): string {
   return name.slice(0, 2).toUpperCase();
 }
 
-// Alpha turn economy: one Maneuver plus one Action, or two Maneuvers. A
-// second Maneuver consumes the Action slot. This state mirrors the current
-// turn for immediate feedback; ownership, turn order, movement, range and
-// line of effect are still checked authoritatively by the server.
-type EconomySlot = "maneuver" | "action" | "free";
-const maneuverAvailable = ref(true);
+// 5e turn economy: one Action, one Bonus Action, one Reaction and movement
+// up to your Speed. This state mirrors the current turn for immediate
+// feedback; ownership, turn order, range and line of effect are still
+// checked authoritatively by the server.
+type EconomySlot = "action" | "bonus" | "movement" | "free";
 const actionAvailable = ref(true);
+const bonusActionAvailable = ref(true);
 const reactionAvailable = ref(true);
+const movementUsedFeet = ref(0);
 function resetActionEconomy() {
-  maneuverAvailable.value = true;
   actionAvailable.value = true;
+  bonusActionAvailable.value = true;
   reactionAvailable.value = true;
+  movementUsedFeet.value = 0;
 }
+// Walking speed in feet: the character sheet's, a monster's stat block
+// walk speed, or 30 ft. for anything else.
+function tokenSpeedFeet(token: Token | null | undefined): number {
+  if (!token) return 30;
+  const character = characterForToken(token);
+  if (character) return character.computed.speed;
+  const speed = (monsterForToken(token)?.data as { speed?: unknown } | undefined)?.speed;
+  if (typeof speed === "number") return speed;
+  if (speed && typeof speed === "object" && typeof (speed as { walk?: unknown }).walk === "number") return (speed as { walk: number }).walk;
+  return 30;
+}
+const economyActor = computed(() => {
+  const actorId = pendingAction.value?.actorTokenId ?? selectedToken.value?.id ?? controlledToken.value?.id;
+  return scene.value?.tokens.find((token) => token.id === actorId) ?? null;
+});
+const movementRemainingFeet = computed(() => Math.max(0, tokenSpeedFeet(economyActor.value) - movementUsedFeet.value));
 watch(() => [combat.value?.round, combat.value?.turnIndex], resetActionEconomy);
 watch(() => activeCharacter.value?.id, resetActionEconomy);
 
 type QuickAction = { label: string; economy: EconomySlot; note?: string; icon: string; detail: string };
 const QUICK_ACTIONS: QuickAction[] = [
-  { label: "Move", economy: "maneuver", note: "Up to Speed", icon: "➶", detail: "Move up to your Speed. Leaving an enemy's reach can provoke an Opportunity Attack." },
-  { label: "Shift", economy: "maneuver", note: "1 square", icon: "♞", detail: "Move 1 square without provoking an Opportunity Attack." },
-  { label: "Strike", economy: "action", note: "Attack", icon: "⚔", detail: "Make a 2d10 attack with a carried weapon." },
-  { label: "Interact", economy: "maneuver", note: "Maneuver", icon: "♙", detail: "Pick up or manipulate a nearby scene object." },
-  { label: "Spell", economy: "action", note: "Choose spell", icon: "✹", detail: "Choose a structured prepared spell. Casting time comes from the spell." },
+  { label: "Move", economy: "movement", note: "Up to Speed", icon: "➶", detail: "Move up to your Speed. Leaving an enemy's reach can provoke an Opportunity Attack." },
+  { label: "Attack", economy: "action", note: "Action", icon: "⚔", detail: "Attack with the weapon or stat block action chosen in the Actions panel: d20 + attack bonus against the target's AC." },
+  { label: "Interact", economy: "free", note: "Object", icon: "♙", detail: "Pick up a nearby item - your one free object interaction this turn." },
+  { label: "Spell", economy: "action", note: "From sheet", icon: "✹", detail: "Cast a prepared spell. Track slots and effects on the character sheet." },
   { label: "Inventory", economy: "free", note: "Open", icon: "▤", detail: "View carried and equipped items." },
 ];
 const displayedQuickActions = computed(() => scene.value?.role === "gm" ? QUICK_ACTIONS.filter((action) => !["Spell", "Inventory"].includes(action.label)) : QUICK_ACTIONS);
@@ -685,17 +776,19 @@ function actionInstruction(action: PendingAction): string {
   if (action.droppedItemId) return "Pick up this item";
   return "Confirm action";
 }
+function economyLabel(economy: EconomySlot): string {
+  return economy === "bonus" ? "Bonus Action" : economy === "action" ? "Action" : economy === "movement" ? "Movement" : "Free";
+}
 function canAffordAction(action: QuickAction): boolean {
   if (action.economy === "free") return true;
   if (action.economy === "action") return actionAvailable.value;
-  return maneuverAvailable.value || actionAvailable.value;
+  if (action.economy === "bonus") return bonusActionAvailable.value;
+  return movementRemainingFeet.value >= (scene.value?.feetPerCell ?? 5);
 }
-function spendAction(action: QuickAction) {
+function spendAction(action: QuickAction, movedFeet = 0) {
   if (action.economy === "action") actionAvailable.value = false;
-  else if (action.economy === "maneuver") {
-    if (maneuverAvailable.value) maneuverAvailable.value = false;
-    else actionAvailable.value = false;
-  }
+  else if (action.economy === "bonus") bonusActionAvailable.value = false;
+  else if (action.economy === "movement") movementUsedFeet.value += movedFeet;
 }
 function useQuickAction(action: QuickAction) {
   selectedQuickAction.value = action;
@@ -716,8 +809,8 @@ function useQuickAction(action: QuickAction) {
   selectedTokenId.value = actor.id;
   targetedTokenId.value = null;
   const stage: PendingAction["stage"] =
-    action.label === "Move" || action.label === "Shift" ? "choose-position" :
-    action.label === "Strike" ? "choose-target" :
+    action.label === "Move" ? "choose-position" :
+    action.label === "Attack" ? "choose-target" :
     action.label === "Interact" ? "choose-object" : "choose-spell";
   pendingAction.value = { action, actorTokenId: actor.id, stage };
   pendingActionError.value = null;
@@ -777,7 +870,10 @@ async function placeTokenFromBrowser(payload: TokenBrowserPayload, worldPos?: { 
     characterId: payload.characterId ?? null,
     ownerUserId: payload.ownerUserId ?? null,
     image: payload.image ?? null,
-    size: payload.size,
+    // Left out for monsters so the server sizes the token from the stat
+    // block (and fills in its HP and AC from monsterId).
+    ...(payload.size !== undefined ? { size: payload.size } : {}),
+    monsterId: payload.monsterId ?? null,
     gmOnly: false,
     x: free.x,
     y: free.y,
@@ -899,28 +995,9 @@ watch(groupSelectedMapAssetIds, (ids) => {
   }
 });
 
-async function changeFavor(delta: number) {
-  const character = activeCharacter.value;
-  if (!character) return;
-  const favor = Math.max(0, character.favor + delta);
-  const updated = await api.patch<CharacterSheet>(`/characters/${character.id}`, { favor });
-  const inParty = partyCharacters.value.find((c) => c.id === character.id);
-  if (inParty) inParty.favor = updated.favor;
-}
-
-async function changeStamina(delta: number) {
-  const character = activeCharacter.value;
-  if (!character) return;
-  const currentStamina = Math.max(0, Math.min(character.maxStamina, character.currentStamina + delta));
-  const updated = await api.patch<CharacterSheet>(`/characters/${character.id}`, { currentStamina });
-  const inParty = partyCharacters.value.find((c) => c.id === character.id);
-  if (inParty) inParty.currentStamina = updated.currentStamina;
-}
-
-// A wound (or its healing) mutates the character server-side and returns
-// the full updated sheet - merge it into partyCharacters so every view
-// reading from there (the inventory panel, the map HUD, the token tooltip)
-// picks up the change immediately.
+// Character mutations return the full recomputed sheet - merge it into
+// partyCharacters so every view reading from there (the inventory panel,
+// the map HUD, token HP bars) picks up the change immediately.
 function onCharacterUpdated(updated: CharacterSheet) {
   const index = partyCharacters.value.findIndex((c) => c.id === updated.id);
   if (index >= 0) partyCharacters.value[index] = updated;
@@ -964,6 +1041,10 @@ async function duplicateToken(token: Token) {
     size: token.size,
     gmOnly: token.gmOnly,
     visionRadius: token.visionRadius,
+    // A duplicated monster starts at full HP with the same AC.
+    monsterId: token.monsterId,
+    maxHp: token.maxHp,
+    armorClass: token.armorClass,
     x: free.x,
     y: free.y,
   });
@@ -1284,12 +1365,18 @@ async function commitPlacement(gx: number, gy: number) {
   }
 }
 
+// Initiative bonus shown as the placeholder hint - the server rolls the real
+// d20 + bonus itself (sheet initiative, or the stat block's) when the GM
+// leaves the box blank.
+function initiativeBonusFor(token: Token): number {
+  const character = characterForToken(token);
+  if (character) return character.computed.initiativeBonus;
+  const data = monsterForToken(token)?.data as { initiativeBonus?: number | null; abilities?: Record<string, number> } | undefined;
+  if (!data) return 0;
+  return data.initiativeBonus ?? abilityModifier(data.abilities?.dexterity ?? 10);
+}
 function openAddToCombat(token: Token) {
-  // Per-token initiative bonus is gone - Alpha's real initiative is
-  // side-based (see docs/playtest2-migration.md Phase 5), not a per-
-  // creature roll. This whole add-to-combat flow is due for a rebuild
-  // around that; 0 is a placeholder, not a computed value.
-  addToCombatBonus.value = 0;
+  addToCombatBonus.value = initiativeBonusFor(token);
   addToCombatInitiative.value = null;
   showAddToCombat.value = true;
 }
@@ -1485,8 +1572,8 @@ function onWallNodeMouseDown(end: "start" | "end", e: MouseEvent) {
   e.preventDefault();
   e.stopPropagation();
   wallNodeDragEnd = end;
-  window.addEventListener("mousemove", onWallNodeMouseMove);
-  window.addEventListener("mouseup", onWallNodeMouseUp);
+  window.addEventListener("pointermove", onWallNodeMouseMove);
+  window.addEventListener("pointerup", onWallNodeMouseUp);
 }
 function onWallNodeMouseMove(e: MouseEvent) {
   if (!wallNodeDragEnd || !viewport || !canvasContainer.value || selectedWallIndex.value === null || !scene.value) return;
@@ -1508,8 +1595,8 @@ function onWallNodeMouseMove(e: MouseEvent) {
 }
 function onWallNodeMouseUp() {
   wallNodeDragEnd = null;
-  window.removeEventListener("mousemove", onWallNodeMouseMove);
-  window.removeEventListener("mouseup", onWallNodeMouseUp);
+  window.removeEventListener("pointermove", onWallNodeMouseMove);
+  window.removeEventListener("pointerup", onWallNodeMouseUp);
   if (scene.value) void patchWalls(scene.value.walls);
 }
 
@@ -1558,6 +1645,10 @@ async function resetFog() {
 }
 
 let isPanning = false;
+// True while two fingers are on the map (pinch zoom/pan) - single-pointer
+// tools must ignore pointer events until every finger has lifted.
+let pinching = false;
+let pinchCleanup: (() => void) | null = null;
 let panStart = { x: 0, y: 0 };
 let spaceHeld = false;
 let onKeyDown: ((e: KeyboardEvent) => void) | null = null;
@@ -1577,15 +1668,12 @@ function cellToPixel(gx: number, gy: number): { x: number; y: number } {
   return { x: s.gridOffsetX + gx * s.gridSize, y: s.gridOffsetY + gy * s.gridSize };
 }
 
+// Move: the movement left this turn. Attack: the chosen attack's reach or
+// long range (the server applies long-range Disadvantage itself).
 function actionRangeCells(action: QuickAction): number {
   if (!scene.value) return 0;
-  if (action.label === "Shift") return 1;
-  if (action.label === "Move") return Math.max(1, Math.floor(30 / scene.value.feetPerCell));
-  if (action.label === "Strike") {
-    const data = selectedAttackWeapon.value?.item?.data as Record<string, unknown> | undefined;
-    if (typeof data?.rangedRange === "number") return data.rangedRange;
-    if (typeof data?.meleeRange === "number") return data.meleeRange;
-  }
+  if (action.label === "Move") return Math.floor(movementRemainingFeet.value / scene.value.feetPerCell);
+  if (action.label === "Attack") return Math.max(1, Math.floor(attackReachFeet(selectedAttack.value) / scene.value.feetPerCell));
   return 1;
 }
 
@@ -1630,7 +1718,7 @@ function drawActionOverlay() {
         const p = cellToPixel(x, y);
         const invalid = movementBlocked(actor, x, y);
         actionLayer.rect(p.x + 2, p.y + 2, scene.value.gridSize - 4, scene.value.gridSize - 4)
-          .fill({ color: invalid ? 0x7f2828 : pending.action.label === "Shift" ? 0xd2a24a : 0x6f9d62, alpha: invalid ? 0.1 : 0.22 })
+          .fill({ color: invalid ? 0x7f2828 : 0x6f9d62, alpha: invalid ? 0.1 : 0.22 })
           .stroke({ width: 1, color: invalid ? 0xa3443e : 0xd5ae5c, alpha: invalid ? 0.25 : 0.62 });
       }
     }
@@ -1649,7 +1737,7 @@ function chooseActionDestination(x: number, y: number) {
   if (!pending || !actor || pending.stage !== "choose-position" || !scene.value) return;
   const gx = Math.floor(x), gy = Math.floor(y);
   const cells = squareDistance(actor, { x: gx, y: gy });
-  const error = cells > actionRangeCells(pending.action) ? "That destination is outside this action's range" : movementBlocked(actor, gx, gy);
+  const error = cells > actionRangeCells(pending.action) ? "That's farther than your remaining movement" : movementBlocked(actor, gx, gy);
   if (error) { pendingActionError.value = error; return; }
   pendingAction.value = { ...pending, stage: "confirm", destination: { x: gx, y: gy, distance: Math.round(cells * scene.value.feetPerCell) } };
   pendingActionError.value = null;
@@ -1669,9 +1757,9 @@ function chooseActionTarget(token: Token): boolean {
     return true;
   }
   if (pending.stage !== "choose-target") return false;
-  const distance = squareDistance(actor, token);
-  if (distance > actionRangeCells(pending.action)) {
-    pendingActionError.value = `${token.name} is out of range.`;
+  const distance = tokenDistanceFeet(actor, token);
+  if (distance > attackReachFeet(selectedAttack.value)) {
+    pendingActionError.value = `${token.name} is out of range (${distance} ft.).`;
     return true;
   }
   if (lineOfEffectBlocked(actor, token)) {
@@ -1696,26 +1784,19 @@ function confirmPendingAction() {
   }
   if (!canAffordAction(pending.action)) return;
   if (pending.droppedItemId) {
-    showPickupPicker.value = true;
+    void confirmPickup();
     return;
   }
   if (pending.destination) {
     socket?.send({ type: "token:move", tokenId: actor.id, x: pending.destination.x, y: pending.destination.y });
-    spendAction(pending.action);
+    spendAction(pending.action, pending.destination.distance);
     cancelPendingAction();
     return;
   }
   if (pending.targetTokenId) {
-    if (!attackWeaponItemId.value) { pendingActionError.value = "Pick a weapon in the Attack Roll panel first."; return; }
-    socket?.send({
-      type: "combat:attack",
-      attackerTokenId: actor.id,
-      targetTokenId: pending.targetTokenId,
-      weaponItemId: attackWeaponItemId.value,
-      characteristic: attackCharacteristicChoice.value ?? undefined,
-      edges: 0,
-      banes: 0,
-    });
+    const attack = attackOptionsFor(actor).find((option) => option.key === attackChoice.value);
+    if (!attack) { pendingActionError.value = NO_ATTACK_CHOSEN; return; }
+    socket?.send(attackMessage(actor.id, pending.targetTokenId, attack));
     spendAction(pending.action);
     cancelPendingAction();
   }
@@ -2000,7 +2081,6 @@ function removeTokenSprite(tokenId: string) {
 
 const droppedItems = ref<DroppedItem[]>([]);
 const selectedDroppedItem = ref<DroppedItem | null>(null);
-const showPickupPicker = ref(false);
 const pickupError = ref<string | null>(null);
 const inspectingDroppedItem = ref(false);
 
@@ -2043,7 +2123,6 @@ function renderDroppedItem(item: DroppedItem) {
         return;
       }
       selectedDroppedItem.value = item;
-      showPickupPicker.value = false;
       pickupError.value = null;
       inspectingDroppedItem.value = false;
       event.stopPropagation();
@@ -2067,7 +2146,6 @@ function removeDroppedItemSprite(itemId: string) {
 
 function closeDroppedItemPopover() {
   selectedDroppedItem.value = null;
-  showPickupPicker.value = false;
   pickupError.value = null;
   inspectingDroppedItem.value = false;
 }
@@ -2148,29 +2226,31 @@ function removeMapAssetSprite(mapAssetId: string) {
   }
 }
 
-const pickupSlotOptions = computed(() => {
-  const wounded = new Set(activeCharacter.value?.woundedBackpackSlots ?? []);
-  const belt = BELT_SLOT_IDS.map((id, i) => ({ id, label: `Belt ${i + 1}`, disabled: false }));
-  const backpack = BACKPACK_SLOT_IDS.map((id, i) => ({ id, label: `Backpack ${i + 1}`, disabled: wounded.has(i) }));
-  return [...belt, ...backpack];
-});
-
-async function confirmPickup(slot: InventorySlotId) {
+// Picking up moves the dropped item back into the active character's
+// inventory (unequipped); the server broadcasts dropped-item:removed.
+async function confirmPickup() {
   if (!selectedDroppedItem.value || !activeCharacter.value || !scene.value) return;
   pickupError.value = null;
   try {
     await api.post(`/scenes/${scene.value.id}/dropped-items/${selectedDroppedItem.value.id}/pickup`, {
       characterId: activeCharacter.value.id,
-      slot,
     });
     if (pendingAction.value?.action.label === "Interact") {
       spendAction(pendingAction.value.action);
       cancelPendingAction();
     }
     closeDroppedItemPopover();
-  } catch {
-    pickupError.value = "That slot is already occupied - choose another.";
+    inventoryRevision.value++;
+  } catch (err) {
+    pickupError.value = err instanceof Error ? err.message : "Couldn't pick that up.";
   }
+}
+
+// GM tidy-up: remove a dropped item from the map entirely.
+async function discardDroppedItem() {
+  if (!selectedDroppedItem.value || !scene.value) return;
+  await api.delete(`/scenes/${scene.value.id}/dropped-items/${selectedDroppedItem.value.id}`);
+  closeDroppedItemPopover();
 }
 
 // Every visual piece is redrawn on every call, not just at creation - token
@@ -2349,22 +2429,35 @@ function renderToken(token: Token) {
   hpBarFill.clear();
   mpBarBg.clear();
   mpBarFill.clear();
-  if (character) {
-    // Stamina is the only health resource now (see docs/playtest2-
-    // migration.md) - the second bar this used to draw for Mana is gone,
-    // not just relabeled.
-    const fraction = character.maxStamina > 0 ? Math.max(0, Math.min(1, character.currentStamina / character.maxStamina)) : 0;
+  // Hit points: every character token, and monster tokens for the GM only
+  // (players judge a monster's health from the fiction, not a bar). The
+  // second bar (mpBar*) shows temporary HP when a character has any.
+  const hp = tokenHp(token);
+  const showHp = !!hp && hp.max > 0 && (!!character || scene.value.role === "gm");
+  if (hp && showHp) {
+    const fraction = Math.max(0, Math.min(1, hp.current / hp.max));
     hpBarBg.roundRect(-barWidth / 2 - 1, barY - 1, barWidth + 2, 7, 2).fill(0x05080a).stroke({ width: 1, color: 0x67717a });
     const hpColor = fraction > 0.5 ? 0x6ac47a : fraction > 0.2 ? 0xd9a441 : 0xd16060;
     hpBarFill.roundRect(-barWidth / 2, barY, barWidth * fraction, 5, 2).fill(hpColor);
+    if (hp.temp > 0) {
+      const tempFraction = Math.min(1, hp.temp / hp.max);
+      mpBarBg.roundRect(-barWidth / 2 - 1, barY + 7, barWidth + 2, 4, 1).fill(0x05080a);
+      mpBarFill.roundRect(-barWidth / 2, barY + 7.5, barWidth * tempFraction, 3, 1).fill(0x7fb0d8);
+    }
   }
 
   conditionDots.removeChildren();
-  const dotY = barY + (character ? 16 : 0);
+  const dotY = barY + (showHp ? 16 : 0);
+  // 2024 SRD conditions; anything else (curses, GM rulings) gets "?".
   const conditionStyles: Record<string, { glyph: string; color: number }> = {
-    blessed: { glyph: "B", color: 0xe4bd57 }, grabbed: { glyph: "G", color: 0x9b6c46 },
-    prone: { glyph: "P", color: 0x78828a }, vulnerable: { glyph: "V", color: 0xc94f4f },
-    unconscious: { glyph: "U", color: 0x655483 }, weakened: { glyph: "W", color: 0x8b7550 },
+    blinded: { glyph: "B", color: 0x5b6470 }, charmed: { glyph: "C", color: 0xd77fb0 },
+    deafened: { glyph: "D", color: 0x7d8690 }, exhaustion: { glyph: "E", color: 0x8b7550 },
+    frightened: { glyph: "F", color: 0xb48ad6 }, grappled: { glyph: "G", color: 0x9b6c46 },
+    incapacitated: { glyph: "I", color: 0xa86a4a }, invisible: { glyph: "V", color: 0xb9d3e0 },
+    paralyzed: { glyph: "Z", color: 0xc9b44f }, petrified: { glyph: "S", color: 0x8d8d8d },
+    poisoned: { glyph: "P", color: 0x6ea84f }, prone: { glyph: "R", color: 0x78828a },
+    restrained: { glyph: "T", color: 0x9a5a3c }, stunned: { glyph: "N", color: 0xe4bd57 },
+    unconscious: { glyph: "U", color: 0x655483 },
   };
   for (const [i, condition] of (character?.conditions ?? []).slice(0, 6).entries()) {
     const style = conditionStyles[condition.name.trim().toLowerCase()] ?? { glyph: "?", color: 0xd9a441 };
@@ -2417,11 +2510,23 @@ function handleEvent(event: ServerGameEvent) {
   } else if (event.type === "dice:rolled") {
     log.value.push({ kind: "roll", authorName: event.authorName, expression: event.expression, mode: event.mode, rolls: event.rolls, total: event.total, at: event.at });
     void diceOverlay.value?.playRoll(event.expression, event.rolls);
-  } else if (event.type === "test:result") {
-    log.value.push({ kind: "test", characterName: event.characterName, label: event.label, characteristic: event.characteristic, expertiseName: event.expertiseName, rolls: event.rolls, total: event.total, tier: event.tier, isCrit: event.isCrit, isDoom: event.isDoom, at: event.at });
-    showTokenFeedback(event.tokenId, event.isCrit ? "CRIT" : event.isDoom ? "DOOM" : `TIER ${event.tier}`, event.tier === 1 ? 0xa9afb4 : 0xe4b75f);
-    void diceOverlay.value?.playRoll("2d10", event.rolls);
-    if (selectedTokenCharacter.value?.id) void api.get<AdvancementState>(`/characters/${selectedTokenCharacter.value.id}/advancement`).then((state) => (selectedAdvancement.value = state));
+  } else if (event.type === "check:result") {
+    log.value.push({
+      kind: "check",
+      characterName: event.characterName,
+      label: event.label,
+      ability: event.ability,
+      skill: event.skill,
+      savingThrow: event.savingThrow,
+      bonus: event.bonus,
+      rolls: event.rolls,
+      total: event.total,
+      isNatural20: event.isNatural20,
+      isNatural1: event.isNatural1,
+      at: event.at,
+    });
+    showTokenFeedback(event.tokenId, event.isNatural20 ? `NAT 20 · ${event.total}` : event.isNatural1 ? `NAT 1 · ${event.total}` : String(event.total), event.isNatural1 ? 0xa9afb4 : 0xe4b75f);
+    void diceOverlay.value?.playRoll("1d20", event.rolls);
   } else if (event.type === "combat:attack-result") {
     log.value.push({
       kind: "attack",
@@ -2429,41 +2534,53 @@ function handleEvent(event: ServerGameEvent) {
       targetName: event.targetName,
       targetTokenId: event.targetTokenId,
       weaponName: event.weaponName,
-      characteristic: event.characteristic,
-      expertiseName: event.expertiseName,
-      rolls: event.rolls,
-      total: event.total,
-      tier: event.tier,
-      isCrit: event.isCrit,
-      isDoom: event.isDoom,
+      mode: event.mode,
+      d20Rolls: event.d20Rolls,
+      attackBonus: event.attackBonus,
+      attackTotal: event.attackTotal,
+      targetAc: event.targetAc,
+      hit: event.hit,
+      critical: event.critical,
+      damageExpression: event.damageExpression,
+      damageRolls: event.damageRolls,
+      damageTotal: event.damageTotal,
+      damageType: event.damageType,
       at: event.at,
     });
-    showTokenFeedback(event.targetTokenId, event.tier === 1 ? "MISS" : event.isCrit ? "CRIT" : `TIER ${event.tier}`, event.tier === 1 ? 0xa9afb4 : 0xe4b75f);
-    void diceOverlay.value?.playRoll("2d10", event.rolls);
-    if (selectedTokenCharacter.value?.id) void api.get<AdvancementState>(`/characters/${selectedTokenCharacter.value.id}/advancement`).then((state) => (selectedAdvancement.value = state));
+    showTokenFeedback(event.targetTokenId, event.critical ? "CRITICAL HIT" : event.hit ? "HIT" : "MISS", event.hit ? 0xe4b75f : 0xa9afb4);
+    void diceOverlay.value?.playRoll("1d20", event.d20Rolls);
   } else if (event.type === "combat:damage-result") {
     log.value.push({
       kind: "damage",
       targetName: event.targetName,
       source: event.source,
-      rawDamage: event.rawDamage,
-      armorAbsorbed: event.armorAbsorbed,
-      staminaLost: event.staminaLost,
-      previousStamina: event.previousStamina,
-      newStamina: event.newStamina,
-      maxStamina: event.maxStamina,
+      healing: event.healing,
+      amount: event.amount,
+      adjustedAmount: event.adjustedAmount,
+      temporaryHpLost: event.temporaryHpLost,
+      damageType: event.damageType,
+      previousHp: event.previousHp,
+      newHp: event.newHp,
+      maxHp: event.maxHp,
       at: event.at,
     });
-    if (event.source.kind === "expression") void diceOverlay.value?.playRoll(event.source.expression, event.source.rolls);
-    if (event.armorAbsorbed > 0) showTokenFeedback(event.targetTokenId, `AD −${event.armorAbsorbed}`, 0x85a7bd);
-    if (event.staminaLost > 0) setTimeout(() => showTokenFeedback(event.targetTokenId, `−${event.staminaLost} STAMINA`, 0xd16060), event.armorAbsorbed > 0 ? 300 : 0);
+    if (event.source.kind === "expression" && /^\s*\d+d\d+\s*([+-]\s*\d+)?\s*$/i.test(event.source.expression)) {
+      void diceOverlay.value?.playRoll(event.source.expression, event.source.rolls);
+    }
+    const change = event.newHp - event.previousHp;
+    if (event.healing) showTokenFeedback(event.targetTokenId, `+${change} HP`, 0x6ac47a);
+    else {
+      if (event.temporaryHpLost > 0) showTokenFeedback(event.targetTokenId, `−${event.temporaryHpLost} TEMP`, 0x7fb0d8);
+      setTimeout(() => showTokenFeedback(event.targetTokenId, `−${event.previousHp - event.newHp} HP`, 0xd16060), event.temporaryHpLost > 0 ? 300 : 0);
+    }
+    // The authoritative sheet/token follows as character:updated or
+    // token:updated; patch HP now so the bar moves with the floating text.
     const token = scene.value?.tokens.find((t) => t.id === event.targetTokenId);
-    if (token?.characterId) {
-      const character = partyCharacters.value.find((c) => c.id === token.characterId);
-      if (character) {
-        character.currentStamina = event.newStamina;
-        renderToken(token);
-      }
+    if (token) {
+      const character = characterForToken(token);
+      if (character) character.currentHp = event.newHp;
+      else if (token.maxHp !== null) token.currentHp = event.newHp;
+      renderToken(token);
     }
   } else if (event.type === "error") {
     log.value.push({ kind: "error", message: event.message });
@@ -2511,8 +2628,8 @@ function handleEvent(event: ServerGameEvent) {
     removeMapAssetSprite(event.mapAssetId);
     deselectMapAsset(event.mapAssetId);
   } else if (event.type === "character:updated") {
-    // Covers HP, conditions, inventory, Favor, Stamina, wounds - anything
-    // on the sheet - from any source (the GM editing it directly, a combat
+    // Covers HP, conditions, inventory, spell slots - anything on the
+    // sheet - from any source (the GM editing it directly, a combat
     // action, another of the owner's own tabs). onCharacterUpdated is the
     // same merge path already used for this client's own mutations, so the
     // inventory panel/map HUD/token tooltip all stay consistent regardless
@@ -2908,7 +3025,7 @@ onMounted(async () => {
   }
 
   app.stage.on("pointerdown", (event) => {
-    if (!scene.value) return;
+    if (!scene.value || pinching) return;
 
     if (placement.value) {
       if (event.button === 2) {
@@ -2986,6 +3103,7 @@ onMounted(async () => {
   });
 
   app.stage.on("pointermove", (event) => {
+    if (pinching) return;
     if (assetGesture && viewport && scene.value) {
       const asset = mapAssets.value.find((candidate) => candidate.id === assetGesture!.assetId);
       if (!asset) return;
@@ -3159,6 +3277,77 @@ onMounted(async () => {
     endFogDrag(event);
   });
 
+  // Two-finger pinch zoom + pan for touch screens. The pointerdown listener
+  // runs in the capture phase on the canvas's container, so it sees the
+  // second finger before Pixi does and can keep it away from the token/stage
+  // handlers entirely. Pixi listens for moves/ups on document/window, so
+  // those are filtered by the `pinching` guard in the stage handlers above.
+  const touchPoints = new Map<number, { x: number; y: number }>();
+  let pinchLast: { dist: number; midX: number; midY: number } | null = null;
+  const canvasPoint = (e: PointerEvent) => {
+    const rect = app!.canvas.getBoundingClientRect();
+    return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+  };
+  const pinchMetrics = () => {
+    const [a, b] = [...touchPoints.values()];
+    return { dist: Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)), midX: (a.x + b.x) / 2, midY: (a.y + b.y) / 2 };
+  };
+  const onPinchPointerDown = (e: PointerEvent) => {
+    if (e.pointerType !== "touch") return;
+    touchPoints.set(e.pointerId, canvasPoint(e));
+    if (touchPoints.size < 2) return;
+    // An asset drag/rotate/resize in progress wins over a pinch - aborting
+    // it half-way would leave the asset at a half-applied transform.
+    if (assetGesture) return;
+    e.stopPropagation();
+    if (!pinching) {
+      pinching = true;
+      // Abandon whatever the first finger started.
+      isPanning = false;
+      if (dragTarget && dragTokenId) {
+        const token = scene.value?.tokens.find((t) => t.id === dragTokenId);
+        dragTarget = null;
+        dragTokenId = null;
+        dragMoved = false;
+        if (token) renderToken(token);
+      }
+      endMeasure();
+      fogDragStart = null;
+      measureLayer?.clear();
+    }
+    if (touchPoints.size === 2) pinchLast = pinchMetrics();
+  };
+  const onPinchPointerMove = (e: PointerEvent) => {
+    if (!touchPoints.has(e.pointerId)) return;
+    touchPoints.set(e.pointerId, canvasPoint(e));
+    if (!pinching || touchPoints.size !== 2 || !pinchLast || !viewport) return;
+    const next = pinchMetrics();
+    viewport.x += next.midX - pinchLast.midX;
+    viewport.y += next.midY - pinchLast.midY;
+    zoomBy(next.dist / pinchLast.dist, { x: next.midX, y: next.midY });
+    pinchLast = next;
+  };
+  const onPinchPointerUp = (e: PointerEvent) => {
+    if (!touchPoints.delete(e.pointerId)) return;
+    if (touchPoints.size === 2) pinchLast = pinchMetrics();
+    else pinchLast = null;
+    // Stay in pinch mode until every finger is up, so lifting one finger
+    // doesn't turn the remaining one into an accidental pan or click.
+    if (touchPoints.size === 0) pinching = false;
+  };
+  const pinchTarget = canvasContainer.value!;
+  pinchTarget.addEventListener("pointerdown", onPinchPointerDown, { capture: true });
+  window.addEventListener("pointermove", onPinchPointerMove, { capture: true });
+  window.addEventListener("pointerup", onPinchPointerUp, { capture: true });
+  window.addEventListener("pointercancel", onPinchPointerUp, { capture: true });
+  pinchCleanup = () => {
+    pinchTarget.removeEventListener("pointerdown", onPinchPointerDown, { capture: true });
+    window.removeEventListener("pointermove", onPinchPointerMove, { capture: true });
+    window.removeEventListener("pointerup", onPinchPointerUp, { capture: true });
+    window.removeEventListener("pointercancel", onPinchPointerUp, { capture: true });
+    pinching = false;
+  };
+
   drawGrid();
   drawWalls();
   drawFog();
@@ -3204,13 +3393,14 @@ onBeforeUnmount(() => {
   app?.destroy(true, { children: true });
   if (onKeyDown) window.removeEventListener("keydown", onKeyDown);
   if (onKeyUp) window.removeEventListener("keyup", onKeyUp);
+  pinchCleanup?.();
   cancelAnimationFrame(alignRaf);
   cancelAnimationFrame(tokenToolbarRaf);
   cancelAnimationFrame(wallNodeRaf);
-  window.removeEventListener("mousemove", onAlignDragMove);
-  window.removeEventListener("mouseup", onAlignDragUp);
-  window.removeEventListener("mousemove", onWallNodeMouseMove);
-  window.removeEventListener("mouseup", onWallNodeMouseUp);
+  window.removeEventListener("pointermove", onAlignDragMove);
+  window.removeEventListener("pointerup", onAlignDragUp);
+  window.removeEventListener("pointermove", onWallNodeMouseMove);
+  window.removeEventListener("pointerup", onWallNodeMouseUp);
 });
 
 function sendChat() {
@@ -3237,42 +3427,77 @@ function applyRollPenalty(expression: string, penalty: number): string {
   return `${match[1]}${modifier >= 0 ? "+" : ""}${modifier}`;
 }
 
+function attackMessage(attackerTokenId: string, targetTokenId: string, attack: AttackOption) {
+  return {
+    type: "combat:attack" as const,
+    attackerTokenId,
+    targetTokenId,
+    ...(attack.kind === "weapon" ? { weaponItemId: attack.key } : { actionName: attack.key }),
+    mode: actionRollMode.value,
+  };
+}
+
 function sendAttack() {
-  if (!selectedToken.value || !targetedToken.value || !attackWeaponItemId.value) return;
-  if (selectedAttackWeaponCharacteristics.value.length > 1 && !attackCharacteristicChoice.value) return;
+  if (!selectedToken.value || !targetedToken.value || !selectedAttack.value) return;
   if (!canAct.value || (scene.value?.role !== "gm" && combat.value && selectedToken.value.id !== activeCombatantTokenId.value)) {
     log.value.push({ kind: "error", message: "Wait for your turn." });
     return;
   }
-  const strike = QUICK_ACTIONS.find((action) => action.label === "Strike")!;
-  if (!canAffordAction(strike)) return;
-  socket?.send({
-    type: "combat:attack",
-    attackerTokenId: selectedToken.value.id,
-    targetTokenId: targetedToken.value.id,
-    weaponItemId: attackWeaponItemId.value,
-    characteristic: attackCharacteristicChoice.value ?? undefined,
-    edges: 0,
-    banes: 0,
-    expertiseId: attackExpertiseId.value ?? undefined,
-  });
-  spendAction(strike);
+  const attackAction = QUICK_ACTIONS.find((action) => action.label === "Attack")!;
+  if (scene.value?.role !== "gm" && !canAffordAction(attackAction)) return;
+  socket?.send(attackMessage(selectedToken.value.id, targetedToken.value.id, selectedAttack.value));
+  spendAction(attackAction);
 }
 
-function sendGeneralTest() {
-  if (!selectedToken.value || !generalTestLabel.value.trim()) return;
+// Ability check, skill check or saving throw for the selected token; the
+// server works out the bonus from the sheet or stat block.
+const checkPreviewBonus = computed(() => {
+  const token = selectedToken.value;
+  if (!token) return null;
+  const character = characterForToken(token);
+  if (character) {
+    if (checkKind.value === "save") return character.computed.savingThrowBonuses[checkAbility.value] ?? null;
+    if (checkKind.value === "skill") return character.computed.skillBonuses[checkSkill.value] ?? null;
+    return character.computed.abilityModifiers[checkAbility.value] ?? null;
+  }
+  const data = selectedTokenMonster.value?.data as { abilities?: Record<string, number>; savingThrows?: Record<string, number>; skills?: Record<string, number> } | undefined;
+  if (!data) return null;
+  const ability = checkKind.value === "skill" ? SKILLS[checkSkill.value] : checkAbility.value;
+  const mod = abilityModifier(data.abilities?.[ability] ?? 10);
+  if (checkKind.value === "save") return data.savingThrows?.[ability] ?? mod;
+  if (checkKind.value === "skill") return data.skills?.[checkSkill.value] ?? mod;
+  return mod;
+});
+function sendCheck() {
+  const token = selectedToken.value;
+  if (!token) return;
+  const kind = checkKind.value;
+  const ability = kind === "skill" ? SKILLS[checkSkill.value] : checkAbility.value;
+  const label = kind === "skill" ? `${skillLabel(checkSkill.value)} check` : kind === "save" ? `${abilityLabel(ability)} saving throw` : `${abilityLabel(ability)} check`;
   socket?.send({
-    type: "test:roll", tokenId: selectedToken.value.id, label: generalTestLabel.value.trim(),
-    characteristic: generalTestCharacteristic.value, expertiseId: generalTestExpertiseId.value ?? undefined,
-    edges: 0, banes: 0,
+    type: "check:roll",
+    tokenId: token.id,
+    label,
+    ability,
+    ...(kind === "skill" ? { skill: checkSkill.value } : {}),
+    savingThrow: kind === "save",
+    mode: actionRollMode.value,
   });
 }
 
-// GM-only fiat damage (traps, area effects) - a weapon hit's damage is
-// applied automatically by the server as part of the attack itself.
-function sendGmDamage() {
-  if (!targetedToken.value || !gmDamageExpression.value.trim()) return;
-  socket?.send({ type: "combat:damage", targetTokenId: targetedToken.value.id, expression: gmDamageExpression.value.trim(), piercing: gmDamagePiercing.value });
+// GM damage or healing from outside an attack (traps, spells, potions) on
+// the selected token - a weapon hit's damage is applied by the server as
+// part of the attack itself. Plain numbers work as well as dice.
+function sendGmDamage(healing: boolean) {
+  const token = selectedToken.value;
+  if (!token || !gmDamageExpression.value.trim()) return;
+  socket?.send({
+    type: "combat:damage",
+    targetTokenId: token.id,
+    expression: gmDamageExpression.value.trim(),
+    ...(!healing && gmDamageType.value ? { damageType: gmDamageType.value } : {}),
+    healing,
+  });
 }
 
 async function handleAddToken() {
@@ -3495,25 +3720,21 @@ async function endCombat() {
       <div class="map-hud-bar">
         <span v-if="combat" class="map-hud-item hud-round">Round <strong>{{ combat.round }}</strong></span>
         <span class="map-hud-item">Turn <strong>{{ currentTurnName }}</strong></span>
-        <span class="map-hud-item">
-          Maneuver
-          <span class="map-hud-pips">
-            <span class="pip" :class="{ filled: maneuverAvailable }" />
-          </span>
-        </span>
         <span class="map-hud-item">Action <span class="pip" :class="{ filled: actionAvailable }" /></span>
+        <span class="map-hud-item">Bonus <span class="pip" :class="{ filled: bonusActionAvailable }" /></span>
         <span class="map-hud-item">Reaction <span class="pip" :class="{ filled: canReact }" /></span>
+        <span class="map-hud-item">Move <strong>{{ movementRemainingFeet }} ft</strong></span>
         <button
           v-if="!combat"
           class="hud-end-turn"
           type="button"
-          title="Refresh your Maneuver/Action/Reaction for a new turn - a personal reset, not tied to a GM-run combat encounter"
+          title="Refresh your Action, Bonus Action, Reaction and movement for a new turn - a personal reset, not tied to a GM-run combat encounter"
           @click="resetActionEconomy"
         >⌛ End Turn</button>
         <span class="map-hud-spacer" />
         <template v-if="activeCharacter">
-          <span class="map-hud-item">Stamina <strong>{{ activeCharacter.currentStamina }}/{{ activeCharacter.maxStamina }}</strong></span>
-          <span class="map-hud-item">Favor <strong>{{ activeCharacter.favor }}</strong></span>
+          <span class="map-hud-item">HP <strong>{{ activeCharacter.currentHp }}/{{ activeCharacter.maxHp }}<template v-if="activeCharacter.temporaryHp"> +{{ activeCharacter.temporaryHp }}</template></strong></span>
+          <span class="map-hud-item">AC <strong>{{ activeCharacter.computed.armorClass }}</strong></span>
         </template>
         <button v-if="combat && scene.role === 'gm'" class="hud-end-turn" type="button" @click="nextTurn">⌛ End Turn</button>
       </div>
@@ -3523,10 +3744,11 @@ async function endCombat() {
         <div>
           <strong>{{ pendingAction.action.label }}</strong>
           <span>{{ actionInstruction(pendingAction) }}</span>
-          <small v-if="pendingAction.action.label === 'Shift'">1 square · Does not provoke · Maneuver</small>
-          <small v-else>{{ pendingAction.action.economy === 'free' ? 'Free' : pendingAction.action.economy }} · Esc or right-click to cancel</small>
+          <small v-if="pendingAction.action.label === 'Move'">{{ movementRemainingFeet }} ft of movement left · Esc or right-click to cancel</small>
+          <small v-else-if="pendingAction.action.label === 'Attack' && selectedAttack">{{ selectedAttack.name }} · {{ formatBonus(selectedAttack.attackBonus) }} to hit · {{ actionRollMode === 'normal' ? 'Esc or right-click to cancel' : actionRollMode }}</small>
+          <small v-else>{{ economyLabel(pendingAction.action.economy) }} · Esc or right-click to cancel</small>
           <em v-if="pendingActionError">{{ pendingActionError }}</em>
-          <em v-else-if="pendingAction.stage === 'choose-spell'">No structured prepared spells are available yet.</em>
+          <em v-else-if="pendingAction.stage === 'choose-spell'">Cast spells and track slots from the character sheet.</em>
         </div>
         <button v-if="pendingAction.stage === 'confirm'" type="button" @click="confirmPendingAction">Confirm {{ pendingAction.action.label }}</button>
         <button type="button" class="secondary" @click="cancelPendingAction">Cancel</button>
@@ -3593,8 +3815,8 @@ async function endCombat() {
       </div>
 
       <template v-if="selectedWallIndex !== null">
-        <div class="wall-node" :style="{ left: wallNodeScreen.x1 + 'px', top: wallNodeScreen.y1 + 'px' }" @mousedown="onWallNodeMouseDown('start', $event)" />
-        <div class="wall-node" :style="{ left: wallNodeScreen.x2 + 'px', top: wallNodeScreen.y2 + 'px' }" @mousedown="onWallNodeMouseDown('end', $event)" />
+        <div class="wall-node" :style="{ left: wallNodeScreen.x1 + 'px', top: wallNodeScreen.y1 + 'px' }" @pointerdown="onWallNodeMouseDown('start', $event)" />
+        <div class="wall-node" :style="{ left: wallNodeScreen.x2 + 'px', top: wallNodeScreen.y2 + 'px' }" @pointerdown="onWallNodeMouseDown('end', $event)" />
       </template>
 
       <div v-if="mode === 'fog' && scene.role === 'gm'" class="map-hint wall-hint">
@@ -3629,10 +3851,10 @@ async function endCombat() {
         <div
           class="align-box"
           :style="{ left: alignBox.x + 'px', top: alignBox.y + 'px', width: alignBox.w + 'px', height: alignBox.h + 'px' }"
-          @mousedown="onAlignBoxMouseDown"
+          @pointerdown="onAlignBoxMouseDown"
         >
           <div class="align-token-preview" />
-          <div class="align-handle" @mousedown="onAlignHandleMouseDown" />
+          <div class="align-handle" @pointerdown="onAlignHandleMouseDown" />
         </div>
       </template>
 
@@ -3667,9 +3889,13 @@ async function endCombat() {
               v-model="newConditionName"
               type="text"
               placeholder="Add condition…"
+              list="srd-condition-names"
               style="width: 120px"
               @keyup.enter="addCondition(selectedTokenCharacter!, selectedToken)"
             />
+            <datalist id="srd-condition-names">
+              <option v-for="name in SRD_CONDITION_NAMES" :key="name" :value="name" />
+            </datalist>
           </div>
         </template>
         <template v-else>
@@ -3691,14 +3917,12 @@ async function endCombat() {
       <div v-if="selectedTokenCharacter" class="token-hud">
         <div class="token-hud-name">
           {{ selectedTokenCharacter.name }}
-          <span class="muted" v-if="selectedTokenCharacter.classLevels[0]">— {{ selectedTokenCharacter.classLevels[0].classId }}</span>
+          <span class="muted">— {{ classSummary(selectedTokenCharacter) }}</span>
         </div>
         <div class="token-hud-stats">
-          <span><strong>A</strong> {{ selectedTokenCharacter.agility >= 0 ? "+" : "" }}{{ selectedTokenCharacter.agility }}</span>
-          <span><strong>M</strong> {{ selectedTokenCharacter.mind >= 0 ? "+" : "" }}{{ selectedTokenCharacter.mind }}</span>
-          <span><strong>S</strong> {{ selectedTokenCharacter.strength >= 0 ? "+" : "" }}{{ selectedTokenCharacter.strength }}</span>
-          <span><strong>Favor</strong> {{ selectedTokenCharacter.favor }}</span>
-          <span><strong>Stamina</strong> {{ selectedTokenCharacter.currentStamina }} / {{ selectedTokenCharacter.maxStamina }}</span>
+          <span v-for="ability in ABILITY_NAMES" :key="ability"><strong>{{ ABILITY_ABBREVIATIONS[ability] }}</strong> {{ formatBonus(selectedTokenCharacter.computed.abilityModifiers[ability] ?? 0) }}</span>
+          <span><strong>HP</strong> {{ selectedTokenCharacter.currentHp }} / {{ selectedTokenCharacter.maxHp }}<template v-if="selectedTokenCharacter.temporaryHp"> +{{ selectedTokenCharacter.temporaryHp }}</template></span>
+          <span><strong>AC</strong> {{ selectedTokenCharacter.computed.armorClass }}</span>
         </div>
         <button class="secondary" @click="openCharacterSheet(selectedTokenCharacter.id)">Open Sheet</button>
       </div>
@@ -3712,7 +3936,8 @@ async function endCombat() {
         <template v-if="inspectingDroppedItem">
           <p style="font-size: 0.8rem">
             <template v-if="selectedDroppedItem.item">{{ String(selectedDroppedItem.item.data.category ?? 'Item') }} · </template>
-            {{ selectedDroppedItem.bulk < 1 ? "Light" : `${selectedDroppedItem.bulk} Bulk` }}
+            <template v-if="selectedDroppedItem.quantity > 1">×{{ selectedDroppedItem.quantity }} · </template>
+            {{ selectedDroppedItem.weight > 0 ? `${Math.round(selectedDroppedItem.weight * selectedDroppedItem.quantity * 100) / 100} lb` : "Weightless" }}
             <template v-if="selectedDroppedItem.charges !== null"> · {{ selectedDroppedItem.charges }}/{{ selectedDroppedItem.maxCharges }} charges</template>
             <template v-if="selectedDroppedItem.acBonus !== 0"> · {{ selectedDroppedItem.acBonus > 0 ? "+" : "" }}{{ selectedDroppedItem.acBonus }} AC</template>
           </p>
@@ -3720,33 +3945,13 @@ async function endCombat() {
           <RouterLink v-if="selectedDroppedItem.item" :to="{ name: 'compendium-entry', params: { type: 'item', slug: selectedDroppedItem.item.slug } }">View Compendium Entry</RouterLink>
         </template>
 
-        <template v-if="showPickupPicker">
-          <p class="muted" style="font-size: 0.78rem">Choose a Belt or Backpack slot for {{ activeCharacter?.name ?? "your character" }}.</p>
-          <div class="wound-picker-grid">
-            <button
-              v-for="opt in pickupSlotOptions"
-              :key="opt.id"
-              type="button"
-              class="wound-picker-slot"
-              :disabled="opt.disabled"
-              :style="opt.disabled ? { opacity: 0.35, cursor: 'not-allowed' } : {}"
-              @click="confirmPickup(opt.id)"
-            >
-              {{ opt.label }}
-            </button>
-          </div>
-          <div v-if="pickupError" class="wound-picker-warning">{{ pickupError }}</div>
-          <div class="modal-actions">
-            <button type="button" class="secondary" @click="showPickupPicker = false">Back</button>
-          </div>
-        </template>
-        <template v-else>
-          <div class="modal-actions" style="margin-top: 0.8rem">
-            <button type="button" class="secondary" @click="inspectingDroppedItem = !inspectingDroppedItem">{{ inspectingDroppedItem ? "Hide Details" : "Inspect" }}</button>
-            <button type="button" :disabled="!activeCharacter" @click="showPickupPicker = true">Pick Up</button>
-            <button type="button" class="secondary" @click="closeDroppedItemPopover">Close</button>
-          </div>
-        </template>
+        <div v-if="pickupError" class="error-text" style="font-size: 0.8rem; margin-top: 0.5rem">{{ pickupError }}</div>
+        <div class="modal-actions" style="margin-top: 0.8rem">
+          <button type="button" class="secondary" @click="inspectingDroppedItem = !inspectingDroppedItem">{{ inspectingDroppedItem ? "Hide Details" : "Inspect" }}</button>
+          <button type="button" :disabled="!activeCharacter" :title="activeCharacter ? `Add to ${activeCharacter.name}'s inventory` : 'Select a character first'" @click="confirmPickup">Pick Up</button>
+          <button v-if="scene.role === 'gm'" type="button" class="danger" @click="discardDroppedItem">Discard</button>
+          <button type="button" class="secondary" @click="closeDroppedItemPopover">Close</button>
+        </div>
       </div>
     </div>
 
@@ -3794,8 +3999,6 @@ async function endCombat() {
           :is-gm="scene.role === 'gm'"
           :scene-id="scene.id"
           :refresh-token="inventoryRevision"
-          @change-favor="changeFavor"
-          @change-stamina="changeStamina"
           @character-updated="onCharacterUpdated"
           @inventory-changed="inventoryRevision++"
         />
@@ -3803,7 +4006,8 @@ async function endCombat() {
     </div>
 
     <button class="sidebar-collapse-button" type="button" :title="sidebarCollapsed ? 'Open side panel' : 'Collapse side panel'" @click="sidebarCollapsed = !sidebarCollapsed">
-      {{ sidebarCollapsed ? "‹" : "›" }}
+      <span class="sidebar-collapse-glyph">{{ sidebarCollapsed ? "‹" : "›" }}</span>
+      <span class="sidebar-collapse-label">{{ sidebarCollapsed ? (scene.role === 'gm' ? "☰ Inspector" : "☰ Panel") : "✕ Close" }}</span>
     </button>
 
     <div class="vtt-sidebar">
@@ -3831,9 +4035,15 @@ async function endCombat() {
             <div><small>Selected token</small><h2>{{ selectedToken.name }}</h2><span :class="selectedToken.gmOnly ? 'error-text' : 'status-healthy'">{{ selectedToken.gmOnly ? 'Hidden from players' : 'Visible to players' }}</span></div>
           </div>
           <div class="gm-inspector-stats">
-            <span><small>Stamina</small><strong>{{ selectedTokenCharacter ? `${selectedTokenCharacter.currentStamina}/${selectedTokenCharacter.maxStamina}` : '—' }}</strong></span>
-            <span><small>Favor</small><strong>{{ selectedTokenCharacter?.favor ?? '—' }}</strong></span>
+            <span><small>HP</small><strong>{{ tokenHp(selectedToken) ? `${tokenHp(selectedToken)!.current}/${tokenHp(selectedToken)!.max}` : '—' }}<template v-if="tokenHp(selectedToken)?.temp"> +{{ tokenHp(selectedToken)!.temp }}</template></strong></span>
+            <span><small>AC</small><strong>{{ tokenArmorClass(selectedToken) ?? '—' }}</strong></span>
+            <span v-if="selectedTokenCharacter"><small>Passive Perc.</small><strong>{{ selectedTokenCharacter.computed.passivePerception }}</strong></span>
+            <span v-else-if="selectedTokenMonster"><small>CR</small><strong>{{ String(selectedTokenMonster.data.challengeRating ?? '—') }}</strong></span>
           </div>
+          <p v-if="selectedTokenMonster" class="muted gm-inspector-subtitle">
+            {{ monsterSummary(selectedTokenMonster) }} ·
+            <RouterLink :to="{ name: 'compendium-entry', params: { type: 'monster', slug: selectedTokenMonster.slug } }">stat block</RouterLink>
+          </p>
           <section><h4>Position</h4><div class="gm-position"><span>X {{ selectedToken.x }}</span><span>Y {{ selectedToken.y }}</span><span>{{ selectedToken.size }}×</span></div></section>
           <section><h4>Vision</h4><div class="gm-position"><span>{{ selectedToken.visionRadius === null ? 'None' : `${selectedToken.visionRadius! * scene.feetPerCell} ft` }}</span><span>{{ selectedToken.gmOnly ? 'GM only' : 'Players' }}</span></div></section>
           <div class="gm-inspector-actions">
@@ -3913,8 +4123,6 @@ async function endCombat() {
         :is-gm="scene.role === 'gm'"
         :scene-id="scene.id"
         :refresh-token="inventoryRevision"
-        @change-favor="changeFavor"
-        @change-stamina="changeStamina"
         @character-updated="onCharacterUpdated"
         @inventory-changed="inventoryRevision++"
       />
@@ -3951,62 +4159,91 @@ async function endCombat() {
           <button v-if="scene.role === 'gm'" @click="nextTurn">Next Turn</button>
         </template>
         <p v-else-if="!showStartCombat" class="muted">No active combat.</p>
+        <p v-if="!selectedToken" class="muted" style="font-size: 0.8rem">Select your token on the map to attack or roll checks and saves.</p>
+      </div>
 
-        <div class="attack-panel">
-          <h4 style="margin: 0 0 0.5rem">Attack Roll</h4>
-          <p class="muted" style="font-size: 0.8rem; margin: 0 0 0.5rem">
-            Attacker: <strong>{{ selectedToken?.name ?? "select a token" }}</strong> · Target:
-            <strong>{{ targetedToken?.name ?? "target a token" }}</strong>
-          </p>
-          <div style="display: flex; gap: 0.4rem; flex-wrap: wrap">
-            <select v-model="attackWeaponItemId" style="flex: 1; min-width: 120px">
-              <option :value="null" disabled>Choose a weapon</option>
-              <option v-for="w in selectedTokenWeapons" :key="w.id" :value="w.id">{{ w.item?.name ?? w.label }}</option>
-              <option :value="UNARMED_STRIKE_WEAPON_ID">Unarmed Strike</option>
-            </select>
-            <select v-if="selectedAttackWeaponCharacteristics.length > 1" v-model="attackCharacteristicChoice" style="width: 110px">
-              <option :value="null" disabled>A or S?</option>
-              <option v-for="c in selectedAttackWeaponCharacteristics" :key="c" :value="c">{{ c }}</option>
-            </select>
-            <select v-model="attackExpertiseId" style="flex: 1; min-width: 150px">
-              <option :value="null">No expertise</option>
-              <option v-for="expertise in matchingWeaponExpertises" :key="expertise.id" :value="expertise.id" :disabled="expertise.currentUses < 1">
-                {{ expertise.name }} ({{ expertise.currentUses }}/{{ expertise.maxUses }})
-              </option>
-            </select>
-            <button
-              :disabled="!selectedToken || !targetedToken || !attackWeaponItemId || (selectedAttackWeaponCharacteristics.length > 1 && !attackCharacteristicChoice) || !actionAvailable"
-              @click="sendAttack"
-            >Roll Attack</button>
+      <!-- Actions for the selected token: shown in the player Combat tab, and
+           in the GM Inspector whenever a token is selected (the GM runs
+           monsters from here). -->
+      <div
+        v-if="selectedToken && ((scene.role !== 'gm' && sidebarTab === 'combat') || (scene.role === 'gm' && sidebarTab !== 'chat' && sidebarTab !== 'journal'))"
+        class="card sidebar-panel token-actions-panel"
+      >
+        <div class="token-actions-heading">
+          <h3 style="margin: 0">Actions · {{ selectedToken.name }}</h3>
+          <div class="roll-mode-toggle" role="group" aria-label="Roll mode">
+            <button type="button" class="secondary" :class="{ active: actionRollMode === 'disadvantage' }" :aria-pressed="actionRollMode === 'disadvantage'" title="Disadvantage" @click="actionRollMode = actionRollMode === 'disadvantage' ? 'normal' : 'disadvantage'">Dis</button>
+            <button type="button" class="secondary" :class="{ active: actionRollMode === 'normal' }" :aria-pressed="actionRollMode === 'normal'" @click="actionRollMode = 'normal'">Normal</button>
+            <button type="button" class="secondary" :class="{ active: actionRollMode === 'advantage' }" :aria-pressed="actionRollMode === 'advantage'" title="Advantage" @click="actionRollMode = actionRollMode === 'advantage' ? 'normal' : 'advantage'">Adv</button>
           </div>
         </div>
+        <p v-if="!canMove(selectedToken)" class="muted" style="font-size: 0.78rem; margin: 0.4rem 0 0">You don't control {{ selectedToken.name }}.</p>
 
-        <div class="attack-panel" style="margin-top: 0.6rem">
-          <h4 style="margin: 0 0 0.5rem">General Test</h4>
-          <div style="display: flex; gap: 0.4rem; flex-wrap: wrap">
-            <input v-model="generalTestLabel" maxlength="80" placeholder="What are you testing?" style="flex: 1; min-width: 130px" />
-            <select v-model="generalTestCharacteristic" style="width: 105px">
-              <option value="strength">Strength</option><option value="agility">Agility</option><option value="mind">Mind</option>
-            </select>
-            <select v-model="generalTestExpertiseId" style="flex: 1; min-width: 150px">
-              <option :value="null">No expertise</option>
-              <option v-for="expertise in availableGeneralExpertises" :key="expertise.id" :value="expertise.id" :disabled="expertise.currentUses < 1">
-                {{ expertise.name }} ({{ expertise.currentUses }}/{{ expertise.maxUses }})
-              </option>
-            </select>
-            <button :disabled="!selectedToken || !generalTestLabel.trim()" @click="sendGeneralTest">Roll Test</button>
+        <template v-else>
+          <div class="attack-panel">
+            <h4 style="margin: 0 0 0.4rem">Attack</h4>
+            <p class="muted" style="font-size: 0.78rem; margin: 0 0 0.4rem">
+              Target: <strong>{{ targetedToken?.name ?? "target a token (⌖)" }}</strong>
+              <template v-if="targetedToken && tokenArmorClass(targetedToken) !== null && scene.role === 'gm'"> · AC {{ tokenArmorClass(targetedToken) }}</template>
+              <template v-if="targetedToken"> · {{ tokenDistanceFeet(selectedToken, targetedToken) }} ft</template>
+            </p>
+            <p v-if="!selectedTokenAttacks.length" class="muted" style="font-size: 0.78rem; margin: 0">
+              {{ selectedTokenCharacter ? "No attacks on this sheet." : selectedToken.monsterId ? "This stat block has no attack rolls." : "Link this token to a character or a compendium monster to attack with it." }}
+            </p>
+            <div v-else class="token-action-row">
+              <select v-model="attackChoice" aria-label="Attack" style="flex: 1; min-width: 150px">
+                <option v-for="option in selectedTokenAttacks" :key="option.key" :value="option.key">
+                  {{ option.name }} ({{ formatBonus(option.attackBonus) }}{{ option.damage ? `, ${option.damage}` : "" }})
+                </option>
+              </select>
+              <button
+                :disabled="!targetedToken || !selectedAttack || (scene.role !== 'gm' && !actionAvailable)"
+                :title="!targetedToken ? 'Target a token first' : scene.role !== 'gm' && !actionAvailable ? 'Your Action is spent this turn' : undefined"
+                @click="sendAttack"
+              >Roll Attack</button>
+            </div>
+            <p v-if="selectedAttack" class="muted" style="font-size: 0.72rem; margin: 0.3rem 0 0">
+              <template v-if="selectedAttack.reachFeet">Reach {{ selectedAttack.reachFeet }} ft</template>
+              <template v-if="selectedAttack.reachFeet && selectedAttack.range"> · </template>
+              <template v-if="selectedAttack.range">Range {{ selectedAttack.range.normal }}/{{ selectedAttack.range.long }} ft</template>
+            </p>
           </div>
-        </div>
+
+          <div class="attack-panel" style="margin-top: 0.6rem">
+            <h4 style="margin: 0 0 0.4rem">Check or Save</h4>
+            <div class="token-action-row">
+              <select v-model="checkKind" aria-label="Roll type" style="width: 110px">
+                <option value="skill">Skill</option>
+                <option value="ability">Ability</option>
+                <option value="save">Saving throw</option>
+              </select>
+              <select v-if="checkKind === 'skill'" v-model="checkSkill" aria-label="Skill" style="flex: 1; min-width: 130px">
+                <option v-for="skill in SKILL_NAMES" :key="skill" :value="skill">{{ skillLabel(skill) }} ({{ ABILITY_ABBREVIATIONS[SKILLS[skill]] }})</option>
+              </select>
+              <select v-else v-model="checkAbility" aria-label="Ability" style="flex: 1; min-width: 130px">
+                <option v-for="ability in ABILITY_NAMES" :key="ability" :value="ability">{{ abilityLabel(ability) }}</option>
+              </select>
+              <button @click="sendCheck">Roll{{ checkPreviewBonus !== null ? ` ${formatBonus(checkPreviewBonus)}` : "" }}</button>
+            </div>
+          </div>
+        </template>
 
         <div v-if="scene.role === 'gm'" class="attack-panel" style="margin-top: 0.6rem">
-          <h4 style="margin: 0 0 0.5rem">GM: Apply Damage</h4>
-          <p class="muted" style="font-size: 0.8rem; margin: 0 0 0.5rem">Target: <strong>{{ targetedToken?.name ?? "target a token" }}</strong> — for fiat damage (traps, spells); a weapon hit applies damage automatically.</p>
-          <div style="display: flex; gap: 0.4rem; align-items: center">
-            <input v-model="gmDamageExpression" type="text" placeholder="1d8+3" style="flex: 1" @keyup.enter="sendGmDamage" />
-            <label style="flex-direction: row; align-items: center; gap: 0.3rem; font-size: 0.8rem; white-space: nowrap">
-              <input v-model="gmDamagePiercing" type="checkbox" style="width: auto" /> Piercing
-            </label>
-            <button class="secondary" :disabled="!targetedToken || !gmDamageExpression.trim()" @click="sendGmDamage">Apply</button>
+          <h4 style="margin: 0 0 0.4rem">Damage or Heal</h4>
+          <p class="muted" style="font-size: 0.78rem; margin: 0 0 0.4rem">
+            {{ selectedToken.name }}<template v-if="tokenHp(selectedToken)"> · {{ tokenHp(selectedToken)!.current }}/{{ tokenHp(selectedToken)!.max }} HP</template>
+            — for traps, spells and potions; a weapon hit applies its own damage.
+          </p>
+          <div class="token-action-row">
+            <input v-model="gmDamageExpression" type="text" inputmode="text" placeholder="2d6+3 or 7" aria-label="Amount or dice" style="flex: 1; min-width: 90px" @keyup.enter="sendGmDamage(false)" />
+            <select v-model="gmDamageType" aria-label="Damage type" style="width: 120px">
+              <option value="">Untyped</option>
+              <option v-for="type in DAMAGE_TYPES" :key="type" :value="type">{{ skillLabel(type) }}</option>
+            </select>
+          </div>
+          <div class="token-action-row" style="margin-top: 0.4rem">
+            <button class="danger" :disabled="!gmDamageExpression.trim() || !tokenHp(selectedToken)" @click="sendGmDamage(false)">Damage</button>
+            <button class="secondary" :disabled="!gmDamageExpression.trim() || !tokenHp(selectedToken)" @click="sendGmDamage(true)">Heal</button>
           </div>
         </div>
       </div>
@@ -4036,7 +4273,7 @@ async function endCombat() {
 
         <div class="table-log">
           <div v-for="(entry, i) in log" :key="i" class="chat-row">
-            <span v-if="entry.kind !== 'error'" class="chat-avatar">{{ initials(entry.kind === 'test' ? entry.characterName : "authorName" in entry ? entry.authorName : entry.targetName) }}</span>
+            <span v-if="entry.kind !== 'error'" class="chat-avatar">{{ initials(entry.kind === 'check' ? entry.characterName : entry.kind === 'attack' ? entry.attackerName : "authorName" in entry ? entry.authorName : entry.targetName) }}</span>
             <div class="chat-row-body">
               <template v-if="entry.kind === 'chat'">
                 <strong>{{ entry.authorName }}</strong><span class="chat-meta">{{ formatTime(entry.at) }}</span>
@@ -4056,30 +4293,40 @@ async function endCombat() {
                 <div class="roll-card">
                   <div>
                     <strong>{{ entry.attackerName }}</strong> → <strong>{{ entry.targetName }}</strong> with {{ entry.weaponName }}
+                    <span v-if="entry.mode !== 'normal'" class="badge">{{ entry.mode }}</span>
                     <span class="chat-meta">{{ formatTime(entry.at) }}</span>
                   </div>
                   <div class="muted" style="font-size: 0.85rem">
-                    2d10 + {{ entry.characteristic }}: [{{ entry.rolls.join(", ") }}] =
-                    <strong>{{ entry.total }}</strong>
-                    <span> — Tier {{ entry.tier }}</span><span v-if="entry.expertiseName"> · {{ entry.expertiseName }}</span><span v-if="entry.isCrit"> (Crit)</span><span v-if="entry.isDoom"> (Doom)</span>
+                    d20 [{{ entry.d20Rolls.join(", ") }}] {{ formatBonus(entry.attackBonus) }} =
+                    <strong>{{ entry.attackTotal }}</strong> vs AC {{ entry.targetAc }} —
+                    <strong :class="entry.critical ? 'roll-crit' : entry.hit ? 'roll-hit' : 'roll-miss'">{{ entry.critical ? "Critical hit!" : entry.hit ? "Hit" : "Miss" }}</strong>
+                  </div>
+                  <div v-if="entry.hit" class="muted" style="font-size: 0.85rem">
+                    Damage <span v-if="entry.damageExpression" class="badge">{{ entry.damageExpression }}</span>
+                    <template v-if="entry.damageRolls.length">[{{ entry.damageRolls.join(", ") }}]</template> =
+                    <strong>{{ entry.damageTotal }}</strong><template v-if="entry.damageType"> {{ entry.damageType }}</template>
+                    <template v-if="entry.critical"> (dice doubled)</template>
                   </div>
                 </div>
               </template>
-              <template v-else-if="entry.kind === 'test'">
+              <template v-else-if="entry.kind === 'check'">
                 <div class="roll-card">
                   <div><strong>{{ entry.characterName }}</strong> · {{ entry.label }} <span class="chat-meta">{{ formatTime(entry.at) }}</span></div>
-                  <div class="muted" style="font-size: 0.85rem">2d10 + {{ entry.characteristic }}: [{{ entry.rolls.join(", ") }}] = <strong>{{ entry.total }}</strong> — Tier {{ entry.tier }}<span v-if="entry.expertiseName"> · {{ entry.expertiseName }}</span><span v-if="entry.isCrit"> (Crit)</span><span v-if="entry.isDoom"> (Doom)</span></div>
+                  <div class="muted" style="font-size: 0.85rem">
+                    d20 [{{ entry.rolls.join(", ") }}] {{ formatBonus(entry.bonus) }} = <strong>{{ entry.total }}</strong>
+                    <span v-if="entry.isNatural20" class="roll-crit"> · Natural 20</span><span v-else-if="entry.isNatural1" class="roll-miss"> · Natural 1</span>
+                  </div>
                 </div>
               </template>
               <template v-else-if="entry.kind === 'damage'">
                 <div class="roll-card">
                   <div>
-                    <strong>{{ entry.targetName }}</strong> takes <strong>{{ entry.staminaLost }}</strong> Stamina damage
-                    ({{ entry.source.kind === "weapon" ? entry.source.weaponName : `${entry.source.expression}: [${entry.source.rolls.join(", ")}]` }},
-                    {{ entry.rawDamage }} raw<span v-if="entry.armorAbsorbed > 0">, {{ entry.armorAbsorbed }} absorbed by armor</span>)
+                    <template v-if="entry.healing"><strong>{{ entry.targetName }}</strong> regains <strong>{{ entry.newHp - entry.previousHp }}</strong> HP</template>
+                    <template v-else><strong>{{ entry.targetName }}</strong> takes <strong>{{ entry.adjustedAmount }}</strong><template v-if="entry.damageType"> {{ entry.damageType }}</template> damage</template>
+                    ({{ entry.source.kind === "attack" ? entry.source.weaponName : `${entry.source.expression}${entry.source.rolls.length ? `: [${entry.source.rolls.join(", ")}]` : ""}` }}<template v-if="!entry.healing && entry.adjustedAmount !== entry.amount">, {{ entry.amount }} before resistances</template><template v-if="entry.temporaryHpLost > 0">, {{ entry.temporaryHpLost }} to temporary HP</template>)
                     <span class="chat-meta">{{ formatTime(entry.at) }}</span>
                   </div>
-                  <div class="muted" style="font-size: 0.85rem">{{ entry.previousStamina }} Stamina → {{ entry.newStamina }} / {{ entry.maxStamina }} Stamina</div>
+                  <div class="muted" style="font-size: 0.85rem">{{ entry.previousHp }} → {{ entry.newHp }} / {{ entry.maxHp }} HP<template v-if="entry.newHp === 0 && !entry.healing"> · down</template></div>
                 </div>
               </template>
               <template v-else>
@@ -4116,10 +4363,10 @@ async function endCombat() {
           >{{ activeCharacter.image ? "" : initials(activeCharacter.name) }}</span>
           <div>
             <div class="bottom-bar-char-name">
-              {{ activeCharacter.name }} — {{ activeCharacter.classLevels[0]?.classId }}
+              {{ activeCharacter.name }} — {{ classSummary(activeCharacter) }}
             </div>
             <div class="bottom-bar-char-hp">
-              Stamina {{ activeCharacter.currentStamina }}/{{ activeCharacter.maxStamina }} · Favor {{ activeCharacter.favor }} · Gold {{ activeCharacter.currentGc }} gc
+              HP {{ activeCharacter.currentHp }}/{{ activeCharacter.maxHp }}<template v-if="activeCharacter.temporaryHp"> +{{ activeCharacter.temporaryHp }}</template> · AC {{ activeCharacter.computed.armorClass }} · {{ activeCharacter.currencyGp }} gp
             </div>
             <div class="bottom-bar-char-status" :class="hpStatus(activeCharacter).klass">{{ hpStatus(activeCharacter).text }}</div>
           </div>
@@ -4129,12 +4376,13 @@ async function endCombat() {
 
       <div v-if="scene.role !== 'gm' || selectedToken" class="bottom-bar-actions">
         <div class="bottom-bar-ap">
-          <span>Maneuver</span>
-          <span class="pip lg" :class="{ filled: maneuverAvailable }" />
-          <span style="margin-left: 0.5rem">Action</span>
+          <span>Action</span>
           <span class="pip lg" :class="{ filled: actionAvailable }" />
+          <span style="margin-left: 0.5rem">Bonus</span>
+          <span class="pip lg" :class="{ filled: bonusActionAvailable }" />
           <span style="margin-left: 0.5rem">Reaction</span>
           <span class="pip lg" :class="{ filled: canReact }" />
+          <span style="margin-left: 0.5rem">Move {{ movementRemainingFeet }} ft</span>
         </div>
         <div class="bottom-bar-quickslots">
           <button
@@ -4144,14 +4392,14 @@ async function endCombat() {
             :class="{ selected: pendingAction?.action.label === action.label }"
             type="button"
             :disabled="action.label !== 'Inventory' && (!canAct || !canAffordAction(action))"
-            :title="action.label !== 'Inventory' && !canAct ? 'Wait for your turn' : !canAffordAction(action) ? `No ${action.economy} slot remains` : action.detail"
+            :title="action.label !== 'Inventory' && !canAct ? 'Wait for your turn' : !canAffordAction(action) ? `No ${economyLabel(action.economy)} left this turn` : action.detail"
             @mouseenter="selectedQuickAction = action"
             @focus="selectedQuickAction = action"
             @click="useQuickAction(action)"
           >
             <span class="quick-action-icon">{{ action.icon }}</span>
             <span class="quick-action-label">{{ action.label }}</span>
-            <span class="quick-action-cost">{{ action.economy === 'free' ? action.note : action.economy }}</span>
+            <span class="quick-action-cost">{{ action.economy === 'free' ? action.note : economyLabel(action.economy) }}</span>
           </button>
         </div>
       </div>
@@ -4163,11 +4411,11 @@ async function endCombat() {
       <div v-if="selectedQuickAction" class="action-detail-card">
         <div class="action-detail-heading">
           <span>{{ selectedQuickAction.icon }}</span>
-          <div><strong>{{ selectedQuickAction.label }}</strong><small>{{ selectedQuickAction.economy }}</small></div>
+          <div><strong>{{ selectedQuickAction.label }}</strong><small>{{ economyLabel(selectedQuickAction.economy) }}</small></div>
         </div>
         <p>{{ selectedQuickAction.detail }}</p>
-        <div v-if="selectedQuickAction.economy === 'maneuver'" class="repeat-penalties">
-          <span>Maneuver slot first</span><span>Action may become a second Maneuver</span>
+        <div v-if="selectedQuickAction.economy === 'movement'" class="repeat-penalties">
+          <span>{{ movementRemainingFeet }} ft left this turn</span><span>Difficult terrain costs double</span>
         </div>
       </div>
 

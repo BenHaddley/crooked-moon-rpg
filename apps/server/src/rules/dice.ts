@@ -38,3 +38,44 @@ export function rollDice(expression: string, mode: RollMode = "normal"): DiceRol
 
   return { rolls, total };
 }
+
+export function rollDie(sides: number): number {
+  return 1 + Math.floor(Math.random() * sides);
+}
+
+// Damage-style formulas with several terms, e.g. "1d10 + 8", "2d6+1d4+3",
+// "4". `diceMultiplier` doubles the dice on a critical hit (2024: roll the
+// attack's damage dice twice, modifiers once). Returns null if unparseable.
+export function rollFormula(formula: string, diceMultiplier = 1): DiceRollResult | null {
+  const compact = formula.replace(/\s+/g, "");
+  if (!compact || !/^[+-]?(\d+d\d+|\d+)([+-](\d+d\d+|\d+))*$/i.test(compact)) return null;
+  const rolls: number[] = [];
+  let total = 0;
+  for (const match of compact.matchAll(/([+-]?)(\d+d\d+|\d+)/gi)) {
+    const sign = match[1] === "-" ? -1 : 1;
+    const term = match[2]!;
+    const dice = /^(\d+)d(\d+)$/i.exec(term);
+    if (dice) {
+      const count = Number(dice[1]) * diceMultiplier;
+      const sides = Number(dice[2]);
+      if (count < 1 || count > 200 || sides < 2 || sides > 1000) return null;
+      for (let i = 0; i < count; i += 1) {
+        const r = rollDie(sides);
+        rolls.push(r);
+        total += sign * r;
+      }
+    } else {
+      total += sign * Number(term);
+    }
+  }
+  return { rolls, total };
+}
+
+// Rolls a d20 test with advantage/disadvantage. Returns every die rolled and
+// the one that counts.
+export function rollD20(mode: RollMode = "normal"): { rolls: number[]; chosen: number } {
+  const a = rollDie(20);
+  if (mode === "normal") return { rolls: [a], chosen: a };
+  const b = rollDie(20);
+  return { rolls: [a, b], chosen: mode === "advantage" ? Math.max(a, b) : Math.min(a, b) };
+}

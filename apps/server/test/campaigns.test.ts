@@ -1,7 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { createTestApp, registerUser } from "./helpers.js";
+import { createTestApp, registerUser, validCharacterPayload } from "./helpers.js";
 
-const characteristics = { strength: 1, agility: 2, mind: 0 };
 
 describe("campaigns", () => {
   it("creating a campaign makes the creator its GM", async () => {
@@ -134,11 +133,7 @@ describe("campaigns", () => {
         method: "POST",
         url: "/api/characters",
         cookies: cookie,
-        payload: {
-          name: charName,
-          campaignId,
-          characteristics,
-        },
+        payload: validCharacterPayload({ name: charName, campaignId }),
       });
       expect(create.statusCode).toBe(201);
     }

@@ -3,7 +3,7 @@ import { createTestApp, registerUser } from "./helpers.js";
 
 describe("auth", () => {
   it("registers a user and sets a session cookie", async () => {
-    const { app } = await createTestApp();
+    const { app } = await createTestApp({ seedRules: false });
     const { user, cookie } = await registerUser(app);
 
     expect(user.email).toBe("player@example.com");
@@ -15,7 +15,7 @@ describe("auth", () => {
   });
 
   it("rejects duplicate email registration", async () => {
-    const { app } = await createTestApp();
+    const { app } = await createTestApp({ seedRules: false });
     await registerUser(app, { email: "dupe@example.com" });
 
     const response = await app.inject({
@@ -27,7 +27,7 @@ describe("auth", () => {
   });
 
   it("logs in with correct credentials and rejects incorrect ones", async () => {
-    const { app } = await createTestApp();
+    const { app } = await createTestApp({ seedRules: false });
     await registerUser(app, { email: "login@example.com", password: "the right password" });
 
     const goodLogin = await app.inject({
@@ -46,7 +46,7 @@ describe("auth", () => {
   });
 
   it("rejects /me without a session", async () => {
-    const { app } = await createTestApp();
+    const { app } = await createTestApp({ seedRules: false });
     const response = await app.inject({ method: "GET", url: "/api/auth/me" });
     expect(response.statusCode).toBe(401);
   });

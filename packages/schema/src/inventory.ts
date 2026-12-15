@@ -1,97 +1,75 @@
 import { z } from "zod";
 import { CompendiumEntrySchema } from "./compendium.js";
 
-// Fixed slot ids matching the inventory panel's physical layout - see
-// apps/web/src/components/CharacterInventoryPanel.vue. Kept as a plain
-// string union rather than free-floating positions so the UI's slot grid
-// and the stored data always agree on what "slot 3 of the backpack" means.
-//
-// Hands (2), Belt (4), Backpack (10) - a deliberately physical model rather
-// than a generic "Equipped" section: what you're holding, what's on your
-// belt, and what's stowed in your pack, matching how a wound can occupy a
-// literal backpack slot (see characters.woundedBackpackSlots in
-// apps/server/src/db/schema.ts) but never a hand or belt slot.
-export const HAND_SLOT_COUNT = 2;
-export const BELT_SLOT_COUNT = 4;
-export const BACKPACK_SLOT_COUNT = 10;
-export const HAND_SLOT_IDS = Array.from({ length: HAND_SLOT_COUNT }, (_, i) => `hand:${i}` as const);
-export const BELT_SLOT_IDS = Array.from({ length: BELT_SLOT_COUNT }, (_, i) => `belt:${i}` as const);
-export const BACKPACK_SLOT_IDS = Array.from({ length: BACKPACK_SLOT_COUNT }, (_, i) => `backpack:${i}` as const);
-export const INVENTORY_SLOT_IDS = [...HAND_SLOT_IDS, ...BELT_SLOT_IDS, ...BACKPACK_SLOT_IDS] as const;
-export const InventorySlotIdSchema = z.enum(INVENTORY_SLOT_IDS as unknown as [string, ...string[]]);
-export type InventorySlotId = (typeof INVENTORY_SLOT_IDS)[number];
+// D&D 5e inventory: a flat list of carried items. Anything can be carried;
+// `equipped` marks worn armor, a held shield and weapons in hand (the sheet
+// computes AC and attacks from equipped items), and `attuned` marks magic
+// items the character is attuned to (at most 3).
+export const MAX_ATTUNED_ITEMS = 3;
 
-// Sentinel weaponItemId for an Unarmed Strike attack - per the Rules Book,
-// every character can always make one regardless of inventory, so it can't
-// be resolved through the normal "must be a real character_inventory_items
-// row this character owns" lookup combat:attack otherwise requires (see
-// game-socket.ts's combat:attack handler, which special-cases this exact
-// string instead of querying inventory). Deliberately not a UUID - lets the
-// server tell "real carried weapon" and "always-available unarmed" apart
-// without an extra flag on the wire.
+// Sentinel weaponItemId for an Unarmed Strike: every character can always
+// make one, so it doesn't refer to a carried item.
 export const UNARMED_STRIKE_WEAPON_ID = "unarmed";
-
-// A backpack slot index (0-9) that's currently wounded - see
-// characters.woundedBackpackSlots. Only backpack slots can be wounded; hands
-// and belt are never affected.
-export function backpackSlotIndex(slot: string): number | null {
-  const m = /^backpack:(\d+)$/.exec(slot);
-  return m ? Number(m[1]) : null;
-}
 
 export const InventoryItemSchema = z.object({
   id: z.string().uuid(),
+  // Compendium item id (e.g. "item.longsword"), or null for a custom item.
   itemId: z.string().nullable().default(null),
   characterId: z.string().uuid(),
-  slot: InventorySlotIdSchema,
-  label: z.string().min(1).max(60),
+  label: z.string().min(1).max(80),
+  quantity: z.number().int().min(1),
+  equipped: z.boolean(),
+  attuned: z.boolean(),
   charges: z.number().int().min(0).nullable(),
   maxCharges: z.number().int().min(1).nullable(),
-  quantity: z.number().int().min(1),
-  // "10 Light bulk = 1 Bulk" per the book - fractional values are expected
-  // for ordinary light gear, not just an integer count of whole Bulk.
-  bulk: z.number().min(0),
-  // AC is "10 + PB + Dexterity + Armor/Shield" per the book (source ~line
-  // 243). There's no dedicated worn-armor slot in this physical layout, so
-  // any item instance can carry a nonzero acBonus (e.g. a shield held in a
-  // Hand) - loadCharacterSheet sums acBonus across the whole inventory, not
-  // a fixed pair of slots.
+  // Weight of one unit in pounds (from the compendium item when linked).
+  weight: z.number().min(0),
+  // Extra AC from this item when equipped, on top of what the compendium
+  // item gives (e.g. a custom +1 shield, a Ring of Protection).
   acBonus: z.number().int(),
+  notes: z.string().max(2000),
+  sortOrder: z.number().int(),
   item: CompendiumEntrySchema.nullable().optional(),
 });
 export type InventoryItem = z.infer<typeof InventoryItemSchema>;
 
-export const SetInventoryItemInputSchema = z.object({
+export const AddInventoryItemInputSchema = z.object({
   itemId: z.string().nullable().default(null),
-  label: z.string().min(1).max(60),
+  // Defaults to the compendium item's name.
+  label: z.string().min(1).max(80).optional(),
+  quantity: z.number().int().min(1).default(1),
+  equipped: z.boolean().default(false),
   charges: z.number().int().min(0).nullable().default(null),
   maxCharges: z.number().int().min(1).nullable().default(null),
-  quantity: z.number().int().min(1).default(1),
-  bulk: z.number().min(0).default(0),
+  weight: z.number().min(0).optional(),
   acBonus: z.number().int().default(0),
+  notes: z.string().max(2000).default(""),
 });
-export type SetInventoryItemInput = z.infer<typeof SetInventoryItemInputSchema>;
+export type AddInventoryItemInput = z.infer<typeof AddInventoryItemInputSchema>;
 
-// A wound has been taken and the player has chosen a Backpack slot to carry
-// it. The slot stays fully usable - any item already there is untouched -
-// but a wounded slot that also holds an item costs the character Speed -1
-// (see loadCharacterSheet's computed.speedPenalty). A character dies when
-// every one of its 10 Backpack slots is wounded (see wound routes in
-// apps/server/src/routes/characters.ts).
-export const WoundBackpackSlotInputSchema = z.object({
-  slot: InventorySlotIdSchema,
-});
-export type WoundBackpackSlotInput = z.infer<typeof WoundBackpackSlotInputSchema>;
+export const UpdateInventoryItemInputSchema = z.object({
+  label: z.string().min(1).max(80).optional(),
+  quantity: z.number().int().min(1).optional(),
+  equipped: z.boolean().optional(),
+  attuned: z.boolean().optional(),
+  charges: z.number().int().min(0).nullable().optional(),
+  maxCharges: z.number().int().min(1).nullable().optional(),
+  weight: z.number().min(0).optional(),
+  acBonus: z.number().int().optional(),
+  notes: z.string().max(2000).optional(),
+  sortOrder: z.number().int().optional(),
+}).strict();
+export type UpdateInventoryItemInput = z.infer<typeof UpdateInventoryItemInputSchema>;
 
 export const DropItemInputSchema = z.object({
   sceneId: z.string().uuid(),
+  // How many of a stack to drop; defaults to all of it.
+  quantity: z.number().int().min(1).optional(),
 });
 export type DropItemInput = z.infer<typeof DropItemInputSchema>;
 
-// World loot: an item instance sitting on a scene's map, either dropped
-// deliberately or forced off a character by a wound. Never deleted on
-// drop - only on pickup (moved back into a character's inventory) or GM
-// cleanup.
+// World loot: an item sitting on a scene's map, dropped by a character or
+// placed by the GM. Removed when picked up or cleaned up by the GM.
 export const DroppedItemSchema = z.object({
   id: z.string().uuid(),
   itemId: z.string().nullable().default(null),
@@ -100,10 +78,10 @@ export const DroppedItemSchema = z.object({
   y: z.number(),
   droppedByCharacterId: z.string().uuid().nullable(),
   droppedByName: z.string().nullable(),
-  label: z.string().min(1).max(60),
+  label: z.string().min(1).max(80),
   charges: z.number().int().min(0).nullable(),
   maxCharges: z.number().int().min(1).nullable(),
-  bulk: z.number().min(0),
+  weight: z.number().min(0),
   acBonus: z.number().int(),
   quantity: z.number().int().min(1),
   createdAt: z.string().datetime(),
@@ -113,6 +91,5 @@ export type DroppedItem = z.infer<typeof DroppedItemSchema>;
 
 export const PickUpItemInputSchema = z.object({
   characterId: z.string().uuid(),
-  slot: InventorySlotIdSchema,
 });
 export type PickUpItemInput = z.infer<typeof PickUpItemInputSchema>;

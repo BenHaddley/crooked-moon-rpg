@@ -218,6 +218,20 @@
       "when": 1787610009000,
       "tag": "0030_crafting_companions",
       "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "6",
+      "when": 1797312585202,
+      "tag": "0031_massive_sleepwalker",
+      "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "6",
+      "when": 1797354792457,
+      "tag": "0032_dnd_5e",
+      "breakpoints": true
     }
   ]
 }

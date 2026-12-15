@@ -1,9 +1,8 @@
 import { describe, it, expect, afterEach } from "vitest";
 import WebSocket from "ws";
-import { createTestApp, registerUser } from "./helpers.js";
+import { createTestApp, registerUser, validCharacterPayload } from "./helpers.js";
 import type { ServerGameEvent } from "@crooked-moon/schema";
 
-const characteristics = { strength: 1, agility: 2, mind: 0 };
 
 async function setupCampaignWithCharacter(app: Awaited<ReturnType<typeof createTestApp>>["app"]) {
   const { cookie: gmCookie } = await registerUser(app, { email: "gm-combat@example.com" });
@@ -20,7 +19,7 @@ async function setupCampaignWithCharacter(app: Awaited<ReturnType<typeof createT
     method: "POST",
     url: "/api/characters",
     cookies: playerCookie,
-    payload: { name: "Brand", campaignId, characteristics, maxStamina: 10 },
+    payload: validCharacterPayload({ name: "Brand", campaignId }),
   });
   return { gmCookie, playerCookie, playerUser, campaignId, characterId: character.json().id };
 }
@@ -43,14 +42,14 @@ describe("conditions", () => {
       method: "POST",
       url: `/api/characters/${characterId}/conditions`,
       cookies: gmCookie,
-      payload: { name: "Wounded", source: "Goblin arrow" },
+      payload: { name: "Poisoned", source: "Goblin arrow" },
     });
     expect(gmApply.statusCode).toBe(201);
     const conditionId = gmApply.json().id;
 
     const sheet = await app.inject({ method: "GET", url: `/api/characters/${characterId}`, cookies: playerCookie });
     expect(sheet.json().conditions).toHaveLength(1);
-    expect(sheet.json().conditions[0].name).toBe("Wounded");
+    expect(sheet.json().conditions[0].name).toBe("Poisoned");
 
     const removed = await app.inject({
       method: "DELETE",

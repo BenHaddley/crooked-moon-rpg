@@ -1,0 +1,283 @@
+[
+ {
+  "id": "condition.blinded",
+  "type": "condition",
+  "slug": "blinded",
+  "name": "Blinded",
+  "sourcePage": null,
+  "wikiPageRef": null,
+  "grants": [],
+  "choices": [],
+  "data": {
+   "source": "srd-5.2",
+   "summary": "You can't see.",
+   "effects": [
+    "You can't see, and you automatically fail any ability check that requires sight.",
+    "Attack rolls against you have Advantage, and your attack rolls have Disadvantage."
+   ]
+  }
+ },
+ {
+  "id": "condition.charmed",
+  "type": "condition",
+  "slug": "charmed",
+  "name": "Charmed",
+  "sourcePage": null,
+  "wikiPageRef": null,
+  "grants": [],
+  "choices": [],
+  "data": {
+   "source": "srd-5.2",
+   "summary": "You can't harm the creature that charmed you.",
+   "effects": [
+    "You can't attack the charmer or target it with damaging abilities or magical effects.",
+    "The charmer has Advantage on any ability check to interact with you socially."
+   ]
+  }
+ },
+ {
+  "id": "condition.deafened",
+  "type": "condition",
+  "slug": "deafened",
+  "name": "Deafened",
+  "sourcePage": null,
+  "wikiPageRef": null,
+  "grants": [],
+  "choices": [],
+  "data": {
+   "source": "srd-5.2",
+   "summary": "You can't hear.",
+   "effects": [
+    "You can't hear, and you automatically fail any ability check that requires hearing."
+   ]
+  }
+ },
+ {
+  "id": "condition.exhaustion",
+  "type": "condition",
+  "slug": "exhaustion",
+  "name": "Exhaustion",
+  "sourcePage": null,
+  "wikiPageRef": null,
+  "grants": [],
+  "choices": [],
+  "data": {
+   "source": "srd-5.2",
+   "summary": "Cumulative fatigue measured in levels 1 to 6.",
+   "effects": [
+    "Each time you gain this condition you gain 1 Exhaustion level; you die at level 6.",
+    "Your D20 Tests are reduced by 2 times your Exhaustion level.",
+    "Your Speed is reduced by 5 feet times your Exhaustion level.",
+    "Finishing a Long Rest removes 1 Exhaustion level; the condition ends at level 0."
+   ]
+  }
+ },
+ {
+  "id": "condition.frightened",
+  "type": "condition",
+  "slug": "frightened",
+  "name": "Frightened",
+  "sourcePage": null,
+  "wikiPageRef": null,
+  "grants": [],
+  "choices": [],
+  "data": {
+   "source": "srd-5.2",
+   "summary": "Fear of a source hampers you.",
+   "effects": [
+    "You have Disadvantage on ability checks and attack rolls while the source of fear is within line of sight.",
+    "You can't willingly move closer to the source of fear."
+   ]
+  }
+ },
+ {
+  "id": "condition.grappled",
+  "type": "condition",
+  "slug": "grappled",
+  "name": "Grappled",
+  "sourcePage": null,
+  "wikiPageRef": null,
+  "grants": [],
+  "choices": [],
+  "data": {
+   "source": "srd-5.2",
+   "summary": "Something is holding you in place.",
+   "effects": [
+    "Your Speed is 0 and can't increase.",
+    "You have Disadvantage on attack rolls against any target other than the grappler.",
+    "The grappler can drag or carry you when it moves, but every foot of movement costs it 1 extra foot unless you are Tiny or two or more sizes smaller than it."
+   ]
+  }
+ },
+ {
+  "id": "condition.incapacitated",
+  "type": "condition",
+  "slug": "incapacitated",
+  "name": "Incapacitated",
+  "sourcePage": null,
+  "wikiPageRef": null,
+  "grants": [],
+  "choices": [],
+  "data": {
+   "source": "srd-5.2",
+   "summary": "You can't act.",
+   "effects": [
+    "You can't take any action, Bonus Action or Reaction.",
+    "Your Concentration is broken and you can't speak.",
+    "If you're Incapacitated when you roll Initiative, you have Disadvantage on the roll."
+   ]
+  }
+ },
+ {
+  "id": "condition.invisible",
+  "type": "condition",
+  "slug": "invisible",
+  "name": "Invisible",
+  "sourcePage": null,
+  "wikiPageRef": null,
+  "grants": [],
+  "choices": [],
+  "data": {
+   "source": "srd-5.2",
+   "summary": "You can't be seen.",
+   "effects": [
+    "If you're Invisible when you roll Initiative, you have Advantage on the roll.",
+    "You aren't affected by any effect that requires its target to be seen unless its creator can somehow see you; anything you wear or carry is also concealed.",
+    "Attack rolls against you have Disadvantage, and your attack rolls have Advantage, unless the other creature can somehow see you."
+   ]
+  }
+ },
+ {
+  "id": "condition.paralyzed",
+  "type": "condition",
+  "slug": "paralyzed",
+  "name": "Paralyzed",
+  "sourcePage": null,
+  "wikiPageRef": null,
+  "grants": [],
+  "choices": [],
+  "data": {
+   "source": "srd-5.2",
+   "summary": "You're frozen in place.",
+   "effects": [
+    "You have the Incapacitated condition and your Speed is 0 and can't increase.",
+    "You automatically fail Strength and Dexterity saving throws.",
+    "Attack rolls against you have Advantage, and any hit from within 5 feet is a Critical Hit."
+   ]
+  }
+ },
+ {
+  "id": "condition.petrified",
+  "type": "condition",
+  "slug": "petrified",
+  "name": "Petrified",
+  "sourcePage": null,
+  "wikiPageRef": null,
+  "grants": [],
+  "choices": [],
+  "data": {
+   "source": "srd-5.2",
+   "summary": "You've been turned to stone or another inanimate substance.",
+   "effects": [
+    "You and your non-magical gear become a solid inanimate substance; your weight increases tenfold and you stop aging.",
+    "You have the Incapacitated condition and your Speed is 0 and can't increase.",
+    "Attack rolls against you have Advantage, and you automatically fail Strength and Dexterity saving throws.",
+    "You have Resistance to all damage and Immunity to the Poisoned condition."
+   ]
+  }
+ },
+ {
+  "id": "condition.poisoned",
+  "type": "condition",
+  "slug": "poisoned",
+  "name": "Poisoned",
+  "sourcePage": null,
+  "wikiPageRef": null,
+  "grants": [],
+  "choices": [],
+  "data": {
+   "source": "srd-5.2",
+   "summary": "You feel sick.",
+   "effects": [
+    "You have Disadvantage on attack rolls and ability checks."
+   ]
+  }
+ },
+ {
+  "id": "condition.prone",
+  "type": "condition",
+  "slug": "prone",
+  "name": "Prone",
+  "sourcePage": null,
+  "wikiPageRef": null,
+  "grants": [],
+  "choices": [],
+  "data": {
+   "source": "srd-5.2",
+   "summary": "You're lying on the ground.",
+   "effects": [
+    "Your only movement options are to crawl or to spend half your Speed (rounded down) to stand up.",
+    "You have Disadvantage on attack rolls.",
+    "Attack rolls against you have Advantage if the attacker is within 5 feet of you; otherwise they have Disadvantage."
+   ]
+  }
+ },
+ {
+  "id": "condition.restrained",
+  "type": "condition",
+  "slug": "restrained",
+  "name": "Restrained",
+  "sourcePage": null,
+  "wikiPageRef": null,
+  "grants": [],
+  "choices": [],
+  "data": {
+   "source": "srd-5.2",
+   "summary": "You're bound or entangled.",
+   "effects": [
+    "Your Speed is 0 and can't increase.",
+    "Attack rolls against you have Advantage, and your attack rolls have Disadvantage.",
+    "You have Disadvantage on Dexterity saving throws."
+   ]
+  }
+ },
+ {
+  "id": "condition.stunned",
+  "type": "condition",
+  "slug": "stunned",
+  "name": "Stunned",
+  "sourcePage": null,
+  "wikiPageRef": null,
+  "grants": [],
+  "choices": [],
+  "data": {
+   "source": "srd-5.2",
+   "summary": "You're reeling and can't act.",
+   "effects": [
+    "You have the Incapacitated condition.",
+    "You automatically fail Strength and Dexterity saving throws.",
+    "Attack rolls against you have Advantage."
+   ]
+  }
+ },
+ {
+  "id": "condition.unconscious",
+  "type": "condition",
+  "slug": "unconscious",
+  "name": "Unconscious",
+  "sourcePage": null,
+  "wikiPageRef": null,
+  "grants": [],
+  "choices": [],
+  "data": {
+   "source": "srd-5.2",
+   "summary": "You're knocked out or asleep.",
+   "effects": [
+    "You have the Incapacitated and Prone conditions, and you drop whatever you're holding.",
+    "Your Speed is 0 and can't increase.",
+    "Attack rolls against you have Advantage, and you automatically fail Strength and Dexterity saving throws.",
+    "Any hit from within 5 feet of you is a Critical Hit, and you're unaware of your surroundings."
+   ]
+  }
+ }
+]

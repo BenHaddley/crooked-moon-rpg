@@ -37,7 +37,7 @@ async function setupSceneAsGm(app: Awaited<ReturnType<typeof createTestApp>>["ap
 
 describe("map upload", () => {
   it("lets a GM upload a map image and serves it back", async () => {
-    const { app } = await createTestApp();
+    const { app } = await createTestApp({ seedRules: false });
     const { gmCookie, sceneId } = await setupSceneAsGm(app);
 
     const { body, contentType } = buildMultipart({ filename: "battlemap.png", contentType: "image/png", data: TINY_PNG });
@@ -61,7 +61,7 @@ describe("map upload", () => {
   });
 
   it("rejects a non-GM upload and a disallowed file type", async () => {
-    const { app } = await createTestApp();
+    const { app } = await createTestApp({ seedRules: false });
     const { playerCookie, gmCookie, sceneId } = await setupSceneAsGm(app);
 
     const { body, contentType } = buildMultipart({ filename: "battlemap.png", contentType: "image/png", data: TINY_PNG });

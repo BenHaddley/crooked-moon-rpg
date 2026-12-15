@@ -34,14 +34,9 @@ describe("scenes and tokens", () => {
       campaignId,
       name: "Edge Walker",
       image: "/uploads/edge-walker.webp",
-      speciesId: "akkedis",
-      abilityScores: { strength: 1, dexterity: 1, constitution: 1, intelligence: 1, wisdom: 1, charisma: 1 },
+      speciesId: "species.human",
       currentHp: 1,
       maxHp: 1,
-      currentMp: 0,
-      maxMp: 0,
-      currentStamina: 0,
-      maxStamina: 0,
       createdAt: now,
       updatedAt: now,
     });
@@ -50,7 +45,7 @@ describe("scenes and tokens", () => {
       method: "POST",
       url: `/api/campaigns/${campaignId}/scenes`,
       cookies: gmCookie,
-      payload: { name: "Village" },
+      payload: { name: "Crossroads" },
     });
     const sceneId = scene.json().id;
     const token = await app.inject({

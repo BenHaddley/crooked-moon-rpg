@@ -1,15 +1,7 @@
 import { describe, it, expect, afterEach } from "vitest";
 import WebSocket from "ws";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
-import { eq } from "drizzle-orm";
-import { createTestApp, registerUser } from "./helpers.js";
-import { characters, characterExpertises } from "../src/db/schema.js";
-import { loadPlaytest2Entries, seedPlaytest2Entries } from "../src/scripts/lib/seed-playtest2-core.js";
-import { UNARMED_STRIKE_WEAPON_ID, type ServerGameEvent } from "@crooked-moon/schema";
-
-const characteristics = { strength: 1, agility: 2, mind: 0 };
-const playtest2RulesDir = resolve(dirname(fileURLToPath(import.meta.url)), "../../../rules/playtest2");
+import { createTestApp, registerUser, validCharacterPayload } from "./helpers.js";
+import type { ServerGameEvent } from "@crooked-moon/schema";
 
 let closeServer: (() => Promise<void>) | null = null;
 
@@ -57,6 +49,26 @@ function nextGameEvent<T extends ServerGameEvent["type"]>(
     }
     ws.once("message", handler);
   });
+}
+
+// Buffers every event from a socket so a test can await events in order
+// without missing ones that arrive in the same burst.
+function eventQueue(ws: WebSocket) {
+  const buffered: ServerGameEvent[] = [];
+  const waiters: { type: string; resolve: (e: ServerGameEvent) => void }[] = [];
+  ws.on("message", (raw: Buffer) => {
+    const event = JSON.parse(raw.toString()) as ServerGameEvent;
+    const i = waiters.findIndex((w) => w.type === event.type);
+    if (i >= 0) waiters.splice(i, 1)[0]!.resolve(event);
+    else buffered.push(event);
+  });
+  return {
+    next<T extends ServerGameEvent["type"]>(type: T): Promise<Extract<ServerGameEvent, { type: T }>> {
+      const i = buffered.findIndex((e) => e.type === type);
+      if (i >= 0) return Promise.resolve(buffered.splice(i, 1)[0] as Extract<ServerGameEvent, { type: T }>);
+      return new Promise((resolve) => waiters.push({ type, resolve: resolve as (e: ServerGameEvent) => void }));
+    },
+  };
 }
 
 describe("game websocket", () => {
@@ -180,264 +192,106 @@ describe("game websocket", () => {
     gmSocket.close();
   });
 
-  it("attacks with a wielded weapon through the real Armor Defense -> Stamina chain, and applies GM-only piercing fiat damage that bypasses armor", async () => {
+  // A GM, a player with a dwarf Fighter (chain mail, greatsword) and a
+  // Goblin Warrior token next to the fighter.
+  async function setupBattle(prefix: string) {
     const { app, db } = await createTestApp();
-    seedPlaytest2Entries(db, loadPlaytest2Entries(playtest2RulesDir).entries);
-
-    const { cookie: gmCookie } = await registerUser(app, { email: "gm-attack@example.com" });
-    const { cookie: playerCookie, user: playerUser } = await registerUser(app, { email: "player-attack@example.com" });
-    const campaign = await app.inject({ method: "POST", url: "/api/campaigns", cookies: gmCookie, payload: { name: "Attack Test" } });
+    const { cookie: gmCookie } = await registerUser(app, { email: `gm-${prefix}@example.com` });
+    const { cookie: playerCookie, user: playerUser } = await registerUser(app, { email: `player-${prefix}@example.com` });
+    const campaign = await app.inject({ method: "POST", url: "/api/campaigns", cookies: gmCookie, payload: { name: "Battle" } });
     const campaignId = campaign.json().id;
-    await app.inject({
-      method: "POST",
-      url: `/api/campaigns/${campaignId}/members`,
-      cookies: gmCookie,
-      payload: { email: "player-attack@example.com", role: "player" },
-    });
-    const attackerCharacter = await app.inject({
-      method: "POST",
-      url: "/api/characters",
-      cookies: playerCookie,
-      payload: { name: "Attacker", campaignId, characteristics, maxStamina: 10 },
-    });
-    const targetCharacter = await app.inject({
-      method: "POST",
-      url: "/api/characters",
-      cookies: playerCookie,
-      payload: { name: "Victim", campaignId, characteristics, maxStamina: 10 },
-    });
-    const maxStamina = targetCharacter.json().maxStamina;
-
-    // Forces a guaranteed tier-3 hit regardless of the dice roll (min total
-    // 2 + 20 = 22, always above the tier-3 threshold of 17) so the auto-
-    // applied weapon damage below is deterministic.
-    await db.update(characters).set({ strength: 20 }).where(eq(characters.id, attackerCharacter.json().id));
-
-    const weapon = await app.inject({
-      method: "PUT",
-      url: `/api/characters/${attackerCharacter.json().id}/inventory/hand:0`,
-      cookies: playerCookie,
-      payload: { itemId: "item.sword", label: "Sword" },
-    });
-    expect(weapon.statusCode).toBe(200);
-    const weaponItemId = weapon.json().id;
-
-    const armor = await app.inject({
-      method: "PUT",
-      url: `/api/characters/${targetCharacter.json().id}/inventory/backpack:0`,
-      cookies: playerCookie,
-      payload: { itemId: "item.light-armor", label: "Light Armor" },
-    });
-    expect(armor.statusCode).toBe(200);
-
-    const scene = await app.inject({ method: "POST", url: `/api/campaigns/${campaignId}/scenes`, cookies: gmCookie, payload: { name: "Arena" } });
+    await app.inject({ method: "POST", url: `/api/campaigns/${campaignId}/members`, cookies: gmCookie, payload: { email: `player-${prefix}@example.com`, role: "player" } });
+    const character = await app.inject({ method: "POST", url: "/api/characters", cookies: playerCookie, payload: validCharacterPayload({ campaignId }) });
+    expect(character.statusCode).toBe(201);
+    const scene = await app.inject({ method: "POST", url: `/api/campaigns/${campaignId}/scenes`, cookies: gmCookie, payload: { name: "Field" } });
     const sceneId = scene.json().id;
-    const attackerToken = await app.inject({
-      method: "POST",
-      url: `/api/scenes/${sceneId}/tokens`,
-      cookies: gmCookie,
-      payload: { name: "Attacker", characterId: attackerCharacter.json().id, ownerUserId: playerUser.id },
-    });
-    const targetToken = await app.inject({
-      method: "POST",
-      url: `/api/scenes/${sceneId}/tokens`,
-      cookies: gmCookie,
-      payload: { name: "Victim", characterId: targetCharacter.json().id, ownerUserId: playerUser.id },
-    });
-
+    const heroToken = await app.inject({ method: "POST", url: `/api/scenes/${sceneId}/tokens`, cookies: gmCookie, payload: { name: "Brannoc", characterId: character.json().id, ownerUserId: playerUser.id, x: 2, y: 2 } });
+    const goblinToken = await app.inject({ method: "POST", url: `/api/scenes/${sceneId}/tokens`, cookies: gmCookie, payload: { name: "Goblin", monsterId: "goblin-warrior", x: 3, y: 2 } });
+    expect(goblinToken.json()).toMatchObject({ monsterId: "monster.goblin-warrior", maxHp: 10, currentHp: 10, armorClass: 15 });
     const port = await startListening(app);
-    const gmSocket = await connect(port, gmCookie.crooked_moon_session, sceneId);
+    return { app, db, gmCookie, playerCookie, sceneId, port, character: character.json(), heroTokenId: heroToken.json().id as string, goblinTokenId: goblinToken.json().id as string };
+  }
 
-    const slashingExpertiseId = "10000000-0000-4000-8000-000000000001";
-    const expertiseNow = new Date().toISOString();
-    await db.insert(characterExpertises).values({
-      id: slashingExpertiseId, characterId: attackerCharacter.json().id, name: "Slashing", category: "weapon",
-      currentUses: 1, maxUses: 1, advancementUses: 0, source: "background", createdAt: expertiseNow, updatedAt: expertiseNow,
-    });
+  it("resolves a character's weapon attack against a monster's AC and applies the damage to its token", async () => {
+    const { playerCookie, sceneId, port, character, heroTokenId, goblinTokenId } = await setupBattle("attack");
+    const greatsword = character.computed.attacks.find((a: { name: string }) => a.name === "Greatsword");
+    expect(greatsword).toMatchObject({ attackBonus: 5, damage: "2d6 + 3", proficient: true }); // Str 17, PB 2
+    const socket = await connect(port, playerCookie.crooked_moon_session, sceneId);
+    const events = eventQueue(socket);
 
-    const attackResult = nextGameEvent(gmSocket, "combat:attack-result");
-    const damageResult = nextGameEvent(gmSocket, "combat:damage-result");
-    gmSocket.send(
-      JSON.stringify({ type: "combat:attack", attackerTokenId: attackerToken.json().id, targetTokenId: targetToken.json().id, weaponItemId, expertiseId: slashingExpertiseId }),
-    );
-    const attack = await attackResult;
-    expect(attack.weaponName).toBe("Sword");
-    expect(attack.characteristic).toBe("strength");
-    expect(attack.expertiseName).toBe("Slashing");
-    expect(attack.rolls).toHaveLength(2);
-    expect(attack.tier).toBe(3);
-    const [spentExpertise] = await db.select().from(characterExpertises).where(eq(characterExpertises.id, slashingExpertiseId));
-    expect(spentExpertise.currentUses).toBe(0);
-
-    // Sword tier-3 damage is 6 + Strength(20) = 26 raw; Light Armor's 5 AD
-    // absorbs 5, and the remaining 21 exceeds the target's 10 Stamina, so
-    // staminaLost floors at the 10 that was actually available.
-    const damage = await damageResult;
-    expect(damage.source).toEqual({ kind: "weapon", weaponName: "Sword" });
-    expect(damage.rawDamage).toBe(26);
-    expect(damage.armorAbsorbed).toBe(5);
-    expect(damage.staminaLost).toBe(10);
-    expect(damage).toMatchObject({ previousStamina: maxStamina, newStamina: 0, maxStamina });
-
-    const sheetAfterAttack = await app.inject({ method: "GET", url: `/api/characters/${targetCharacter.json().id}`, cookies: gmCookie });
-    expect(sheetAfterAttack.json().currentStamina).toBe(0);
-
-    // A player cannot apply GM-fiat damage.
-    const playerSocket = await connect(port, playerCookie.crooked_moon_session, sceneId);
-    const forbidden = nextGameEvent(playerSocket, "error");
-    playerSocket.send(JSON.stringify({ type: "combat:damage", targetTokenId: targetToken.json().id, expression: "1d4", piercing: false }));
-    expect((await forbidden).message).toMatch(/gm/i);
-
-    // Restore Stamina, then confirm piercing damage skips the armor
-    // absorption step entirely even though the target still has armor on.
-    await db.update(characters).set({ currentStamina: 10 }).where(eq(characters.id, targetCharacter.json().id));
-    const piercingResult = nextGameEvent(gmSocket, "combat:damage-result");
-    gmSocket.send(JSON.stringify({ type: "combat:damage", targetTokenId: targetToken.json().id, expression: "1d4", piercing: true }));
-    const pierced = await piercingResult;
-    expect(pierced.armorAbsorbed).toBe(0);
-    expect(pierced.staminaLost).toBe(pierced.rawDamage);
-
-    gmSocket.close();
-    playerSocket.close();
+    let hp = 10;
+    for (let i = 0; i < 40 && hp > 0; i += 1) {
+      socket.send(JSON.stringify({ type: "combat:attack", attackerTokenId: heroTokenId, targetTokenId: goblinTokenId, weaponItemId: greatsword.inventoryItemId }));
+      const attack = await events.next("combat:attack-result");
+      expect(attack.targetAc).toBe(15);
+      expect(attack.attackTotal).toBe(attack.d20Rolls[0]! + 5);
+      if (!attack.hit) continue;
+      expect(attack.damageRolls).toHaveLength(attack.critical ? 4 : 2);
+      expect(attack.damageTotal).toBe(attack.damageRolls.reduce((s, r) => s + r, 0) + 3);
+      const damage = await events.next("combat:damage-result");
+      expect(damage.previousHp).toBe(hp);
+      hp = damage.newHp;
+      expect(hp).toBe(Math.max(0, damage.previousHp - attack.damageTotal));
+    }
+    expect(hp).toBe(0);
+    socket.close();
   });
 
-  it("attacks unarmed via the UNARMED_STRIKE_WEAPON_ID sentinel with no weapon in inventory at all", async () => {
-    const { app, db } = await createTestApp();
-    seedPlaytest2Entries(db, loadPlaytest2Entries(playtest2RulesDir).entries);
-
-    const { cookie: gmCookie } = await registerUser(app, { email: "gm-unarmed@example.com" });
-    const { cookie: playerCookie, user: playerUser } = await registerUser(app, { email: "player-unarmed@example.com" });
-    const campaign = await app.inject({ method: "POST", url: "/api/campaigns", cookies: gmCookie, payload: { name: "Unarmed Test" } });
-    const campaignId = campaign.json().id;
-    await app.inject({
-      method: "POST",
-      url: `/api/campaigns/${campaignId}/members`,
-      cookies: gmCookie,
-      payload: { email: "player-unarmed@example.com", role: "player" },
-    });
-    const attackerCharacter = await app.inject({
-      method: "POST",
-      url: "/api/characters",
-      cookies: playerCookie,
-      payload: { name: "Bare-Fisted", campaignId, characteristics, maxStamina: 10 },
-    });
-    const targetCharacter = await app.inject({
-      method: "POST",
-      url: "/api/characters",
-      cookies: playerCookie,
-      payload: { name: "Victim", campaignId, characteristics, maxStamina: 10 },
-    });
-
-    // Forces a guaranteed tier-3 hit regardless of the dice roll, same as
-    // the wielded-weapon test above - no weapon is ever given to this
-    // character, on purpose.
-    await db.update(characters).set({ strength: 20 }).where(eq(characters.id, attackerCharacter.json().id));
-
-    const scene = await app.inject({ method: "POST", url: `/api/campaigns/${campaignId}/scenes`, cookies: gmCookie, payload: { name: "Arena" } });
-    const sceneId = scene.json().id;
-    const attackerToken = await app.inject({
-      method: "POST",
-      url: `/api/scenes/${sceneId}/tokens`,
-      cookies: gmCookie,
-      payload: { name: "Bare-Fisted", characterId: attackerCharacter.json().id, ownerUserId: playerUser.id },
-    });
-    const targetToken = await app.inject({
-      method: "POST",
-      url: `/api/scenes/${sceneId}/tokens`,
-      cookies: gmCookie,
-      payload: { name: "Victim", characterId: targetCharacter.json().id, ownerUserId: playerUser.id },
-    });
-
-    const port = await startListening(app);
-    const gmSocket = await connect(port, gmCookie.crooked_moon_session, sceneId);
-
-    const attackResult = nextGameEvent(gmSocket, "combat:attack-result");
-    const damageResult = nextGameEvent(gmSocket, "combat:damage-result");
-    gmSocket.send(
-      JSON.stringify({
-        type: "combat:attack",
-        attackerTokenId: attackerToken.json().id,
-        targetTokenId: targetToken.json().id,
-        weaponItemId: UNARMED_STRIKE_WEAPON_ID,
-        // Unarmed Strike offers both Agility and Strength (like the Hammer/
-        // Knife), so the server requires an explicit choice.
-        characteristic: "strength",
-      }),
-    );
-    const attack = await attackResult;
-    expect(attack.weaponName).toBe("Unarmed Strike");
-    expect(attack.characteristic).toBe("strength");
-    expect(attack.tier).toBe(3);
-
-    // Unarmed Strike's tier-3 damage is 2 + Strength(20) = 22 raw, no armor
-    // on the target, so the full amount lands (floored at the target's 10
-    // Stamina).
-    const damage = await damageResult;
-    expect(damage.source).toEqual({ kind: "weapon", weaponName: "Unarmed Strike" });
-    expect(damage.rawDamage).toBe(22);
-    expect(damage.armorAbsorbed).toBe(0);
-    expect(damage.staminaLost).toBe(10);
-
-    gmSocket.close();
+  it("lets a monster attack a character and pushes the character's new HP", async () => {
+    const { gmCookie, sceneId, port, character, heroTokenId, goblinTokenId } = await setupBattle("monster");
+    expect(character.computed.armorClass).toBe(16); // chain mail
+    const socket = await connect(port, gmCookie.crooked_moon_session, sceneId);
+    const events = eventQueue(socket);
+    let hit = false;
+    for (let i = 0; i < 60 && !hit; i += 1) {
+      socket.send(JSON.stringify({ type: "combat:attack", attackerTokenId: goblinTokenId, targetTokenId: heroTokenId, actionName: "Scimitar" }));
+      const attack = await events.next("combat:attack-result");
+      expect(attack.attackBonus).toBe(4);
+      hit = attack.hit;
+      if (!hit) continue;
+      const damage = await events.next("combat:damage-result");
+      expect(damage.maxHp).toBe(character.maxHp);
+      expect((await events.next("character:updated")).character.currentHp).toBe(damage.newHp);
+    }
+    expect(hit).toBe(true);
+    socket.close();
   });
 
-  it("broadcasts character:updated to the scene when a REST route mutates Stamina, conditions, or inventory - not just combat:damage", async () => {
-    const { app } = await createTestApp();
-    const { cookie: gmCookie } = await registerUser(app, { email: "gm-charsync@example.com" });
-    const { cookie: playerCookie, user: playerUser } = await registerUser(app, { email: "player-charsync@example.com" });
-    const campaign = await app.inject({ method: "POST", url: "/api/campaigns", cookies: gmCookie, payload: { name: "Charsync Test" } });
-    const campaignId = campaign.json().id;
-    await app.inject({
-      method: "POST",
-      url: `/api/campaigns/${campaignId}/members`,
-      cookies: gmCookie,
-      payload: { email: "player-charsync@example.com", role: "player" },
-    });
-    const character = await app.inject({
-      method: "POST",
-      url: "/api/characters",
-      cookies: playerCookie,
-      payload: { name: "Feathra", campaignId, characteristics, maxStamina: 10 },
-    });
-    const characterId = character.json().id;
+  it("rolls checks and saves with the sheet's bonuses, and lets the GM deal and heal damage", async () => {
+    const { gmCookie, playerCookie, sceneId, port, character, heroTokenId, goblinTokenId } = await setupBattle("checks");
+    const socket = await connect(port, playerCookie.crooked_moon_session, sceneId);
+    const check = nextGameEvent(socket, "check:result");
+    socket.send(JSON.stringify({ type: "check:roll", tokenId: heroTokenId, label: "Athletics", ability: "strength", skill: "athletics" }));
+    const athletics = await check;
+    expect(athletics.bonus).toBe(character.computed.skillBonuses.athletics);
+    expect(athletics.bonus).toBe(5);
+    const save = nextGameEvent(socket, "check:result");
+    socket.send(JSON.stringify({ type: "check:roll", tokenId: heroTokenId, label: "Con save", ability: "constitution", savingThrow: true, mode: "advantage" }));
+    const conSave = await save;
+    expect(conSave.rolls).toHaveLength(2);
+    expect(conSave.bonus).toBe(4); // Con 15 (+2) + PB 2 (Fighter save)
+    socket.close();
 
-    const scene = await app.inject({ method: "POST", url: `/api/campaigns/${campaignId}/scenes`, cookies: gmCookie, payload: { name: "Village" } });
-    const sceneId = scene.json().id;
-    await app.inject({
-      method: "POST",
-      url: `/api/scenes/${sceneId}/tokens`,
-      cookies: gmCookie,
-      payload: { name: "Feathra", characterId, ownerUserId: playerUser.id },
-    });
+    const gm = await connect(port, gmCookie.crooked_moon_session, sceneId);
+    const hurt = nextGameEvent(gm, "combat:damage-result");
+    gm.send(JSON.stringify({ type: "combat:damage", targetTokenId: goblinTokenId, expression: "4", damageType: "fire" }));
+    expect(await hurt).toMatchObject({ previousHp: 10, newHp: 6, healing: false });
+    const healed = nextGameEvent(gm, "combat:damage-result");
+    gm.send(JSON.stringify({ type: "combat:damage", targetTokenId: goblinTokenId, expression: "10", healing: true }));
+    expect(await healed).toMatchObject({ previousHp: 6, newHp: 10, healing: true });
+    gm.close();
+  });
 
-    const port = await startListening(app);
-    const gmSocket = await connect(port, gmCookie.crooked_moon_session, sceneId);
-    const playerSocket = await connect(port, playerCookie.crooked_moon_session, sceneId);
-
-    // GM edits Stamina directly via the character sheet route (not
-    // combat:damage) - the player, sitting in the same scene, should see it
-    // live.
-    const gmSawHp = nextGameEvent(gmSocket, "character:updated");
-    const playerSawHp = nextGameEvent(playerSocket, "character:updated");
-    const hpUpdate = await app.inject({ method: "PATCH", url: `/api/characters/${characterId}`, cookies: gmCookie, payload: { currentStamina: 1 } });
-    expect(hpUpdate.statusCode).toBe(200);
-    expect((await gmSawHp).character.currentStamina).toBe(1);
-    expect((await playerSawHp).character.currentStamina).toBe(1);
-
-    // A condition applied by the GM shows up the same way.
-    const playerSawCondition = nextGameEvent(playerSocket, "character:updated");
-    const condition = await app.inject({
-      method: "POST",
-      url: `/api/characters/${characterId}/conditions`,
-      cookies: gmCookie,
-      payload: { name: "Poisoned", source: "Giant Spider" },
-    });
-    expect(condition.statusCode).toBe(201);
-    const conditionEvent = await playerSawCondition;
-    expect(conditionEvent.character.conditions.map((c) => c.name)).toContain("Poisoned");
-
-    gmSocket.close();
-    playerSocket.close();
+  it("broadcasts character:updated when a REST route changes HP, conditions or inventory", async () => {
+    const { app, playerCookie, sceneId, port, character } = await setupBattle("rest");
+    const socket = await connect(port, playerCookie.crooked_moon_session, sceneId);
+    const afterDamage = nextGameEvent(socket, "character:updated");
+    await app.inject({ method: "POST", url: `/api/characters/${character.id}/damage`, cookies: playerCookie, payload: { amount: 3 } });
+    expect((await afterDamage).character.currentHp).toBe(character.maxHp - 3);
+    const afterCondition = nextGameEvent(socket, "character:updated");
+    await app.inject({ method: "POST", url: `/api/characters/${character.id}/conditions`, cookies: playerCookie, payload: { name: "Frightened" } });
+    expect((await afterCondition).character.conditions.map((c) => c.name)).toEqual(["Frightened"]);
+    socket.close();
   });
 
   it("broadcasts chat and dice rolls to everyone in the scene", async () => {

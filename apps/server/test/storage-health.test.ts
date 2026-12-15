@@ -23,14 +23,14 @@ describe("isStorageSqliteError", () => {
 
 describe("storage health", () => {
   it("reports healthy when free space comfortably clears both thresholds", async () => {
-    const { app } = await createTestApp();
+    const { app } = await createTestApp({ seedRules: false });
     const health = await getStorageHealth(app);
     expect(health.status).toBe("healthy");
     expect(health.availableBytes).toBeGreaterThan(0);
   });
 
   it("reports low-storage and critical-storage as thresholds are raised past real free space", async () => {
-    const { app } = await createTestApp();
+    const { app } = await createTestApp({ seedRules: false });
 
     process.env.STORAGE_LOW_THRESHOLD_MB = String(Number.MAX_SAFE_INTEGER / 1024 / 1024);
     const low = await getStorageHealth(app);
@@ -42,7 +42,7 @@ describe("storage health", () => {
   });
 
   it("assertStorageAvailable throws StorageFullError once critical, passes when healthy", async () => {
-    const { app } = await createTestApp();
+    const { app } = await createTestApp({ seedRules: false });
     await expect(assertStorageAvailable(app)).resolves.toBeUndefined();
 
     process.env.STORAGE_CRITICAL_THRESHOLD_MB = String(Number.MAX_SAFE_INTEGER / 1024 / 1024);
@@ -50,7 +50,7 @@ describe("storage health", () => {
   });
 
   it("map upload returns a structured 507 STORAGE_FULL instead of a generic 500 when critically low", async () => {
-    const { app } = await createTestApp();
+    const { app } = await createTestApp({ seedRules: false });
     const { cookie } = await registerUser(app);
     const campaign = await app.inject({ method: "POST", url: "/api/campaigns", cookies: cookie, payload: { name: "Storage Test" } });
     const scene = await app.inject({

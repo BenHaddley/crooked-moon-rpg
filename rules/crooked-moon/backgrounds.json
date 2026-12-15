@@ -1,0 +1,750 @@
+[
+  {
+    "id": "background.amnesiac",
+    "type": "background",
+    "slug": "amnesiac",
+    "name": "Amnesiac",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [
+      {
+        "kind": "skill_proficiency",
+        "count": 2,
+        "options": [
+          "acrobatics",
+          "animal-handling",
+          "arcana",
+          "athletics",
+          "deception",
+          "history",
+          "insight",
+          "intimidation",
+          "investigation",
+          "medicine",
+          "nature",
+          "perception",
+          "performance",
+          "persuasion",
+          "religion",
+          "sleight-of-hand",
+          "stealth",
+          "survival"
+        ],
+        "params": {
+          "deferred": true
+        }
+      },
+      {
+        "kind": "tool_proficiency",
+        "count": 1,
+        "options": "any",
+        "params": {
+          "deferred": true
+        }
+      }
+    ],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "Part of your past is lost to you; skills and memories resurface in flashes during play.",
+      "abilityScores": [],
+      "feat": "memory-starved",
+      "skillProficiencies": [],
+      "toolProficiency": "Choose one (recalled during play)",
+      "equipment": "Choose A or B: (A) book (personal notes), ink, ink pen, traveler's clothes, 11 GP; or (B) 50 GP",
+      "features": [
+        {
+          "name": "Scattered Memories",
+          "text": "At creation you pick no skill proficiencies, no tool proficiency, and no languages beyond Common. Instead, at any time during play you can recall one of them: up to two skills, one tool, and your extra languages. After recalling one, you can't recall another until you gain a level, unless the GM lets something from your past trigger one early."
+        },
+        {
+          "name": "Ability Scores",
+          "text": "The book's backgrounds list no ability scores; in Crooked Moon, ability score increases come from your species (+2/+1 or +1/+1/+1)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "background.crimson-aspirant",
+    "type": "background",
+    "slug": "crimson-aspirant",
+    "name": "Crimson Aspirant",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [
+      {
+        "kind": "skill_proficiency",
+        "params": {
+          "skill": "arcana"
+        }
+      },
+      {
+        "kind": "skill_proficiency",
+        "params": {
+          "skill": "medicine"
+        }
+      },
+      {
+        "kind": "tool_proficiency",
+        "params": {
+          "tool": "Herbalism Kit"
+        }
+      }
+    ],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A student of blood and life force, versed in the forbidden arts of vitality.",
+      "abilityScores": [],
+      "feat": "crimson-ritualist",
+      "skillProficiencies": [
+        "arcana",
+        "medicine"
+      ],
+      "toolProficiency": "Herbalism Kit",
+      "equipment": "Choose A or B: (A) herbalism kit, dagger, fine clothes, healer's kit, 3 vials, 10 GP; or (B) 50 GP",
+      "features": [
+        {
+          "name": "Ability Scores",
+          "text": "The book's backgrounds list no ability scores; in Crooked Moon, ability score increases come from your species (+2/+1 or +1/+1/+1)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "background.crossroads-gambler",
+    "type": "background",
+    "slug": "crossroads-gambler",
+    "name": "Crossroads Gambler",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [
+      {
+        "kind": "skill_proficiency",
+        "params": {
+          "skill": "deception"
+        }
+      },
+      {
+        "kind": "skill_proficiency",
+        "params": {
+          "skill": "insight"
+        }
+      }
+    ],
+    "choices": [
+      {
+        "kind": "tool_proficiency",
+        "count": 1,
+        "options": [
+          "gaming-set"
+        ],
+        "params": {}
+      }
+    ],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A gambler whose games of chance turned into wagers with otherworldly beings.",
+      "abilityScores": [],
+      "feat": "fate-gambler",
+      "skillProficiencies": [
+        "deception",
+        "insight"
+      ],
+      "toolProficiency": "Choose one kind of Gaming Set",
+      "equipment": "Choose A or B: (A) gaming set (same as above), caltrops, fine clothes, fine wine (bottle), 23 GP; or (B) 50 GP",
+      "features": [
+        {
+          "name": "Ability Scores",
+          "text": "The book's backgrounds list no ability scores; in Crooked Moon, ability score increases come from your species (+2/+1 or +1/+1/+1)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "background.cultist",
+    "type": "background",
+    "slug": "cultist",
+    "name": "Cultist",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [
+      {
+        "kind": "skill_proficiency",
+        "params": {
+          "skill": "arcana"
+        }
+      },
+      {
+        "kind": "tool_proficiency",
+        "params": {
+          "tool": "Calligrapher's Supplies"
+        }
+      }
+    ],
+    "choices": [
+      {
+        "kind": "skill_proficiency",
+        "count": 1,
+        "options": [
+          "acrobatics",
+          "animal-handling",
+          "arcana",
+          "athletics",
+          "deception",
+          "history",
+          "insight",
+          "intimidation",
+          "investigation",
+          "medicine",
+          "nature",
+          "perception",
+          "performance",
+          "persuasion",
+          "religion",
+          "sleight-of-hand",
+          "stealth",
+          "survival"
+        ],
+        "params": {
+          "recommended": [
+            "perception",
+            "religion",
+            "nature"
+          ]
+        }
+      },
+      {
+        "kind": "language",
+        "count": 1,
+        "options": "any",
+        "params": {}
+      }
+    ],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A member of a secret society that venerates or seeks power from an otherworldly patron.",
+      "abilityScores": [],
+      "feat": "cult-initiate",
+      "skillProficiencies": [
+        "arcana"
+      ],
+      "toolProficiency": "Calligrapher's Supplies",
+      "equipment": "Choose A or B: (A) calligrapher's supplies, costume (cult garb), holy symbol (amulet: cult insignia), traveler's clothes, 10 GP; or (B) 50 GP",
+      "features": [
+        {
+          "name": "Cultist Affinities",
+          "text": "Choose one more skill and one language; the table gives the recommendation for your cult's patron.\n\n| Cult Patron | Skill | Language |\n|---|---|---|\n| Aberration | Perception | Deep Speech |\n| Celestial | Religion | Celestial |\n| Fiend (Demon) | Religion | Abyssal |\n| Fiend (Devil) | Religion | Infernal |\n| Fey | Nature | Sylvan |"
+        },
+        {
+          "name": "Ability Scores",
+          "text": "The book's backgrounds list no ability scores; in Crooked Moon, ability score increases come from your species (+2/+1 or +1/+1/+1)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "background.druskenvald-dweller",
+    "type": "background",
+    "slug": "druskenvald-dweller",
+    "name": "Druskenvald Dweller",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [
+      {
+        "kind": "skill_proficiency",
+        "params": {
+          "skill": "survival"
+        }
+      }
+    ],
+    "choices": [
+      {
+        "kind": "feat",
+        "count": 1,
+        "options": [
+          "altered",
+          "charm-twister",
+          "crimson-ritualist",
+          "cult-initiate",
+          "dread-speech",
+          "fate-gambler",
+          "ghostlight-medium",
+          "grave-keeper",
+          "hunter-of-hunters",
+          "memory-starved",
+          "reveling-fool",
+          "unreflected"
+        ],
+        "params": {}
+      },
+      {
+        "kind": "skill_proficiency",
+        "count": 1,
+        "options": [
+          "acrobatics",
+          "animal-handling",
+          "arcana",
+          "athletics",
+          "deception",
+          "history",
+          "insight",
+          "intimidation",
+          "investigation",
+          "medicine",
+          "nature",
+          "perception",
+          "performance",
+          "persuasion",
+          "religion",
+          "sleight-of-hand",
+          "stealth",
+          "survival"
+        ],
+        "params": {}
+      },
+      {
+        "kind": "tool_proficiency",
+        "count": 1,
+        "options": "any",
+        "params": {}
+      }
+    ],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A native of one of Druskenvald's thirteen provinces, shaped by its skills and culture.",
+      "abilityScores": [],
+      "feat": null,
+      "skillProficiencies": [
+        "survival"
+      ],
+      "toolProficiency": "Choose one (Province Affinity table recommended)",
+      "equipment": "Choose A or B: (A) artisan's tools (same as above), map (Druskenvald's provinces), traveler's clothes, 10 GP; or (B) 50 GP",
+      "features": [
+        {
+          "name": "Feat",
+          "text": "Choose any one Crooked Moon feat without a prerequisite."
+        },
+        {
+          "name": "Province Affinities",
+          "text": "Choose one more skill and one tool; the table gives the recommendation for your home province.\n\n| Province | Skill | Tool |\n|---|---|---|\n| Ardengloom | History | Herbalism kit |\n| Astramar | Arcana | Navigator's tools |\n| Bubonia | Medicine | Poisoner's kit |\n| Chernabos | Deception | Calligrapher's supplies |\n| Edwardia | Investigation | Tinker's tools |\n| Enoch | Nature | Leatherworker's tools |\n| Kalero | Performance | Musical instrument |\n| Olmarsh | Arcana | Cartographer's supplies |\n| Nerukhet | Persuasion | Weaver's tools |\n| Pholsense | Religion | Mason's tools |\n| Picco | Performance | Woodworker's tools |\n| Syndramas | Athletics | Cook's utensils |\n| Zulrogg | Survival | Herbalism kit |"
+        },
+        {
+          "name": "Ability Scores",
+          "text": "The book's backgrounds list no ability scores; in Crooked Moon, ability score increases come from your species (+2/+1 or +1/+1/+1)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "background.experiment",
+    "type": "background",
+    "slug": "experiment",
+    "name": "Experiment",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [
+      {
+        "kind": "skill_proficiency",
+        "params": {
+          "skill": "intimidation"
+        }
+      },
+      {
+        "kind": "skill_proficiency",
+        "params": {
+          "skill": "medicine"
+        }
+      },
+      {
+        "kind": "tool_proficiency",
+        "params": {
+          "tool": "Alchemist's Supplies"
+        }
+      }
+    ],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "Someone physically and permanently altered by a fusion of science, alchemy, and magic.",
+      "abilityScores": [],
+      "feat": "altered",
+      "skillProficiencies": [
+        "intimidation",
+        "medicine"
+      ],
+      "toolProficiency": "Alchemist's Supplies",
+      "equipment": "Choose A or B: (A) alchemist's supplies, manacles, perfume, traveler's clothes (with hooded cloak), 5 GP; or (B) 50 GP",
+      "features": [
+        {
+          "name": "Ability Scores",
+          "text": "The book's backgrounds list no ability scores; in Crooked Moon, ability score increases come from your species (+2/+1 or +1/+1/+1)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "background.ghostlight-passenger",
+    "type": "background",
+    "slug": "ghostlight-passenger",
+    "name": "Ghostlight Passenger",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [
+      {
+        "kind": "skill_proficiency",
+        "params": {
+          "skill": "insight"
+        }
+      },
+      {
+        "kind": "skill_proficiency",
+        "params": {
+          "skill": "persuasion"
+        }
+      },
+      {
+        "kind": "tool_proficiency",
+        "params": {
+          "tool": "Smith's Tools"
+        }
+      }
+    ],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A past rider of the Ghostlight Express, the train of the dead, who keeps a bond with spirits.",
+      "abilityScores": [],
+      "feat": "ghostlight-medium",
+      "skillProficiencies": [
+        "insight",
+        "persuasion"
+      ],
+      "toolProficiency": "Smith's Tools",
+      "equipment": "Choose A or B: (A) smith's tools, bullseye lantern, fine clothes, oil (3 flasks), 5 GP; or (B) 50 GP",
+      "features": [
+        {
+          "name": "Ability Scores",
+          "text": "The book's backgrounds list no ability scores; in Crooked Moon, ability score increases come from your species (+2/+1 or +1/+1/+1)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "background.night-stalker",
+    "type": "background",
+    "slug": "night-stalker",
+    "name": "Night Stalker",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [
+      {
+        "kind": "skill_proficiency",
+        "params": {
+          "skill": "stealth"
+        }
+      },
+      {
+        "kind": "tool_proficiency",
+        "params": {
+          "tool": "Leatherworker's Tools"
+        }
+      }
+    ],
+    "choices": [
+      {
+        "kind": "skill_proficiency",
+        "count": 1,
+        "options": [
+          "arcana",
+          "history",
+          "religion",
+          "nature"
+        ],
+        "params": {}
+      }
+    ],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "Once prey to a monster, now a hunter of the creatures of the night.",
+      "abilityScores": [],
+      "feat": "hunter-of-hunters",
+      "skillProficiencies": [
+        "stealth"
+      ],
+      "toolProficiency": "Leatherworker's Tools",
+      "equipment": "Choose A or B: (A) leatherworker's tools, book (one creature type), hooded lantern, hunting trap, oil (3 flasks), traveler's clothes, 8 GP; or (B) 50 GP",
+      "features": [
+        {
+          "name": "Ability Scores",
+          "text": "The book's backgrounds list no ability scores; in Crooked Moon, ability score increases come from your species (+2/+1 or +1/+1/+1)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "background.reflected-wanderer",
+    "type": "background",
+    "slug": "reflected-wanderer",
+    "name": "Reflected Wanderer",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [
+      {
+        "kind": "skill_proficiency",
+        "params": {
+          "skill": "deception"
+        }
+      },
+      {
+        "kind": "skill_proficiency",
+        "params": {
+          "skill": "investigation"
+        }
+      },
+      {
+        "kind": "tool_proficiency",
+        "params": {
+          "tool": "Disguise Kit"
+        }
+      }
+    ],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "Your reflection and shadow split off and wander the world as a separate self.",
+      "abilityScores": [],
+      "feat": "unreflected",
+      "skillProficiencies": [
+        "deception",
+        "investigation"
+      ],
+      "toolProficiency": "Disguise Kit",
+      "equipment": "Choose A or B: (A) disguise kit, mirror, traveler's clothes, 16 GP; or (B) 50 GP",
+      "features": [
+        {
+          "name": "Ability Scores",
+          "text": "The book's backgrounds list no ability scores; in Crooked Moon, ability score increases come from your species (+2/+1 or +1/+1/+1)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "background.rest-warden",
+    "type": "background",
+    "slug": "rest-warden",
+    "name": "Rest Warden",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [
+      {
+        "kind": "skill_proficiency",
+        "params": {
+          "skill": "religion"
+        }
+      },
+      {
+        "kind": "skill_proficiency",
+        "params": {
+          "skill": "survival"
+        }
+      },
+      {
+        "kind": "tool_proficiency",
+        "params": {
+          "tool": "Mason's Tools"
+        }
+      }
+    ],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A gravedigger, mortician, or embalmer who tends the dead and guards them from undeath.",
+      "abilityScores": [],
+      "feat": "grave-keeper",
+      "skillProficiencies": [
+        "religion",
+        "survival"
+      ],
+      "toolProficiency": "Mason's Tools",
+      "equipment": "Choose A or B: (A) mason's tools, hooded lantern, oil (3 flasks), shovel, soap, traveler's clothes (with thick gloves and dark hood), 10 GP; or (B) 50 GP",
+      "features": [
+        {
+          "name": "Ability Scores",
+          "text": "The book's backgrounds list no ability scores; in Crooked Moon, ability score increases come from your species (+2/+1 or +1/+1/+1)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "background.reveler",
+    "type": "background",
+    "slug": "reveler",
+    "name": "Reveler",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [
+      {
+        "kind": "skill_proficiency",
+        "params": {
+          "skill": "performance"
+        }
+      },
+      {
+        "kind": "skill_proficiency",
+        "params": {
+          "skill": "stealth"
+        }
+      }
+    ],
+    "choices": [
+      {
+        "kind": "tool_proficiency",
+        "count": 1,
+        "options": [
+          "musical-instrument"
+        ],
+        "params": {}
+      },
+      {
+        "kind": "language",
+        "count": 1,
+        "options": "any",
+        "params": {
+          "recommended": [
+            "abyssal"
+          ]
+        }
+      }
+    ],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A former member of the Lord of Fools' masked troupe, whose merriment hides sacrifice.",
+      "abilityScores": [],
+      "feat": "reveling-fool",
+      "skillProficiencies": [
+        "performance",
+        "stealth"
+      ],
+      "toolProficiency": "Choose one kind of Musical Instrument",
+      "equipment": "Choose A or B: (A) musical instrument (same as above), ball bearings, costume (jovial character with laughing mask), hunting trap, manacles, 3 torches, traveler's clothes, 10 GP; or (B) 50 GP",
+      "features": [
+        {
+          "name": "Ability Scores",
+          "text": "The book's backgrounds list no ability scores; in Crooked Moon, ability score increases come from your species (+2/+1 or +1/+1/+1)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "background.scholar-of-the-forbidden",
+    "type": "background",
+    "slug": "scholar-of-the-forbidden",
+    "name": "Scholar of the Forbidden",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [
+      {
+        "kind": "skill_proficiency",
+        "params": {
+          "skill": "arcana"
+        }
+      },
+      {
+        "kind": "skill_proficiency",
+        "params": {
+          "skill": "intimidation"
+        }
+      },
+      {
+        "kind": "tool_proficiency",
+        "params": {
+          "tool": "Calligrapher's Supplies"
+        }
+      }
+    ],
+    "choices": [
+      {
+        "kind": "language",
+        "count": 1,
+        "options": "any",
+        "params": {
+          "recommended": [
+            "deep-speech"
+          ]
+        }
+      }
+    ],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A researcher of blasphemous texts who has gained forbidden knowledge and cursed power.",
+      "abilityScores": [],
+      "feat": "dread-speech",
+      "skillProficiencies": [
+        "arcana",
+        "intimidation"
+      ],
+      "toolProficiency": "Calligrapher's Supplies",
+      "equipment": "Choose A or B: (A) calligrapher's supplies, book (a topic of arcana), ink, ink pen, lamp, oil (3 flasks), paper (10 sheets), 2 GP; or (B) 50 GP",
+      "features": [
+        {
+          "name": "Ability Scores",
+          "text": "The book's backgrounds list no ability scores; in Crooked Moon, ability score increases come from your species (+2/+1 or +1/+1/+1)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "background.wicker-weaver",
+    "type": "background",
+    "slug": "wicker-weaver",
+    "name": "Wicker Weaver",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [
+      {
+        "kind": "skill_proficiency",
+        "params": {
+          "skill": "insight"
+        }
+      },
+      {
+        "kind": "skill_proficiency",
+        "params": {
+          "skill": "nature"
+        }
+      },
+      {
+        "kind": "language",
+        "params": {
+          "language": "sylvan"
+        }
+      },
+      {
+        "kind": "tool_proficiency",
+        "params": {
+          "tool": "Weaver's Tools"
+        }
+      }
+    ],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A keeper of Old Ways rites who weaves remedies and hexes into wicker charms.",
+      "abilityScores": [],
+      "feat": "charm-twister",
+      "skillProficiencies": [
+        "insight",
+        "nature"
+      ],
+      "toolProficiency": "Weaver's Tools",
+      "equipment": "Choose A or B: (A) quarterstaff, weaver's tools, basket (with dry reeds), book (druidic lore), iron pot, traveler's clothes, 19 GP; or (B) 50 GP",
+      "features": [
+        {
+          "name": "Ability Scores",
+          "text": "The book's backgrounds list no ability scores; in Crooked Moon, ability score increases come from your species (+2/+1 or +1/+1/+1)."
+        }
+      ]
+    }
+  }
+]

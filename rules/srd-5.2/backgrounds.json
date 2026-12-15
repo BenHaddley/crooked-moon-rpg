@@ -1,0 +1,110 @@
+[
+ {
+  "id": "background.acolyte",
+  "type": "background",
+  "slug": "acolyte",
+  "name": "Acolyte",
+  "sourcePage": null,
+  "wikiPageRef": null,
+  "grants": [],
+  "choices": [],
+  "data": {
+   "source": "srd-5.2",
+   "summary": "The Acolyte background.",
+   "abilityScores": [
+    "intelligence",
+    "wisdom",
+    "charisma"
+   ],
+   "feat": "magic-initiate",
+   "featDetail": "Magic Initiate (Cleric)",
+   "skillProficiencies": [
+    "insight",
+    "religion"
+   ],
+   "toolProficiency": "Calligrapher's Supplies",
+   "equipment": "Choose A or B: (A) Calligrapher's Supplies, Book (prayers), Holy Symbol, Parchment (10 sheets), Robe, 8 GP; or (B) 50 GP"
+  }
+ },
+ {
+  "id": "background.criminal",
+  "type": "background",
+  "slug": "criminal",
+  "name": "Criminal",
+  "sourcePage": null,
+  "wikiPageRef": null,
+  "grants": [],
+  "choices": [],
+  "data": {
+   "source": "srd-5.2",
+   "summary": "The Criminal background.",
+   "abilityScores": [
+    "dexterity",
+    "constitution",
+    "intelligence"
+   ],
+   "feat": "alert",
+   "featDetail": "Alert",
+   "skillProficiencies": [
+    "sleight-of-hand",
+    "stealth"
+   ],
+   "toolProficiency": "Thieves' Tools",
+   "equipment": "Choose A or B: (A) 2 Daggers, Thieves' Tools, Crowbar, 2 Pouches, Traveler's Clothes, 16 GP; or (B) 50 GP"
+  }
+ },
+ {
+  "id": "background.sage",
+  "type": "background",
+  "slug": "sage",
+  "name": "Sage",
+  "sourcePage": null,
+  "wikiPageRef": null,
+  "grants": [],
+  "choices": [],
+  "data": {
+   "source": "srd-5.2",
+   "summary": "The Sage background.",
+   "abilityScores": [
+    "constitution",
+    "intelligence",
+    "wisdom"
+   ],
+   "feat": "magic-initiate",
+   "featDetail": "Magic Initiate (Wizard)",
+   "skillProficiencies": [
+    "arcana",
+    "history"
+   ],
+   "toolProficiency": "Calligrapher's Supplies",
+   "equipment": "Choose A or B: (A) Quarterstaff, Calligrapher's Supplies, Book (history), Parchment (8 sheets), Robe, 8 GP; or (B) 50 GP"
+  }
+ },
+ {
+  "id": "background.soldier",
+  "type": "background",
+  "slug": "soldier",
+  "name": "Soldier",
+  "sourcePage": null,
+  "wikiPageRef": null,
+  "grants": [],
+  "choices": [],
+  "data": {
+   "source": "srd-5.2",
+   "summary": "The Soldier background.",
+   "abilityScores": [
+    "strength",
+    "dexterity",
+    "constitution"
+   ],
+   "feat": "savage-attacker",
+   "featDetail": "Savage Attacker",
+   "skillProficiencies": [
+    "athletics",
+    "intimidation"
+   ],
+   "toolProficiency": "Choose one kind of Gaming Set",
+   "equipment": "Choose A or B: (A) Spear, Shortbow, 20 Arrows, Gaming Set (same as above), Healer's Kit, Quiver, Traveler's Clothes, 14 GP; or (B) 50 GP"
+  }
+ }
+]

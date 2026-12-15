@@ -57,7 +57,7 @@ export type AssetLibrarySummary = z.infer<typeof AssetLibrarySummarySchema>;
 
 // A decorative, non-combat prop placed on a scene's map from an asset
 // library - deliberately separate from DroppedItem (that's inventory loot
-// with pickup/bulk/charges semantics that don't apply to a painted floor
+// with pickup/charges semantics that don't apply to a painted floor
 // tile) and from Token (no HP/AC/combat participation).
 export const SceneMapAssetSchema = z.object({
   id: z.string().uuid(),

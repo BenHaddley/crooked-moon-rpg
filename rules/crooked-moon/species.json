@@ -1,0 +1,1150 @@
+[
+  {
+    "id": "species.ashborn",
+    "type": "species",
+    "slug": "ashborn",
+    "name": "Ashborn",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [
+      {
+        "kind": "language",
+        "params": {
+          "language": "common"
+        }
+      }
+    ],
+    "choices": [
+      {
+        "kind": "ability_score_increase",
+        "count": 1,
+        "options": [
+          "strength",
+          "dexterity",
+          "constitution",
+          "intelligence",
+          "wisdom",
+          "charisma"
+        ],
+        "params": {
+          "modes": [
+            "+2/+1",
+            "+1/+1/+1"
+          ],
+          "max": 20
+        }
+      },
+      {
+        "kind": "language",
+        "count": 1,
+        "options": "any",
+        "params": {
+          "note": "one language agreed with the GM"
+        }
+      }
+    ],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "Small, imp-like fiends with scorpion tails who rely on luck and guile; native to the volcanic province of Chernabos.",
+      "creatureType": "Fiend",
+      "size": [
+        "Small"
+      ],
+      "speed": 30,
+      "darkvision": 60,
+      "traits": [
+        {
+          "name": "Ashen Legacy",
+          "text": "You know Minor Illusion. At level 3 you can cast Charm Person, and at level 5 Invisibility, with this trait. Each leveled spell from this trait can be cast once without a slot per long rest (no material components), and can also be cast with your spell slots. Spellcasting ability: Intelligence, Wisdom, or Charisma (chosen with this species)."
+        },
+        {
+          "name": "Darkvision",
+          "text": "60 feet."
+        },
+        {
+          "name": "Fiendish Fortune",
+          "text": "Reaction when hit by an attack roll that isn't a critical hit: the attack misses instead, and one creature of your choice within 5 feet takes Force damage equal to your proficiency bonus. Once per short or long rest."
+        },
+        {
+          "name": "Scorpion Sting",
+          "text": "Your tail is a natural weapon for Unarmed Strikes using Strength or Dexterity: 1d4 Piercing on a hit. On a hit you can also deal 1d6 Poison (2d6 from level 10); this extra damage can be used a number of times equal to your proficiency bonus. Regain one use on a short rest and all uses on a long rest."
+        }
+      ],
+      "spells": [
+        {
+          "spell": "minor-illusion",
+          "level": 1
+        },
+        {
+          "spell": "charm-person",
+          "level": 3
+        },
+        {
+          "spell": "invisibility",
+          "level": 5
+        }
+      ],
+      "spellcastingAbility": [
+        "intelligence",
+        "wisdom",
+        "charisma"
+      ]
+    }
+  },
+  {
+    "id": "species.azureborn",
+    "type": "species",
+    "slug": "azureborn",
+    "name": "Azureborn",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [
+      {
+        "kind": "language",
+        "params": {
+          "language": "common"
+        }
+      }
+    ],
+    "choices": [
+      {
+        "kind": "ability_score_increase",
+        "count": 1,
+        "options": [
+          "strength",
+          "dexterity",
+          "constitution",
+          "intelligence",
+          "wisdom",
+          "charisma"
+        ],
+        "params": {
+          "modes": [
+            "+2/+1",
+            "+1/+1/+1"
+          ],
+          "max": 20
+        }
+      },
+      {
+        "kind": "language",
+        "count": 1,
+        "options": "any",
+        "params": {
+          "note": "one language agreed with the GM"
+        }
+      }
+    ],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "Feathered, harpy-like folk of starlit Astramar with wing-arms and a gift for reading fate in the cosmos.",
+      "creatureType": "Humanoid",
+      "size": [
+        "Medium"
+      ],
+      "speed": 30,
+      "otherSpeeds": {
+        "fly": 30
+      },
+      "darkvision": 60,
+      "traits": [
+        {
+          "name": "Azure Legacy",
+          "text": "You know Guidance. From level 3 you can cast Augury with this trait without a material component, once per long rest; you can also cast it with spell slots. Spellcasting ability: Intelligence, Wisdom, or Charisma (chosen with this species)."
+        },
+        {
+          "name": "Darkvision",
+          "text": "60 feet."
+        },
+        {
+          "name": "Flight",
+          "text": "You have a Fly Speed equal to your Speed."
+        },
+        {
+          "name": "Glimpse Fate",
+          "text": "When you roll Initiative and aren't Surprised, choose a number of creatures you can see up to your proficiency bonus; they have Advantage on their Initiative rolls. Once per short or long rest."
+        },
+        {
+          "name": "Winds of Magic",
+          "text": "Bonus Action: take the Dash action and increase your Fly Speed by 10 feet until the end of the turn. Uses equal to your proficiency bonus per long rest."
+        }
+      ],
+      "spells": [
+        {
+          "spell": "guidance",
+          "level": 1
+        },
+        {
+          "spell": "augury",
+          "level": 3
+        }
+      ],
+      "spellcastingAbility": [
+        "intelligence",
+        "wisdom",
+        "charisma"
+      ]
+    }
+  },
+  {
+    "id": "species.bogborn",
+    "type": "species",
+    "slug": "bogborn",
+    "name": "Bogborn",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [
+      {
+        "kind": "language",
+        "params": {
+          "language": "common"
+        }
+      }
+    ],
+    "choices": [
+      {
+        "kind": "ability_score_increase",
+        "count": 1,
+        "options": [
+          "strength",
+          "dexterity",
+          "constitution",
+          "intelligence",
+          "wisdom",
+          "charisma"
+        ],
+        "params": {
+          "modes": [
+            "+2/+1",
+            "+1/+1/+1"
+          ],
+          "max": 20
+        }
+      },
+      {
+        "kind": "language",
+        "count": 1,
+        "options": "any",
+        "params": {
+          "note": "one language agreed with the GM"
+        }
+      },
+      {
+        "kind": "skill_proficiency",
+        "count": 1,
+        "options": [
+          "perception",
+          "survival"
+        ],
+        "params": {}
+      }
+    ],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "Towering, troll-like giants of the Zulrogg swamps, bonded to the mire's wildlife and able to regenerate.",
+      "creatureType": "Giant",
+      "size": [
+        "Medium"
+      ],
+      "speed": 30,
+      "darkvision": 60,
+      "traits": [
+        {
+          "name": "Bog Bulk",
+          "text": "Advantage on ability checks and saving throws to avoid or end the Grappled condition. You count as one size larger for carrying capacity."
+        },
+        {
+          "name": "Darkvision",
+          "text": "60 feet."
+        },
+        {
+          "name": "Guiding Bond",
+          "text": "Bonus Action: mark a creature you can see within 60 feet for 1 minute (the mark is visible only to you). Add 1d4 to your ability checks and attack rolls against it. Uses equal to your proficiency bonus per long rest."
+        },
+        {
+          "name": "Keen Senses",
+          "text": "Proficiency in Perception or Survival (your choice)."
+        },
+        {
+          "name": "Regeneration",
+          "text": "Bonus Action: expend and roll one Hit Die; regain HP equal to the roll + your Constitution modifier (minimum 1). If you take Acid or Fire damage, this trait doesn't work until the end of your next turn."
+        }
+      ]
+    }
+  },
+  {
+    "id": "species.curseborn",
+    "type": "species",
+    "slug": "curseborn",
+    "name": "Curseborn",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [
+      {
+        "kind": "language",
+        "params": {
+          "language": "common"
+        }
+      }
+    ],
+    "choices": [
+      {
+        "kind": "ability_score_increase",
+        "count": 1,
+        "options": [
+          "strength",
+          "dexterity",
+          "constitution",
+          "intelligence",
+          "wisdom",
+          "charisma"
+        ],
+        "params": {
+          "modes": [
+            "+2/+1",
+            "+1/+1/+1"
+          ],
+          "max": 20
+        }
+      },
+      {
+        "kind": "language",
+        "count": 1,
+        "options": "any",
+        "params": {
+          "note": "one language agreed with the GM"
+        }
+      },
+      {
+        "kind": "skill_proficiency",
+        "count": 1,
+        "options": [
+          "investigation",
+          "perception",
+          "survival"
+        ],
+        "params": {}
+      }
+    ],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "Wolf-like folk of fog-bound Edwardia whose lives are bound to a balancing curse called the Grey.",
+      "creatureType": "Humanoid",
+      "size": [
+        "Medium"
+      ],
+      "speed": 35,
+      "darkvision": 60,
+      "traits": [
+        {
+          "name": "Cursed Claws",
+          "text": "Your claws are natural weapons for Unarmed Strikes using Strength or Dexterity: 1d6 Slashing on a hit. When you hit with them you can curse the target until the start of your next turn: it has Disadvantage on ability checks, attack rolls, and saving throws. Curse uses equal to your proficiency bonus per long rest."
+        },
+        {
+          "name": "Darkvision",
+          "text": "60 feet."
+        },
+        {
+          "name": "Grey Balance",
+          "text": "Reaction when you fail a saving throw: succeed instead, but you have Disadvantage on ability checks, attack rolls, and saving throws until the end of your next turn. Once per long rest."
+        },
+        {
+          "name": "Lupine Sense",
+          "text": "Proficiency in Investigation, Perception, or Survival (your choice)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "species.deepborn",
+    "type": "species",
+    "slug": "deepborn",
+    "name": "Deepborn",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [
+      {
+        "kind": "language",
+        "params": {
+          "language": "common"
+        }
+      },
+      {
+        "kind": "language",
+        "params": {
+          "language": "deep-speech"
+        }
+      }
+    ],
+    "choices": [
+      {
+        "kind": "ability_score_increase",
+        "count": 1,
+        "options": [
+          "strength",
+          "dexterity",
+          "constitution",
+          "intelligence",
+          "wisdom",
+          "charisma"
+        ],
+        "params": {
+          "modes": [
+            "+2/+1",
+            "+1/+1/+1"
+          ],
+          "max": 20
+        }
+      },
+      {
+        "kind": "language",
+        "count": 1,
+        "options": "any",
+        "params": {
+          "note": "one language agreed with the GM"
+        }
+      }
+    ],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "Fish-like aberrations from the black sea of Olmarsh who channel the eldritch presence of the Hungering Ones.",
+      "creatureType": "Aberration",
+      "size": [
+        "Medium"
+      ],
+      "speed": 30,
+      "otherSpeeds": {
+        "swim": 30
+      },
+      "darkvision": 60,
+      "traits": [
+        {
+          "name": "Amphibious",
+          "text": "You can breathe air and water."
+        },
+        {
+          "name": "Darkvision",
+          "text": "60 feet."
+        },
+        {
+          "name": "Swimming",
+          "text": "You have a Swim Speed equal to your Speed."
+        },
+        {
+          "name": "Eldritch Gibbering",
+          "text": "You speak Deep Speech. Action: each creature of your choice within 30 feet makes a Wisdom save (DC 8 + proficiency bonus + Intelligence, Wisdom, or Charisma modifier, chosen with this species). On a failure, roll 1d6 for an effect lasting until the start of your next turn:\n\n| 1d6 | Effect |\n|---|---|\n| 1–2 | Disadvantage on attack rolls |\n| 3–4 | Speed becomes 0 |\n| 5–6 | Can't take Reactions |\n\nOnce any target fails its save, you can't use this again until you finish a short or long rest."
+        },
+        {
+          "name": "Endless Hunger",
+          "text": "Bonus Action: until the start of your next turn, you know the location of every creature within 60 feet that isn't a Construct or Undead, and your attack rolls against them can't have Disadvantage. Once per short or long rest."
+        }
+      ]
+    }
+  },
+  {
+    "id": "species.gnarlborn",
+    "type": "species",
+    "slug": "gnarlborn",
+    "name": "Gnarlborn",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [
+      {
+        "kind": "language",
+        "params": {
+          "language": "common"
+        }
+      }
+    ],
+    "choices": [
+      {
+        "kind": "ability_score_increase",
+        "count": 1,
+        "options": [
+          "strength",
+          "dexterity",
+          "constitution",
+          "intelligence",
+          "wisdom",
+          "charisma"
+        ],
+        "params": {
+          "modes": [
+            "+2/+1",
+            "+1/+1/+1"
+          ],
+          "max": 20
+        }
+      },
+      {
+        "kind": "language",
+        "count": 1,
+        "options": "any",
+        "params": {
+          "note": "one language agreed with the GM"
+        }
+      }
+    ],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "Long-lived, tree-like plant folk of Ardengloom who draw on the memories of ancient Elderwood spirits.",
+      "creatureType": "Plant",
+      "size": [
+        "Medium"
+      ],
+      "speed": 30,
+      "traits": [
+        {
+          "name": "Deep Roots",
+          "text": "Advantage on ability checks and saving throws against being moved against your will or knocked Prone."
+        },
+        {
+          "name": "Elderwood Whispers",
+          "text": "When you finish a long rest, gain proficiency in one skill or tool, or learn one language, of your choice until you next finish a long rest."
+        },
+        {
+          "name": "Grasping Branches",
+          "text": "Bonus Action: a Large or smaller creature within 30 feet makes a Strength save (DC 8 + Constitution modifier + proficiency bonus). Failure: Restrained for 1 minute (repeats the save at the end of each of its turns). Success: its Speed is halved until the end of its next turn. Once per short or long rest."
+        },
+        {
+          "name": "Root Sense",
+          "text": "Bonus Action: gain Tremorsense 60 feet for 10 minutes. Once per short or long rest."
+        },
+        {
+          "name": "Towering Size",
+          "text": "Advantage on ability checks to escape a grapple. You count as one size larger for carrying capacity."
+        }
+      ]
+    }
+  },
+  {
+    "id": "species.graveborn",
+    "type": "species",
+    "slug": "graveborn",
+    "name": "Graveborn",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [
+      {
+        "kind": "language",
+        "params": {
+          "language": "common"
+        }
+      },
+      {
+        "kind": "damage_resistance",
+        "params": {
+          "type": "cold"
+        }
+      }
+    ],
+    "choices": [
+      {
+        "kind": "ability_score_increase",
+        "count": 1,
+        "options": [
+          "strength",
+          "dexterity",
+          "constitution",
+          "intelligence",
+          "wisdom",
+          "charisma"
+        ],
+        "params": {
+          "modes": [
+            "+2/+1",
+            "+1/+1/+1"
+          ],
+          "max": 20
+        }
+      },
+      {
+        "kind": "language",
+        "count": 1,
+        "options": "any",
+        "params": {
+          "note": "one language agreed with the GM"
+        }
+      }
+    ],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "Ghoulish undead warriors of frozen Syndramas, infused with necrotic Drakkonite and a taste for spoiled flesh.",
+      "creatureType": "Undead",
+      "size": [
+        "Medium"
+      ],
+      "speed": 30,
+      "darkvision": 60,
+      "traits": [
+        {
+          "name": "Darkvision",
+          "text": "60 feet."
+        },
+        {
+          "name": "Devour Corpse",
+          "text": "You can eat spoiled food as if fresh. Spend 1 minute eating flesh from the corpse of a Small or larger non-Construct: roll one Hit Die without expending it (even with none left) and regain that many HP + your Constitution modifier (minimum 1). Once per short or long rest."
+        },
+        {
+          "name": "Frozen Waste",
+          "text": "Resistance to Cold damage."
+        },
+        {
+          "name": "Infused Drakkonite",
+          "text": "When you damage a creature, you can ignore its resistances and deal extra Necrotic damage equal to your proficiency bonus. Once per short or long rest."
+        }
+      ]
+    }
+  },
+  {
+    "id": "species.harvestborn",
+    "type": "species",
+    "slug": "harvestborn",
+    "name": "Harvestborn",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [
+      {
+        "kind": "language",
+        "params": {
+          "language": "common"
+        }
+      }
+    ],
+    "choices": [
+      {
+        "kind": "ability_score_increase",
+        "count": 1,
+        "options": [
+          "strength",
+          "dexterity",
+          "constitution",
+          "intelligence",
+          "wisdom",
+          "charisma"
+        ],
+        "params": {
+          "modes": [
+            "+2/+1",
+            "+1/+1/+1"
+          ],
+          "max": 20
+        }
+      },
+      {
+        "kind": "language",
+        "count": 1,
+        "options": "any",
+        "params": {
+          "note": "one language agreed with the GM"
+        }
+      }
+    ],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "Scarecrow-like constructs of fertile Enoch, tied to the cycle of harvest, death, and rebirth.",
+      "creatureType": "Construct",
+      "size": [
+        "Medium"
+      ],
+      "speed": 30,
+      "traits": [
+        {
+          "name": "Culling",
+          "text": "When you damage a creature that has half its HP or fewer, you can deal an extra 1d12 Necrotic damage. Uses equal to your proficiency bonus per long rest."
+        },
+        {
+          "name": "Gift of the Green",
+          "text": "Bonus Action while touching the ground: a creature also touching the ground within 30 feet can expend and roll one Hit Die, regaining HP equal to the roll + your proficiency bonus. Uses equal to your proficiency bonus; regain one on a short rest and all on a long rest."
+        },
+        {
+          "name": "Jack-O'-Lantern",
+          "text": "You know Dancing Lights. Spellcasting ability: Intelligence, Wisdom, or Charisma (chosen with this species)."
+        },
+        {
+          "name": "Scarecrow Nature",
+          "text": "You don't need to breathe, eat, or drink."
+        },
+        {
+          "name": "Watchful Rest",
+          "text": "You don't sleep and magic can't put you to sleep. You can finish a long rest in 4 hours of motionless, conscious inactivity."
+        }
+      ],
+      "spells": [
+        {
+          "spell": "dancing-lights",
+          "level": 1
+        }
+      ],
+      "spellcastingAbility": [
+        "intelligence",
+        "wisdom",
+        "charisma"
+      ]
+    }
+  },
+  {
+    "id": "species.plagueborn",
+    "type": "species",
+    "slug": "plagueborn",
+    "name": "Plagueborn",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [
+      {
+        "kind": "language",
+        "params": {
+          "language": "common"
+        }
+      }
+    ],
+    "choices": [
+      {
+        "kind": "ability_score_increase",
+        "count": 1,
+        "options": [
+          "strength",
+          "dexterity",
+          "constitution",
+          "intelligence",
+          "wisdom",
+          "charisma"
+        ],
+        "params": {
+          "modes": [
+            "+2/+1",
+            "+1/+1/+1"
+          ],
+          "max": 20
+        }
+      },
+      {
+        "kind": "language",
+        "count": 1,
+        "options": "any",
+        "params": {
+          "note": "one language agreed with the GM"
+        }
+      },
+      {
+        "kind": "skill_proficiency",
+        "count": 1,
+        "options": [
+          "deception",
+          "stealth"
+        ],
+        "params": {}
+      }
+    ],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "Adaptable, rat-like folk of pestilent Bubonia who carry a plague they are immune to.",
+      "creatureType": "Humanoid",
+      "size": [
+        "Medium",
+        "Small"
+      ],
+      "speed": 30,
+      "otherSpeeds": {
+        "climb": 30
+      },
+      "darkvision": 60,
+      "traits": [
+        {
+          "name": "Born in Filth",
+          "text": "Advantage on saving throws against disease and to avoid or end the Poisoned condition."
+        },
+        {
+          "name": "Climbing",
+          "text": "You have a Climb Speed equal to your Speed."
+        },
+        {
+          "name": "Darkvision",
+          "text": "60 feet."
+        },
+        {
+          "name": "Infected Cunning",
+          "text": "Proficiency in Deception or Stealth (your choice)."
+        },
+        {
+          "name": "Plague Bearer",
+          "text": "When you hit a creature with an attack roll, it makes a Constitution save (DC 8 + Constitution modifier + proficiency bonus) or is afflicted for 1 minute: Disadvantage on attack rolls and ability checks, and 1d4 Poison damage at the start of each of its turns. It repeats the save at the end of each of its turns. Once per long rest."
+        }
+      ]
+    }
+  },
+  {
+    "id": "species.relicborn",
+    "type": "species",
+    "slug": "relicborn",
+    "name": "Relicborn",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [
+      {
+        "kind": "language",
+        "params": {
+          "language": "common"
+        }
+      }
+    ],
+    "choices": [
+      {
+        "kind": "ability_score_increase",
+        "count": 1,
+        "options": [
+          "strength",
+          "dexterity",
+          "constitution",
+          "intelligence",
+          "wisdom",
+          "charisma"
+        ],
+        "params": {
+          "modes": [
+            "+2/+1",
+            "+1/+1/+1"
+          ],
+          "max": 20
+        }
+      },
+      {
+        "kind": "language",
+        "count": 1,
+        "options": "any",
+        "params": {
+          "note": "one language agreed with the GM"
+        }
+      },
+      {
+        "kind": "skill_or_tool_proficiency",
+        "count": 1,
+        "options": [
+          "skill:performance",
+          "tool:musical-instrument"
+        ],
+        "params": {}
+      }
+    ],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "Brightly decorated skeletal undead of Kalero who celebrate both the living and the dead.",
+      "creatureType": "Undead",
+      "size": [
+        "Medium"
+      ],
+      "speed": 30,
+      "traits": [
+        {
+          "name": "Dance of Death",
+          "text": "Bonus Action: make a DC 15 Charisma (Performance or musical instrument) check. On a success, your next attack roll before the end of your turn has Advantage. If you succeed by 5 or more, also roll one Hit Die (without expending it) and gain that many Temporary HP."
+        },
+        {
+          "name": "Eternal Party",
+          "text": "You don't sleep, and you can finish a long rest in 4 hours spent in revelry (music, storytelling, and the like)."
+        },
+        {
+          "name": "Moment of Remembrance",
+          "text": "Reaction when a creature you can see within 30 feet fails an ability check, attack roll, or saving throw: it adds 1d4 to the total. Once this turns a failure into a success, you can't use it again until you finish a short or long rest."
+        },
+        {
+          "name": "Soul of Revelry",
+          "text": "Proficiency in Performance or with one musical instrument (your choice)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "species.silkborn",
+    "type": "species",
+    "slug": "silkborn",
+    "name": "Silkborn",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [
+      {
+        "kind": "language",
+        "params": {
+          "language": "common"
+        }
+      }
+    ],
+    "choices": [
+      {
+        "kind": "ability_score_increase",
+        "count": 1,
+        "options": [
+          "strength",
+          "dexterity",
+          "constitution",
+          "intelligence",
+          "wisdom",
+          "charisma"
+        ],
+        "params": {
+          "modes": [
+            "+2/+1",
+            "+1/+1/+1"
+          ],
+          "max": 20
+        }
+      },
+      {
+        "kind": "language",
+        "count": 1,
+        "options": "any",
+        "params": {
+          "note": "one language agreed with the GM"
+        }
+      }
+    ],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "Spider-like folk of subterranean Nerukhet with carapace skin, many eyes, and a kinship with jeweled arachnids.",
+      "creatureType": "Humanoid",
+      "size": [
+        "Medium"
+      ],
+      "speed": 30,
+      "otherSpeeds": {
+        "climb": 30
+      },
+      "darkvision": 60,
+      "traits": [
+        {
+          "name": "Bejeweled Carapace",
+          "text": "Reaction when hit by an attack roll: add your proficiency bonus to your AC against that attack. Once per short or long rest."
+        },
+        {
+          "name": "Climbing",
+          "text": "You have a Climb Speed equal to your Speed."
+        },
+        {
+          "name": "Darkvision",
+          "text": "60 feet."
+        },
+        {
+          "name": "Silken Legacy",
+          "text": "You know Thaumaturgy. At level 3 you can cast Find Familiar (a jeweled insect or arachnid), and at level 5 Web, with this trait. Each leveled spell from this trait can be cast once without a slot per long rest (no material components), and can also be cast with your spell slots. Spellcasting ability: Intelligence, Wisdom, or Charisma (chosen with this species)."
+        },
+        {
+          "name": "Spider Climb",
+          "text": "You can climb difficult surfaces, including ceilings, without an ability check and with your hands free."
+        }
+      ],
+      "spells": [
+        {
+          "spell": "thaumaturgy",
+          "level": 1
+        },
+        {
+          "spell": "find-familiar",
+          "level": 3
+        },
+        {
+          "spell": "web",
+          "level": 5
+        }
+      ],
+      "spellcastingAbility": [
+        "intelligence",
+        "wisdom",
+        "charisma"
+      ]
+    }
+  },
+  {
+    "id": "species.stoneborn",
+    "type": "species",
+    "slug": "stoneborn",
+    "name": "Stoneborn",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [
+      {
+        "kind": "language",
+        "params": {
+          "language": "common"
+        }
+      }
+    ],
+    "choices": [
+      {
+        "kind": "ability_score_increase",
+        "count": 1,
+        "options": [
+          "strength",
+          "dexterity",
+          "constitution",
+          "intelligence",
+          "wisdom",
+          "charisma"
+        ],
+        "params": {
+          "modes": [
+            "+2/+1",
+            "+1/+1/+1"
+          ],
+          "max": 20
+        }
+      },
+      {
+        "kind": "language",
+        "count": 1,
+        "options": "any",
+        "params": {
+          "note": "one language agreed with the GM"
+        }
+      },
+      {
+        "kind": "skill_proficiency",
+        "count": 1,
+        "options": [
+          "insight",
+          "perception",
+          "survival"
+        ],
+        "params": {}
+      }
+    ],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "Winged, gargoyle-like constructs carved in Pholsense and blessed by the divine Silver Path.",
+      "creatureType": "Construct",
+      "size": [
+        "Medium",
+        "Small"
+      ],
+      "speed": 30,
+      "otherSpeeds": {
+        "fly": 15
+      },
+      "traits": [
+        {
+          "name": "Flight",
+          "text": "You have a Fly Speed equal to half your Speed."
+        },
+        {
+          "name": "Argent Gleam",
+          "text": "Bonus Action, choose one: **Path's Grace** — cast Bless with no material components; or **Zealous Charge** — take the Dash action, and the first attack roll you make before the end of the turn deals an extra 2d6 Radiant damage to the target, hit or miss. Once per long rest."
+        },
+        {
+          "name": "Silver Bulwark",
+          "text": "Reaction when you take Bludgeoning, Piercing, or Slashing damage: gain Resistance to all three until the start of your next turn. Once per short or long rest."
+        },
+        {
+          "name": "Watchful Senses",
+          "text": "Proficiency in Insight, Perception, or Survival (your choice)."
+        }
+      ],
+      "spells": [
+        {
+          "spell": "bless",
+          "level": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "species.threadborn",
+    "type": "species",
+    "slug": "threadborn",
+    "name": "Threadborn",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [
+      {
+        "kind": "language",
+        "params": {
+          "language": "common"
+        }
+      },
+      {
+        "kind": "damage_resistance",
+        "params": {
+          "type": "psychic"
+        }
+      }
+    ],
+    "choices": [
+      {
+        "kind": "ability_score_increase",
+        "count": 1,
+        "options": [
+          "strength",
+          "dexterity",
+          "constitution",
+          "intelligence",
+          "wisdom",
+          "charisma"
+        ],
+        "params": {
+          "modes": [
+            "+2/+1",
+            "+1/+1/+1"
+          ],
+          "max": 20
+        }
+      },
+      {
+        "kind": "language",
+        "count": 1,
+        "options": "any",
+        "params": {
+          "note": "one language agreed with the GM"
+        }
+      }
+    ],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "Living dolls built in the toy-province of Picco, woven with joy, friendship, and wonder.",
+      "creatureType": "Construct",
+      "size": [
+        "Medium",
+        "Small"
+      ],
+      "speed": 30,
+      "traits": [
+        {
+          "name": "Ball-Jointed",
+          "text": "You can move through a space as narrow as 1 foot wide, treating it as Difficult Terrain."
+        },
+        {
+          "name": "Innocent Mind",
+          "text": "Resistance to Psychic damage."
+        },
+        {
+          "name": "Sewn Nature",
+          "text": "You don't need to breathe, eat, or drink."
+        },
+        {
+          "name": "Soothing Heart",
+          "text": "You know Guidance. At level 3 you can cast Sanctuary, and at level 5 Calm Emotions (no material component; it can target creatures of any type), with this trait. Each can be cast once without a slot per long rest, and with your spell slots. Spellcasting ability: Intelligence, Wisdom, or Charisma (chosen with this species)."
+        },
+        {
+          "name": "You've Got a Friend",
+          "text": "Reaction when a creature you can see within 30 feet fails a skill check: cast Guidance on it regardless of range; it adds the 1d4 to that check. Uses equal to your proficiency bonus per long rest."
+        }
+      ],
+      "spells": [
+        {
+          "spell": "guidance",
+          "level": 1
+        },
+        {
+          "spell": "sanctuary",
+          "level": 3
+        },
+        {
+          "spell": "calm-emotions",
+          "level": 5
+        }
+      ],
+      "spellcastingAbility": [
+        "intelligence",
+        "wisdom",
+        "charisma"
+      ]
+    }
+  }
+]

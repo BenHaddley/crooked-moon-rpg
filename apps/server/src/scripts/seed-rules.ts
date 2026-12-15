@@ -1,73 +1,34 @@
-// Loads every JSON file under rules/legacy/ into the compendium_entries
-// table. Each file may contain a single compendium entry object or an array
-// of them. Run after db:migrate and after any wiki-to-rules-* conversion.
+// Loads every JSON file under rules/ (rules/srd-5.2 and rules/crooked-moon)
+// into compendium_entries, replacing the previous compendium: entries that
+// are no longer in the files are removed. Item icons come from
+// apps/web/src/data/item-assets.json. Run after db:migrate.
 
 import "dotenv/config";
 import { fileURLToPath } from "node:url";
-import { dirname, resolve, join } from "node:path";
-import { readFileSync, readdirSync, statSync } from "node:fs";
-import { CompendiumEntrySchema, type CompendiumEntry } from "@crooked-moon/schema";
+import { dirname, resolve } from "node:path";
+import { notInArray } from "drizzle-orm";
 import { createDb } from "../db/client.js";
 import { compendiumEntries } from "../db/schema.js";
-import { eq } from "drizzle-orm";
-import { backfillItemReferences } from "../services/item-reference-migration.js";
+import { applyItemIcons, loadRulesDirectory } from "./lib/rules-files.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(__dirname, "../../../..");
-const rulesDir = resolve(repoRoot, "rules/legacy");
+const rulesDir = resolve(repoRoot, "rules");
+const iconManifestPath = resolve(repoRoot, "apps/web/src/data/item-assets.json");
 const databasePath = process.env.DATABASE_PATH ?? "./data/crooked-moon.sqlite";
 
-function findJsonFiles(dir: string): string[] {
-  const entries = readdirSync(dir);
-  const files: string[] = [];
-  for (const entry of entries) {
-    const fullPath = join(dir, entry);
-    if (statSync(fullPath).isDirectory()) {
-      files.push(...findJsonFiles(fullPath));
-    } else if (entry.endsWith(".json")) {
-      files.push(fullPath);
-    }
-  }
-  return files;
-}
-
-const files = findJsonFiles(rulesDir);
-if (files.length === 0) {
-  console.log(`No JSON files found under ${rulesDir} - nothing to seed.`);
-  process.exit(0);
-}
-
-const allEntries: CompendiumEntry[] = [];
-for (const file of files) {
-  const raw = JSON.parse(readFileSync(file, "utf-8"));
-  const items = Array.isArray(raw) ? raw : [raw];
-  for (const item of items) {
-    const result = CompendiumEntrySchema.safeParse(item);
-    if (!result.success) {
-      throw new Error(`Invalid compendium entry in ${file}: ${JSON.stringify(result.error.flatten())}`);
-    }
-    allEntries.push(result.data);
-  }
-}
+const { entries, files } = loadRulesDirectory(rulesDir);
+applyItemIcons(entries, iconManifestPath);
 
 const db = createDb(databasePath);
-// Item IDs are generator-owned. Remove stale IDs from an earlier generator
-// shape before inserting the authoritative file; inventory links are
-// backfilled after the replacement catalog is present.
-if (allEntries.some((entry) => entry.type === "item")) {
-  db.delete(compendiumEntries).where(eq(compendiumEntries.type, "item")).run();
-}
-for (const entry of allEntries) {
-  db.insert(compendiumEntries)
-    .values(entry)
-    .onConflictDoUpdate({
-      target: compendiumEntries.id,
-      set: entry,
-    })
-    .run();
-}
+db.transaction((tx) => {
+  tx.delete(compendiumEntries).where(notInArray(compendiumEntries.id, entries.map((e) => e.id))).run();
+  for (const entry of entries) {
+    tx.insert(compendiumEntries).values(entry).onConflictDoUpdate({ target: compendiumEntries.id, set: entry }).run();
+  }
+});
 
-const itemMigration = await backfillItemReferences(db);
-
-console.log(`Seeded ${allEntries.length} compendium entries from ${files.length} file(s) into ${databasePath}`);
-console.log(`Item reference migration: exact=${itemMigration.exactMatched} aliases=${itemMigration.aliasMatched} unresolved=${itemMigration.unresolved} ambiguous=${itemMigration.ambiguous}`);
+const counts = new Map<string, number>();
+for (const e of entries) counts.set(e.type, (counts.get(e.type) ?? 0) + 1);
+console.log(`Seeded ${entries.length} compendium entries from ${files.length} file(s) into ${databasePath}`);
+console.log([...counts].map(([t, n]) => `${t}: ${n}`).join(", "));

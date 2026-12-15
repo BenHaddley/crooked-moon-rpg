@@ -1,0 +1,799 @@
+[
+  {
+    "id": "feat.altered",
+    "type": "feat",
+    "slug": "altered",
+    "name": "Altered",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "Your body bears an obvious magical or scientific augmentation.",
+      "category": "origin",
+      "prerequisite": null,
+      "repeatable": false,
+      "benefits": [
+        {
+          "name": "Augmentation",
+          "text": "Choose one: **Aquatic Adaptation** — breathe water and gain a Swim Speed equal to your Speed. **Natural Armor** — your AC is 13 + your Dexterity or Constitution modifier (chosen with this feat). **Natural Weapons** — Unarmed Strikes deal 1d8 Bludgeoning, Piercing, or Slashing (as fits the form). **Night Vision** — Darkvision 60 feet, or +30 feet if you already have it."
+        },
+        {
+          "name": "Empowered Feat (variant)",
+          "text": "At the GM's discretion, if you take this feat after 1st level, also increase one ability score by 1 (max 20)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "feat.charm-twister",
+    "type": "feat",
+    "slug": "charm-twister",
+    "name": "Charm Twister",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "You weave wicker charms that carry folk blessings or spiteful hexes.",
+      "category": "origin",
+      "prerequisite": null,
+      "repeatable": false,
+      "benefits": [
+        {
+          "name": "Old Blessing",
+          "text": "Cast Bless once per long rest without a slot, targeting only creatures carrying a wicker charm you made; you can also cast it with spell slots. Spellcasting ability: Intelligence, Wisdom, or Charisma (chosen when you take this feat)."
+        },
+        {
+          "name": "Twisted Hex",
+          "text": "Action: curse a wicker charm you touch, choosing an ability. A creature carrying it, or with it inside its home, has Disadvantage on ability checks and attack rolls using that ability. Whenever it fails one, it can make a Charisma save (DC 8 + proficiency bonus + your Old Blessing ability modifier), destroying the charm on a success. Only one hexed charm at a time."
+        },
+        {
+          "name": "Empowered Feat (variant)",
+          "text": "At the GM's discretion, if you take this feat after 1st level, also increase one ability score by 1 (max 20)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "feat.crimson-ritualist",
+    "type": "feat",
+    "slug": "crimson-ritualist",
+    "name": "Crimson Ritualist",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "Blood magic lets you lash out with blood and bottle your own vitality.",
+      "category": "origin",
+      "prerequisite": null,
+      "repeatable": false,
+      "benefits": [
+        {
+          "name": "Blood Lash",
+          "text": "You learn the Blood Bolt cantrip. Spellcasting ability: Intelligence, Wisdom, or Charisma (chosen when you take this feat)."
+        },
+        {
+          "name": "Bottled Life",
+          "text": "After a long rest, a 1-minute ritual lets you expend Hit Dice up to your proficiency bonus into a vial. Any creature can drink it as a Bonus Action to roll those dice and regain that total + its Constitution modifier in HP. The vial lasts until you finish a long rest."
+        },
+        {
+          "name": "Empowered Feat (variant)",
+          "text": "At the GM's discretion, if you take this feat after 1st level, also increase one ability score by 1 (max 20)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "feat.cult-initiate",
+    "type": "feat",
+    "slug": "cult-initiate",
+    "name": "Cult Initiate",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "Your cult taught you a little warlock magic.",
+      "category": "origin",
+      "prerequisite": null,
+      "repeatable": false,
+      "benefits": [
+        {
+          "name": "Two Cantrips",
+          "text": "Learn two Warlock cantrips. Spellcasting ability for this feat: Intelligence, Wisdom, or Charisma (chosen when you take this feat)."
+        },
+        {
+          "name": "Level 1 Spell",
+          "text": "Choose a level 1 Warlock spell; it's always prepared. Cast it once without a slot per short or long rest, or with spell slots."
+        },
+        {
+          "name": "Spell Change",
+          "text": "When you gain a level, you can swap one of this feat's spells for another Warlock spell of the same level."
+        },
+        {
+          "name": "Empowered Feat (variant)",
+          "text": "At the GM's discretion, if you take this feat after 1st level, also increase one ability score by 1 (max 20)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "feat.death-defier",
+    "type": "feat",
+    "slug": "death-defier",
+    "name": "Death Defier",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "You cling to life when death should take you.",
+      "category": "general",
+      "prerequisite": "Level 4+",
+      "repeatable": false,
+      "benefits": [
+        {
+          "name": "Ability Score Increase",
+          "text": "Constitution +1 (max 20)."
+        },
+        {
+          "name": "Cling to Life",
+          "text": "Add your Constitution modifier (minimum 1) to Death Saving Throws."
+        },
+        {
+          "name": "Enduring Vitality",
+          "text": "If an effect would kill you outright or drop you to 0 HP without dealing damage, you instead drop to HP equal to your level. Once per long rest."
+        }
+      ]
+    }
+  },
+  {
+    "id": "feat.dread-speech",
+    "type": "feat",
+    "slug": "dread-speech",
+    "name": "Dread Speech",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "You can speak words of forbidden truth that terrify and unravel fate.",
+      "category": "origin",
+      "prerequisite": null,
+      "repeatable": false,
+      "benefits": [
+        {
+          "name": "Eldritch Word",
+          "text": "Bonus Action: a creature within 60 feet makes a Wisdom save (DC 8 + proficiency bonus + Intelligence, Wisdom, or Charisma (chosen when you take this feat) modifier) or is Frightened of you until the start of your next turn. Usable once per short or long rest safely; each extra use before resting deals you 1d6 Necrotic damage that can't be reduced or prevented."
+        },
+        {
+          "name": "Shred Fate",
+          "text": "Cast Bane once per long rest without a slot or material component, using your Eldritch Word ability; you can also cast it with spell slots."
+        },
+        {
+          "name": "Empowered Feat (variant)",
+          "text": "At the GM's discretion, if you take this feat after 1st level, also increase one ability score by 1 (max 20)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "feat.fate-gambler",
+    "type": "feat",
+    "slug": "fate-gambler",
+    "name": "Fate Gambler",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "Winning, in games or in battle, fills you with heroic vigor.",
+      "category": "origin",
+      "prerequisite": null,
+      "repeatable": false,
+      "benefits": [
+        {
+          "name": "Bet Big",
+          "text": "If you lack Heroic Inspiration, gain it when you succeed on an ability check against another creature, reduce a creature to 0 HP, or a creature fails a save you forced. Doesn't count for creatures of CR 0 or without a CR (such as player characters)."
+        },
+        {
+          "name": "Win Big",
+          "text": "Bonus Action: expend Heroic Inspiration to gain Temporary HP equal to your level."
+        },
+        {
+          "name": "Empowered Feat (variant)",
+          "text": "At the GM's discretion, if you take this feat after 1st level, also increase one ability score by 1 (max 20)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "feat.ghostlight-medium",
+    "type": "feat",
+    "slug": "ghostlight-medium",
+    "name": "Ghostlight Medium",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A bond with the Ghostlight Express lets you sense and harm spirits.",
+      "category": "origin",
+      "prerequisite": null,
+      "repeatable": false,
+      "benefits": [
+        {
+          "name": "Ghostly Touch",
+          "text": "When you damage a creature that has the Incorporeal Movement trait, you can ignore its damage resistances."
+        },
+        {
+          "name": "Spirit Sense",
+          "text": "Bonus Action: sense Undead within 60 feet and creatures on the Ethereal Plane in that area, learning their distance and direction. Once you detect a creature this way, you can't use it again until you finish a short or long rest."
+        },
+        {
+          "name": "Empowered Feat (variant)",
+          "text": "At the GM's discretion, if you take this feat after 1st level, also increase one ability score by 1 (max 20)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "feat.grave-keeper",
+    "type": "feat",
+    "slug": "grave-keeper",
+    "name": "Grave Keeper",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "Tending the dead makes you a conduit between the living and the dead.",
+      "category": "origin",
+      "prerequisite": null,
+      "repeatable": false,
+      "benefits": [
+        {
+          "name": "Divine Channel",
+          "text": "Gain one use of Channel Divinity (as the Cleric) that can produce Turn Undead; if you already have Channel Divinity, add a use to one class's feature. Save DC = 8 + Wisdom modifier + proficiency bonus."
+        },
+        {
+          "name": "Last Rites",
+          "text": "A 10-minute ritual using at least 10 GP of funerary supplies prepares a Medium or smaller corpse so it can't become Undead."
+        },
+        {
+          "name": "Empowered Feat (variant)",
+          "text": "At the GM's discretion, if you take this feat after 1st level, also increase one ability score by 1 (max 20)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "feat.hunter-of-hunters",
+    "type": "feat",
+    "slug": "hunter-of-hunters",
+    "name": "Hunter of Hunters",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "You are skilled at hunting monstrous prey.",
+      "category": "origin",
+      "prerequisite": null,
+      "repeatable": false,
+      "benefits": [
+        {
+          "name": "Dead Aim",
+          "text": "Bonus Action: study a creature. The next time you damage it before the start of your next turn, ignore its damage resistances."
+        },
+        {
+          "name": "Studied Quarry",
+          "text": "Advantage on ability checks to recall information about a creature."
+        },
+        {
+          "name": "Empowered Feat (variant)",
+          "text": "At the GM's discretion, if you take this feat after 1st level, also increase one ability score by 1 (max 20)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "feat.memory-starved",
+    "type": "feat",
+    "slug": "memory-starved",
+    "name": "Memory Starved",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "Your mind clings fiercely to details and memories.",
+      "category": "origin",
+      "prerequisite": null,
+      "repeatable": false,
+      "benefits": [
+        {
+          "name": "Desperate Detail",
+          "text": "Advantage on Intelligence (Investigation) checks."
+        },
+        {
+          "name": "Iron Mind",
+          "text": "Advantage on saves to avoid or end the Charmed condition and to avoid having your memories read or altered."
+        },
+        {
+          "name": "Empowered Feat (variant)",
+          "text": "At the GM's discretion, if you take this feat after 1st level, also increase one ability score by 1 (max 20)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "feat.reveling-fool",
+    "type": "feat",
+    "slug": "reveling-fool",
+    "name": "Reveling Fool",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "You learned the fool's guise from a troupe of uncanny revelers.",
+      "category": "origin",
+      "prerequisite": null,
+      "repeatable": false,
+      "benefits": [
+        {
+          "name": "Fool's Mask",
+          "text": "While wearing a jovial mask and a fool's costume you assume a separate identity, and can get away with minor offenses against people in authority."
+        },
+        {
+          "name": "Jester's Repartee",
+          "text": "Cast Hideous Laughter once per long rest without a slot or material components; you can also cast it with spell slots. Spellcasting ability: Intelligence, Wisdom, or Charisma (chosen when you take this feat)."
+        },
+        {
+          "name": "Empowered Feat (variant)",
+          "text": "At the GM's discretion, if you take this feat after 1st level, also increase one ability score by 1 (max 20)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "feat.swift-witchcraft",
+    "type": "feat",
+    "slug": "swift-witchcraft",
+    "name": "Swift Witchcraft",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "You can rush a lengthy ritual casting in a moment of need.",
+      "category": "general",
+      "prerequisite": "Level 4+; Spellcasting or Pact Magic feature",
+      "repeatable": false,
+      "benefits": [
+        {
+          "name": "Ability Score Increase",
+          "text": "Intelligence, Wisdom, or Charisma +1 (max 20)."
+        },
+        {
+          "name": "Swift Invocation",
+          "text": "As an action, cast a spell whose casting time is 1 minute. Once per long rest."
+        }
+      ]
+    }
+  },
+  {
+    "id": "feat.unreflected",
+    "type": "feat",
+    "slug": "unreflected",
+    "name": "Unreflected",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "You cast no reflection or shadow and slip easily from notice.",
+      "category": "origin",
+      "prerequisite": null,
+      "repeatable": false,
+      "benefits": [
+        {
+          "name": "Inscrutable",
+          "text": "Creatures have Disadvantage on Wisdom (Insight) checks against you."
+        },
+        {
+          "name": "Unremarkable",
+          "text": "While among at least two other creatures of your creature type that are within one size of you, you can Hide from creatures outside the group using Charisma (Deception) instead of Dexterity (Stealth), without needing cover or heavy obscurement. You're revealed if you're ever more than 5 feet from at least two such creatures."
+        },
+        {
+          "name": "Empowered Feat (variant)",
+          "text": "At the GM's discretion, if you take this feat after 1st level, also increase one ability score by 1 (max 20)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "feat.bestial-awakening",
+    "type": "feat",
+    "slug": "bestial-awakening",
+    "name": "Bestial Awakening",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "You can take beast form, but silver wounds you terribly.",
+      "category": "dark-bargain",
+      "prerequisite": null,
+      "repeatable": false,
+      "benefits": [
+        {
+          "name": "Beast Skin",
+          "text": "Cast Polymorph once per long rest without a slot or material component; you can also cast it with spell slots. Spellcasting ability when cast without a slot: Intelligence, Wisdom, or Charisma (chosen when you take this bargain)."
+        },
+        {
+          "name": "Price",
+          "text": "**Searing Silver.** Damage from silvered weapons ignores your resistances and immunities. If a silvered weapon damages you or silver touches your bare skin, you can't regain HP until you finish a short or long rest."
+        }
+      ]
+    }
+  },
+  {
+    "id": "feat.call-of-the-lonely",
+    "type": "feat",
+    "slug": "call-of-the-lonely",
+    "name": "Call of the Lonely",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "An eerie companion answers when you are alone, unsettling everyone else.",
+      "category": "dark-bargain",
+      "prerequisite": null,
+      "repeatable": false,
+      "benefits": [
+        {
+          "name": "Never Alone",
+          "text": "Bonus Action while no other creature can see you: summon your companion (Doppelganger stat block) in an unoccupied space within 10 feet. It's friendly, acts on your initiative, and lasts 1 hour or until it dies, you die, or you dismiss it as an action (it drops what it carries). Once per long rest."
+        },
+        {
+          "name": "Precocious Friend",
+          "text": "The companion sometimes brings trinkets, Cursed Curios, or other objects, which may have been taken from someone who wants them back."
+        },
+        {
+          "name": "Price",
+          "text": "**Unsettling Presence.** While the companion is present, any non-hostile creature that starts its turn able to see you or it must succeed on a DC 15 Wisdom save or be Frightened until the start of its next turn."
+        }
+      ]
+    }
+  },
+  {
+    "id": "feat.collector-of-stories",
+    "type": "feat",
+    "slug": "collector-of-stories",
+    "name": "Collector of Stories",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "You can learn any legend, but each one costs you a friendship.",
+      "category": "dark-bargain",
+      "prerequisite": null,
+      "repeatable": false,
+      "benefits": [
+        {
+          "name": "Gathered Tales",
+          "text": "Cast Legend Lore once per long rest without a slot or components; you can also cast it with spell slots. Spellcasting ability when cast without a slot: Intelligence, Wisdom, or Charisma (chosen when you take this bargain)."
+        },
+        {
+          "name": "Price",
+          "text": "**Hoarded Stories.** Each time you cast Legend Lore with this bargain, a friendly NPC of the GM's choice forgets ever meeting you. Their attitude toward you can never rise above Indifferent, and you have Disadvantage on Charisma checks against them."
+        }
+      ]
+    }
+  },
+  {
+    "id": "feat.crooked-fortune",
+    "type": "feat",
+    "slug": "crooked-fortune",
+    "name": "Crooked Fortune",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "Fate lets you dodge disaster, then makes you pay it back.",
+      "category": "dark-bargain",
+      "prerequisite": null,
+      "repeatable": false,
+      "benefits": [
+        {
+          "name": "Cheat Fate",
+          "text": "When you fail a saving throw, succeed instead; if a success would halve damage, you take none. You can't use this again until you've paid the price."
+        },
+        {
+          "name": "Price",
+          "text": "**Delayed Price.** After using Cheat Fate, your next three saving throws have Disadvantage and can't have Advantage, and each one you succeed on gives you 1 Exhaustion level. After the third save resolves, Cheat Fate recharges. The GM can disregard saves made deliberately just to pay the price."
+        }
+      ]
+    }
+  },
+  {
+    "id": "feat.cult-of-personality",
+    "type": "feat",
+    "slug": "cult-of-personality",
+    "name": "Cult of Personality",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "Your magnetic charm wins devoted followers, but you wither without company.",
+      "category": "dark-bargain",
+      "prerequisite": null,
+      "repeatable": false,
+      "benefits": [
+        {
+          "name": "Honeyed Words",
+          "text": "Action: a creature within 60 feet is Charmed by you for 24 hours, until you use this again, or until you or your allies damage it or force it to save. It is your ally and obeys commands that don't harm itself; when it carries out one it finds odious, it makes a DC 15 Wisdom save to end the effect. Afterward it's immune for 24 hours. If immune to Charmed, it instead has Disadvantage on ability checks, attack rolls, and saves until the start of your next turn, and you gain Temporary HP equal to your level. Once per short or long rest."
+        },
+        {
+          "name": "Price",
+          "text": "**Solitary Weakness.** If you start your turn with no allies you can see or hear within 20 feet, you lose all Temporary HP and have Disadvantage on ability checks, attack rolls, and saving throws until the start of your next turn."
+        }
+      ]
+    }
+  },
+  {
+    "id": "feat.hand-of-death",
+    "type": "feat",
+    "slug": "hand-of-death",
+    "name": "Hand of Death",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "Death cannot take you, but it feeds on those around you.",
+      "category": "dark-bargain",
+      "prerequisite": null,
+      "repeatable": false,
+      "benefits": [
+        {
+          "name": "Adamant Endurance",
+          "text": "Advantage on Constitution saving throws."
+        },
+        {
+          "name": "Cling to Life",
+          "text": "When you start your turn at 0 HP or would die, you can instead regain HP equal to half your HP maximum. Single use; afterward you regain only half the normal amount from any healing. When a Humanoid other than you dies within 30 feet, this recharges and your healing returns to normal."
+        },
+        {
+          "name": "Price",
+          "text": "**Death Knell.** Other creatures within 10 feet of you have Disadvantage on Death Saving Throws, and you can't restore HP to a creature at 0 HP by any means."
+        }
+      ]
+    }
+  },
+  {
+    "id": "feat.might-of-the-old",
+    "type": "feat",
+    "slug": "might-of-the-old",
+    "name": "Might of the Old",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "Primeval forest strength fills you, along with a tree's weakness to fire.",
+      "category": "dark-bargain",
+      "prerequisite": null,
+      "repeatable": false,
+      "benefits": [
+        {
+          "name": "Ancient Might",
+          "text": "Strength +2 (max 22); Dexterity −2."
+        },
+        {
+          "name": "Primeval Strength",
+          "text": "Bonus Action: your Strength becomes 25 for 1 minute, and you deal double damage to objects. Once per long rest."
+        },
+        {
+          "name": "Price",
+          "text": "**Dexterity loss.** Dexterity −2 (part of Ancient Might). **Pyre's Price.** Activating Primeval Strength gives you bark-like skin and Vulnerability to Fire damage until you finish a long rest."
+        }
+      ]
+    }
+  },
+  {
+    "id": "feat.self-serving-sacrifice",
+    "type": "feat",
+    "slug": "self-serving-sacrifice",
+    "name": "Self-Serving Sacrifice",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "You can pull others from death's jaws, draining them in the process.",
+      "category": "dark-bargain",
+      "prerequisite": null,
+      "repeatable": false,
+      "benefits": [
+        {
+          "name": "Critical Savior",
+          "text": "Reaction when a creature within 120 feet takes a critical hit or drops to 0 HP: you and it teleport to swap places. Roll d6s equal to half your level: you take that much Force damage, gain Heroic Inspiration, and reduce your Exhaustion by 1; the target regains that many HP and gains 1 Exhaustion level. Once per short or long rest."
+        },
+        {
+          "name": "Final Sacrifice",
+          "text": "Cast True Resurrection without a slot or material components. Spellcasting ability when cast without a slot: Intelligence, Wisdom, or Charisma (chosen when you take this bargain)."
+        },
+        {
+          "name": "Price",
+          "text": "**Draining Presence.** When you finish a short or long rest, each creature within 100 feet loses one Hit Die (before Hit Dice are spent on a short rest). **Final Sacrifice cost.** Casting True Resurrection this way kills you irrevocably; you can't be raised, and your soul haunts the revived creature: halfway through each of its long rests it rolls a d20, and on a 1 you appear as a Wraith within 100 feet that tries to kill it (lasting 8 hours or until destroyed, then not again for 30 days)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "feat.shrouded-spirit",
+    "type": "feat",
+    "slug": "shrouded-spirit",
+    "name": "Shrouded Spirit",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "Death's pall protects you from the Undead while drawing you toward them.",
+      "category": "dark-bargain",
+      "prerequisite": null,
+      "repeatable": false,
+      "benefits": [
+        {
+          "name": "Inured to Undeath",
+          "text": "Resistance to Necrotic damage, and Advantage on saves against spells and effects created by Undead."
+        },
+        {
+          "name": "Price",
+          "text": "**Unholy Appetite.** Eat 1 pound of raw flesh (need not be fresh) each day, or at day's end succeed on a DC 10 Constitution save or gain 1 Exhaustion level. **Withering Soul.** Effects that detect creature type (such as Divine Sense or Detect Evil and Good) treat you as Undead."
+        }
+      ]
+    }
+  },
+  {
+    "id": "feat.skin-of-coffin-nails",
+    "type": "feat",
+    "slug": "skin-of-coffin-nails",
+    "name": "Skin of Coffin Nails",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "Your body turns iron-hard, but water makes it rust.",
+      "category": "dark-bargain",
+      "prerequisite": null,
+      "repeatable": false,
+      "benefits": [
+        {
+          "name": "Iron Grit",
+          "text": "Resistance to Bludgeoning, Piercing, or Slashing damage (chosen when you take this; changeable on a short or long rest). Critical hits of the chosen type become normal hits."
+        },
+        {
+          "name": "Price",
+          "text": "**Watery Doom.** When immersed in water or splashed with at least 1 gallon (including rain), until you finish a short or long rest your Speed and breath-holding time are halved and your Iron Grit resistance becomes Vulnerability. The GM may extend this to other liquids."
+        }
+      ]
+    }
+  },
+  {
+    "id": "feat.stilled-hungers",
+    "type": "feat",
+    "slug": "stilled-hungers",
+    "name": "Stilled Hungers",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "You no longer need food or drink, but your mind grows fragile.",
+      "category": "dark-bargain",
+      "prerequisite": null,
+      "repeatable": false,
+      "benefits": [
+        {
+          "name": "Sated Cravings",
+          "text": "Going without food or water doesn't cause Exhaustion. Resistance to Poison damage and Advantage on saves to avoid or end the Poisoned condition."
+        },
+        {
+          "name": "Price",
+          "text": "**Tenuous Psyche.** Vulnerability to Psychic damage and Disadvantage on saves to avoid or end the Frightened condition. Calm Emotions cast on you suppresses this for its duration."
+        }
+      ]
+    }
+  },
+  {
+    "id": "feat.unquenchable-fury",
+    "type": "feat",
+    "slug": "unquenchable-fury",
+    "name": "Unquenchable Fury",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "You can unleash a battle fury that may consume friend and foe alike.",
+      "category": "dark-bargain",
+      "prerequisite": null,
+      "repeatable": false,
+      "benefits": [
+        {
+          "name": "Furious Onslaught",
+          "text": "As a Bonus Action, or when you take the Attack action, enter a fury: one extra melee attack when you take the Attack action, and reduce all damage you take by your proficiency bonus. It ends if you're Incapacitated, die, or end your turn with no creature you can see or hear within 60 feet. Once per long rest; also recharges when you kill a Humanoid."
+        },
+        {
+          "name": "Price",
+          "text": "**Red Haze.** While in the fury, make a DC 15 Wisdom save at the start of each turn. On a success you may end or continue the fury. On a failure you stop saving and treat the nearest creature you can see or hear (random if tied) as your enemy: each turn you must move toward it and Attack it with melee attacks, switching to the next nearest when it dies or can't be perceived."
+        }
+      ]
+    }
+  },
+  {
+    "id": "feat.wings-of-whispers",
+    "type": "feat",
+    "slug": "wings-of-whispers",
+    "name": "Wings of Whispers",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A shadowy flock of ravens bears you aloft but whispers your secrets.",
+      "category": "dark-bargain",
+      "prerequisite": null,
+      "repeatable": false,
+      "benefits": [
+        {
+          "name": "Murderous Flight",
+          "text": "Bonus Action: gain a Fly Speed equal to your Speed (can hover) for 10 minutes, as shadowy birds swirl within 20 feet of you. Once per short or long rest; you can use it again early by gaining 1 Exhaustion level."
+        },
+        {
+          "name": "Price",
+          "text": "**Whispered Secrets.** The birds stay until you finish a short or long rest. Meanwhile you have Disadvantage on Dexterity (Stealth) checks, and other creatures have Advantage on Wisdom (Insight or Perception) checks against you."
+        }
+      ]
+    }
+  }
+]

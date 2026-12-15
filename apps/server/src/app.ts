@@ -27,8 +27,6 @@ import assetLibraryProgressRoutes from "./routes/asset-library-progress.js";
 import sceneMapAssetRoutes from "./routes/scene-map-assets.js";
 import systemRoutes from "./routes/system.js";
 import auditRoutes from "./routes/audit.js";
-import villageRoutes from "./routes/village.js";
-import craftingCompanionRoutes from "./routes/crafting-companions.js";
 import { sql } from "drizzle-orm";
 import { getStorageHealth, isStorageSqliteError, StorageFullError } from "./services/storage-health.js";
 
@@ -96,8 +94,6 @@ export async function buildApp(db: Db, config: AppConfig) {
   await fastify.register(sceneMapAssetRoutes);
   await fastify.register(systemRoutes);
   await fastify.register(auditRoutes);
-  await fastify.register(villageRoutes);
-  await fastify.register(craftingCompanionRoutes);
 
   const health = async () => ({ status: "ok" as const });
   fastify.get("/health", health);

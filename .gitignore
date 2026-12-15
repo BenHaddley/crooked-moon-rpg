@@ -26,8 +26,8 @@ coverage/
 # Belt-and-suspenders beyond the data/-scoped rules above: catch a stray
 # .sqlite/.sqlite-wal/.sqlite-shm anywhere, in case a database ever gets
 # created outside data/ by mistake. apps/server/data/crooked-moon.sqlite itself
-# was previously committed before these rules existed - see
-# docs/playtest2-production-migration.md for the untracking note.
+# was previously committed before these rules existed and has since been
+# untracked.
 *.sqlite
 *.sqlite-wal
 *.sqlite-shm
@@ -36,11 +36,8 @@ coverage/
 # development database.
 !apps/server/test/fixtures/*.sqlite
 
-# Large Playtest 2 reference bundle. Keep the local source material available
-# to importers, but do not publish the archive or its print-resolution maps in
-# the application repository (individual optimized web assets live elsewhere).
-/docs/MCDM Crows Public Playtest August-Sept 2026.zip
-/docs/MCDM Crows Public Playtest August-Sept 2026/
+# Licensed sourcebook PDFs kept beside the code for reference - never publish.
+*.pdf
 
 # Imported third-party asset libraries (e.g. Forgotten Adventures) - these
 # live under ~/CrookedMoon-Assets/ outside the repo by default and are never

@@ -1,6 +1,4 @@
-// Shared by scripts/backup.ts (the plain CLI) and db-migrate-playtest2.ts
-// (which requires a successful backup before touching a populated
-// database). Uses better-sqlite3's `.backup()` - the real SQLite Online
+// Used by scripts/backup.ts. Uses better-sqlite3's `.backup()` - the real SQLite Online
 // Backup API, not a raw file copy - so it produces a consistent snapshot
 // even against a live WAL-mode database without needing to stop writers
 // first.

@@ -9,8 +9,6 @@ import {
   UpdateSceneInputSchema,
   UpdateFogInputSchema,
   PickUpItemInputSchema,
-  INVENTORY_SLOT_IDS,
-  backpackSlotIndex,
   type Scene,
   type Token,
   type DroppedItem,
@@ -22,11 +20,11 @@ import { requireAuth } from "../auth/plugin.js";
 import { getMembershipRole } from "../services/campaigns.js";
 import { getSceneCampaignId, playerCanAccessScene } from "../services/scenes.js";
 import { revealFromToken } from "../services/fog.js";
-import { broadcastToScene, broadcastToSceneByRole } from "./game-socket.js";
+import { broadcastCharacterUpdate, broadcastToScene, broadcastToSceneByRole } from "./game-socket.js";
 import { loadCharacterWithClasses, loadCharacterSheet } from "../services/characters.js";
 import { canManage } from "./characters.js";
-
-const INVENTORY_SLOT_SET = new Set<string>(INVENTORY_SLOT_IDS);
+import { ContentRepo, monsterData } from "../rules/dnd/content.js";
+import { tokenSizeFor } from "../rules/dnd/monsters.js";
 
 export default async function sceneRoutes(fastify: FastifyInstance) {
   fastify.post("/api/campaigns/:campaignId/scenes", { preHandler: requireAuth }, async (request, reply) => {
@@ -137,7 +135,20 @@ export default async function sceneRoutes(fastify: FastifyInstance) {
       parsed.data.image = character.image;
     }
 
-    const token: Token = { id: randomUUID(), sceneId: id, ...parsed.data, ownerUserId };
+    // A monster token takes its HP, AC and size from the stat block unless
+    // the GM gave them.
+    let monsterFields = { monsterId: null as string | null, currentHp: parsed.data.currentHp ?? null, maxHp: parsed.data.maxHp ?? null, armorClass: parsed.data.armorClass ?? null };
+    let size = parsed.data.size;
+    if (parsed.data.monsterId) {
+      const monster = await new ContentRepo(fastify.db).get("monster", parsed.data.monsterId);
+      if (!monster) return reply.code(400).send({ error: "Unknown monster" });
+      const data = monsterData(monster);
+      const maxHp = parsed.data.maxHp ?? data.hitPoints;
+      monsterFields = { monsterId: monster.id, maxHp, currentHp: parsed.data.currentHp ?? maxHp, armorClass: parsed.data.armorClass ?? data.armorClass };
+      if (request.body && (request.body as { size?: unknown }).size === undefined) size = tokenSizeFor(data.size);
+    }
+
+    const token: Token = { id: randomUUID(), sceneId: id, ...parsed.data, size, ...monsterFields, ownerUserId };
     await fastify.db.insert(tokens).values(token);
     // A GM always learns about a new token (hidden or not); a player only
     // if it's visible to them - mirrors the GET /scenes/:id filter.
@@ -213,9 +224,7 @@ export default async function sceneRoutes(fastify: FastifyInstance) {
   });
 
   // Moves world loot back into a character's inventory. The acting user
-  // must control the destination character (owner or campaign GM, the same
-  // rule as every other inventory mutation) - otherwise anyone in the scene
-  // could stuff items into someone else's backpack.
+  // must control the destination character (owner or campaign GM).
   fastify.post("/api/scenes/:id/dropped-items/:itemId/pickup", { preHandler: requireAuth }, async (request, reply) => {
     const { id, itemId } = request.params as { id: string; itemId: string };
     const campaignId = await getSceneCampaignId(fastify, id);
@@ -225,24 +234,11 @@ export default async function sceneRoutes(fastify: FastifyInstance) {
 
     const parsed = PickUpItemInputSchema.safeParse(request.body);
     if (!parsed.success) return reply.code(400).send({ error: "Invalid input", details: parsed.error.flatten() });
-    if (!INVENTORY_SLOT_SET.has(parsed.data.slot)) return reply.code(400).send({ error: `Unknown inventory slot '${parsed.data.slot}'` });
 
     const character = await loadCharacterWithClasses(fastify, parsed.data.characterId);
     if (!character || !(await canManage(fastify, request.user!.id, character))) {
       return reply.code(404).send({ error: "Character not found" });
     }
-
-    const slotIndex = backpackSlotIndex(parsed.data.slot);
-    if (slotIndex !== null && character.woundedBackpackSlots.includes(slotIndex)) {
-      return reply.code(400).send({ error: "That Backpack slot is wounded and can't hold items" });
-    }
-
-    const [existingAtSlot] = await fastify.db
-      .select({ id: characterInventoryItems.id })
-      .from(characterInventoryItems)
-      .where(and(eq(characterInventoryItems.characterId, parsed.data.characterId), eq(characterInventoryItems.slot, parsed.data.slot)))
-      .limit(1);
-    if (existingAtSlot) return reply.code(409).send({ error: "That slot is already occupied" });
 
     const [item] = await fastify.db.select().from(sceneDroppedItems).where(and(eq(sceneDroppedItems.id, itemId), eq(sceneDroppedItems.sceneId, id))).limit(1);
     if (!item) return reply.code(404).send({ error: "Dropped item not found" });
@@ -251,18 +247,22 @@ export default async function sceneRoutes(fastify: FastifyInstance) {
       id: randomUUID(),
       itemId: item.itemId,
       characterId: parsed.data.characterId,
-      slot: parsed.data.slot as InventoryItem["slot"],
       label: item.label,
+      quantity: item.quantity,
+      equipped: false,
+      attuned: false,
       charges: item.charges,
       maxCharges: item.maxCharges,
-      quantity: item.quantity,
-      bulk: item.bulk,
+      weight: item.weight,
       acBonus: item.acBonus,
+      notes: "",
+      sortOrder: Date.now() % 1_000_000_000,
     };
     await fastify.db.insert(characterInventoryItems).values(inventoryItem);
     await fastify.db.delete(sceneDroppedItems).where(eq(sceneDroppedItems.id, itemId));
 
     broadcastToScene(id, { type: "dropped-item:removed", itemId });
+    void broadcastCharacterUpdate(fastify, character.id).catch((err) => fastify.log.error(err, "character update broadcast failed"));
     return reply.send({ ...inventoryItem, item: await resolveItemDefinition(fastify, inventoryItem.itemId) });
   });
 

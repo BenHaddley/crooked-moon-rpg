@@ -10,19 +10,10 @@
     "test": "vitest run",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx src/scripts/migrate.ts",
-    "db:preflight": "tsx src/scripts/db-preflight.ts",
-    "db:migrate:playtest2": "tsx src/scripts/db-migrate-playtest2.ts",
     "seed:rules": "tsx src/scripts/seed-rules.ts",
-    "seed:playtest2": "tsx src/scripts/seed-playtest2.ts",
-    "wiki:backgrounds": "tsx src/scripts/wiki-to-rules-backgrounds.ts",
-    "wiki:monsters": "tsx src/scripts/wiki-to-rules-monsters.ts",
-    "wiki:species": "tsx src/scripts/wiki-to-rules-species.ts",
-    "wiki:classes": "tsx src/scripts/wiki-to-rules-classes.ts",
-    "wiki:items": "tsx src/scripts/wiki-to-rules-items.ts",
-    "audit:item-assets": "tsx src/scripts/audit-item-assets.ts",
-    "catalog:items:pt2": "tsx src/scripts/import-playtest2-items.ts",
     "backup": "tsx src/scripts/backup.ts",
-    "assets:export-snapshot": "tsx src/scripts/export-asset-snapshot.ts"
+    "assets:export-snapshot": "tsx src/scripts/export-asset-snapshot.ts",
+    "import:srd": "tsx src/scripts/import-srd.ts"
   },
   "dependencies": {
     "@crooked-moon/schema": "workspace:*",

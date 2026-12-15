@@ -1,43 +1,27 @@
 # Attribution Notice
 
-This project's rules data (`rules/legacy/`), wiki transcription (`wiki/`), and derived
-game mechanics are built from *Crows RPG*, version 1.8.1, available at Clockwork Raven
-on itch.io.
+## System Reference Document 5.2
 
-The rulebook's "Licensed Chapters" — Introduction, Species, Traits/Feats/Backgrounds,
-Classes, Combat and Exploration, Equipment, Gods/Religion and Favor, Spells and Rituals,
-and Bestiary and Encounter XP, including all their sub-chapters — are licensed under
-Creative Commons Attribution 4.0 International ("CC-BY-4.0"). This covers the rules,
-mechanics, and full lists in those chapters, but explicitly excludes lore/setting
-material, art, and pictures, which remain All Rights Reserved to their respective owners
-(see below).
+`rules/srd-5.2/` and the rules engine under `apps/server/src/rules/dnd/` are built from
+the System Reference Document 5.2.
 
-Per the terms of that license, this project includes the required attribution statement:
+> This work includes material from the System Reference Document 5.2 ("SRD 5.2") by
+> Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2 is
+> licensed under the Creative Commons Attribution 4.0 International License, available
+> at https://creativecommons.org/licenses/by/4.0/legalcode.
 
-> This work includes material and/or is made as complement on Crows RPG available at
-> Clockwork Raven - itch.io. Which is licensed under Creative Commons Attribution 4.0
-> International ("CC-BY-4.0") found at https://creativecommons.org/licenses/by/4.0/legalcode.en.
+## The Crooked Moon
 
-**Not covered by CC-BY-4.0** (per the rulebook's own license section) and excluded from
-this project's transcription/rules data:
+`rules/crooked-moon/` holds game mechanics (numbers, dice, ranges, prerequisites) for
+content from *The Crooked Moon* by Legends of Avantris, so the app can run a campaign
+for players who own the books. Descriptions are short summaries written for this
+project; no text from the books is reproduced. *The Crooked Moon*, its setting, names,
+text, maps and artwork remain the property of their owners and are not covered by any
+licence in this repository. Book maps and art used in a local campaign live outside
+the repository (`~/CrookedMoon-Assets/`) and must never be committed or distributed.
 
-- Lore and setting material (only mechanics/rules are transcribed here)
-- General and cover artwork — © Dean Spencer, used with permission, all rights reserved
-- Page and cover template — Figu Design, on DriveThruRPG
-
-This project's own code (this repository, excluding the rules data derived from the
-source above) is not itself covered by CC-BY-4.0 and is licensed separately (see the
+This project's own code is not covered by CC-BY-4.0 and is licensed separately (see the
 repository's own license, if any).
-
-## Local rulebook illustrations
-
-The species and class choice illustrations under
-`apps/web/public/assets/compendium/` were extracted from the user's locally supplied
-copy of *Crows RPG 1.8.1* for this application. They are **not** covered by the
-rulebook's CC-BY-4.0 rules license; the book explicitly reserves its art and pictures
-to their respective owners. Their presence in a local working copy is not a grant to
-redistribute, sublicense, or publish them. Confirm permission with the relevant rights
-holders before distributing a build or repository that contains these files.
 
 ## Inventory icon artwork
 

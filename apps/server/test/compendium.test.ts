@@ -1,30 +1,19 @@
 import { describe, it, expect } from "vitest";
 import { createTestApp } from "./helpers.js";
-import { compendiumEntries } from "../src/db/schema.js";
 
 describe("compendium", () => {
   it("lists entries by type and fetches one by type+slug", async () => {
-    const { app, db } = await createTestApp();
-
-    await db.insert(compendiumEntries).values({
-      id: "background.acolyte",
-      type: "background",
-      slug: "acolyte",
-      name: "Acolyte",
-      sourcePage: 80,
-      wikiPageRef: "04-Traits-Feats-and-Backgrounds/4.1-Backgrounds.md",
-      grants: [],
-      choices: [],
-      data: { description: "You receive proficiency in religion skill." },
-    });
+    const { app } = await createTestApp();
 
     const list = await app.inject({ method: "GET", url: "/api/compendium?type=background" });
     expect(list.statusCode).toBe(200);
-    expect(list.json()).toHaveLength(1);
+    const slugs = list.json().map((e: { slug: string }) => e.slug);
+    expect(slugs).toContain("acolyte"); // SRD 5.2
+    expect(slugs).toContain("cultist"); // The Crooked Moon
 
-    const get = await app.inject({ method: "GET", url: "/api/compendium/background/acolyte" });
+    const get = await app.inject({ method: "GET", url: "/api/compendium/monster/the-wicker-man" });
     expect(get.statusCode).toBe(200);
-    expect(get.json().name).toBe("Acolyte");
+    expect(get.json()).toMatchObject({ name: "The Wicker Man", data: { source: "crooked-moon", challengeRating: "15" } });
 
     const missing = await app.inject({ method: "GET", url: "/api/compendium/background/nobody" });
     expect(missing.statusCode).toBe(404);
@@ -32,7 +21,9 @@ describe("compendium", () => {
 
   it("rejects an invalid type", async () => {
     const { app } = await createTestApp();
-    const response = await app.inject({ method: "GET", url: "/api/compendium?type=not-a-real-type" });
-    expect(response.statusCode).toBe(400);
+    for (const type of ["not-a-real-type", "trait", "maneuver"]) {
+      const response = await app.inject({ method: "GET", url: `/api/compendium?type=${type}` });
+      expect(response.statusCode).toBe(400);
+    }
   });
 });

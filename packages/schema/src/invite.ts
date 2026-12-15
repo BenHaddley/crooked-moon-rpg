@@ -31,7 +31,7 @@ export const CreateInviteInputSchema = z.object({
 export type CreateInviteInput = z.infer<typeof CreateInviteInputSchema>;
 
 // What GET /api/invites/:code (unauthenticated preview) and the redeem
-// route return - just enough for "Invite to CROW OR BUST, GM: Ben, Players:
+// route return - just enough for "Invite to The Crooked Moon, GM: Sam, Players:
 // 3" without exposing the invite's internal id/hash/creator to a browser
 // that hasn't redeemed it yet.
 export const InvitePreviewSchema = z.object({

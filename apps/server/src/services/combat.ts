@@ -2,7 +2,6 @@ import type { FastifyInstance } from "fastify";
 import { and, eq, desc } from "drizzle-orm";
 import type { CombatEncounterWithParticipants } from "@crooked-moon/schema";
 import { combatEncounters, combatParticipants } from "../db/schema.js";
-import { rollDice } from "../rules/dice.js";
 
 export async function loadActiveEncounter(
   fastify: FastifyInstance,
@@ -39,15 +38,6 @@ export async function tokenHasCurrentTurn(
   return encounter.participants[encounter.turnIndex]?.tokenId === tokenId;
 }
 
-// STOPGAP, confirmed wrong model: Alpha's actual initiative is side-based
-// (one 1d10 roll per round for PCs+allies vs. enemies, 6+ = PCs/allies go
-// first, order within a side is chosen freely - see wiki/alpha/Core-
-// Rules.md and docs/playtest2-migration.md) - not a per-token d20+bonus
-// roll like this. Left as a flat 1d20 (no bonus - there's no
-// initiativeBonus concept in Alpha) purely so the existing turn-order
-// machinery keeps compiling and functioning until Phase 5's combat
-// rebuild replaces this with the real side-based roll.
-export async function rollInitiativeFor(): Promise<number> {
-  const roll = rollDice("1d20");
-  return roll?.total ?? 0;
-}
+// Initiative: d20 + the token's initiative bonus (Dexterity, plus Proficiency
+// with the Alert feat; a monster's listed initiative), minus Exhaustion.
+export { rollInitiative as rollInitiativeFor } from "./combatants.js";

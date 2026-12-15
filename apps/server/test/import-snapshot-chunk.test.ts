@@ -33,7 +33,7 @@ function buildMultipart(parts: Array<{ name: string; filename?: string; contentT
 
 describe("chunked snapshot upload (import-snapshot-chunk)", () => {
   it("applies the manifest on the first chunk and accumulates files written across later chunks", async () => {
-    const { app } = await createTestApp();
+    const { app } = await createTestApp({ seedRules: false });
     const { cookie } = await registerUser(app, { email: "gm-snapshot-chunk@example.com" });
 
     const libraryId = "11111111-1111-1111-1111-111111111111";
@@ -121,7 +121,7 @@ describe("chunked snapshot upload (import-snapshot-chunk)", () => {
   });
 
   it("rejects a zip-slip filename instead of writing outside the asset library directory, and requires auth", async () => {
-    const { app } = await createTestApp();
+    const { app } = await createTestApp({ seedRules: false });
 
     const unauthenticated = await app.inject({
       method: "POST",

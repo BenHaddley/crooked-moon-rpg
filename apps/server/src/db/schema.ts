@@ -35,34 +35,6 @@ export const campaigns = sqliteTable("campaigns", {
   createdAt: text("created_at").notNull(),
 });
 
-export const villages = sqliteTable("villages", {
-  campaignId: text("campaign_id").primaryKey().references(() => campaigns.id),
-  prosperity: integer("prosperity").notNull().default(0),
-  day: integer("day").notNull().default(1),
-});
-
-export const villageInstitutions = sqliteTable("village_institutions", {
-  campaignId: text("campaign_id").notNull().references(() => campaigns.id),
-  name: text("name").notNull(),
-  level: integer("level").notNull().default(0),
-}, (table) => [primaryKey({ columns: [table.campaignId, table.name] })]);
-
-export const villageEvents = sqliteTable("village_events", {
-  id: text("id").primaryKey(), campaignId: text("campaign_id").notNull().references(() => campaigns.id),
-  roll: integer("roll").notNull(), title: text("title").notNull(), description: text("description").notNull(), createdAt: text("created_at").notNull(),
-});
-
-export const villageNpcConnections = sqliteTable("village_npc_connections", {
-  id: text("id").primaryKey(), campaignId: text("campaign_id").notNull().references(() => campaigns.id),
-  characterId: text("character_id").notNull().references(() => characters.id), npcId: text("npc_id").references(() => npcs.id),
-  connectionType: text("connection_type").notNull(), notes: text("notes"),
-});
-
-export const companions = sqliteTable("companions", { id:text("id").primaryKey(),campaignId:text("campaign_id").notNull().references(()=>campaigns.id),ownerCharacterId:text("owner_character_id").references(()=>characters.id),kind:text("kind",{enum:["pet","hireling","vehicle"]}).notNull(),name:text("name").notNull(),definitionId:text("definition_id"),power:integer("power").notNull().default(0),currentStamina:integer("current_stamina").notNull().default(0),maxStamina:integer("max_stamina").notNull().default(0),slots:integer("slots").notNull().default(0),dailyCostGc:integer("daily_cost_gc").notNull().default(0),status:text("status",{enum:["active","dismissed","dead"]}).notNull().default("active"),data:text("data",{mode:"json"}).notNull().default(sql`'{}'`).$type<Record<string,unknown>>() });
-export const characterCraftingMaterials=sqliteTable("character_crafting_materials",{characterId:text("character_id").notNull().references(()=>characters.id),materialId:text("material_id").notNull(),quantity:integer("quantity").notNull().default(0)},table=>[primaryKey({columns:[table.characterId,table.materialId]})]);
-export const craftingProjects=sqliteTable("crafting_projects",{id:text("id").primaryKey(),campaignId:text("campaign_id").references(()=>campaigns.id),characterId:text("character_id").notNull().references(()=>characters.id),recipeId:text("recipe_id").notNull(),targetInventoryItemId:text("target_inventory_item_id").references(()=>characterInventoryItems.id),progress:integer("progress").notNull().default(0),goal:integer("goal").notNull(),status:text("status",{enum:["active","complete","cancelled"]}).notNull().default("active"),source:text("source",{enum:["personal","institution"]}).notNull(),rush:integer("rush",{mode:"boolean"}).notNull().default(false),createdAt:text("created_at").notNull(),completedAt:text("completed_at")});
-export const inventoryItemUpgrades=sqliteTable("inventory_item_upgrades",{id:text("id").primaryKey(),inventoryItemId:text("inventory_item_id").notNull().references(()=>characterInventoryItems.id),upgradeId:text("upgrade_id").notNull(),appliedAt:text("applied_at").notNull()},table=>[unique().on(table.inventoryItemId,table.upgradeId)]);
-
 // Only a SHA-256 hash of the invite code is ever stored, never the code
 // itself - the raw code is returned once, at creation, the same way a
 // password-reset link's token is: possessing the hash doesn't let anyone
@@ -98,6 +70,9 @@ export const campaignMembers = sqliteTable(
   (table) => [primaryKey({ columns: [table.campaignId, table.userId] })],
 );
 
+// A D&D 5e (2024) character. Derived numbers (modifiers, AC, attacks, spell
+// slot maxima) are computed by apps/server/src/rules/dnd/sheet.ts from these
+// columns, the class levels below, the inventory and the compendium.
 export const characters = sqliteTable("characters", {
   id: text("id").primaryKey(),
   ownerUserId: text("owner_user_id")
@@ -106,66 +81,27 @@ export const characters = sqliteTable("characters", {
   campaignId: text("campaign_id").references(() => campaigns.id),
   name: text("name").notNull(),
   image: text("image"),
-  // Nullable, not dropped - whether species/ancestry exists as an Alpha
-  // character-creation concept at all is still unresolved (see
-  // docs/alpha-rules-migration.md). Old wrong-book species ids are gone;
-  // nothing currently writes this column.
+  // Compendium ids, e.g. "species.human", "background.cm-wanderer".
   speciesId: text("species_id"),
   backgroundId: text("background_id"),
-  // Alpha's three characteristics - see rules/alpha/characteristics.ts.
-  // Replaces the old six-score (str/dex/con/int/wis/cha) JSON blob.
-  strength: integer("strength").notNull().default(0),
-  agility: integer("agility").notNull().default(0),
-  mind: integer("mind").notNull().default(0),
-  // XP-based advancement replaces the old class-level+hit-die-per-level
-  // model - see docs/alpha-rebuild-roadmap.md Phase 8. No formula for what
-  // unspentXp spends on or what totalXp thresholds grant yet; that's
-  // blocked on the Characters playtest booklet.
-  unspentXp: integer("unspent_xp").notNull().default(0),
-  totalXp: integer("total_xp").notNull().default(0),
-  // Treasure XP waits here until a rest completes. This prevents clients
-  // from turning map pickups directly into spendable advancement currency.
-  pendingXp: integer("pending_xp").notNull().default(0),
-  favor: integer("favor").notNull().default(0),
-  // Stamina is now the character's ONLY health resource (no separate HP,
-  // no Mana/MP - see wiki/alpha/Character-and-Inventory.md). Column names
-  // unchanged from the old house-rule Stamina resource; only the meaning
-  // and the formula that fills them changed.
-  currentStamina: integer("current_stamina").notNull().default(0),
-  maxStamina: integer("max_stamina").notNull().default(0),
-  // Flat currency ("gc" - gold coins), no denomination tiers - replaces
-  // the old copper-denominated pp/gp/sp/cp system.
-  currentGc: integer("current_gc").notNull().default(0),
-  // JSON array of Backpack slot indices (0-9) currently wounded - see
-  // characterInventoryItems below and the wound routes in
-  // apps/server/src/routes/characters.ts.
-  woundedBackpackSlots: text("wounded_backpack_slots", { mode: "json" })
-    .notNull()
-    .default(sql`'[]'`)
-    .$type<number[]>(),
-  // "legacy" marks a character created before the Playtest 2 schema
-  // migration - its characteristics/Stamina are just column defaults, not
-  // real values, since nothing carried them over (see migration 0021).
-  // "crooked-moon" (migration 0031) marks a D&D 5e character for The
-  // Crooked Moon campaign; its dnd columns below are authoritative and
-  // the Alpha columns above are inert defaults.
-  rulesetVersion: text("ruleset_version").notNull().default("playtest2").$type<"legacy" | "playtest2" | "crooked-moon">(),
-  // Crooked Moon (5e) - six ability scores (full names live in the
-  // schema's AbilityScores; columns stay short).
-  str: integer("str"),
-  dex: integer("dex"),
-  con: integer("con"),
-  int: integer("int"),
-  wis: integer("wis"),
-  cha: integer("cha"),
-  currentHp: integer("current_hp"),
-  maxHp: integer("max_hp"),
+  // Ability scores including every increase taken so far.
+  strength: integer("str").notNull().default(10),
+  dexterity: integer("dex").notNull().default(10),
+  constitution: integer("con").notNull().default(10),
+  intelligence: integer("int").notNull().default(10),
+  wisdom: integer("wis").notNull().default(10),
+  charisma: integer("cha").notNull().default(10),
+  currentHp: integer("current_hp").notNull().default(0),
+  maxHp: integer("max_hp").notNull().default(0),
   temporaryHp: integer("temporary_hp").notNull().default(0),
   armorClassOverride: integer("armor_class_override"),
-  inspiration: integer("inspiration", { mode: "boolean" }).notNull().default(false),
+  heroicInspiration: integer("heroic_inspiration", { mode: "boolean" }).notNull().default(false),
   deathSaveSuccesses: integer("death_save_successes").notNull().default(0),
   deathSaveFailures: integer("death_save_failures").notNull().default(0),
-  hitDiceUsed: integer("hit_dice_used").notNull().default(0),
+  exhaustion: integer("exhaustion").notNull().default(0),
+  // Hit Point Dice spent, by die size: { "d10": 2 }.
+  hitDiceUsed: text("hit_dice_used", { mode: "json" }).notNull().default(sql`'{}'`).$type<Record<string, number>>(),
+  experiencePoints: integer("experience_points").notNull().default(0),
   currencyCp: integer("currency_cp").notNull().default(0),
   currencySp: integer("currency_sp").notNull().default(0),
   currencyEp: integer("currency_ep").notNull().default(0),
@@ -173,84 +109,23 @@ export const characters = sqliteTable("characters", {
   currencyPp: integer("currency_pp").notNull().default(0),
   skillProficiencies: text("skill_proficiencies", { mode: "json" }).notNull().default(sql`'[]'`).$type<string[]>(),
   skillExpertises: text("skill_expertises", { mode: "json" }).notNull().default(sql`'[]'`).$type<string[]>(),
+  savingThrowProficiencies: text("saving_throw_proficiencies", { mode: "json" }).notNull().default(sql`'[]'`).$type<string[]>(),
   languageProficiencies: text("language_proficiencies", { mode: "json" }).notNull().default(sql`'[]'`).$type<string[]>(),
   toolProficiencies: text("tool_proficiencies", { mode: "json" }).notNull().default(sql`'[]'`).$type<string[]>(),
   weaponProficiencies: text("weapon_proficiencies", { mode: "json" }).notNull().default(sql`'[]'`).$type<string[]>(),
-  armorProficiencies: text("armor_proficiencies", { mode: "json" }).notNull().default(sql`'[]'`).$type<string[]>(),
+  armorTraining: text("armor_training", { mode: "json" }).notNull().default(sql`'[]'`).$type<string[]>(),
+  // [{ slug, source, level, choices }] - see CharacterFeatSchema.
+  feats: text("feats", { mode: "json" }).notNull().default(sql`'[]'`).$type<Array<{ slug: string; source: string; level: number | null; choices: Record<string, unknown> }>>(),
   knownSpells: text("known_spells", { mode: "json" }).notNull().default(sql`'[]'`).$type<string[]>(),
   preparedSpells: text("prepared_spells", { mode: "json" }).notNull().default(sql`'[]'`).$type<string[]>(),
   spellSlotsRemaining: text("spell_slots_remaining", { mode: "json" }).notNull().default(sql`'{}'`).$type<Record<string, number>>(),
+  creationChoices: text("creation_choices", { mode: "json" }).notNull().default(sql`'{}'`).$type<Record<string, unknown>>(),
   alignment: text("alignment"),
-  deity: text("deity"),
-  lifecycleStatus: text("lifecycle_status", { enum: ["active", "dead", "retired"] }).notNull().default("active"),
-  retirementBenefit: text("retirement_benefit", { enum: ["best_steward_ever", "crow_daddy", "generous_benefactor", "master_mentor", "work_with_my_hands"] }),
-  retiredAt: text("retired_at"),
+  notes: text("notes").notNull().default(""),
+  lifecycleStatus: text("lifecycle_status", { enum: ["active", "dead"] }).notNull().default("active"),
   createdAt: text("created_at").notNull(),
   updatedAt: text("updated_at").notNull(),
 });
-
-export const characterXpLedger = sqliteTable("character_xp_ledger", {
-  id: text("id").primaryKey(),
-  characterId: text("character_id").notNull().references(() => characters.id),
-  amount: integer("amount").notNull(),
-  state: text("state", { enum: ["pending", "settled", "spent", "adjustment"] }).notNull(),
-  reason: text("reason").notNull(),
-  createdBy: text("created_by").notNull().references(() => users.id),
-  createdAt: text("created_at").notNull(),
-});
-
-export const characterAdvancements = sqliteTable(
-  "character_advancements",
-  {
-    id: text("id").primaryKey(),
-    characterId: text("character_id").notNull().references(() => characters.id),
-    track: text("track", { enum: ["expertise_stamina", "characteristic"] }).notNull(),
-    threshold: integer("threshold").notNull(),
-    choice: text("choice").notNull(),
-    characteristic: text("characteristic", { enum: ["strength", "agility", "mind"] }),
-    staminaGained: integer("stamina_gained").notNull().default(0),
-    expertiseUsesGained: integer("expertise_uses_gained").notNull().default(0),
-    createdAt: text("created_at").notNull(),
-  },
-  (table) => [unique().on(table.characterId, table.track, table.threshold)],
-);
-
-export const characterExpertises = sqliteTable(
-  "character_expertises",
-  {
-    id: text("id").primaryKey(),
-    characterId: text("character_id").notNull().references(() => characters.id),
-    name: text("name").notNull(),
-    category: text("category", { enum: ["general", "spellcasting", "weapon"] }).notNull(),
-    currentUses: integer("current_uses").notNull(),
-    maxUses: integer("max_uses").notNull(),
-    advancementUses: integer("advancement_uses").notNull().default(0),
-    source: text("source", { enum: ["background", "advancement"] }).notNull(),
-    createdAt: text("created_at").notNull(),
-    updatedAt: text("updated_at").notNull(),
-  },
-  (table) => [unique().on(table.characterId, table.name)],
-);
-
-export const replacementBackgroundOffers = sqliteTable("replacement_background_offers", {
-  id: text("id").primaryKey(),
-  predecessorCharacterId: text("predecessor_character_id").notNull().references(() => characters.id),
-  ownerUserId: text("owner_user_id").notNull().references(() => users.id),
-  campaignId: text("campaign_id").references(() => campaigns.id),
-  backgroundIds: text("background_ids", { mode: "json" }).notNull().$type<string[]>(),
-  rollCount: integer("roll_count").notNull(),
-  usedAt: text("used_at"),
-  createdAt: text("created_at").notNull(),
-});
-
-export const characterTraits = sqliteTable("character_traits", {
-  id: text("id").primaryKey(),
-  characterId: text("character_id").notNull().references(() => characters.id),
-  traitId: text("trait_id").notNull(),
-  source: text("source", { enum: ["background", "purchased"] }).notNull(),
-  xpSpent: integer("xp_spent").notNull().default(0),
-  createdAt: text("created_at").notNull(),
-}, (table) => [unique().on(table.characterId, table.traitId)]);
 
 export const characterClassLevels = sqliteTable("character_class_levels", {
   id: text("id").primaryKey(),
@@ -259,9 +134,11 @@ export const characterClassLevels = sqliteTable("character_class_levels", {
     .references(() => characters.id),
   classId: text("class_id").notNull(),
   levels: integer("levels").notNull(),
-  // Crooked Moon Folk Horror subclass slug (compendium "subclass"), or
-  // null when the character follows a core-rules subclass.
+  // Compendium subclass id, once chosen (class level 3).
   subclassId: text("subclass_id"),
+  // Order the classes were taken in; position 0 is the starting class
+  // (which decides saving throw proficiencies and starting HP).
+  position: integer("position").notNull().default(0),
 });
 
 export const journalEntries = sqliteTable("journal_entries", {
@@ -361,6 +238,11 @@ export const tokens = sqliteTable("tokens", {
   ownerUserId: text("owner_user_id").references(() => users.id),
   gmOnly: integer("gm_only", { mode: "boolean" }).notNull().default(false),
   visionRadius: real("vision_radius"),
+  // Monster tokens: compendium stat block id plus this token's own HP/AC.
+  monsterId: text("monster_id"),
+  currentHp: integer("current_hp"),
+  maxHp: integer("max_hp"),
+  armorClass: integer("armor_class"),
 });
 
 export const characterConditions = sqliteTable("character_conditions", {
@@ -368,57 +250,41 @@ export const characterConditions = sqliteTable("character_conditions", {
   characterId: text("character_id")
     .notNull()
     .references(() => characters.id),
-  // Free-text, not a compendium reference - see CharacterConditionSchema in
-  // packages/schema/src/condition.ts for why (5.5 Conditions is still an
-  // untranscribed stub in the source book).
+  // Usually an SRD condition name; free text allowed (see condition.ts).
   name: text("name").notNull(),
   source: text("source"),
-  // Both null = indefinite, cleared manually (a GM removing it is always
-  // valid regardless of duration type). "rounds" countable durations are
-  // decremented by whatever advances combat rounds; nothing currently does,
-  // so remainingRounds only ever changes via explicit GM edits until a
-  // round-tracking system exists to decrement it automatically.
+  // "indefinite" conditions are cleared manually; "rounds" ones count down
+  // via GM edits.
   durationType: text("duration_type", { enum: ["rounds", "indefinite"] }).notNull().default("indefinite"),
   remainingRounds: integer("remaining_rounds"),
   appliedAt: text("applied_at").notNull(),
 });
 
-// One row per occupied slot - an empty slot simply has no row, rather than
-// a row with null fields. `slot` is a fixed id from the UI's own slot
-// layout ("hand:0".."hand:1", "belt:0".."belt:3", "backpack:0".."backpack:9")
-// rather than a free-floating position, so "move to an empty slot" and
-// "swap two slots" are both just upserts/deletes keyed by (characterId,
-// slot) - no separate ordering/position column to keep in sync. There's no
-// item compendium yet (only species/class/background/monster types exist),
-// so items are freeform label+bulk+charges rather than referencing a
-// shared item definition - the same simplification the rest of this build
-// has made elsewhere (e.g. combat's attack expression isn't tied to a
-// weapon record either).
-export const characterInventoryItems = sqliteTable(
-  "character_inventory_items",
-  {
-    id: text("id").primaryKey(),
-    itemId: text("item_id"),
-    characterId: text("character_id")
-      .notNull()
-      .references(() => characters.id),
-    slot: text("slot").notNull(),
-    label: text("label").notNull(),
-    charges: integer("charges"),
-    maxCharges: integer("max_charges"),
-    quantity: integer("quantity").notNull().default(1),
-    bulk: real("bulk").notNull().default(0),
-    acBonus: integer("ac_bonus").notNull().default(0),
-  },
-  (table) => [unique().on(table.characterId, table.slot)],
-);
+// A carried item. `equipped` marks worn armor, a held shield and weapons in
+// hand; `attuned` marks attuned magic items. itemId is a compendium item id,
+// or null for a custom item.
+export const characterInventoryItems = sqliteTable("character_inventory_items", {
+  id: text("id").primaryKey(),
+  itemId: text("item_id"),
+  characterId: text("character_id")
+    .notNull()
+    .references(() => characters.id),
+  label: text("label").notNull(),
+  quantity: integer("quantity").notNull().default(1),
+  equipped: integer("equipped", { mode: "boolean" }).notNull().default(false),
+  attuned: integer("attuned", { mode: "boolean" }).notNull().default(false),
+  charges: integer("charges"),
+  maxCharges: integer("max_charges"),
+  // Pounds per unit.
+  weight: real("weight").notNull().default(0),
+  acBonus: integer("ac_bonus").notNull().default(0),
+  notes: text("notes").notNull().default(""),
+  sortOrder: integer("sort_order").notNull().default(0),
+});
 
-// World loot sitting on a scene's map - created when an item is voluntarily
-// dropped or forced off a character by a wounded Backpack slot, removed
-// only on pickup or GM cleanup. `droppedByCharacterId` is nullable (not a
-// hard FK-on-delete concern here) since a dropped item deliberately
-// outlives whatever character last held it - deleting that character
-// shouldn't delete loot already sitting on the ground.
+// Loot on a scene's map, dropped by a character or placed by the GM; removed
+// on pickup or GM cleanup. droppedByCharacterId is deliberately not a
+// foreign key: loot outlives the character that dropped it.
 export const sceneDroppedItems = sqliteTable("scene_dropped_items", {
   id: text("id").primaryKey(),
   itemId: text("item_id"),
@@ -432,7 +298,7 @@ export const sceneDroppedItems = sqliteTable("scene_dropped_items", {
   label: text("label").notNull(),
   charges: integer("charges"),
   maxCharges: integer("max_charges"),
-  bulk: real("bulk").notNull().default(0),
+  weight: real("weight").notNull().default(0),
   acBonus: integer("ac_bonus").notNull().default(0),
   quantity: integer("quantity").notNull().default(1),
   createdAt: text("created_at").notNull(),
@@ -470,17 +336,12 @@ export const compendiumEntries = sqliteTable(
         "class",
         "subclass",
         "feat",
-        "trait",
         "background",
         "spell",
         "item",
         "monster",
         "condition",
         "rule",
-        "expertise",
-        "maneuver",
-        "reaction",
-        "encounter",
       ],
     }).notNull(),
     slug: text("slug").notNull(),
@@ -577,7 +438,7 @@ export const assetFiles = sqliteTable(
 
 // A decorative, non-combat prop placed on a scene's map from an asset
 // library - deliberately NOT sceneDroppedItems (that's inventory loot with
-// bulk/charges/pickup semantics, which don't apply to a painted floor tile).
+// charges/pickup semantics, which don't apply to a painted floor tile).
 export const sceneMapAssets = sqliteTable("scene_map_assets", {
   id: text("id").primaryKey(),
   sceneId: text("scene_id")

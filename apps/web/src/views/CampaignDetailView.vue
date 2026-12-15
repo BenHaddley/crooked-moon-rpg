@@ -8,7 +8,6 @@ import { useAuthStore } from "../stores/auth.js";
 import QuestList from "../components/QuestList.vue";
 import JournalList from "../components/JournalList.vue";
 import NpcList from "../components/NpcList.vue";
-import VillagePanel from "../components/VillagePanel.vue";
 
 const props = defineProps<{ id: string }>();
 const auth = useAuthStore();
@@ -208,7 +207,10 @@ const activity = computed(() => [
 const mine = computed(() => presence.value.find(m => m.userId === auth.user?.id));
 const characterFor = (userId: string) => party.value.find(c => c.ownerUserId === userId);
 const onlineMember = (userId: string) => presence.value.find(m => m.userId === userId);
-const className = (c: CharacterSheet) => c.classLevels[0]?.classId ?? "Adventurer";
+// "class.fighter" -> "Fighter"; multiclass characters list every class.
+const slugLabel = (id: string) => (id.split(".").pop() ?? id).split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+const className = (c: CharacterSheet) =>
+  c.classLevels.length ? c.classLevels.map((cl) => `${slugLabel(cl.classId)} ${cl.levels}`).join(" / ") : "No class";
 const dateTime = (value: string | null) => value ? new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(new Date(value)) : "Not started";
 const shortTime = (value: string) => new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" }).format(new Date(value));
 
@@ -377,7 +379,7 @@ async function handleInvite() {
                 <div class="character-heading"><h3>{{ characterFor(member.userId)!.name }}</h3></div>
                 <p class="connection-line"><i :class="onlineIds.has(member.userId) ? 'dot-online' : 'dot-offline'" /> {{ member.displayName }} · {{ onlineIds.has(member.userId) ? "Connected" : "Offline" }}</p>
                 <p>{{ className(characterFor(member.userId)!) }}</p>
-                <div class="character-stats"><span><small>A</small><b>{{ characterFor(member.userId)!.agility >= 0 ? "+" : "" }}{{ characterFor(member.userId)!.agility }}</b></span><span><small>M</small><b>{{ characterFor(member.userId)!.mind >= 0 ? "+" : "" }}{{ characterFor(member.userId)!.mind }}</b></span><span><small>S</small><b>{{ characterFor(member.userId)!.strength >= 0 ? "+" : "" }}{{ characterFor(member.userId)!.strength }}</b></span><span><small>Stamina</small><b>{{ characterFor(member.userId)!.currentStamina }}/{{ characterFor(member.userId)!.maxStamina }}</b></span></div>
+                <div class="character-stats"><span><small>Level</small><b>{{ characterFor(member.userId)!.computed.level }}</b></span><span><small>HP</small><b>{{ characterFor(member.userId)!.currentHp }}/{{ characterFor(member.userId)!.maxHp }}<template v-if="characterFor(member.userId)!.temporaryHp"> +{{ characterFor(member.userId)!.temporaryHp }}</template></b></span><span><small>AC</small><b>{{ characterFor(member.userId)!.computed.armorClass }}</b></span><span title="Passive Perception"><small>Passive Perc.</small><b>{{ characterFor(member.userId)!.computed.passivePerception }}</b></span></div>
                 <div class="card-actions"><RouterLink :to="{ name:'character-sheet', params:{ id:characterFor(member.userId)!.id } }">View Sheet</RouterLink><RouterLink v-if="latestScene" :to="{ name:'game', params:{ id:latestScene.id } }">Open in VTT</RouterLink></div>
                 <button v-if="member.userId === auth.user?.id && myOtherCharacters.length" type="button" class="choose-character switch-character" @click="showCharacterPicker = true">Switch Character</button>
                 <button
@@ -404,8 +406,8 @@ async function handleInvite() {
         </section>
 
         <details class="campaign-tabs-collapse">
-          <summary>More: Activity, Village, Quests, Journal, NPCs, Members, Map, Compendium</summary>
-          <nav class="campaign-tabs"><a href="#activity">Activity</a><a href="#village">Village</a><a href="#quests">Quests</a><a href="#journal">Journal</a><a href="#npcs">NPCs</a><a href="#members">Members</a><RouterLink :to="{ name:'game-lobby', params:{ campaignId:campaign.id } }">Map</RouterLink><RouterLink :to="{ name:'compendium' }">Compendium</RouterLink></nav>
+          <summary>More: Activity, Quests, Journal, NPCs, Members, Map, Compendium</summary>
+          <nav class="campaign-tabs"><a href="#activity">Activity</a><a href="#quests">Quests</a><a href="#journal">Journal</a><a href="#npcs">NPCs</a><a href="#members">Members</a><RouterLink :to="{ name:'game-lobby', params:{ campaignId:campaign.id } }">Map</RouterLink><RouterLink :to="{ name:'compendium' }">Compendium</RouterLink></nav>
           <section id="activity" class="activity-panel"><h2>Recent activity</h2><template v-if="campaign.role==='gm'&&auditEvents.length"><div v-for="event in auditEvents.slice(0,12)" :key="event.id" class="activity-row audit-row"><span>↶</span><b>{{ event.summary }} <small>by {{ event.actorName }}</small></b><time>{{ shortTime(event.createdAt) }} <button v-if="event.undoable&&!event.undoneAt" :disabled="undoingEventId===event.id" @click="undoAudit(event)">Undo</button><em v-else-if="event.undoneAt">Undone</em></time></div></template><p v-if="!activity.length&&!auditEvents.length" class="muted">The campaign is quiet—for now.</p><div v-for="item in activity" :key="item.id" class="activity-row"><span>{{ item.icon }}</span><b>{{ item.text }}</b><time>{{ shortTime(item.at) }}</time></div></section>
         </details>
       </div>
@@ -427,8 +429,6 @@ async function handleInvite() {
         <section class="side-panel notes-panel"><h2>Campaign Notes</h2><p v-if="activeQuest"><b>Current quest: {{ activeQuest.title }}</b><br />{{ activeQuest.description }}</p><p v-else class="flavour">The land is broken.<br />The crooked moon still watches.<br />Trust no shadow.</p></section>
       </aside>
     </div>
-
-    <VillagePanel :campaign-id="campaign.id" :is-gm="campaign.role==='gm'" :party="party" />
 
     <details class="campaign-tools-collapse">
       <summary>Quests, Journal, NPCs &amp; Members</summary>
@@ -452,7 +452,7 @@ async function handleInvite() {
         >
           <span>{{ c.name }}</span>
           <span class="muted" style="text-align: right">
-            {{ c.classLevels[0]?.classId ?? c.backgroundId ?? "Crow" }}
+            {{ className(c) }}
             <template v-if="c.campaignId"><br /><small>Currently in another campaign</small></template>
           </span>
         </button>

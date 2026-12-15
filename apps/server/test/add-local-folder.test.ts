@@ -28,7 +28,7 @@ function buildLargeFolder(fileCount: number): string {
 
 describe("add a local folder directly (no zip/archive step)", () => {
   it("registers an already-extracted folder and indexes its images in place, without touching Downloads or requiring a zip", async () => {
-    const { app } = await createTestApp();
+    const { app } = await createTestApp({ seedRules: false });
     const { cookie } = await registerUser(app, { email: "gm-add-folder-1@example.com" });
     const dir = buildRealFolder();
 
@@ -50,7 +50,7 @@ describe("add a local folder directly (no zip/archive step)", () => {
   });
 
   it("re-adding the same folder reuses the existing library instead of creating a duplicate", async () => {
-    const { app } = await createTestApp();
+    const { app } = await createTestApp({ seedRules: false });
     const { cookie } = await registerUser(app, { email: "gm-add-folder-2@example.com" });
     const dir = buildRealFolder();
 
@@ -64,12 +64,12 @@ describe("add a local folder directly (no zip/archive step)", () => {
   });
 
   it("rejects a path that isn't a real, readable directory", async () => {
-    const { app } = await createTestApp();
+    const { app } = await createTestApp({ seedRules: false });
     await expect(registerLocalFolder(app, "Nope", "/definitely/not/a/real/path/xyz")).rejects.toThrow(/isn't a folder/);
   });
 
   it("previews a folder (count + size estimate) without indexing anything or touching the database", async () => {
-    const { app } = await createTestApp();
+    const { app } = await createTestApp({ seedRules: false });
     const { cookie } = await registerUser(app, { email: "gm-preview-folder@example.com" });
     const dir = buildRealFolder();
 
@@ -89,7 +89,7 @@ describe("add a local folder directly (no zip/archive step)", () => {
   });
 
   it("previewing a bad path returns zero rather than erroring", async () => {
-    const { app } = await createTestApp();
+    const { app } = await createTestApp({ seedRules: false });
     const { cookie } = await registerUser(app, { email: "gm-preview-bad@example.com" });
 
     const preview = await app.inject({
@@ -103,7 +103,7 @@ describe("add a local folder directly (no zip/archive step)", () => {
   });
 
   it("browses server directories (server-side folder-picker stand-in)", async () => {
-    const { app } = await createTestApp();
+    const { app } = await createTestApp({ seedRules: false });
     const { cookie } = await registerUser(app, { email: "gm-browse-dir@example.com" });
     const dir = buildRealFolder();
 
@@ -130,7 +130,7 @@ describe("add a local folder directly (no zip/archive step)", () => {
   });
 
   it("cancelling a running reindex stops it early, leaving partial progress that a later reindex resumes", async () => {
-    const { app } = await createTestApp();
+    const { app } = await createTestApp({ seedRules: false });
     const { cookie } = await registerUser(app, { email: "gm-cancel-reindex@example.com" });
     const dir = buildLargeFolder(300);
 
@@ -183,7 +183,7 @@ describe("add a local folder directly (no zip/archive step)", () => {
 
   it("the sniff-folder route requires auth and validates its input", async () => {
     const dir = buildRealFolder();
-    const { app } = await createTestApp();
+    const { app } = await createTestApp({ seedRules: false });
 
     const unauthenticated = await app.inject({ method: "POST", url: "/api/asset-libraries/sniff-folder", payload: { directory: dir } });
     expect(unauthenticated.statusCode).toBe(401);
@@ -197,7 +197,7 @@ describe("add a local folder directly (no zip/archive step)", () => {
   });
 
   it("the cancel route requires auth and accepts a request even with nothing running", async () => {
-    const { app } = await createTestApp();
+    const { app } = await createTestApp({ seedRules: false });
     const dir = buildRealFolder();
     const { libraryId } = await registerLocalFolder(app, "Cancel Route Test", dir);
 
@@ -210,7 +210,7 @@ describe("add a local folder directly (no zip/archive step)", () => {
   });
 
   it("the HTTP route requires auth and validates its input", async () => {
-    const { app } = await createTestApp();
+    const { app } = await createTestApp({ seedRules: false });
     const dir = buildRealFolder();
 
     const unauthenticated = await app.inject({ method: "POST", url: "/api/asset-libraries/add-folder", payload: { name: "X", directory: dir } });
@@ -234,7 +234,7 @@ describe("add a local folder directly (no zip/archive step)", () => {
   });
 
   it("surfaces recently-added and random assets for the drawer's 'new' strip and 'surprise me' button", async () => {
-    const { app } = await createTestApp();
+    const { app } = await createTestApp({ seedRules: false });
     const { cookie } = await registerUser(app, { email: "gm-recent-random@example.com" });
     const dir = buildRealFolder();
 

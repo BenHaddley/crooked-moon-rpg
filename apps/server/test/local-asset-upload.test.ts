@@ -26,7 +26,7 @@ function buildMultipart(fields: { filename: string; contentType: string; data: B
 
 describe("local asset upload (My Computer source)", () => {
   it("uploads a local file, thumbnails it under a 'My Computer' library, and makes it placeable on a scene", async () => {
-    const { app } = await createTestApp();
+    const { app } = await createTestApp({ seedRules: false });
     const { cookie } = await registerUser(app, { email: "gm-local-asset@example.com" });
 
     const { body, contentType } = buildMultipart({ filename: "my-prop.png", contentType: "image/png", data: TINY_PNG });
@@ -87,7 +87,7 @@ describe("local asset upload (My Computer source)", () => {
   });
 
   it("dedupes identical content uploaded under a different filename - never stores or thumbnails it twice", async () => {
-    const { app } = await createTestApp();
+    const { app } = await createTestApp({ seedRules: false });
     const { cookie } = await registerUser(app, { email: "gm-local-dedupe@example.com" });
 
     const first = buildMultipart({ filename: "a.png", contentType: "image/png", data: TINY_PNG });
@@ -117,7 +117,7 @@ describe("local asset upload (My Computer source)", () => {
   });
 
   it("rejects a non-image upload", async () => {
-    const { app } = await createTestApp();
+    const { app } = await createTestApp({ seedRules: false });
     const { cookie } = await registerUser(app, { email: "gm-local-reject@example.com" });
 
     const { body, contentType } = buildMultipart({ filename: "notes.txt", contentType: "text/plain", data: Buffer.from("hello") });
@@ -132,7 +132,7 @@ describe("local asset upload (My Computer source)", () => {
   });
 
   it("deleting a library removes its thumbnail files from disk, not just the database rows", async () => {
-    const { app } = await createTestApp();
+    const { app } = await createTestApp({ seedRules: false });
     const { cookie } = await registerUser(app, { email: "gm-local-delete@example.com" });
 
     const { body, contentType } = buildMultipart({ filename: "prop.png", contentType: "image/png", data: TINY_PNG });

@@ -1,66 +1,47 @@
 import type { CompendiumEntry } from "./compendium.js";
 
+// Icons by item category (rules/FORMAT.md item categories).
 const CATEGORY_ICONS: Record<string, string> = {
   weapon: "/assets/items/fallback/weapon.png",
+  ammunition: "/assets/items/generated-pixel/equipment/quiver-of-arrows.png",
   armor: "/assets/items/fallback/armor.png",
   gear: "/assets/items/fallback/gear.png",
-  clothing: "/assets/items/fallback/gear.png",
-  instrument: "/assets/items/tools/smithing.png",
-  "spell-focus": "/assets/items/game-icons/lorc-crystal-wand.svg",
+  pack: "/assets/items/game-icons/delapouite-backpack.svg",
   tool: "/assets/items/tools/smithing.png",
+  focus: "/assets/items/game-icons/lorc-crystal-wand.svg",
   potion: "/assets/items/fallback/potion.png",
-  book: "/assets/items/fallback/book.png",
+  "magic-item": "/assets/items/game-icons/lorc-crystal-wand.svg",
+  curio: "/assets/items/game-icons/delapouite-wooden-crate.svg",
   scroll: "/assets/items/fallback/scroll.png",
-  craft_component: "/assets/items/fallback/gear.png",
+  book: "/assets/items/fallback/book.png",
 };
 
 export const GENERIC_ITEM_ICON = "/assets/items/fallback/gear.png";
 
-// Reviewed name-level fallbacks keep older seeded compendium rows visually
-// correct even when their stored data predates the artwork manifest. Explicit
-// data.icon values still win, so this is safe to extend without overriding a
-// custom or future item illustration.
-const REVIEWED_ITEM_NAME_ICONS: Readonly<Record<string, string>> = {
-  hammer: "/assets/items/generated-pixel/playtest2/warhammer.png",
-  mace: "/assets/items/generated-pixel/playtest2/warhammer.png",
-  knife: "/assets/items/weapons/knife.png",
-  sword: "/assets/items/fallback/weapon.png",
-  handaxe: "/assets/items/generated-pixel/playtest2/axe.png",
-  axe: "/assets/items/generated-pixel/playtest2/axe.png",
-  stiletto: "/assets/items/weapons/knife.png",
-  spear: "/assets/items/generated-pixel/playtest2/spear.png",
-  flail: "/assets/items/generated-pixel/playtest2/flail.png",
-  maul: "/assets/items/generated-pixel/playtest2/warhammer.png",
-  glaive: "/assets/items/generated-pixel/playtest2/spear.png",
-  greatsword: "/assets/items/fallback/weapon.png",
-  halberd: "/assets/items/generated-pixel/playtest2/axe.png",
-  greataxe: "/assets/items/generated-pixel/playtest2/axe.png",
-  pike: "/assets/items/generated-pixel/playtest2/spear.png",
-  warpick: "/assets/items/generated-pixel/playtest2/warhammer.png",
-  shortbow: "/assets/items/generated-pixel/playtest2/shortbow.png",
-  longbow: "/assets/items/generated-pixel/playtest2/longbow.png",
-  crossbow: "/assets/items/generated-pixel/playtest2/crossbow.png",
-  "quiver of 20 arrows": "/assets/items/generated-pixel/playtest2/quiver-of-arrows.png",
-  "case of 20 crossbow bolts": "/assets/items/generated-pixel/playtest2/quiver-of-arrows.png",
+// Icons by normalised item name, for items whose compendium data carries no
+// `icon` (and for custom inventory items with no compendium link).
+const ITEM_NAME_ICONS: Readonly<Record<string, string>> = {
+  dagger: "/assets/items/weapons/knife.png",
   shield: "/assets/items/game-icons/willdabeast-round-shield.svg",
-  "light armor": "/assets/items/generated-pixel/playtest2/light-armor.png",
-  "medium armor": "/assets/items/game-icons/lorc-armor-vest.svg",
-  "heavy armor": "/assets/items/game-icons/lorc-armor-vest.svg",
-};
-
-const REVIEWED_LEGACY_LABEL_ICONS: Readonly<Record<string, string>> = {
-  knife: "/assets/items/weapons/knife.png",
+  backpack: "/assets/items/game-icons/delapouite-backpack.svg",
+  crowbar: "/assets/items/game-icons/delapouite-crowbar.svg",
   rope: "/assets/items/gear/hemp-rope.png",
-  "blacksmithing tools": "/assets/items/tools/smithing.png",
+  torch: "/assets/items/generated-pixel/equipment/torch.png",
+  rations: "/assets/items/generated-pixel/equipment/ration.png",
+  waterskin: "/assets/items/game-icons/delapouite-waterskin.svg",
+  "healers kit": "/assets/items/game-icons/sbed-medical-pack.svg",
+  "spikes iron": "/assets/items/game-icons/sbed-spikes.svg",
+  "potion of healing": "/assets/items/game-icons/lorc-potion-ball.svg",
+  "spell scroll": "/assets/items/fallback/scroll.png",
+  pouch: "/assets/items/gear/coin-purse.png",
   "coin purse": "/assets/items/gear/coin-purse.png",
-  "summon object book": "/assets/items/books/magical-book.png",
-  ration: "/assets/items/generated-pixel/playtest2/ration.png",
-  torch: "/assets/items/generated-pixel/playtest2/torch.png",
-  spear: "/assets/items/generated-pixel/playtest2/spear.png",
-  shortbow: "/assets/items/generated-pixel/playtest2/shortbow.png",
-  "quiver of arrows": "/assets/items/generated-pixel/playtest2/quiver-of-arrows.png",
-  "quiver of 20 arrows": "/assets/items/generated-pixel/playtest2/quiver-of-arrows.png",
-  "light armor": "/assets/items/generated-pixel/playtest2/light-armor.png",
+  spellbook: "/assets/items/game-icons/delapouite-spell-book.svg",
+  book: "/assets/items/books/magical-book.png",
+  longsword: "/assets/items/game-icons/lorc-broadsword.svg",
+  shortsword: "/assets/items/game-icons/lorc-broadsword.svg",
+  greatsword: "/assets/items/game-icons/lorc-broadsword.svg",
+  scimitar: "/assets/items/game-icons/lorc-broadsword.svg",
+  rapier: "/assets/items/game-icons/lorc-broadsword.svg",
 };
 
 function normalizedItemLabel(value: string): string {
@@ -72,8 +53,12 @@ export function resolveItemIcon(item: CompendiumEntry | null | undefined): strin
   if (!item) return GENERIC_ITEM_ICON;
   const icon = item.data.icon;
   if (typeof icon === "string" && icon.trim()) return icon;
-  const reviewedIcon = REVIEWED_ITEM_NAME_ICONS[normalizedItemLabel(item.name)];
-  if (reviewedIcon) return reviewedIcon;
+  const named = ITEM_NAME_ICONS[normalizedItemLabel(item.name)];
+  if (named) return named;
+  // Magic weapons and armor look like weapons and armor.
+  if (item.data.weapon) return CATEGORY_ICONS.weapon!;
+  const armor = item.data.armor as { category?: string } | null | undefined;
+  if (armor) return armor.category === "shield" ? ITEM_NAME_ICONS.shield! : CATEGORY_ICONS.armor!;
   const category = typeof item.data.category === "string" ? item.data.category : "";
   return CATEGORY_ICONS[category] ?? GENERIC_ITEM_ICON;
 }
@@ -86,5 +71,5 @@ export function itemIconUrl(item: CompendiumEntry | null | undefined): string {
 /** Presentation fallback for an inventory instance; item identity remains itemId. */
 export function inventoryItemIconUrl(instance: { label: string; item?: CompendiumEntry | null }): string {
   if (instance.item) return itemIconUrl(instance.item);
-  return REVIEWED_LEGACY_LABEL_ICONS[normalizedItemLabel(instance.label)] ?? GENERIC_ITEM_ICON;
+  return ITEM_NAME_ICONS[normalizedItemLabel(instance.label)] ?? GENERIC_ITEM_ICON;
 }

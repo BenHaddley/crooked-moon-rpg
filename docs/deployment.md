@@ -27,7 +27,6 @@ UPLOAD_DIR=/data/uploads
 SESSION_SECRET=<at-least-32-random-characters>
 ```
 
-**Renamed project:** the database file used to be `crows.sqlite`. When `DATABASE_PATH` ends in `crooked-moon.sqlite` and that file doesn't exist yet, the first boot renames a `crows.sqlite` (plus `-wal`/`-shm`) in the same directory instead of creating an empty database (`apps/server/src/db/legacy-path.ts`). A host that still sets `DATABASE_PATH=/data/crows.sqlite` explicitly keeps using that file unchanged; switch the variable to the new name whenever convenient and the next boot adopts the file. Renaming the session cookie to `crooked_moon_session` signs every user out once.
 
 The host supplies `PORT`. `WEB_DIST_PATH=/repo/apps/web/dist` is already set by the image.
 

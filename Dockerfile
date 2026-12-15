@@ -26,6 +26,8 @@ COPY --from=build /repo/apps/server/dist apps/server/dist
 COPY --from=build /repo/apps/web/dist apps/web/dist
 COPY apps/server/drizzle apps/server/drizzle
 COPY rules rules
+# Item icon manifest read by seed-rules to attach artwork to compendium items.
+COPY apps/web/src/data/item-assets.json apps/web/src/data/item-assets.json
 
 ENV DATABASE_PATH=/data/crooked-moon.sqlite
 ENV DATA_DIR=/data
@@ -34,10 +36,6 @@ ENV WEB_DIST_PATH=/repo/apps/web/dist
 EXPOSE 3000
 
 WORKDIR /repo/apps/server
-# db-migrate-playtest2 runs first and handles the one populated-database-
-# unsafe migration (0020's characters-table recreation) the normal
-# migrator can't - see docs/playtest2-production-migration.md. It's a
-# no-op on a fresh database (nothing to do yet - defers to the normal
-# migrate.js right after) and a no-op once already applied, so it's safe
-# to run unconditionally on every boot, not just this one deploy.
-CMD ["sh", "-c", "node dist/scripts/db-migrate-playtest2.js && node dist/scripts/migrate.js && node dist/scripts/seed-playtest2.js && exec node dist/server.js"]
+# Apply schema migrations, then (re)seed the SRD 5.2 + Crooked Moon
+# compendium from rules/. Both are idempotent, so they run on every boot.
+CMD ["sh", "-c", "node dist/scripts/migrate.js && node dist/scripts/seed-rules.js && exec node dist/server.js"]

@@ -42,7 +42,7 @@ export default async function combatRoutes(fastify: FastifyInstance) {
           id: randomUUID(),
           encounterId,
           tokenId: p.tokenId,
-          initiative: p.initiative ?? (await rollInitiativeFor()),
+          initiative: p.initiative ?? (await rollInitiativeFor(fastify, p.tokenId)),
         })),
       ),
     );
@@ -86,7 +86,7 @@ export default async function combatRoutes(fastify: FastifyInstance) {
       id: randomUUID(),
       encounterId: encounter.id,
       tokenId: parsed.data.tokenId,
-      initiative: parsed.data.initiative ?? (await rollInitiativeFor()),
+      initiative: parsed.data.initiative ?? (await rollInitiativeFor(fastify, parsed.data.tokenId)),
     });
 
     const updated = await loadActiveEncounter(fastify, sceneId);

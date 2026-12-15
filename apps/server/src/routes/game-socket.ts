@@ -11,18 +11,18 @@
 // the fact).
 import type { FastifyInstance } from "fastify";
 import type { WebSocket } from "ws";
-import { and, eq, gte } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 import { ClientGameMessageSchema, UNARMED_STRIKE_WEAPON_ID, type ServerGameEvent, type CampaignRole } from "@crooked-moon/schema";
-import { characters, characterExpertises, characterInventoryItems, scenes, tokens, users } from "../db/schema.js";
+import { scenes, tokens, users } from "../db/schema.js";
 import { getSceneCampaignId, canMoveToken, playerCanAccessScene } from "../services/scenes.js";
 import { getMembershipRole } from "../services/campaigns.js";
 import { loadCharacterSheet } from "../services/characters.js";
-import { resolveItemDefinition, resolveItemDefinitions } from "../services/items.js";
 import { SESSION_COOKIE, verifySessionToken } from "../auth/session.js";
-import { rollDice } from "../rules/dice.js";
-import { resolveTest } from "../rules/alpha/tests.js";
-import { equippedArmorDefense, applyDamageChain, resolveWeapon, weaponDamage } from "../rules/alpha/damage.js";
-import { validateAttackTarget } from "../rules/alpha/tactics.js";
+import { rollD20, rollDice, rollFormula } from "../rules/dice.js";
+import { ContentRepo, monsterData } from "../rules/dnd/content.js";
+import { monsterAttacks } from "../rules/dnd/monsters.js";
+import { combineModes, hasLineOfEffect, parseActionReach, parseRange, resolveAttackRoll, tokenDistanceFeet } from "../rules/dnd/combat.js";
+import { changeTokenHp, checkBonus, d20Penalty, loadCombatant } from "../services/combatants.js";
 import { revealFromToken } from "../services/fog.js";
 import { isMovementBlocked } from "../rules/vision.js";
 import { tokenHasCurrentTurn } from "../services/combat.js";
@@ -70,21 +70,6 @@ function broadcast(sceneId: string, event: ServerGameEvent) {
   }
 }
 
-async function consumeExpertise(
-  fastify: FastifyInstance,
-  characterId: string,
-  expertiseId: string | undefined,
-  category: "general" | "spellcasting" | "weapon",
-  matchingName?: string,
-) {
-  if (!expertiseId) return null;
-  const [expertise] = await fastify.db.select().from(characterExpertises).where(and(eq(characterExpertises.id, expertiseId), eq(characterExpertises.characterId, characterId))).limit(1);
-  if (!expertise || expertise.category !== category || (matchingName && expertise.name.toLowerCase() !== matchingName.toLowerCase())) return undefined;
-  const changed = await fastify.db.update(characterExpertises).set({ currentUses: expertise.currentUses - 1, updatedAt: new Date().toISOString() })
-    .where(and(eq(characterExpertises.id, expertise.id), gte(characterExpertises.currentUses, 1))).run();
-  return changed.changes === 1 ? expertise.name : undefined;
-}
-
 // Lets REST routes (e.g. POST /scenes/:id/tokens) push a live update to
 // anyone already connected to that scene's room, so state changes made
 // outside the WS protocol (GM actions in particular) still reach everyone
@@ -107,7 +92,7 @@ export function broadcastToSceneByRole(sceneId: string, forRole: (role: Campaign
 }
 
 // Lets every REST route that mutates a character (HP, conditions,
-// inventory, Favor, Stamina, wounds, ...) push the live result to whoever's
+// inventory, spell slots, ...) push the live result to whoever's
 // watching, the same way token moves and combat already do - reuses the
 // scene room rather than a separate per-character or per-campaign channel,
 // so "a character with a token in this scene changed" naturally reaches
@@ -226,187 +211,172 @@ export default async function gameSocketRoutes(fastify: FastifyInstance) {
         return;
       }
 
-      if (message.type === "test:roll") {
+      // Ability check, skill check, saving throw or initiative: the bonus
+      // comes from the character sheet or the monster's stat block.
+      if (message.type === "check:roll") {
         const allowed = await canMoveToken(fastify, message.tokenId, userId, role === "gm");
         if (!allowed) return send(socket, { type: "error", message: "You don't control that token" });
         const [token] = await fastify.db.select().from(tokens).where(eq(tokens.id, message.tokenId)).limit(1);
-        if (!token?.characterId || token.sceneId !== sceneId) return send(socket, { type: "error", message: "That token has no character in this scene" });
-        const [character] = await fastify.db.select().from(characters).where(eq(characters.id, token.characterId)).limit(1);
-        if (!character) return send(socket, { type: "error", message: "Character not found" });
-        if (character.lifecycleStatus !== "active") return send(socket, { type: "error", message: `That character is ${character.lifecycleStatus}` });
-        const expertiseName = await consumeExpertise(fastify, character.id, message.expertiseId, "general");
-        if (expertiseName === undefined) return send(socket, { type: "error", message: "That General expertise is invalid or has no uses remaining" });
-        const result = resolveTest({ characteristic: character[message.characteristic], edges: message.edges, banes: message.banes, expertise: expertiseName !== null });
+        if (!token || token.sceneId !== sceneId) return send(socket, { type: "error", message: "Token not found in this scene" });
+        const c = await loadCombatant(fastify, token);
+        if (c.sheet?.lifecycleStatus === "dead") return send(socket, { type: "error", message: "That character is dead" });
+        const bonus = checkBonus(c, message.ability, { skill: message.skill, savingThrow: message.savingThrow }) - d20Penalty(c);
+        const { rolls, chosen } = rollD20(message.mode);
         broadcast(sceneId, {
-          type: "test:result", tokenId: token.id, characterName: character.name, label: message.label,
-          characteristic: message.characteristic, expertiseName, rolls: result.rolls, total: result.total,
-          tier: result.tier, isCrit: result.isCrit, isDoom: result.isDoom, at: new Date().toISOString(),
+          type: "check:result",
+          tokenId: token.id,
+          characterName: token.name,
+          label: message.label,
+          ability: message.ability,
+          skill: message.skill ?? null,
+          savingThrow: message.savingThrow,
+          bonus,
+          rolls,
+          total: chosen + bonus,
+          isNatural20: chosen === 20,
+          isNatural1: chosen === 1,
+          at: new Date().toISOString(),
         });
-        if (expertiseName) void broadcastCharacterUpdate(fastify, character.id);
         return;
       }
 
-      // An attack test with a specific wielded weapon: 2d10 + characteristic
-      // (rules/alpha/tests.ts), then - on a tier-2/3 hit - real damage
-      // through the Armor Defense -> Stamina chain (rules/alpha/damage.ts),
-      // applied automatically. Weapon damage is a fixed formula (tier bonus
-      // + characteristic), not a dice roll, so there's no separate "apply
-      // damage" step for a weapon hit the way GM-fiat combat:damage needs.
+      // Weapon attack: d20 + attack bonus vs AC, then the damage is rolled
+      // (dice doubled on a critical hit) and applied to the target.
       if (message.type === "combat:attack") {
         const allowed = await canMoveToken(fastify, message.attackerTokenId, userId, role === "gm");
         if (!allowed) return send(socket, { type: "error", message: "You don't control that token" });
         if (role !== "gm" && !(await tokenHasCurrentTurn(fastify, sceneId, message.attackerTokenId))) {
           return send(socket, { type: "error", message: "Wait for your turn" });
         }
+        const [attackerToken] = await fastify.db.select().from(tokens).where(eq(tokens.id, message.attackerTokenId)).limit(1);
+        const [targetToken] = await fastify.db.select().from(tokens).where(eq(tokens.id, message.targetTokenId)).limit(1);
+        if (!attackerToken || !targetToken) return send(socket, { type: "error", message: "Attacker or target token not found" });
+        if (attackerToken.sceneId !== sceneId || targetToken.sceneId !== sceneId) return send(socket, { type: "error", message: "Attacker and target must be in this scene" });
 
-        const [attacker] = await fastify.db.select().from(tokens).where(eq(tokens.id, message.attackerTokenId)).limit(1);
-        const [target] = await fastify.db.select().from(tokens).where(eq(tokens.id, message.targetTokenId)).limit(1);
-        if (!attacker || !target) return send(socket, { type: "error", message: "Attacker or target token not found" });
-        if (attacker.sceneId !== sceneId || target.sceneId !== sceneId) {
-          return send(socket, { type: "error", message: "Attacker and target must be in this scene" });
-        }
-        if (!attacker.characterId) return send(socket, { type: "error", message: "That token has no character to attack with" });
+        const content = new ContentRepo(fastify.db);
+        const attacker = await loadCombatant(fastify, attackerToken, content);
+        const target = await loadCombatant(fastify, targetToken, content);
+        if (attacker.sheet?.lifecycleStatus === "dead" || (attacker.sheet && attacker.sheet.currentHp === 0)) return send(socket, { type: "error", message: "That character can't attack right now" });
+        if (target.armorClass === null) return send(socket, { type: "error", message: `${targetToken.name} has no Armor Class` });
 
-        // Unarmed Strike is available to every character regardless of
-        // inventory (Rules Book §6.3: not gated behind any item,
-        // Background, or trait) - resolved directly against its fixed
-        // compendium entry instead of the normal "must be a real
-        // character_inventory_items row this character owns" lookup below.
-        let weaponEntry;
-        if (message.weaponItemId === UNARMED_STRIKE_WEAPON_ID) {
-          weaponEntry = await resolveItemDefinition(fastify, "item.unarmed-strike");
-          if (!weaponEntry) return send(socket, { type: "error", message: "Unarmed Strike isn't in the compendium" });
+        // Work out the attack: a character's weapon, or a monster action.
+        let weaponName: string;
+        let attackBonus: number;
+        let damageParts: { dice: string; type: string | null }[];
+        let reachFeet: number | null = 5;
+        let range: { normal: number; long: number } | null = null;
+        if (attacker.sheet) {
+          const wanted = message.weaponItemId ?? UNARMED_STRIKE_WEAPON_ID;
+          const attack = attacker.sheet.computed.attacks.find((a) => a.inventoryItemId === wanted);
+          if (!attack) return send(socket, { type: "error", message: "Equip that weapon first" });
+          weaponName = attack.name;
+          attackBonus = attack.attackBonus;
+          damageParts = [{ dice: attack.damage, type: attack.damageType }];
+          const weaponRange = parseRange(attack.range);
+          const isRanged = attack.properties.includes("ammunition") || (weaponRange !== null && !attack.properties.includes("thrown"));
+          reachFeet = isRanged ? null : attack.properties.includes("reach") ? 10 : 5;
+          range = weaponRange;
+        } else if (attacker.monster) {
+          const attacks = monsterAttacks(attacker.monster);
+          const action = attacks.find((a) => a.name === message.actionName) ?? (message.actionName ? undefined : attacks[0]);
+          if (!action) return send(socket, { type: "error", message: `${attackerToken.name} has no attack called ${message.actionName}` });
+          const actionText = [...monsterData(attacker.monster).actions, ...(monsterData(attacker.monster).bonusActions ?? [])].find((a) => a.name === action.name)?.text ?? "";
+          const reach = parseActionReach(actionText);
+          weaponName = action.name;
+          attackBonus = action.attackBonus;
+          damageParts = action.damage;
+          reachFeet = action.kind === "ranged" ? null : reach.reach ?? 5;
+          range = reach.range;
         } else {
-          const [weaponRow] = await fastify.db.select().from(characterInventoryItems).where(eq(characterInventoryItems.id, message.weaponItemId)).limit(1);
-          if (!weaponRow || weaponRow.characterId !== attacker.characterId) {
-            return send(socket, { type: "error", message: "That weapon isn't in the attacker's inventory" });
+          return send(socket, { type: "error", message: "That token has no character or stat block to attack with" });
+        }
+
+        // Range and line of effect. Long range attacks have Disadvantage.
+        const [scene] = await fastify.db.select({ walls: scenes.walls, feetPerCell: scenes.feetPerCell }).from(scenes).where(eq(scenes.id, sceneId)).limit(1);
+        if (!scene) return send(socket, { type: "error", message: "Scene not found" });
+        const distance = tokenDistanceFeet(attackerToken, targetToken, scene.feetPerCell);
+        let mode = message.mode;
+        if (reachFeet !== null && distance <= reachFeet) {
+          // melee (or thrown weapon used in melee)
+        } else if (range && distance <= range.long) {
+          if (distance > range.normal) mode = combineModes(mode, "disadvantage");
+        } else {
+          return send(socket, { type: "error", message: `${targetToken.name} is out of range (${distance} ft.)` });
+        }
+        if (!hasLineOfEffect(attackerToken, targetToken, scene.walls)) return send(socket, { type: "error", message: `Line of effect to ${targetToken.name} is blocked` });
+
+        const roll = resolveAttackRoll(attackBonus, target.armorClass, mode, d20Penalty(attacker));
+        const damageRolls: number[] = [];
+        let damageTotal = 0;
+        if (roll.hit) {
+          for (const part of damageParts) {
+            const r = rollFormula(part.dice, roll.critical ? 2 : 1);
+            if (!r) continue;
+            damageRolls.push(...r.rolls);
+            damageTotal += Math.max(0, r.total);
           }
-          weaponEntry = await resolveItemDefinition(fastify, weaponRow.itemId);
-          if (!weaponEntry) return send(socket, { type: "error", message: "That item isn't a weapon" });
         }
-        const weapon = resolveWeapon(weaponEntry);
-        if (!weapon) return send(socket, { type: "error", message: "That item isn't a weapon" });
-
-        const [activeScene] = await fastify.db.select({ walls: scenes.walls }).from(scenes).where(eq(scenes.id, sceneId)).limit(1);
-        if (!activeScene) return send(socket, { type: "error", message: "Scene not found" });
-        const targetValidation = validateAttackTarget({
-          attacker,
-          target,
-          meleeRange: weapon.meleeRange,
-          rangedRange: weapon.rangedRange,
-          walls: activeScene.walls,
-        });
-        if (targetValidation === "out_of_range") return send(socket, { type: "error", message: `${target.name} is out of range` });
-        if (targetValidation === "line_of_effect_blocked") return send(socket, { type: "error", message: `Line of effect to ${target.name} is blocked` });
-
-        let characteristic: "agility" | "strength";
-        if (weapon.attackCharacteristics.length === 1) {
-          characteristic = weapon.attackCharacteristics[0] as "agility" | "strength";
-        } else if (message.characteristic && weapon.attackCharacteristics.includes(message.characteristic)) {
-          characteristic = message.characteristic;
-        } else {
-          return send(socket, { type: "error", message: `Choose ${weapon.attackCharacteristics.join(" or ")} for the ${weapon.weaponName}` });
-        }
-
-        const [attackerCharacter] = await fastify.db.select().from(characters).where(eq(characters.id, attacker.characterId)).limit(1);
-        if (attackerCharacter?.lifecycleStatus !== "active") return send(socket, { type: "error", message: `That character is ${attackerCharacter?.lifecycleStatus ?? "unavailable"}` });
-        const characteristicValue = attackerCharacter ? attackerCharacter[characteristic] : 0;
-        const expertiseName = attackerCharacter
-          ? await consumeExpertise(fastify, attackerCharacter.id, message.expertiseId, "weapon", String(weaponEntry.data.weaponType ?? ""))
-          : null;
-        if (expertiseName === undefined) return send(socket, { type: "error", message: `Choose an available ${weaponEntry.data.weaponType} expertise for this weapon` });
-        const result = resolveTest({ characteristic: characteristicValue, edges: message.edges, banes: message.banes, expertise: expertiseName !== null });
         const at = new Date().toISOString();
-
+        const damageType = damageParts[0]?.type ?? null;
         broadcast(sceneId, {
           type: "combat:attack-result",
-          attackerTokenId: attacker.id,
-          attackerName: attacker.name,
-          targetTokenId: target.id,
-          targetName: target.name,
-          weaponName: weapon.weaponName,
-          characteristic,
-          expertiseName,
-          rolls: result.rolls,
-          total: result.total,
-          tier: result.tier,
-          isCrit: result.isCrit,
-          isDoom: result.isDoom,
+          attackerTokenId: attackerToken.id,
+          attackerName: attackerToken.name,
+          targetTokenId: targetToken.id,
+          targetName: targetToken.name,
+          weaponName,
+          mode,
+          d20Rolls: roll.rolls,
+          attackBonus: attackBonus - d20Penalty(attacker),
+          attackTotal: roll.total,
+          targetAc: target.armorClass,
+          hit: roll.hit,
+          critical: roll.critical,
+          damageExpression: damageParts.map((p) => `${p.dice}${p.type ? ` ${p.type}` : ""}`).join(" + ") || null,
+          damageRolls,
+          damageTotal,
+          damageType,
           at,
         });
-        if (expertiseName && attackerCharacter) void broadcastCharacterUpdate(fastify, attackerCharacter.id);
-
-        if (result.tier === 1 || !target.characterId) return;
-        const rawDamage = weaponDamage(weaponEntry, result.tier, characteristicValue);
-        if (rawDamage === null) return;
-
-        const [targetCharacter] = await fastify.db.select().from(characters).where(eq(characters.id, target.characterId)).limit(1);
-        if (!targetCharacter) return;
-
-        const targetInventoryRows = await fastify.db.select().from(characterInventoryItems).where(eq(characterInventoryItems.characterId, target.characterId));
-        const targetInventory = await resolveItemDefinitions(fastify, targetInventoryRows);
-        const totalAd = equippedArmorDefense(targetInventory);
-        const piercing = weapon.qualities.includes("Piercing");
-        const chain = applyDamageChain(totalAd, targetCharacter.currentStamina, rawDamage, piercing);
-
-        await fastify.db.update(characters).set({ currentStamina: chain.newStamina, updatedAt: at }).where(eq(characters.id, targetCharacter.id));
-
+        if (!roll.hit || damageTotal <= 0) return;
+        const change = await changeTokenHp(fastify, target, damageTotal, { damageType, critical: roll.critical });
+        if (!change) return;
         broadcast(sceneId, {
           type: "combat:damage-result",
-          targetTokenId: target.id,
-          targetName: target.name,
-          source: { kind: "weapon", weaponName: weapon.weaponName },
-          rawDamage,
-          armorAbsorbed: chain.armorAbsorbed,
-          staminaLost: chain.staminaLost,
-          previousStamina: chain.previousStamina,
-          newStamina: chain.newStamina,
-          maxStamina: targetCharacter.maxStamina,
+          targetTokenId: targetToken.id,
+          targetName: targetToken.name,
+          source: { kind: "attack", weaponName },
+          healing: false,
+          amount: damageTotal,
+          damageType,
+          ...change,
           at,
         });
-        void broadcastCharacterUpdate(fastify, targetCharacter.id).catch((err) => fastify.log.error(err, "character update broadcast failed"));
         return;
       }
 
-      // GM-only fiat damage (a trap, an area effect, GM adjudication) - now
-      // also routed through the real Armor Defense -> Stamina chain, not a
-      // flat Stamina subtraction. piercing skips the AD absorption step
-      // (see rules/alpha/damage.ts).
+      // GM damage or healing from a dice expression (traps, spells, potions).
       if (message.type === "combat:damage") {
         if (role !== "gm") return send(socket, { type: "error", message: "Only a GM can apply damage" });
-
-        const [target] = await fastify.db.select().from(tokens).where(eq(tokens.id, message.targetTokenId)).limit(1);
-        if (!target) return send(socket, { type: "error", message: "Target token not found" });
-        if (!target.characterId) return send(socket, { type: "error", message: "That token isn't linked to a character with Stamina" });
-
-        const [character] = await fastify.db.select().from(characters).where(eq(characters.id, target.characterId)).limit(1);
-        if (!character) return send(socket, { type: "error", message: "Linked character not found" });
-
-        const result = rollDice(message.expression);
+        const [targetToken] = await fastify.db.select().from(tokens).where(eq(tokens.id, message.targetTokenId)).limit(1);
+        if (!targetToken || targetToken.sceneId !== sceneId) return send(socket, { type: "error", message: "Target token not found" });
+        const result = rollFormula(message.expression);
         if (!result) return send(socket, { type: "error", message: `Couldn't parse dice expression '${message.expression}'` });
-
-        const targetInventoryRows = await fastify.db.select().from(characterInventoryItems).where(eq(characterInventoryItems.characterId, target.characterId));
-        const targetInventory = await resolveItemDefinitions(fastify, targetInventoryRows);
-        const totalAd = equippedArmorDefense(targetInventory);
-        const chain = applyDamageChain(totalAd, character.currentStamina, result.total, message.piercing);
-        const at = new Date().toISOString();
-
-        await fastify.db.update(characters).set({ currentStamina: chain.newStamina, updatedAt: at }).where(eq(characters.id, character.id));
-
+        const target = await loadCombatant(fastify, targetToken);
+        const amount = Math.max(0, result.total);
+        const change = await changeTokenHp(fastify, target, amount, { healing: message.healing, damageType: message.damageType ?? null });
+        if (!change) return send(socket, { type: "error", message: `${targetToken.name} has no Hit Points to change` });
         broadcast(sceneId, {
           type: "combat:damage-result",
-          targetTokenId: target.id,
-          targetName: target.name,
+          targetTokenId: targetToken.id,
+          targetName: targetToken.name,
           source: { kind: "expression", expression: message.expression, rolls: result.rolls },
-          rawDamage: result.total,
-          armorAbsorbed: chain.armorAbsorbed,
-          staminaLost: chain.staminaLost,
-          previousStamina: chain.previousStamina,
-          newStamina: chain.newStamina,
-          maxStamina: character.maxStamina,
-          at,
+          healing: message.healing,
+          amount,
+          damageType: message.damageType ?? null,
+          ...change,
+          at: new Date().toISOString(),
         });
-        void broadcastCharacterUpdate(fastify, character.id).catch((err) => fastify.log.error(err, "character update broadcast failed"));
       }
     });
 

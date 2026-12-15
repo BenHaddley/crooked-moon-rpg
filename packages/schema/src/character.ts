@@ -1,21 +1,51 @@
 import { z } from "zod";
 import { CharacterConditionSchema } from "./condition.js";
 
-// Alpha's three characteristics - see wiki/alpha/Core-Rules.md and
-// apps/server/src/rules/alpha/characteristics.ts. Replaces the old six
-// D&D-style scores (str/dex/con/int/wis/cha) entirely FOR LEGACY
-// CHARACTERS. Crooked Moon characters (rulesetVersion "crooked-moon")
-// use the six 5e ability scores below instead - The Crooked Moon is a
-// D&D 5e folk-horror campaign, so its characters are built on the
-// standard six scores with proficiency, saving throws, and skills.
-export const CharacteristicNameSchema = z.enum(["strength", "agility", "mind"]);
+// D&D 5e (2024 rules) characters for The Crooked Moon. Rules logic lives in
+// apps/server/src/rules/dnd/; content (species, classes, backgrounds, feats,
+// spells, items) comes from the compendium (rules/srd-5.2 and
+// rules/crooked-moon).
 
-// The six D&D abilities, by full name (matches the authored core data in
-// scripts/crooked-moon/authored_data.py and rules/crooked-moon/).
-export const AbilityNameSchema = z.enum([
-  "strength", "dexterity", "constitution", "intelligence", "wisdom", "charisma",
-]);
+export const ABILITY_NAMES = ["strength", "dexterity", "constitution", "intelligence", "wisdom", "charisma"] as const;
+export const AbilityNameSchema = z.enum(ABILITY_NAMES);
 export type AbilityName = z.infer<typeof AbilityNameSchema>;
+
+export const ABILITY_ABBREVIATIONS: Record<AbilityName, string> = {
+  strength: "STR", dexterity: "DEX", constitution: "CON", intelligence: "INT", wisdom: "WIS", charisma: "CHA",
+};
+
+export const SKILLS = {
+  acrobatics: "dexterity",
+  "animal-handling": "wisdom",
+  arcana: "intelligence",
+  athletics: "strength",
+  deception: "charisma",
+  history: "intelligence",
+  insight: "wisdom",
+  intimidation: "charisma",
+  investigation: "intelligence",
+  medicine: "wisdom",
+  nature: "intelligence",
+  perception: "wisdom",
+  performance: "charisma",
+  persuasion: "charisma",
+  religion: "intelligence",
+  "sleight-of-hand": "dexterity",
+  stealth: "dexterity",
+  survival: "wisdom",
+} as const satisfies Record<string, AbilityName>;
+export type SkillName = keyof typeof SKILLS;
+export const SKILL_NAMES = Object.keys(SKILLS) as SkillName[];
+export const SkillNameSchema = z.enum(SKILL_NAMES as [SkillName, ...SkillName[]]);
+
+// 2024 rules: every character knows Common plus two languages from this list
+// (or others the GM allows).
+export const STANDARD_LANGUAGES = [
+  "Common", "Common Sign Language", "Draconic", "Dwarvish", "Elvish", "Giant", "Gnomish", "Goblin", "Halfling", "Orc",
+] as const;
+export const RARE_LANGUAGES = [
+  "Abyssal", "Celestial", "Deep Speech", "Druidic", "Infernal", "Primordial", "Sylvan", "Thieves' Cant", "Undercommon",
+] as const;
 
 export const AbilityScoresSchema = z.object({
   strength: z.number().int().min(1).max(30),
@@ -26,223 +56,252 @@ export const AbilityScoresSchema = z.object({
   charisma: z.number().int().min(1).max(30),
 });
 export type AbilityScores = z.infer<typeof AbilityScoresSchema>;
-export type CharacteristicName = z.infer<typeof CharacteristicNameSchema>;
 
-export const AlphaCharacteristicsSchema = z.object({
-  strength: z.number().int().min(-5).max(5),
-  agility: z.number().int().min(-5).max(5),
-  mind: z.number().int().min(-5).max(5),
+export const AbilityIncreasesSchema = z.object({
+  strength: z.number().int().min(0).max(2).optional(),
+  dexterity: z.number().int().min(0).max(2).optional(),
+  constitution: z.number().int().min(0).max(2).optional(),
+  intelligence: z.number().int().min(0).max(2).optional(),
+  wisdom: z.number().int().min(0).max(2).optional(),
+  charisma: z.number().int().min(0).max(2).optional(),
 });
-export type AlphaCharacteristics = z.infer<typeof AlphaCharacteristicsSchema>;
+export type AbilityIncreases = z.infer<typeof AbilityIncreasesSchema>;
+
+// A feat the character has, with whatever it asked the player to choose
+// (e.g. Ability Score Improvement's increases, Magic Initiate's spell list).
+export const CharacterFeatSchema = z.object({
+  slug: z.string().min(1),
+  source: z.enum(["background", "species", "class", "level-up", "other"]),
+  // Class level at which it was taken, for level-up feats.
+  level: z.number().int().min(1).max(20).nullable().default(null),
+  choices: z.record(z.string(), z.unknown()).default({}),
+});
+export type CharacterFeat = z.infer<typeof CharacterFeatSchema>;
 
 export const CharacterSchema = z.object({
   id: z.string().uuid(),
   ownerUserId: z.string().uuid(),
   campaignId: z.string().uuid().nullable(),
   name: z.string().min(1).max(80),
-  // Portrait/token image, uploaded separately (see UploadInputSchema in
-  // this file and POST /api/uploads/image) - a plain URL string, not a
-  // blob, same pattern as a scene's mapImage.
+  // Portrait/token image (see POST /api/uploads/image) - a plain URL.
   image: z.string().nullable(),
-  // Nullable - whether species/ancestry exists as an Alpha character-
-  // creation concept at all is unresolved (see docs/alpha-rules-
-  // migration.md). Not required to create a character.
   speciesId: z.string().min(1).nullable(),
   backgroundId: z.string().min(1).nullable(),
-  strength: z.number().int().min(-5).max(5),
-  agility: z.number().int().min(-5).max(5),
-  mind: z.number().int().min(-5).max(5),
-  // No formula yet for what these spend on or grant - blocked on the
-  // Characters playtest booklet (docs/alpha-rebuild-roadmap.md Phase 8).
-  unspentXp: z.number().int().min(0),
-  totalXp: z.number().int().min(0),
-  pendingXp: z.number().int().min(0),
-  favor: z.number().int().min(0),
-  // Stamina is the character's only health resource in Alpha - there is no
-  // separate HP and no Mana/MP pool. No confirmed starting-value formula
-  // yet (see Phase 8), so this is set directly at creation like Favor,
-  // not computed.
-  currentStamina: z.number().int().min(0),
-  maxStamina: z.number().int().min(0),
-  // Flat currency ("gc") - no denomination tiers, unlike the old
-  // pp/gp/sp/cp system.
-  currentGc: z.number().int().min(0),
-  // Indices (0-9) into the Backpack row that are currently wounded - see
-  // apps/web/src/components/CharacterInventoryPanel.vue. The slot stays
-  // usable and any item there is untouched - a wounded slot that also
-  // holds an item costs Speed -1 instead (see computed.speedPenalty). The
-  // 2 hand/4 belt/10 backpack slot counts match Alpha's inventory rules
-  // exactly (see wiki/alpha/Core-Rules.md), so this mechanic carries over
-  // as-is.
-  woundedBackpackSlots: z.array(z.number().int().min(0).max(9)),
-  // "legacy" = created before the Playtest 2 schema migration, so its
-  // characteristics/Stamina are unset column defaults rather than real
-  // values - see CharactersView.vue/CharacterSheetView.vue's legacy badge.
-  // "crooked-moon" = a D&D 5e character for The Crooked Moon campaign;
-  // the dnd fields below are populated and the Alpha fields are inert.
-  rulesetVersion: z.enum(["legacy", "playtest2", "crooked-moon"]),
-  // --- Crooked Moon (5e) fields. All optional so legacy rows (which
-  // predate migration 0031) still parse; crooked-moon rows always carry
-  // them. Stored flat (str/dex/...) to keep the SQLite columns simple;
-  // apps/server/src/rules/dnd/sheet.ts assembles AbilityScores. ---
-  str: z.number().int().min(1).max(30).optional(),
-  dex: z.number().int().min(1).max(30).optional(),
-  con: z.number().int().min(1).max(30).optional(),
-  int: z.number().int().min(1).max(30).optional(),
-  wis: z.number().int().min(1).max(30).optional(),
-  cha: z.number().int().min(1).max(30).optional(),
-  currentHp: z.number().int().min(0).optional(),
-  maxHp: z.number().int().min(0).optional(),
-  temporaryHp: z.number().int().min(0).optional(),
-  armorClassOverride: z.number().int().min(0).max(40).nullable().optional(),
-  inspiration: z.boolean().optional(),
-  deathSaveSuccesses: z.number().int().min(0).max(3).optional(),
-  deathSaveFailures: z.number().int().min(0).max(3).optional(),
-  hitDiceUsed: z.number().int().min(0).optional(),
-  // Five-coin currency (migration 0031); currentGc above stays for
-  // legacy characters.
-  currencyCp: z.number().int().min(0).optional(),
-  currencySp: z.number().int().min(0).optional(),
-  currencyEp: z.number().int().min(0).optional(),
-  currencyGp: z.number().int().min(0).optional(),
-  currencyPp: z.number().int().min(0).optional(),
-  // JSON snapshots chosen at creation (validated server-side against
-  // the species/class/background grants) so the sheet never has to
-  // re-derive choices.
-  skillProficiencies: z.array(z.string()).optional(),
-  skillExpertises: z.array(z.string()).optional(),
-  languageProficiencies: z.array(z.string()).optional(),
-  toolProficiencies: z.array(z.string()).optional(),
-  weaponProficiencies: z.array(z.string()).optional(),
-  armorProficiencies: z.array(z.string()).optional(),
-  // Spell slugs (compendium "spell" entries) known/prepared.
-  knownSpells: z.array(z.string()).optional(),
-  preparedSpells: z.array(z.string()).optional(),
-  // Remaining spell slots by level, e.g. { "1": 3, "2": 2 }; maxima are
-  // computed from class + level (see rules/dnd/sheet.ts).
-  spellSlotsRemaining: z.record(z.string(), z.number().int().min(0)).optional(),
-  alignment: z.string().max(40).nullable().optional(),
-  deity: z.string().max(80).nullable().optional(),
-  lifecycleStatus: z.enum(["active", "dead", "retired"]),
-  retirementBenefit: z.enum(["best_steward_ever", "crow_daddy", "generous_benefactor", "master_mentor", "work_with_my_hands"]).nullable(),
-  retiredAt: z.string().datetime().nullable(),
+  ...AbilityScoresSchema.shape,
+  currentHp: z.number().int().min(0),
+  maxHp: z.number().int().min(0),
+  temporaryHp: z.number().int().min(0),
+  armorClassOverride: z.number().int().min(0).max(40).nullable(),
+  heroicInspiration: z.boolean(),
+  deathSaveSuccesses: z.number().int().min(0).max(3),
+  deathSaveFailures: z.number().int().min(0).max(3),
+  exhaustion: z.number().int().min(0).max(6),
+  // Hit Point Dice spent, by die size, e.g. { "d10": 2 }.
+  hitDiceUsed: z.record(z.string(), z.number().int().min(0)),
+  experiencePoints: z.number().int().min(0),
+  currencyCp: z.number().int().min(0),
+  currencySp: z.number().int().min(0),
+  currencyEp: z.number().int().min(0),
+  currencyGp: z.number().int().min(0),
+  currencyPp: z.number().int().min(0),
+  skillProficiencies: z.array(z.string()),
+  skillExpertises: z.array(z.string()),
+  savingThrowProficiencies: z.array(AbilityNameSchema),
+  languageProficiencies: z.array(z.string()),
+  toolProficiencies: z.array(z.string()),
+  weaponProficiencies: z.array(z.string()),
+  armorTraining: z.array(z.string()),
+  feats: z.array(CharacterFeatSchema),
+  // Spell slugs. knownSpells holds cantrips plus every leveled spell the
+  // character can prepare from (a Wizard's spellbook); preparedSpells is the
+  // subset currently prepared. Always-prepared spells (species, subclass)
+  // are computed, not stored.
+  knownSpells: z.array(z.string()),
+  preparedSpells: z.array(z.string()),
+  // Remaining spell slots by level, e.g. { "1": 3, "2": 2 }. Pact Magic
+  // slots are tracked separately under "pact".
+  spellSlotsRemaining: z.record(z.string(), z.number().int().min(0)),
+  // Choices made at creation that the sheet needs later (species size and
+  // spellcasting ability, chosen lineage, and so on).
+  creationChoices: z.record(z.string(), z.unknown()),
+  alignment: z.string().max(40).nullable(),
+  notes: z.string().max(20000),
+  lifecycleStatus: z.enum(["active", "dead"]),
   createdAt: z.string().datetime(),
   updatedAt: z.string().datetime(),
 });
 export type Character = z.infer<typeof CharacterSchema>;
 
-// Whether "class" survives as an Alpha concept at all is as unresolved as
-// species - this stays purely optional and structural (a character can
-// have zero class-level rows) until the Characters booklet says otherwise.
 export const ClassLevelSchema = z.object({
   classId: z.string().min(1),
   levels: z.number().int().min(1).max(20),
-  // Crooked Moon Folk Horror subclass slug (or any compendium subclass),
-  // chosen at character creation (level 3 in the book, recorded from
-  // level 1 so the sheet can preview it).
-  subclassId: z.string().min(1).nullable().optional(),
+  subclassId: z.string().min(1).nullable().default(null),
 });
 export type ClassLevel = z.infer<typeof ClassLevelSchema>;
 
-// Crooked Moon (5e) character-creation payload. `abilities` are the BASE
-// scores before the background increase; `abilityIncreases` (from the
-// background's +2/+1 or +1/+1/+1) is applied server-side. Proficiency
-// choices are validated server-side against species/class/background
-// grants - anything outside the granted options is rejected.
-export const DndCreateInputSchema = z.object({
-  abilities: z.object({
-    strength: z.number().int().min(1).max(20),
-    dexterity: z.number().int().min(1).max(20),
-    constitution: z.number().int().min(1).max(20),
-    intelligence: z.number().int().min(1).max(20),
-    wisdom: z.number().int().min(1).max(20),
-    charisma: z.number().int().min(1).max(20),
-  }),
-  abilityMethod: z.enum(["point-buy", "standard-array", "manual"]).default("point-buy"),
-  abilityIncreases: z.object({
-    strength: z.number().int().min(0).max(2).optional(),
-    dexterity: z.number().int().min(0).max(2).optional(),
-    constitution: z.number().int().min(0).max(2).optional(),
-    intelligence: z.number().int().min(0).max(2).optional(),
-    wisdom: z.number().int().min(0).max(2).optional(),
-    charisma: z.number().int().min(0).max(2).optional(),
-  }).default({}),
-  skillProficiencies: z.array(z.string().min(1)).default([]),
-  skillExpertises: z.array(z.string().min(1)).default([]),
-  languageProficiencies: z.array(z.string().min(1)).default([]),
-  toolProficiencies: z.array(z.string().min(1)).default([]),
-  spellsKnown: z.array(z.string().min(1)).default([]),
-  spellsPrepared: z.array(z.string().min(1)).default([]),
-  // Compendium item slugs bought with starting gold (validated server-side).
-  equipmentSlugs: z.array(z.string().min(1)).default([]),
-  goldCp: z.number().int().min(0).default(0),
-  alignment: z.string().max(40).optional(),
-  deity: z.string().max(80).optional(),
-});
-export type DndCreateInput = z.infer<typeof DndCreateInputSchema>;
+export const AbilityMethodSchema = z.enum(["point-buy", "standard-array", "manual"]);
+export type AbilityMethod = z.infer<typeof AbilityMethodSchema>;
 
+// Character creation (level 1). `abilities` are the base scores before the
+// origin increase; `abilityIncreases` is the +2/+1 or +1/+1/+1 from the
+// background (SRD) or species (Crooked Moon). Everything is validated
+// server-side against the chosen species, class and background.
 export const CreateCharacterInputSchema = z.object({
   name: z.string().min(1).max(80),
   campaignId: z.string().uuid().nullable().optional(),
   image: z.string().nullable().optional(),
-  speciesId: z.string().min(1).nullable().optional(),
-  backgroundId: z.string().min(1).nullable().optional(),
-  // Legacy Alpha characteristics. Optional/defaulted so Crooked Moon
-  // creation can omit them; when `dnd` is present the character is a
-  // crooked-moon character and these are stored inert (0/0/0).
-  characteristics: AlphaCharacteristicsSchema.default({ strength: 0, agility: 0, mind: 0 }),
-  classLevels: z.array(ClassLevelSchema).optional(),
-  // Set directly, not computed - see the comment on CharacterSchema's
-  // currentStamina/maxStamina.
-  maxStamina: z.number().int().min(0).default(0),
-  replacementOfferId: z.string().uuid().optional(),
-  // Present => create a Crooked Moon (5e) character.
-  dnd: DndCreateInputSchema.optional(),
+  speciesId: z.string().min(1),
+  backgroundId: z.string().min(1),
+  classId: z.string().min(1),
+  abilityMethod: AbilityMethodSchema.default("point-buy"),
+  abilities: AbilityScoresSchema,
+  abilityIncreases: AbilityIncreasesSchema.default({}),
+  // Skills picked from the class's list (and any species/background picks).
+  skillProficiencies: z.array(z.string().min(1)).default([]),
+  // Two languages besides Common, plus any the species/background offers.
+  languages: z.array(z.string().min(1)).default([]),
+  toolProficiencies: z.array(z.string().min(1)).default([]),
+  // Answers to species/background/feat decision points, keyed by a stable
+  // name (e.g. "size", "speciesSpellcastingAbility", "originFeat",
+  // "magicInitiateList").
+  choices: z.record(z.string(), z.unknown()).default({}),
+  // Starting equipment: option "A" (the listed kit) or "B" (gold), for the
+  // class and the background separately.
+  classEquipment: z.enum(["A", "B", "C"]).default("A"),
+  backgroundEquipment: z.enum(["A", "B"]).default("A"),
+  cantrips: z.array(z.string().min(1)).default([]),
+  spells: z.array(z.string().min(1)).default([]),
+  alignment: z.string().max(40).nullable().optional(),
 });
 export type CreateCharacterInput = z.infer<typeof CreateCharacterInputSchema>;
+
+export const UpdateCharacterInputSchema = z.object({
+  name: z.string().min(1).max(80).optional(),
+  image: z.string().nullable().optional(),
+  campaignId: z.string().uuid().nullable().optional(),
+  currentHp: z.number().int().min(0).optional(),
+  maxHp: z.number().int().min(1).optional(),
+  temporaryHp: z.number().int().min(0).optional(),
+  armorClassOverride: z.number().int().min(0).max(40).nullable().optional(),
+  heroicInspiration: z.boolean().optional(),
+  deathSaveSuccesses: z.number().int().min(0).max(3).optional(),
+  deathSaveFailures: z.number().int().min(0).max(3).optional(),
+  exhaustion: z.number().int().min(0).max(6).optional(),
+  currencyCp: z.number().int().min(0).optional(),
+  currencySp: z.number().int().min(0).optional(),
+  currencyEp: z.number().int().min(0).optional(),
+  currencyGp: z.number().int().min(0).optional(),
+  currencyPp: z.number().int().min(0).optional(),
+  knownSpells: z.array(z.string().min(1)).optional(),
+  preparedSpells: z.array(z.string().min(1)).optional(),
+  spellSlotsRemaining: z.record(z.string(), z.number().int().min(0)).optional(),
+  alignment: z.string().max(40).nullable().optional(),
+  notes: z.string().max(20000).optional(),
+  lifecycleStatus: z.enum(["active", "dead"]).optional(),
+}).strict();
+export type UpdateCharacterInput = z.infer<typeof UpdateCharacterInputSchema>;
+
+export const LevelUpInputSchema = z.object({
+  classId: z.string().min(1),
+  hitPoints: z.enum(["average", "roll"]).default("average"),
+  // Required when the new class level is the class's subclass level.
+  subclassId: z.string().min(1).optional(),
+  // Required when the new class level grants Ability Score Improvement
+  // (or Epic Boon): the feat taken, and its choices.
+  feat: z.object({
+    slug: z.string().min(1),
+    abilityIncreases: AbilityIncreasesSchema.default({}),
+    choices: z.record(z.string(), z.unknown()).default({}),
+  }).optional(),
+  // Spells learned at this level (cantrips and leveled spells).
+  newSpells: z.array(z.string().min(1)).default([]),
+  // First level in a new class: skill picks the multiclass grants, if any.
+  skillProficiencies: z.array(z.string().min(1)).default([]),
+});
+export type LevelUpInput = z.infer<typeof LevelUpInputSchema>;
+
+export const ShortRestInputSchema = z.object({
+  // Hit Point Dice to spend, by die size, e.g. { "d8": 2 }.
+  hitDice: z.record(z.string(), z.number().int().min(0).max(20)).default({}),
+});
+export type ShortRestInput = z.infer<typeof ShortRestInputSchema>;
+
+export const AwardXpInputSchema = z.object({
+  amount: z.number().int().positive(),
+  reason: z.string().trim().max(180).default(""),
+});
+
+export const DamageInputSchema = z.object({
+  amount: z.number().int().min(0),
+  // Optional damage type; resistance/vulnerability is applied when known.
+  type: z.string().max(40).optional(),
+  critical: z.boolean().default(false),
+});
+export const HealInputSchema = z.object({ amount: z.number().int().min(0) });
+export const TemporaryHpInputSchema = z.object({ amount: z.number().int().min(0) });
 
 export const CharacterWithClassesSchema = CharacterSchema.extend({
   classLevels: z.array(ClassLevelSchema),
 });
 export type CharacterWithClasses = z.infer<typeof CharacterWithClassesSchema>;
 
-// Alpha has no AC/proficiency-bonus/passive-perception/initiative-bonus
-// concept (attacks and checks resolve directly off a raw characteristic
-// through apps/server/src/rules/alpha/tests.ts, not a precomputed derived
-// stat), so this stays mostly empty. The two fields below come from the
-// wound mechanic (see WoundBackpackSlotInputSchema): a wounded Backpack
-// slot that also holds an item costs Speed -1, and a character dies once
-// all 10 Backpack slots are wounded - see loadCharacterSheet.
 export const SpellcastingSummarySchema = z.object({
   classId: z.string(),
   ability: AbilityNameSchema,
   casterType: z.enum(["full", "half", "pact", "none"]),
   attackBonus: z.number().int(),
   saveDc: z.number().int(),
+  cantripsKnown: z.number().int().min(0),
+  preparedSpells: z.number().int().min(0),
 });
 export type SpellcastingSummary = z.infer<typeof SpellcastingSummarySchema>;
 
+export const SheetAttackSchema = z.object({
+  inventoryItemId: z.string().nullable(),
+  name: z.string(),
+  attackBonus: z.number().int(),
+  damage: z.string(),
+  damageType: z.string().nullable(),
+  range: z.string().nullable(),
+  properties: z.array(z.string()),
+  mastery: z.string().nullable(),
+  ability: AbilityNameSchema,
+  proficient: z.boolean(),
+});
+export type SheetAttack = z.infer<typeof SheetAttackSchema>;
+
 export const ComputedSheetValuesSchema = z.object({
-  speedPenalty: z.number().int().min(0).default(0),
-  isDead: z.boolean().default(false),
-  // --- Crooked Moon (5e) derived stats; present only for crooked-moon
-  // characters (see apps/server/src/rules/dnd/sheet.ts). ---
-  level: z.number().int().min(0).optional(),
-  proficiencyBonus: z.number().int().min(0).optional(),
-  abilityModifiers: z.record(z.string(), z.number().int()).optional(),
-  savingThrowBonuses: z.record(z.string(), z.number().int()).optional(),
-  skillBonuses: z.record(z.string(), z.number().int()).optional(),
-  passivePerception: z.number().int().optional(),
-  passiveInvestigation: z.number().int().optional(),
-  initiativeBonus: z.number().int().optional(),
-  armorClass: z.number().int().min(0).optional(),
-  speed: z.number().int().min(0).optional(),
-  carryingCapacity: z.number().int().min(0).optional(),
-  spellcasting: z.array(SpellcastingSummarySchema).optional(),
-  // Maximum spell slots by level for the character's classes/level.
-  spellSlotMaxima: z.record(z.string(), z.number().int().min(0)).optional(),
-  // Total Hit Dice available (per class, e.g. { d8: 3 }).
-  hitDice: z.record(z.string(), z.number().int().min(0)).optional(),
+  level: z.number().int().min(0),
+  proficiencyBonus: z.number().int().min(0),
+  abilityModifiers: z.record(z.string(), z.number().int()),
+  savingThrowBonuses: z.record(z.string(), z.number().int()),
+  skillBonuses: z.record(z.string(), z.number().int()),
+  passivePerception: z.number().int(),
+  passiveInsight: z.number().int(),
+  passiveInvestigation: z.number().int(),
+  initiativeBonus: z.number().int(),
+  armorClass: z.number().int().min(0),
+  speed: z.number().int().min(0),
+  size: z.string(),
+  darkvision: z.number().int().min(0),
+  carryingCapacity: z.number().int().min(0),
+  carriedWeight: z.number().min(0),
+  attacks: z.array(SheetAttackSchema),
+  spellcasting: z.array(SpellcastingSummarySchema),
+  // Maximum spell slots by level ("1".."9", plus "pact" for Pact Magic).
+  spellSlotMaxima: z.record(z.string(), z.number().int().min(0)),
+  pactSlotLevel: z.number().int().min(0),
+  // Spells always prepared from species/subclass/feats, by slug.
+  alwaysPreparedSpells: z.array(z.string()),
+  // Total Hit Point Dice by die size and how many remain.
+  hitDice: z.record(z.string(), z.number().int().min(0)),
+  hitDiceRemaining: z.record(z.string(), z.number().int().min(0)),
+  // XP threshold for the next level, or null at level 20.
+  nextLevelXp: z.number().int().nullable(),
+  canLevelUp: z.boolean(),
+  isDying: z.boolean(),
+  isStable: z.boolean(),
+  isDead: z.boolean(),
 });
 export type ComputedSheetValues = z.infer<typeof ComputedSheetValuesSchema>;
 
@@ -251,77 +310,3 @@ export const CharacterSheetSchema = CharacterWithClassesSchema.extend({
   conditions: z.array(CharacterConditionSchema),
 });
 export type CharacterSheet = z.infer<typeof CharacterSheetSchema>;
-
-export const AdvancementTrackSchema = z.enum(["expertise_stamina", "characteristic"]);
-export const AdvancementChoiceSchema = z.enum(["expertise_3", "stamina_2", "mixed", "strength", "agility", "mind", "stamina_fallback"]);
-export const CharacterAdvancementSchema = z.object({
-  id: z.string().uuid(),
-  characterId: z.string().uuid(),
-  track: AdvancementTrackSchema,
-  threshold: z.number().int().positive(),
-  choice: AdvancementChoiceSchema,
-  characteristic: CharacteristicNameSchema.nullable(),
-  staminaGained: z.number().int().min(0),
-  expertiseUsesGained: z.number().int().min(0),
-  createdAt: z.string().datetime(),
-});
-export type CharacterAdvancement = z.infer<typeof CharacterAdvancementSchema>;
-
-export const ExpertiseCategorySchema = z.enum(["general", "spellcasting", "weapon"]);
-export const CharacterExpertiseSchema = z.object({
-  id: z.string().uuid(),
-  characterId: z.string().uuid(),
-  name: z.string().min(1).max(80),
-  category: ExpertiseCategorySchema,
-  currentUses: z.number().int().min(0),
-  maxUses: z.number().int().min(1),
-  advancementUses: z.number().int().min(0),
-  source: z.enum(["background", "advancement"]),
-  createdAt: z.string().datetime(),
-  updatedAt: z.string().datetime(),
-});
-export type CharacterExpertise = z.infer<typeof CharacterExpertiseSchema>;
-
-export const AdvancementStateSchema = z.object({
-  advancements: z.array(CharacterAdvancementSchema),
-  expertises: z.array(CharacterExpertiseSchema),
-  unallocatedExpertiseUses: z.number().int().min(0),
-  availableExpertiseStaminaThresholds: z.array(z.number().int().positive()),
-  availableCharacteristicThresholds: z.array(z.number().int().positive()),
-  nextExpertiseStaminaThreshold: z.number().int().positive().nullable(),
-  nextCharacteristicThreshold: z.number().int().positive().nullable(),
-});
-export type AdvancementState = z.infer<typeof AdvancementStateSchema>;
-
-export const AllocateExpertiseInputSchema = z.object({
-  name: z.string().trim().min(1).max(80),
-  uses: z.number().int().min(1).max(20).default(1),
-});
-export const SpendExpertiseInputSchema = z.object({ uses: z.number().int().min(1).max(20).default(1) });
-export const RetireCharacterInputSchema = z.object({
-  benefit: z.enum(["best_steward_ever", "crow_daddy", "generous_benefactor", "master_mentor", "work_with_my_hands"]),
-});
-export const ReplacementBackgroundOfferSchema = z.object({
-  id: z.string().uuid(),
-  predecessorCharacterId: z.string().uuid(),
-  ownerUserId: z.string().uuid(),
-  campaignId: z.string().uuid().nullable(),
-  backgroundIds: z.array(z.string().min(1)).min(1),
-  rollCount: z.number().int().positive(),
-  usedAt: z.string().datetime().nullable(),
-  createdAt: z.string().datetime(),
-});
-export type ReplacementBackgroundOffer = z.infer<typeof ReplacementBackgroundOfferSchema>;
-export const CharacterTraitSchema = z.object({
-  id: z.string().uuid(), characterId: z.string().uuid(), traitId: z.string().min(1),
-  source: z.enum(["background", "purchased"]), xpSpent: z.number().int().min(0), createdAt: z.string().datetime(),
-});
-export type CharacterTrait = z.infer<typeof CharacterTraitSchema>;
-export const BuyTraitInputSchema = z.object({ traitId: z.string().min(1) });
-
-export const AwardXpInputSchema = z.object({ amount: z.number().int().positive(), reason: z.string().trim().min(1).max(180) });
-export const ClaimAdvancementInputSchema = z.object({
-  track: AdvancementTrackSchema,
-  threshold: z.number().int().positive(),
-  choice: AdvancementChoiceSchema,
-});

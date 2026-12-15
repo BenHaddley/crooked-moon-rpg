@@ -1,0 +1,386 @@
+[
+  {
+    "id": "rule.lost-in-isolation",
+    "type": "rule",
+    "slug": "lost-in-isolation",
+    "name": "Lost in Isolation",
+    "sourcePage": 147,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "category": "campaign",
+      "summary": "Optional features that keep the party trapped inside Wickermoor Hollow and Druskenvald.",
+      "text": "Use these if you want the characters cut off once they reach Wickermoor Hollow.\n\n**In the Mist.** No magic (such as *Plane Shift* or *Teleport*) carries a creature past Druskenvald's borders unless a Stranger guides it.\n\n**Crooked Grasp.** Ancient wards block physical and magical travel out of Wickermoor Hollow. A creature trying to leave becomes lost and is teleported to a forest inside the valley.\n\n**Cut Off.** Magical communication with creatures outside Wickermoor Hollow automatically fails."
+    }
+  },
+  {
+    "id": "rule.fear-of-the-dark",
+    "type": "rule",
+    "slug": "fear-of-the-dark",
+    "name": "Fear of the Dark",
+    "sourcePage": 147,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "category": "campaign",
+      "summary": "Optional rules that strip characters of some protections against the night. Agree on them with players before the campaign.",
+      "text": "**All Must Sleep.** In Druskenvald, characters who normally don't need to sleep during a Long Rest must sleep to avoid Exhaustion. They can still resist magical sleep if they otherwise could.\n\n**Creeping Dark.** A character's Darkvision trait is suppressed. Darkvision granted by magic (a spell or magic item) still works. Monsters and NPCs are unaffected."
+    }
+  },
+  {
+    "id": "rule.time-in-druskenvald",
+    "type": "rule",
+    "slug": "time-in-druskenvald",
+    "name": "Time in Druskenvald",
+    "sourcePage": 148,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "category": "campaign",
+      "summary": "Druskenvald has no sunrise; the night is divided into six named hours that map to real-world times of day.",
+      "text": "The sky's light and color shift through the endless night. Use the hour names in narration and NPC dialogue.\n\n| Period | Equivalent Time |\n|---|---|\n| Twilight Hour | Morning (7 to 11 a.m.) |\n| Dusk Hour | Midday (11 a.m. to 3 p.m.) |\n| Nightfall Hour | Afternoon (3 to 7 p.m.) |\n| Evening Hour | Evening (7 to 11 p.m.) |\n| Midnight Hour | Late Night (11 p.m. to 3 a.m.) |\n| Witching Hour | Early Morning (3 to 7 a.m.) |\n\nSky colors run from purple (Twilight) through orange (Dusk) and blue (Nightfall, Evening) to pitch black (Midnight, Witching)."
+    }
+  },
+  {
+    "id": "rule.overland-travel",
+    "type": "rule",
+    "slug": "overland-travel",
+    "name": "Overland Travel",
+    "sourcePage": 148,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "category": "campaign",
+      "summary": "Guidance for travel between Wickermoor Village and the valley's other locations, either narrated briefly or played out.",
+      "text": "Wickermoor Village is the hub; most chapters start with a trip out to a remote site and end with a return. You can simply narrate the journey.\n\n**Distances.** The Wickermoor Hollow map is intentionally not to scale. Most locations are a **3 to 5 night** trek from Wickermoor Village depending on terrain; **Foxwillow** and **Maidenmist Cemetery** are **1 to 2 nights** on foot. Roads are few and routes wind, so the GM sets the exact number of nights.\n\n**Making it matter.** Vary weather and terrain; successful Nature, Perception, and Survival checks can speed travel or avoid hazards. Optional combat encounters (Appendix A or elsewhere) should support the upcoming chapter's themes rather than feel random."
+    }
+  },
+  {
+    "id": "rule.mortality",
+    "type": "rule",
+    "slug": "mortality",
+    "name": "Mortality",
+    "sourcePage": 148,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "category": "campaign",
+      "summary": "Dead characters' spirits remain in Druskenvald, and the GM may let a player avoid death by accepting a Dark Bargain. Phillip and Adela Druskenvald cannot be killed before their fated deaths.",
+      "text": "**Lingering Spirits.** A character who dies has their spirit linger in Druskenvald until the Crooked Queen is defeated.\n\n**Denying Death.** At the GM's discretion, when resurrection is unlikely, a player may accept a Dark Bargain of the GM's choice (see chapter 6). The character returns to life with all their Hit Points. The GM may add narrative consequences beyond the bargain's own features.\n\n**Deaths of the Druskenvalds.** Adela is fated to die in chapter 23 and Phillip in chapter 24. Any earlier attempt by the characters to kill either one fails; Kehlenn's power teleports them to safety."
+    }
+  },
+  {
+    "id": "rule.character-advancement",
+    "type": "rule",
+    "slug": "character-advancement",
+    "name": "Character Advancement",
+    "sourcePage": 148,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "category": "campaign",
+      "summary": "The campaign uses milestone leveling from level 1 to 14; the characters advance at the end of nearly every chapter.",
+      "text": "No XP is awarded. Characters start at level 1 and reach level 14; nearly every chapter ends with a level-up. Play beyond the main story is covered in Chapter 26: Moonfall.\n\n| Level | Chapter | Villain | Content Warnings |\n|---|---|---|---|\n| 1 | The Ghostlight Express (ch. 10) | The Ghostlight Locomotive | Corruption, train accidents |\n| 3 | Wickermoor Village (ch. 11) | — | Community conflict, harm to animals, medical trauma, religious conflict |\n| 3 | The Crooked House (ch. 12) | The Weasel Hag | Body horror, family trauma, harm to children, suicide |\n| 4 | Fields of the Crow (ch. 13) | The Harvest Terror | Adultery, demonic possession, family trauma, harm to animals |\n| 5 | The Crimson Monastery (ch. 14) | The Crimson Abbot | Burning alive, devil worship, execution, kidnapping, religious conflict |\n| 6 | The Drowned Crossroads (ch. 15) | The Grinning Sinner | Curses, firearms, hedonism, gambling |\n| 7 | Skitterdeep Mine (ch. 16) | The Centipede Hag | Body horror, claustrophobia, disease, insects |\n| 7 | Memory's Rest (ch. 17) | The Weeping Widow | Body horror, hospitals, illness, kidnapping, mutation, needles, surgery |\n| 8 | Hartsblight Forest (ch. 18) | The Beast of Blight | Disease, hallucinations, harm against animals, rot, wilderness |\n| 9 | Maidenmist Cemetery (ch. 19) | The Chained Reaper | Claustrophobia, corruption, graves, harm against animals |\n| 10 | The Roving Rookery (ch. 20) | The Pigeon Hag | Body horror, community conflict, corruption, mass hysteria |\n| 10 | Fool's Day (ch. 21) | The Lord of Fools | Clowns, hallucinations, hedonism, subjugation |\n| 11 | The Crooked Nightmare (ch. 22) | The Vermintoll Abomination | Burning alive, child endangerment, family trauma, kidnapping, self-harm |\n| 12 | Wicker's Vigil (ch. 23) | The Wicker Man | Burning alive, community violence, religious conflict, ritual sacrifice |\n| 13 | The Crooked Tree (ch. 24) | The Horned King | Apocalypse, corruption, devil imagery, harm against animals, wilderness |\n\nThe Level column is the characters' level when the chapter is played."
+    }
+  },
+  {
+    "id": "rule.twist-of-fate",
+    "type": "rule",
+    "slug": "twist-of-fate",
+    "name": "Twist of Fate",
+    "sourcePage": 153,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "category": "campaign",
+      "summary": "A banked reaction-like resource that lets a character turn any visible creature's d20 into a natural 1 or 20.",
+      "text": "**Twist of Fate.** Lasts until expended. Once per turn, when a creature the character can see makes a D20 Test, the character can expend a Twist of Fate to replace the d20 roll with a 1 or a 20.\n\nTwists of Fate are granted by the Fated Tarot Reading (The Moon: three Twists) and by the Discovery touchpoint of Fateweaving (one Twist)."
+    }
+  },
+  {
+    "id": "rule.fated-tarot-reading",
+    "type": "rule",
+    "slug": "fated-tarot-reading",
+    "name": "Fated Tarot Reading",
+    "sourcePage": 150,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "category": "campaign",
+      "summary": "Adela Druskenvald's tarot reading on the Ghostlight Express decides which Fabled Heirlooms or boons each character can find during the campaign.",
+      "text": "**Procedure.** In chapter 10, Adela draws one card for each character from the 22 Major Arcana (always upright). Note the cards. Later chapters contain \"Fated Tarot Reading\" sections; use only the ones for cards that were drawn and ignore the rest.\n\n**Drawing.** Shuffle and draw real Major Arcana cards, roll on the table below, or simply pick a fitting card for each character. For a more powerful party, give each character a two-card reading.\n\n**Fated Tarot (1d20)**\n\n| d20 | Card | d20 | Card |\n|---|---|---|---|\n| 1 | The Magician | 11 | Justice |\n| 2 | The High Priestess | 12 | The Hanged Man |\n| 3 | The Empress | 13 | Death |\n| 4 | The Emperor | 14 | Temperance |\n| 5 | The Hierophant | 15 | The Devil |\n| 6 | The Lovers | 16 | The Tower |\n| 7 | The Chariot | 17 | The Fool |\n| 8 | Strength | 18 | The Moon |\n| 9 | The Hermit | 19 | The Sun |\n| 10 | Wheel of Fortune | 20 | Judgement |\n\n(The Star and The World are not on the d20 table; they come up only when drawing real cards or choosing.)\n\n**Major Arcana Rewards**\n\n| Card | Reward | Where / When |\n|---|---|---|\n| 0 The Fool | Whistle of the Vagrant | Left in the grass after the Ghostlight Locomotive is defeated (ch. 10) |\n| I The Magician | Marotte of the Lord of Fools | Held by a lifeless marionette after the Lord of Fools is defeated (ch. 21) |\n| II The High Priestess | Mask of Lethica Nightborne | Among the mementos on the shrine in Lethica's Quarters, Memory's Rest Sanatorium (ch. 17) |\n| III The Empress | Cauldron of the Vermintoll Coven | In the Crooked House ruins after the Vermintoll Abomination is defeated (ch. 22) |\n| IV The Emperor | Blunderbuss of the Grinning Sinner | In Mister Crossroads's hands after the Grinning Sinner is defeated (ch. 15) |\n| V The Hierophant | Sword of the Crimson Abbot | In the Sanguine Cathedral altar after the Crimson Abbot is defeated (ch. 14) |\n| VI The Lovers | Planchette of Adela Druskenvald | On Adela's body in the Green Queen Inn (ch. 24) |\n| VII The Chariot | Scythe of the Harvest Terror | In the Fields of the Crow after the Harvest Terror is defeated (ch. 13) |\n| VIII Strength | Shovel of Yorgrim | Chamber of rest, Shadestone Sanctuary, Maidenmist Cemetery (ch. 19) |\n| IX The Hermit | Staff of Farryn of the Greenwood | In the ground by the Befouled Wellspring, Hartsblight Forest (ch. 18) |\n| X Wheel of Fortune | Cutlass of Briggsy Kratch | In the swamp water of the Drowned Crossroads (ch. 15) |\n| XI Justice | Shield of Marius Renathyr | Hanging in the Crimson Monastery stables (ch. 14) |\n| XII The Hanged Man | Banjo of Ol' Jericho Sticks | Basement of the Foxwillow windmill (ch. 13) |\n| XIII Death | Idol of the Beast of Blight | In Gorthos's den after the Beast of Blight is defeated (ch. 18) |\n| XIV Temperance | Veil of the Weeping Widow | On Matron Lethica after the Weeping Widow is defeated (ch. 17) |\n| XV The Devil | Cane of Phillip Druskenvald | In Kehlenn's barrow before the Horned King battle (ch. 24) |\n| XVI The Tower | Visage of the Old Ways | On a slain cultist after the Wicker Man is defeated (ch. 23) |\n| XVII The Star | Boon: one feat of the character's choice they qualify for | After Stonoga Blackstinger is defeated in Skitterdeep Mine (ch. 16) |\n| XVIII The Moon | Boon: three Twists of Fate (see below) | After Vessla Browntooth is defeated in the Crooked House (ch. 12) |\n| XIX The Sun | Boon: +2 to one ability score of choice (max 24) | After Golub Graygullet is defeated in the Roving Rookery (ch. 20) |\n| XX Judgement | Lantern of the Chained Reaper | Floor of the Tomb of the Shrouded after the Chained Reaper is defeated (ch. 19) |\n| XXI The World | Boon: may cast *Wish* once | After the Horned King is defeated (ch. 24) |\n\n**Twist of Fate.** Lasts until expended. Once per turn, when a creature the character can see makes a D20 Test, the character can expend a Twist of Fate to replace the d20 roll with a 1 or a 20.\n\nAll named heirlooms are Fabled Heirlooms (Appendix B)."
+    }
+  },
+  {
+    "id": "rule.fateweaving",
+    "type": "rule",
+    "slug": "fateweaving",
+    "name": "Fateweaving",
+    "sourcePage": 156,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "category": "campaign",
+      "summary": "An optional system that gives each character a personal Thread of Fate with six Narrative Touchpoints spread through the adventure, each granting a reward.",
+      "text": "Fateweaving ties each character's personal arc into the main story. It assumes the campaign ends at the Epilogue rather than continuing into Moonfall (ch. 26).\n\n**How to Use It**\n1. **Select a Goal.** Each player picks a different Thread of Fate (13 available).\n2. **Personalize.** Work the Thread into the backstory; the player or GM makes the Thread's one key customizing choice.\n3. **Review Touchpoints.** Read the Thread's six Narrative Touchpoints.\n4. **Follow Symbols.** Each Thread has a symbol that marks where its touchpoints occur in the adventure text.\n5. **Implement Touchpoints.** Run each touchpoint at its place and give that character the spotlight.\n6. **Distribute Rewards.** Grant the touchpoint's reward when it is completed.\n7. **Finish the Story.** Deliver each character's Catharsis at the end.\n\nShare Thread options, goals, and starting questions with players, but keep touchpoint details secret. Touchpoints should need no ability checks and should be hard to miss. Each Thread is linked to one of the book's 13 backgrounds, but any character may take any Thread.\n\n**Narrative Touchpoints**\n\n| # | Touchpoint | Placement | Reward |\n|---|---|---|---|\n| 1 | Incitement | Ghostlight Express (ch. 10) or the Crooked House (ch. 12) | Heroic Inspiration |\n| 2 | Connection | Wickermoor Village (ch. 11), after Incitement and before the hook leading to Discovery | An NPC ally whose attitude becomes Friendly, plus the effects of *Bless* for 24 hours |\n| 3 | Discovery | One of chapters 13–17 (Fields of the Crow, Crimson Monastery, Drowned Crossroads, Skitterdeep Mine, Memory's Rest) | One Twist of Fate |\n| 4 | Confrontation | One of chapters 18–22 (Hartsblight Forest, Maidenmist Cemetery, Roving Rookery, Fool's Day, Crooked Nightmare) | +2 to one ability score of choice (max 24) |\n| 5 | Climax | Chapter 24, tied to defeating the Horned King and the Crooked Queen | One feat of the character's choice |\n| 6 | Catharsis | The Epilogue | None beyond the story's resolution |\n\n**Twist of Fate.** Lasts until expended. Once per turn, when a creature the character can see makes a D20 Test, the character can expend a Twist of Fate to replace the d20 roll with a 1 or a 20.\n\nThe Connection NPC's loyalty may matter during Wicker's Vigil (ch. 23)."
+    }
+  },
+  {
+    "id": "rule.thread-of-apocalypse",
+    "type": "rule",
+    "slug": "thread-of-apocalypse",
+    "name": "Thread of Apocalypse",
+    "sourcePage": 157,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "category": "campaign",
+      "summary": "An amnesiac haunted by a half-remembered song that brings visions of a coming apocalypse.",
+      "text": "A Fateweaving Thread of Fate (see **Fateweaving**).\n\n**Goal.** Recover the character's lost identity and understand the visions in order to prevent Druskenvald's doom.\n\n**Personalization.** Decide the song that triggers the visions: its genre, lyrics, and what it hints about the character's past.\n\n**Associated Background.** Amnesiac\n\n| Touchpoint | Book Page | Where / What |\n|---|---|---|\n| Incitement | 177 | Sleeper Car, Ghostlight Express (G2): the phonograph plays the song, triggering a vision |\n| Connection | 199 | Morgan at the Apothecary Shop (V6), also memoryless, points to Memory's Rest |\n| Discovery | 326 | Moon Porch of Memory's Rest (L3): a patient recognizes the character |\n| Confrontation | 408 | Festival Square, Festival of Fools (C2): a calliope hides a clue in the character's handwriting |\n| Climax | 463 | Memories return after the Crooked Tree burns; the character can forge a new timeline |\n| Catharsis | 465 | Leave to rewrite time, or stay and use temporal power elsewhere |\n\nTouchpoint rewards follow the standard Fateweaving table."
+    }
+  },
+  {
+    "id": "rule.thread-of-ascendancy",
+    "type": "rule",
+    "slug": "thread-of-ascendancy",
+    "name": "Thread of Ascendancy",
+    "sourcePage": 158,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "category": "campaign",
+      "summary": "A character guided by a ghostly fool's head toward rebirth as an otherworldly monarch.",
+      "text": "A Fateweaving Thread of Fate (see **Fateweaving**).\n\n**Goal.** Interpret the spectral fool's riddles and learn how to be reborn as a powerful supernatural ruler.\n\n**Personalization.** Decide what kind of realm the character wants to rule (heavens, hells, Fey, death) and why.\n\n**Associated Background.** Reveler\n\n| Touchpoint | Book Page | Where / What |\n|---|---|---|\n| Incitement | 183 | Circus Car, Ghostlight Express (G7): a Festival of Fools poster sets the fool babbling |\n| Connection | 196 | Innkeeper Alda Farnum at the Green Queen Inn (V1), herself seeking ascension |\n| Discovery | 275 | Watchful Belfry, Crimson Monastery (M14): the fool gains a ghostly body |\n| Confrontation | 415 | After Chuckles dies at the Festival of Fools, the fool takes a new body |\n| Climax | 463 | The fool offers a crown; ascend, or crown the fool instead |\n| Catharsis | 465 | Ascend and leave companions behind, or let the fool ascend |\n\nTouchpoint rewards follow the standard Fateweaving table."
+    }
+  },
+  {
+    "id": "rule.thread-of-deliverance",
+    "type": "rule",
+    "slug": "thread-of-deliverance",
+    "name": "Thread of Deliverance",
+    "sourcePage": 159,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "category": "campaign",
+      "summary": "A character following a soul-powered compass to recover the three pieces of a shattered family heirloom.",
+      "text": "A Fateweaving Thread of Fate (see **Fateweaving**).\n\n**Goal.** Find and reassemble the three pieces of the artifact and learn its origin and power.\n\n**Personalization.** Decide what the heirloom is, which relative it came from, and where in Druskenvald it was found.\n\n**Associated Background.** Ghostlight Passenger\n\n| Touchpoint | Book Page | Where / What |\n|---|---|---|\n| Incitement | 175 | Passenger Car, Ghostlight Express (G1): the compass points to the firebox stamp 'Stranger Ferryworks' |\n| Connection | 198 | Baltus Tolliver at Tolliver's Trading Post (V5) |\n| Discovery | 298 | Boiler Room of the Dead Man's Hand (B4): first piece |\n| Confrontation | 382 | Shadestone Sanctuary, Maidenmist Cemetery (Y9): second piece |\n| Climax | 463 | Final piece in the barrow; the thief is revealed as a relative turned Stranger |\n| Catharsis | 465 | Become a Stranger, or use the artifact to aid lost souls elsewhere |\n\nTouchpoint rewards follow the standard Fateweaving table."
+    }
+  },
+  {
+    "id": "rule.thread-of-duality",
+    "type": "rule",
+    "slug": "thread-of-duality",
+    "name": "Thread of Duality",
+    "sourcePage": 160,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "category": "campaign",
+      "summary": "A character who split off their sins into a doppelganger that now pursues a wicked scheme.",
+      "text": "A Fateweaving Thread of Fate (see **Fateweaving**).\n\n**Goal.** Track the sinful duplicate, learn its plan, and mend the severed soul to stop it.\n\n**Personalization.** Decide how the double resembles and differs from the character, its defining sin, and what the severing cost.\n\n**Associated Background.** Reflected Wanderer\n\n| Touchpoint | Book Page | Where / What |\n|---|---|---|\n| Incitement | 225 | Music Room, Crooked House (H5): the reflection reveals it feeds on sin |\n| Connection | 200 | Finneas Trout near Wickermoor Schoolhouse (V8) |\n| Discovery | 296 | Gambling Hall of the Dead Man's Hand (B3): the double appears in the windows |\n| Confrontation | 375 | Great Sepulcher, Maidenmist Cemetery (Y2): Yorgrim explains reuniting the soul |\n| Climax | 463 | The double appears after the Horned King falls; fuse souls or let it go |\n| Catharsis | 465 | Fuse and be changed, or let it go and a new Horned King rises in 20 years |\n\nTouchpoint rewards follow the standard Fateweaving table."
+    }
+  },
+  {
+    "id": "rule.thread-of-evolution",
+    "type": "rule",
+    "slug": "thread-of-evolution",
+    "name": "Thread of Evolution",
+    "sourcePage": 161,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "category": "campaign",
+      "summary": "A self-styled next step in evolution following a dead researcher's notes to surpass flesh.",
+      "text": "A Fateweaving Thread of Fate (see **Fateweaving**).\n\n**Goal.** Unlock the experiments' potential by merging magic and science and become the ultimate lifeform.\n\n**Personalization.** Decide who experimented on the character, what limits they sought to overcome, and which researcher they follow.\n\n**Associated Background.** Experiment\n\n| Touchpoint | Book Page | Where / What |\n|---|---|---|\n| Incitement | 182 | Baggage Car, Ghostlight Express (G6): the researcher's medical bag |\n| Connection | 204 | Thomasin Ardor at A Stitch in Time (V18) |\n| Discovery | 334 | Crematorium, Memory's Rest (L18): notes name stardust as the missing material |\n| Confrontation | 423 | Smoking Crater, Crooked Nightmare (N4): the meteor can be harvested |\n| Climax | 463 | With the corruption gone, the character can become entirely stardust |\n| Catharsis | 465 | Spread stardust evolution through the valley, or work on a smaller scale elsewhere |\n\nTouchpoint rewards follow the standard Fateweaving table."
+    }
+  },
+  {
+    "id": "rule.thread-of-immortality",
+    "type": "rule",
+    "slug": "thread-of-immortality",
+    "name": "Thread of Immortality",
+    "sourcePage": 161,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "category": "campaign",
+      "summary": "An alchemist seeking a cure for a magical disease, guided by a being in a flask toward a grand elixir of immortality.",
+      "text": "A Fateweaving Thread of Fate (see **Fateweaving**).\n\n**Goal.** Master life-essence alchemy, find the grand remedy's recipe, cure the disease, and unlock immortality.\n\n**Personalization.** Decide the disease (who has it, its symptoms and cause), the remedy's form, and the flask-being's look and personality.\n\n**Associated Background.** Crimson Aspirant\n\n| Touchpoint | Book Page | Where / What |\n|---|---|---|\n| Incitement | 235 | Cauldron Room, Crooked House (H17): soul-magic glyphs are etched on the flask |\n| Connection | 204 | Jean Myriel at the Smithy (V16) |\n| Discovery | 270 | Jaeger's Cabin, Crimson Monastery (M3): blood magic notes |\n| Confrontation | 376 | Highborn Crypts, Maidenmist Cemetery (Y4): the apprentice's crypt holds reagents |\n| Climax | 463 | The being builds a transmutation circle and becomes a swarm of souls |\n| Catharsis | 465 | Sacrifice the souls for true immortality, or take a single cure |\n\nTouchpoint rewards follow the standard Fateweaving table."
+    }
+  },
+  {
+    "id": "rule.thread-of-kindred",
+    "type": "rule",
+    "slug": "thread-of-kindred",
+    "name": "Thread of Kindred",
+    "sourcePage": 162,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "category": "campaign",
+      "summary": "A character searching for a missing relative plagued by nightmares of a crooked man.",
+      "text": "A Fateweaving Thread of Fate (see **Fateweaving**).\n\n**Goal.** Find the missing family member, uncover who took them, and save them from a terrible fate.\n\n**Personalization.** Decide which relative is missing, where they come from, and how the nightmares strained the relationship.\n\n**Associated Background.** Druskenvald Dweller\n\n| Touchpoint | Book Page | Where / What |\n|---|---|---|\n| Incitement | 230 | Master Bedroom, Crooked House (H12): signs the relative was held there |\n| Connection | 201 | Solomon Roderick at Roderick Masonry (V12) |\n| Discovery | 314 | Stonoga's Laboratory, Skitterdeep Mine (S7): a cage and experiment log |\n| Confrontation | 421 | Dark Wood, Crooked Nightmare (N2): the crooked relative is dragged away |\n| Climax | 463 | In the barrow the relative is marked to succeed the Crooked Man; the character can take their place |\n| Catharsis | 465 | Become a crooked spirit bound to Druskenvald, or let the relative be consumed and oppose them |\n\nTouchpoint rewards follow the standard Fateweaving table."
+    }
+  },
+  {
+    "id": "rule.thread-of-liberation",
+    "type": "rule",
+    "slug": "thread-of-liberation",
+    "name": "Thread of Liberation",
+    "sourcePage": 163,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "category": "campaign",
+      "summary": "A character whose soul belongs to a powerful entity, aided by a living shadow that responds to games of chance.",
+      "text": "A Fateweaving Thread of Fate (see **Fateweaving**).\n\n**Goal.** Outwit the entity holding the character's soul and break the bargain.\n\n**Personalization.** Decide the entity's nature and personality, how it shapes the shadow, and what the character got for their soul.\n\n**Associated Background.** Crossroads Gambler\n\n| Touchpoint | Book Page | Where / What |\n|---|---|---|\n| Incitement | 181 | Mail Car, Ghostlight Express (G5): a gambler's letter names a hexed deck, lucky charm, and great wager |\n| Connection | 202 | Holly Aster at Bread by Holly (V14) |\n| Discovery | 296 | Gambling Hall of the Dead Man's Hand (B3): win a hexed deck |\n| Confrontation | 411 | Prize Counter, Festival of Fools (C3): obtain the Wild Joker |\n| Climax | 463 | Wager the lordship of Druskenvald against the entity |\n| Catharsis | 465 | Destroy the entity with the Wild Joker or win the game; the shadow becomes a person |\n\nTouchpoint rewards follow the standard Fateweaving table."
+    }
+  },
+  {
+    "id": "rule.thread-of-malediction",
+    "type": "rule",
+    "slug": "thread-of-malediction",
+    "name": "Thread of Malediction",
+    "sourcePage": 164,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "category": "campaign",
+      "summary": "A character whose bloodline is cursed, chasing forbidden lore to break it.",
+      "text": "A Fateweaving Thread of Fate (see **Fateweaving**).\n\n**Goal.** Find the occult knowledge needed to break the family curse and free the bloodline.\n\n**Personalization.** Decide the curse's source (fiendish, cosmic, fey, eldritch), whether it is inherited, and the doom it promises.\n\n**Associated Background.** Scholar of the Forbidden\n\n| Touchpoint | Book Page | Where / What |\n|---|---|---|\n| Incitement | 233 | Library, Crooked House (H14): a tome describing the curse |\n| Connection | 207 | Eleanor Heyling at the Antique Bookstore (V23) |\n| Discovery | 253 | Fields of the Crow (ch. 13): the tome gains more of the incantation |\n| Confrontation | 423 | Smoking Crater, Crooked Nightmare (N4): the final step requires the 'Ashes of a God' |\n| Climax | 463 | Inhaling the ashes breaks the curse and opens travel beyond reality |\n| Catharsis | 465 | Leave this reality to seek cosmic knowledge, or stay |\n\nTouchpoint rewards follow the standard Fateweaving table."
+    }
+  },
+  {
+    "id": "rule.thread-of-pilgrimage",
+    "type": "rule",
+    "slug": "thread-of-pilgrimage",
+    "name": "Thread of Pilgrimage",
+    "sourcePage": 164,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "category": "campaign",
+      "summary": "A spirit-sensitive character who uses augury to find tormented places and raise monuments that lay the dead to rest.",
+      "text": "A Fateweaving Thread of Fate (see **Fateweaving**).\n\n**Goal.** Visit sites of spiritual unrest, build a cleansing monument at each, and complete the formation to bring peace to the realm's spirits.\n\n**Personalization.** Decide the source of the character's duty, their relationship with the dead, their augury method, and what the monuments look like.\n\n**Associated Background.** Rest Warden\n\n| Touchpoint | Book Page | Where / What |\n|---|---|---|\n| Incitement | 224 | Parlor, Crooked House (H3): a crystal ball allows communion with the house's spirits |\n| Connection | 206 | Mori Shade, between the Crooked House and Fields of the Crow |\n| Discovery | 259 | Fields of the Crow after Raum falls: first monument |\n| Confrontation | 431 | Crooked House ruins after the Vermintoll Abomination: second monument |\n| Climax | 463 | Third monument; option to give every soul rebirth |\n| Catharsis | 465 | Rebirth the souls as Druskenvald's reborn species, or let them fade peacefully |\n\nTouchpoint rewards follow the standard Fateweaving table."
+    }
+  },
+  {
+    "id": "rule.thread-of-rapture",
+    "type": "rule",
+    "slug": "thread-of-rapture",
+    "name": "Thread of Rapture",
+    "sourcePage": 165,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "category": "campaign",
+      "summary": "A deity's chosen prophet trying to win followers and bring divine intervention to a godless realm.",
+      "text": "A Fateweaving Thread of Fate (see **Fateweaving**).\n\n**Goal.** Spread the faith, gather devotees, break the barrier to divine power, and bring about the god's intervention.\n\n**Personalization.** Decide the deity's domain, tenets, and demands, and what intervention it seeks in Druskenvald.\n\n**Associated Background.** Cultist\n\n| Touchpoint | Book Page | Where / What |\n|---|---|---|\n| Incitement | 225 | Gallery, Crooked House (H4): a bust shows how a faith once took root |\n| Connection | 205 | Weston Murdoch near the Abandoned Church (V19) |\n| Discovery | 281 | After the Crimson Abbot falls (ch. 14), defectors convert |\n| Confrontation | 389 | Tomb of the Shrouded, Maidenmist Cemetery (Y15): sanctify the Shroud's source |\n| Climax | 463 | After the Horned King falls, the intervention begins |\n| Catharsis | 465 | Lead a rapture of willing souls, or only the intervention occurs |\n\nTouchpoint rewards follow the standard Fateweaving table."
+    }
+  },
+  {
+    "id": "rule.thread-of-rejuvenation",
+    "type": "rule",
+    "slug": "thread-of-rejuvenation",
+    "name": "Thread of Rejuvenation",
+    "sourcePage": 166,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "category": "campaign",
+      "summary": "A warden of nature who hears the trees and seeks to purge the valley's rot and bring renewal.",
+      "text": "A Fateweaving Thread of Fate (see **Fateweaving**).\n\n**Goal.** Find the suffering wilds, learn the extent of the corruption and how to heal it, and purge it to start a great regrowth.\n\n**Personalization.** Decide how the character came to guard the wilds, their bond with trees, whether they act alone or with a group, and their favored season.\n\n**Associated Background.** Wicker Weaver\n\n| Touchpoint | Book Page | Where / What |\n|---|---|---|\n| Incitement | 228 | Conservatory, Crooked House (H8): the bergamot tree shares visions |\n| Connection | 208 | Sister Rain, who shares the gift of Tree Seeing |\n| Discovery | 315 | Leaving Skitterdeep Mine: a cleansed tree points to Hartsblight |\n| Confrontation | 365 | Den of the Blighted One (F11) after Gorthos: the Crooked Tree is the heart of the rot |\n| Climax | 463 | The Wytchwood offers renewal by fire |\n| Catharsis | 465 | Burn the Wytchwood for rebirth in the favored season, or refuse |\n\nTouchpoint rewards follow the standard Fateweaving table."
+    }
+  },
+  {
+    "id": "rule.thread-of-slaughter",
+    "type": "rule",
+    "slug": "thread-of-slaughter",
+    "name": "Thread of Slaughter",
+    "sourcePage": 167,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "category": "campaign",
+      "summary": "A devoted hunter following a spirit beast in search of the deadliest prey and apex-predator status.",
+      "text": "A Fateweaving Thread of Fate (see **Fateweaving**).\n\n**Goal.** Hunt the night's worst monsters and transform into the most feared beast of the dark wood.\n\n**Personalization.** Decide the spirit beast (land, sky, or water), what the character admires in it, and what set them on this path.\n\n**Associated Background.** Night Stalker\n\n| Touchpoint | Book Page | Where / What |\n|---|---|---|\n| Incitement | 234 | Trophy Room, Crooked House (H15): a trophy matching the spirit beast |\n| Connection | 209 | Hilda Brom, who follows a spirit bear |\n| Discovery | 257 | Fields of the Crow after Raum is slain: the beast feeds and grows |\n| Confrontation | 365 | Den of the Blighted One (F11) after Gorthos is slain |\n| Climax | 463 | After the Horned King dies, the beast offers transformation |\n| Catharsis | 465 | Merge with the beast as an apex predator, or seek new prey elsewhere |\n\nTouchpoint rewards follow the standard Fateweaving table."
+    }
+  },
+  {
+    "id": "rule.music-tracks",
+    "type": "rule",
+    "slug": "music-tracks",
+    "name": "Music Tracks by Chapter",
+    "sourcePage": 624,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "category": "campaign",
+      "summary": "Suggested atmospheric and combat tracks from the companion albums by The Blasting Company for each chapter or location type.",
+      "text": "Three companion albums by The Blasting Company accompany the book: a story soundtrack plus two albums of looping atmospheric and combat instrumentals. The table lists the suggested instrumental tracks.\n\n| Chapter / Setting | Atmospheric Track | Combat Track |\n|---|---|---|\n| The Ghostlight Express | Forgetting Glow | Riding Too Long |\n| Wickermoor Village | Life Delicious | Thrashing Light |\n| The Crooked House | Silent Hours | These Splitting Walls |\n| Fields of the Crow | Sunken Sky | Talons |\n| The Crimson Monastery | Drained of Fear | Hearts Agape |\n| The Drowned Crossroads | A Place to Unwind | Alligator's Smile |\n| Skitterdeep Mine / The Roving Rookery / The Crooked Nightmare | Wriggle Forth | Steaming Death |\n| Memory's Rest | Cradled in Dark | Shudders in a Teardrop |\n| Hartsblight Forest | Rotted Rings | Her Rotting Throne |\n| Maidenmist Cemetery | Endless Twilights | Breaking |\n| Fool's Day | Round and Around | Dizzy Dancing |\n| Wicker's Vigil | Songs We've Borrowed | Fire Rising |\n| The Crooked Tree | Half Forgotten | Beneath Immortal Hooves |\n| Outdoor locations | Creaking Bones | Shrieks of Endless Night |\n| Indoor locations | Blurring Faces | So Solemn and Grim |\n\n**Soundtrack album tracks:** Crooked Moon, When It's Time, Impossible, The Echoes, Coal Eyed Birds, Under Your Shadow, By the Lagoon, Lullaby of the Sea, Dead Trees, Cold Iron, No Fun to Die, Sing Ye Vermin, Light of My Life, Born King, Nightwind. Each is themed on a character or moment from the campaign."
+    }
+  },
+  {
+    "id": "rule.chaotic-curses",
+    "type": "rule",
+    "slug": "chaotic-curses",
+    "name": "Chaotic Curses",
+    "sourcePage": 618,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "category": "campaign",
+      "summary": "An optional table of 156 short, silly curses keyed to tarot cards, used to add brief bursts of humor and chaos to a session.",
+      "text": "Optional, comedic curses meant to add chaos and levity. Use them sparingly; tables preferring serious folk horror should skip them.\n\n**Traits.** Each curse is **fleeting** (lasts roughly 15–30 real-world minutes or less), **roleplay-focused** (little impact on mechanics or combat unless stated), and **unpredictable** (alters a character's beliefs, appearance, or behavior).\n\n**Choosing a Curse.**\n- **Tarot Deck.** Draw from a shuffled 78-card tarot deck; the card and whether it is upright or reversed pick the curse. Remove the card afterward or shuffle it back in. The card's traditional meaning is irrelevant.\n- **Rolling Dice.** Roll on the table below (see the note).\n\n**Possible Start Triggers.** Rolling a natural 1 on a D20 Test; the end of a combat; finishing a Long Rest; touching a cursed object; entering a particular location. Otherwise the GM springs curses at unexpected, non-critical moments.\n\n**Possible Endings.** Expending Heroic Inspiration; *Remove Curse* or similar magic; healing magic above a chosen threshold; finishing a Short Rest; GM pity.\n\n**Rolling note.** The table is numbered 1–156 (all 78 tarot cards, each upright and reversed). The book says to roll a d100, which reaches only entries 1–100; use the tarot draw (or GM choice) to reach entries 101–156.\n\n**Chaotic Curses**\n\n| # | Card | Curse |\n|---|---|---|\n| 1 | The Fool (Upright) | You turn into a silly, foolish clown. |\n| 2 | The Fool (Reverse) | Uncontrollable laughter; the grimmer something is, the funnier you find it. |\n| 3 | The Magician (Upright) | You think headlessness is ideal, believe your head comes off, and try to remove your allies' heads. |\n| 4 | The Magician (Reverse) | Everyone near you seems to have small black buttons for eyes. |\n| 5 | The High Priestess (Upright) | You keep coughing up blood. |\n| 6 | The High Priestess (Reverse) | Drinking anything makes you feel like you're drowning. |\n| 7 | The Empress (Upright) | You embody the deadly sin of wrath. |\n| 8 | The Empress (Reverse) | Whatever you touch starts to rot. |\n| 9 | The Emperor (Upright) | Convincing false memories of past atrocities make you doubt reality. |\n| 10 | The Emperor (Reverse) | You believe a dark entity owns your soul and may collect it at any time. |\n| 11 | The Hierophant (Upright) | You crave bones insatiably. |\n| 12 | The Hierophant (Reverse) | Overwhelming drowsiness; each time you nod off you jerk awake as if from a nightmare. |\n| 13 | The Lovers (Upright) | No sense of direction; you are sure you're hopelessly lost no matter what. |\n| 14 | The Lovers (Reverse) | You embody the deadly sin of pride. |\n| 15 | The Chariot (Upright) | Terror of death; even mundane things seem lethal to you. |\n| 16 | The Chariot (Reverse) | A useless third eye opens in your forehead. |\n| 17 | Strength (Upright) | You think you are the ferryman of the dead and must judge every soul. |\n| 18 | Strength (Reverse) | You make the sound of leper bells as you move, despite having neither. |\n| 19 | The Hermit (Upright) | An evil second personality fights you for control of your mind. |\n| 20 | The Hermit (Reverse) | You become a talking black cat; nobody has reason to believe who you really are. |\n| 21 | Wheel of Fortune (Upright) | You embody the deadly sin of greed. |\n| 22 | Wheel of Fortune (Reverse) | You think you're immortal. You aren't. |\n| 23 | Justice (Upright) | Pox breaks out all over your body. |\n| 24 | Justice (Reverse) | Terrible luck: you have Disadvantage on every roll. |\n| 25 | The Hanged Man (Upright) | Whenever you would roll a d20, roll a d12 instead. |\n| 26 | The Hanged Man (Reverse) | An eerie mask fuses to your face and can't be removed. |\n| 27 | Death (Upright) | Your face vanishes, leaving blank smooth skin. |\n| 28 | Death (Reverse) | You embody the deadly sin of gluttony. |\n| 29 | Temperance (Upright) | Your eyes move from your face to your palms. |\n| 30 | Temperance (Reverse) | You can only get around by crawling on all fours, disturbingly. |\n| 31 | The Devil (Upright) | Your head becomes a black goat's head. |\n| 32 | The Devil (Reverse) | Whatever you eat contains 1d8 human teeth. |\n| 33 | The Tower (Upright) | You fall hopelessly in love with the next person you see. |\n| 34 | The Tower (Reverse) | You believe anything anyone tells you. |\n| 35 | The Star (Upright) | You embody the deadly sin of lust. |\n| 36 | The Star (Reverse) | You think you're invisible. You aren't. |\n| 37 | The Moon (Upright) | You feel coated in cobwebs and fear you'll be cocooned unless you get them off. |\n| 38 | The Moon (Reverse) | You think you're becoming a werecreature. You aren't. |\n| 39 | The Sun (Upright) | Your skin dries and hardens into something like bark. |\n| 40 | The Sun (Reverse) | You think your body is rotting. It isn't. |\n| 41 | Judgement (Upright) | You thirst constantly for blood. |\n| 42 | Judgement (Reverse) | You embody the deadly sin of sloth. |\n| 43 | The World (Upright) | A growing urge to eat brains. |\n| 44 | The World (Reverse) | You sprout fangs that make speaking very hard. |\n| 45 | Ace of Wands (Upright) | All speech around you sounds like gibberish; not even language magic helps. |\n| 46 | Ace of Wands (Reverse) | You think you can speak with the dead. You can't. |\n| 47 | Two of Wands (Upright) | A dead clown's voice heckles you inside your head. |\n| 48 | Two of Wands (Reverse) | You think you're the reborn soul of a witch wrongly burned at the stake. |\n| 49 | Three of Wands (Upright) | You embody the deadly sin of envy. |\n| 50 | Three of Wands (Reverse) | You see yourself and your allies as undead. |\n| 51 | Four of Wands (Upright) | You think your shadow is hunting you. |\n| 52 | Four of Wands (Reverse) | You can't lie. |\n| 53 | Five of Wands (Upright) | An unremovable mushroom cap grows on your head like a hat. |\n| 54 | Five of Wands (Reverse) | You can't tell the truth. |\n| 55 | Six of Wands (Upright) | Blood streams from your eyes. |\n| 56 | Six of Wands (Reverse) | Your head becomes a jack-o'-lantern. |\n| 57 | Seven of Wands (Upright) | You sense pollen everywhere and sneeze nonstop. |\n| 58 | Seven of Wands (Reverse) | You think you're held together by straw and must keep stuffing more into your clothes or fall apart. |\n| 59 | Eight of Wands (Upright) | Carrion birds circle above you constantly, which you take as a sign of your coming death. |\n| 60 | Eight of Wands (Reverse) | You think you're a walking skeleton. You aren't. |\n| 61 | Nine of Wands (Upright) | A relentless pumpkin-spice smell follows you and is giving you a headache. |\n| 62 | Nine of Wands (Reverse) | You constantly feel followed. |\n| 63 | Ten of Wands (Upright) | Someone watches from the corner of your eye, but nobody is there when you look. |\n| 64 | Ten of Wands (Reverse) | Footsteps only you can hear follow you while you move and stop when you stop. |\n| 65 | Page of Wands (Upright) | Your legs become bird legs (or human legs, if they were bird legs). |\n| 66 | Page of Wands (Reverse) | Good food looks and smells rotten to you, and rotten food looks tasty. |\n| 67 | Knight of Wands (Upright) | You think the sky is full of countless savage bird swarms. |\n| 68 | Knight of Wands (Reverse) | Extreme clumsiness; you trip over everything, including your own feet. |\n| 69 | Queen of Wands (Upright) | Intense fear of the dark. |\n| 70 | Queen of Wands (Reverse) | You think you're a vampire. You aren't. |\n| 71 | King of Wands (Upright) | Your bones turn brittle and keep breaking. |\n| 72 | King of Wands (Reverse) | A worm in your brain urges you toward terrible deeds. |\n| 73 | Ace of Cups (Upright) | Everyone around you wears a fixed, unnatural grin whatever they actually feel. |\n| 74 | Ace of Cups (Reverse) | You hear children laughing nearby; it stops when you look and resumes when you look away. |\n| 75 | Two of Cups (Upright) | You think you're dead and unseen and unheard, whatever others say. |\n| 76 | Two of Cups (Reverse) | You think a huge black dog, an omen of doom, is following you. |\n| 77 | Three of Cups (Upright) | You think you can see the future and make outlandish predictions. |\n| 78 | Three of Cups (Reverse) | Your teeth rot and fall out, then painfully regrow minutes later, over and over. |\n| 79 | Four of Cups (Upright) | Your legs are coated in honey that won't come off, and everything sticks to you. |\n| 80 | Four of Cups (Reverse) | You think scarabs are devouring you from within. |\n| 81 | Five of Cups (Upright) | You think everyone around you is a ghost unaware of their own death. |\n| 82 | Five of Cups (Reverse) | Extreme superstition, to the point of inventing new superstitions. |\n| 83 | Six of Cups (Upright) | You see everyone around you as a sinner in need of redemption. |\n| 84 | Six of Cups (Reverse) | You cough up feathers at random and find it perfectly normal. |\n| 85 | Seven of Cups (Upright) | You think you can talk across great distances by howling. |\n| 86 | Seven of Cups (Reverse) | Bat wings sprout from your back (replacing any wings you had). You can't fly but think you can. |\n| 87 | Eight of Cups (Upright) | You think you can communicate by echolocation. You can't. |\n| 88 | Eight of Cups (Reverse) | Hundreds of blinking eyes grow all over your body. |\n| 89 | Nine of Cups (Upright) | A suffocating feeling, as if buried alive. |\n| 90 | Nine of Cups (Reverse) | Sometimes when you try to talk, grave dirt spills from your mouth. |\n| 91 | Ten of Cups (Upright) | Worms crawl under your skin and out of your mouth, eyes, and ears. |\n| 92 | Ten of Cups (Reverse) | A dead wizard's disembodied hand serves you, working as a physical *Mage Hand* for simple tasks. You think it's normal; onlookers are horrified. |\n| 93 | Page of Cups (Upright) | When you're wounded, insects, spiders, and maggots pour out instead of blood. |\n| 94 | Page of Cups (Reverse) | You become an unsettling doll. |\n| 95 | Knight of Cups (Upright) | You feel spiders crawling all over you and can never get rid of them all. |\n| 96 | Knight of Cups (Reverse) | An awful hangnail; pulling it peels your skin off like a zipper. |\n| 97 | Queen of Cups (Upright) | You think your gaze can turn people to stone. It can't. |\n| 98 | Queen of Cups (Reverse) | An overpowering smell of burning hair and flesh. |\n| 99 | King of Cups (Upright) | The first person you see looks like a many-eyed, wheeled 'biblically accurate' angel to you, and comes closer every time you close your eyes. |\n| 100 | King of Cups (Reverse) | You think monsters hide behind every door and must check each twice. Roll a d20 when you do; on a 1 you see 1d100 harmless skeletons behind it that only you can see. |\n| 101 | Ace of Swords (Upright) | Frost covers you and you are frozen in place, unable to move. |\n| 102 | Ace of Swords (Reverse) | Your skin feels like it is melting away, with no relief. |\n| 103 | Two of Swords (Upright) | You think you can send messages over long distances through fungal networks. You can't. |\n| 104 | Two of Swords (Reverse) | You get random visions of someone's death; they stop only once you describe them to that person in gruesome detail. |\n| 105 | Three of Swords (Upright) | Mortal terror of fire, even tiny flames. |\n| 106 | Three of Swords (Reverse) | Hair grows all over you (or all your hair falls out, if you were already covered). |\n| 107 | Four of Swords (Upright) | Your hands and feet trade places. |\n| 108 | Four of Swords (Reverse) | A cloud of fruit flies follows you and can't be shaken. |\n| 109 | Five of Swords (Upright) | Exaggerated facial expressions betray your true feelings, however good a liar you are. |\n| 110 | Five of Swords (Reverse) | You feel too hot and too cold at once; adding layers makes you burn, removing them makes you freeze. |\n| 111 | Six of Swords (Upright) | You think everyone is whispering about you, but the whispers stop whenever you listen closely. |\n| 112 | Six of Swords (Reverse) | Paranoid dread of the coming winter drives you to hoard random objects like a magpie. |\n| 113 | Seven of Swords (Upright) | You think you're becoming a scarecrow and must stand with arms outstretched or birds will devour you and your allies. |\n| 114 | Seven of Swords (Reverse) | You think the next person who speaks to you plans to kill you. They don't. |\n| 115 | Eight of Swords (Upright) | Ravenous, insatiable hunger; you'd eat nearly anything. |\n| 116 | Eight of Swords (Reverse) | You feel overstuffed and nauseous, with no relief. |\n| 117 | Nine of Swords (Upright) | A head cold (runny nose, sore throat, aches) that even magic can't cure. |\n| 118 | Nine of Swords (Reverse) | You can only speak through song, rhyme, poetry, rap, or another art form. |\n| 119 | Ten of Swords (Upright) | You compulsively dance and can't stop. |\n| 120 | Ten of Swords (Reverse) | Whenever you speak you must also perform interpretive dance. |\n| 121 | Page of Swords (Upright) | Flowers sprout all around your body, nearly engulfing you; you can't move. |\n| 122 | Page of Swords (Reverse) | You see only in black and white. |\n| 123 | Knight of Swords (Upright) | You unknowingly mix bird noises into your speech. |\n| 124 | Knight of Swords (Reverse) | Feathers grow all over you (or fall out, if you already had them). |\n| 125 | Queen of Swords (Upright) | A raven circles above, mocking you in your allies' voices. |\n| 126 | Queen of Swords (Reverse) | You hear the dying screams of everyone you have killed; even *Silence* doesn't stop them. |\n| 127 | King of Swords (Upright) | You age rapidly, suffering every effect of an old body except death. |\n| 128 | King of Swords (Reverse) | The first person you see looks like a clown to you, and clowns terrify you. |\n| 129 | Ace of Coins (Upright) | Unbearable itching; you start to think removing your skin bit by bit is the answer. |\n| 130 | Ace of Coins (Reverse) | You must juggle whatever you hold, convinced you'll die if you stop. |\n| 131 | Two of Coins (Upright) | You become a marionette and think a puppet master works your strings. |\n| 132 | Two of Coins (Reverse) | You can only whisper. |\n| 133 | Three of Coins (Upright) | Everything you say comes out as a scream. |\n| 134 | Three of Coins (Reverse) | Everything you do is melodramatic; you break into song, monologue, or philosophy at random. |\n| 135 | Four of Coins (Upright) | Foggy memory; you forget things and obviously fill the gaps with made-up details. |\n| 136 | Four of Coins (Reverse) | You think everyone you meet is flirting with you. They aren't. |\n| 137 | Five of Coins (Upright) | Bees stream from your mouth when you talk and swarm the people nearby. |\n| 138 | Five of Coins (Reverse) | Your jaw becomes a pair of mandibles. |\n| 139 | Six of Coins (Upright) | You think you have superhuman strength but are actually very weak. |\n| 140 | Six of Coins (Reverse) | You become a mime: no speech, only pantomime. |\n| 141 | Seven of Coins (Upright) | Moss and lichen cover your body. |\n| 142 | Seven of Coins (Reverse) | Crushing, inescapable sorrow. |\n| 143 | Eight of Coins (Upright) | Deep loneliness, however many people are around. |\n| 144 | Eight of Coins (Reverse) | You think a witch's familiar is stalking you. |\n| 145 | Nine of Coins (Upright) | You think an ancient evil has chosen you as its herald, and you must convert those around you. |\n| 146 | Nine of Coins (Reverse) | You think the trees are whispering ancient secrets you can only hear by burying yourself among their roots. |\n| 147 | Ten of Coins (Upright) | You think you're a witch who needs a familiar; the first creature you see will do. |\n| 148 | Ten of Coins (Reverse) | You think you're a bridge troll and demand a toll from anyone passing you. |\n| 149 | Page of Coins (Upright) | You think you're engaged to a deep-sea creature and must get ready to leave the surface forever. |\n| 150 | Page of Coins (Reverse) | Thick dark fog pours from your mouth whenever you open it; it doesn't hinder speech but is eerie. |\n| 151 | Knight of Coins (Upright) | You are a fool, and everyone sees you as one. |\n| 152 | Knight of Coins (Reverse) | You are irresistibly drawn to any light source, like a moth. |\n| 153 | Queen of Coins (Upright) | Every creature you see seems to have human teeth. |\n| 154 | Queen of Coins (Reverse) | The bones in your arms vanish. |\n| 155 | King of Coins (Upright) | The ghost of a deeply gloomy clown haunts you. |\n| 156 | King of Coins (Reverse) | Your hair becomes venomous snakes, friendly to you and hostile to everyone else. |"
+    }
+  }
+]

@@ -1,0 +1,3785 @@
+[
+  {
+    "id": "monster.the-barrow-king",
+    "type": "monster",
+    "slug": "the-barrow-king",
+    "name": "The Barrow King",
+    "sourcePage": 543,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "An ancient undead monarch who sleeps in his burial mound at the head of a buried army of wights and zombies. Only a weapon bearing his forgotten runic name truly threatens him.",
+      "size": "Large",
+      "creatureType": "Undead",
+      "alignment": "Lawful Evil",
+      "armorClass": 20,
+      "armorDetail": "plate armor, shield",
+      "hitPoints": 414,
+      "hitDice": "36d10 + 216",
+      "speed": {
+        "walk": 40
+      },
+      "abilities": {
+        "strength": 24,
+        "dexterity": 14,
+        "constitution": 22,
+        "intelligence": 16,
+        "wisdom": 18,
+        "charisma": 24
+      },
+      "savingThrows": {
+        "strength": 7,
+        "dexterity": 9,
+        "constitution": 6,
+        "intelligence": 3,
+        "wisdom": 11,
+        "charisma": 7
+      },
+      "skills": {
+        "intimidation": 14,
+        "perception": 11
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [
+        "cold",
+        "fire",
+        "lightning"
+      ],
+      "damageImmunities": [
+        "necrotic",
+        "poison"
+      ],
+      "conditionImmunities": [
+        "charmed",
+        "exhaustion",
+        "frightened",
+        "poisoned",
+        "stunned"
+      ],
+      "senses": "truesight 120 ft., passive Perception 21",
+      "languages": "Common",
+      "challengeRating": "22",
+      "experiencePoints": 41000,
+      "proficiencyBonus": 7,
+      "traits": [
+        {
+          "name": "Legendary Resistance (4/Day, or 5/Day in Lair)",
+          "text": "If the king fails a saving throw, it can succeed instead."
+        },
+        {
+          "name": "Magic Resistance",
+          "text": "Advantage on saving throws against spells and other magical effects."
+        },
+        {
+          "name": "Marshal Undead",
+          "text": "Undead of his choice (not himself) in a 60-foot Emanation have Advantage on attack rolls and saving throws. Inactive while he is Incapacitated."
+        },
+        {
+          "name": "Name of Rest",
+          "text": "His AC is 10 against attacks made with a weapon inscribed with his original name in runes, and he has Disadvantage on attack rolls against a creature holding such a weapon."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "text": "Three Soul Blade attacks; one can be replaced with Life Drain."
+        },
+        {
+          "name": "Soul Blade",
+          "text": "Melee or Ranged Attack Roll: +14, reach 5 ft. or range 40/80 ft. Hit: 17 (3d6 + 7) Slashing damage plus 13 (3d8) Necrotic damage. Hit or Miss: the blade flies back to his hand after a ranged attack."
+        },
+        {
+          "name": "Life Drain",
+          "text": "Constitution Saving Throw: DC 22, one creature within 5 feet. Failure: 16 (2d8 + 7) Necrotic damage, and its Hit Point maximum drops by the damage taken. A Humanoid killed this way rises 24 hours later as a Wight under his control unless revived or its body is destroyed."
+        },
+        {
+          "name": "Blade Storm (Recharge 5–6)",
+          "text": "Dexterity Saving Throw: DC 22, each creature of his choice in a 20-foot Emanation. Failure: 35 (10d6) Force damage and Prone. Success: half damage only."
+        }
+      ],
+      "bonusActions": [
+        {
+          "name": "Undying Mount (Recharge 5–6)",
+          "text": "Casts Phantom Steed (no components, Charisma). The steed takes no damage from areas of effect; the spell ends early if he casts it again."
+        }
+      ],
+      "reactions": [
+        {
+          "name": "Parry",
+          "text": "Trigger: hit by an attack roll while holding a weapon or shield. Response: +7 AC against that attack, possibly making it miss."
+        }
+      ],
+      "legendaryActions": {
+        "uses": 3,
+        "text": "Legendary Action Uses: 3 (4 in lair). Right after another creature's turn, spend a use to take one of these actions; all uses return at the start of its turn.",
+        "actions": [
+          {
+            "name": "Death Grasp",
+            "text": "Strength Saving Throw: DC 22, one creature he can see within 100 feet. Failure: a spectral skeletal arm drags it up to 40 feet toward him and its Speed is halved until the end of its next turn."
+          },
+          {
+            "name": "Grim Charge",
+            "text": "Moves up to his Speed (or has his mount move up to its Speed) and makes one Soul Blade attack."
+          },
+          {
+            "name": "Lord's Call",
+            "text": "Summons two Wights into unoccupied spaces he can see within 30 feet; they obey him and act right after him. A wight vanishes after 1 hour, when it or the king dies, or when he uses this again. A creature starting its turn within 5 feet of one of these wights must succeed on a DC 15 Wisdom save or be Frightened until the start of its next turn. Can't be used again until the start of his next turn."
+          }
+        ]
+      },
+      "lair": {
+        "text": "His lair is his burial mound and the surrounding graves of his army. In its lair it is worth 50,000 XP. In lair: Legendary Resistance 5/Day and 4 Legendary Action uses. These regional effects end immediately if the creature dies or moves its lair.",
+        "actions": [
+          {
+            "name": "Empire of Desecration",
+            "text": "Hallow cast within 1 mile of the lair fails, but nothing spent on it is lost."
+          },
+          {
+            "name": "Necrotic Shroud",
+            "text": "A living creature within 1 mile that finishes a Long Rest can regain Hit Points only up to half its Hit Point maximum."
+          }
+        ]
+      },
+      "initiativeBonus": 16
+    }
+  },
+  {
+    "id": "monster.the-beast-of-blight",
+    "type": "monster",
+    "slug": "the-beast-of-blight",
+    "name": "The Beast of Blight",
+    "sourcePage": 545,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A colossal fey horror of rot and fungus, once a druid who broke nature's laws to bring back her lost love. A glimpse of that love's likeness still pains what remains of her.",
+      "size": "Gargantuan",
+      "creatureType": "Fey",
+      "alignment": "Neutral Evil",
+      "armorClass": 15,
+      "armorDetail": null,
+      "hitPoints": 155,
+      "hitDice": "10d20 + 50",
+      "speed": {
+        "walk": 60
+      },
+      "abilities": {
+        "strength": 24,
+        "dexterity": 18,
+        "constitution": 21,
+        "intelligence": 7,
+        "wisdom": 12,
+        "charisma": 13
+      },
+      "savingThrows": {
+        "strength": 7,
+        "dexterity": 4,
+        "constitution": 5,
+        "intelligence": -2,
+        "wisdom": 5,
+        "charisma": 5
+      },
+      "skills": {
+        "arcana": 6,
+        "athletics": 11,
+        "perception": 9
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [],
+      "damageImmunities": [
+        "necrotic",
+        "poison"
+      ],
+      "conditionImmunities": [
+        "charmed",
+        "exhaustion",
+        "frightened",
+        "paralyzed",
+        "poisoned"
+      ],
+      "senses": "darkvision 120 ft., passive Perception 19",
+      "languages": "Common, Elvish, Sylvan",
+      "challengeRating": "10",
+      "experiencePoints": 5900,
+      "proficiencyBonus": 4,
+      "traits": [
+        {
+          "name": "Blighted Overgrowth",
+          "text": "While Bloodied: it has Disadvantage on attack rolls, Spew Blight recharges at the start of its turn, and it regains 20 Hit Points at the start of its turn if it has at least 1 Hit Point. Fire damage stops this regeneration at the start of its next turn."
+        },
+        {
+          "name": "Fungal Step",
+          "text": "Ignores Difficult Terrain made by plants or fungi."
+        },
+        {
+          "name": "Legendary Resistance (3/Day)",
+          "text": "If the beast fails a saving throw, it can succeed instead."
+        },
+        {
+          "name": "Unraveled Longing",
+          "text": "If it starts its turn able to see a likeness of its lost love, it takes 10 Psychic damage and has Disadvantage on D20 Tests until the start of its next turn."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "text": "Two Claw attacks."
+        },
+        {
+          "name": "Claw",
+          "text": "Melee Attack Roll: +11, reach 10 ft. Hit: 18 (2d10 + 7) Slashing damage. A Large or smaller target is Grappled (escape DC 17) by one of two claws. If the beast moved at least 20 feet straight before the hit, the target takes an extra 7 (2d6) Poison damage."
+        },
+        {
+          "name": "Project Image",
+          "text": "Casts Project Image (no components, Wisdom). While it lasts, the beast can use Spew Blight and Rot Stride as if standing in the image's space."
+        },
+        {
+          "name": "Spew Blight (Recharge 5–6)",
+          "text": "Dexterity Saving Throw: DC 17, each creature in a 60-foot Cone. Failure: 18 (4d8) Necrotic damage and Poisoned; the target repeats the save at the end of each of its turns, ending the effect on a success, and succeeds automatically after 1 minute. Success: half damage only."
+        }
+      ],
+      "bonusActions": [
+        {
+          "name": "Rot Stride",
+          "text": "Teleports to an unoccupied space within 60 feet; its starting or ending space must hold fungus or rotting organic matter."
+        }
+      ],
+      "reactions": [],
+      "legendaryActions": {
+        "uses": 3,
+        "text": "Legendary Action Uses: 3. Right after another creature's turn, spend a use to take one of these actions; all uses return at the start of its turn.",
+        "actions": [
+          {
+            "name": "Hallucinate",
+            "text": "Constitution Saving Throw: DC 17, one creature within 60 feet. Failure: the target is affected by Confusion until the start of the beast's next turn. Failure or Success: not again until the start of its next turn."
+          },
+          {
+            "name": "Impale",
+            "text": "Strength Saving Throw: DC 19, one creature it is grappling (up to two impaled at once). Failure: 10 (3d6) Piercing damage; the target is now Grappled (escape DC 17) by a rib and Restrained until the grapple ends. Success: half damage only. Failure or Success: not again until the start of its next turn."
+          },
+          {
+            "name": "Trample",
+            "text": "Moves up to half its Speed without provoking Opportunity Attacks. Each Large or smaller creature whose space it enters must succeed on a DC 19 Strength save or be Prone."
+          }
+        ]
+      },
+      "lair": {
+        "text": "Its lair is a cave at the heart of a rotting forest. These regional effects end immediately if the creature dies or moves its lair.",
+        "actions": [
+          {
+            "name": "Fouling Blight",
+            "text": "Within 6 miles, checks to forage have Disadvantage, and magic that creates food or water makes only half as much."
+          },
+          {
+            "name": "Rapid Decay",
+            "text": "Within 1 mile, unattended objects have Vulnerability to Necrotic damage, and the time limit for returning a dead creature to life is halved."
+          }
+        ]
+      },
+      "initiativeBonus": 12
+    }
+  },
+  {
+    "id": "monster.the-brimstone-behemoth",
+    "type": "monster",
+    "slug": "the-brimstone-behemoth",
+    "name": "The Brimstone Behemoth",
+    "sourcePage": 547,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A world-ending fiend of hellfire and stone that bursts from the deep earth to bring apocalypse. A willing sacrifice in flame can blunt its power.",
+      "size": "Gargantuan",
+      "creatureType": "Fiend",
+      "alignment": "Chaotic Evil",
+      "armorClass": 22,
+      "armorDetail": null,
+      "hitPoints": 468,
+      "hitDice": "24d20 + 216",
+      "speed": {
+        "walk": 60,
+        "burrow": 60
+      },
+      "abilities": {
+        "strength": 30,
+        "dexterity": 10,
+        "constitution": 28,
+        "intelligence": 18,
+        "wisdom": 16,
+        "charisma": 26
+      },
+      "savingThrows": {
+        "strength": 10,
+        "dexterity": 8,
+        "constitution": 9,
+        "intelligence": 12,
+        "wisdom": 11,
+        "charisma": 8
+      },
+      "skills": {
+        "arcana": 12,
+        "perception": 11,
+        "survival": 11
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [
+        "cold",
+        "lightning"
+      ],
+      "damageImmunities": [
+        "fire",
+        "poison"
+      ],
+      "conditionImmunities": [
+        "charmed",
+        "frightened",
+        "paralyzed",
+        "poisoned"
+      ],
+      "senses": "truesight 120 ft., passive Perception 21",
+      "languages": "All; telepathy 120 ft.",
+      "challengeRating": "25",
+      "experiencePoints": 75000,
+      "proficiencyBonus": 8,
+      "traits": [
+        {
+          "name": "Burning Sacrifice",
+          "text": "If a creature willingly dies in fire or lava to help defeat the behemoth, that creature can never be revived. For 24 hours afterward the behemoth has Disadvantage on D20 Tests, half Speed, Vulnerability to Radiant damage, and loses Legendary Resistance."
+        },
+        {
+          "name": "Consuming Flame",
+          "text": "Any Fire damage it deals can be Necrotic instead, at its choice."
+        },
+        {
+          "name": "Legendary Resistance (4/Day, or 5/Day in Lair)",
+          "text": "If the behemoth fails a saving throw, it can succeed instead."
+        },
+        {
+          "name": "Magic Resistance",
+          "text": "Advantage on saving throws against spells and other magical effects."
+        },
+        {
+          "name": "Siege Monster",
+          "text": "Double damage to objects and structures."
+        },
+        {
+          "name": "Tunneler",
+          "text": "Burrows through solid rock at half its Burrow Speed, leaving a 20-foot-diameter tunnel."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "text": "One Bite plus two attacks in any mix of Claw and Blazing Boulder."
+        },
+        {
+          "name": "Bite",
+          "text": "Melee Attack Roll: +18, reach 15 ft. Hit: 26 (3d10 + 10) Slashing damage plus 11 (2d10) Fire damage, and the target is Grappled (escape DC 20) and Restrained until the grapple ends."
+        },
+        {
+          "name": "Claw",
+          "text": "Melee Attack Roll: +18, reach 15 ft. Hit: 23 (3d8 + 10) Slashing damage plus 5 (1d10) Fire damage."
+        },
+        {
+          "name": "Blazing Boulder",
+          "text": "Ranged Attack Roll: +18, range 150 ft. Hit: 15 (1d10 + 10) Bludgeoning damage plus 7 (2d6) Fire damage, and the target is Prone."
+        },
+        {
+          "name": "Cataclysmic Spellcasting (1/Day)",
+          "text": "Casts both Earthquake and Meteor Swarm (no Material components, Charisma, spell save DC 24)."
+        }
+      ],
+      "bonusActions": [],
+      "reactions": [
+        {
+          "name": "Hellish Rebuke",
+          "text": "Casts Hellish Rebuke when its trigger occurs, using Charisma (spell save DC 24)."
+        }
+      ],
+      "legendaryActions": {
+        "uses": 3,
+        "text": "Legendary Action Uses: 3 (4 in lair). Right after another creature's turn, spend a use to take one of these actions; all uses return at the start of its turn.",
+        "actions": [
+          {
+            "name": "Fire Rain",
+            "text": "One Blazing Boulder attack."
+          },
+          {
+            "name": "Lava Well",
+            "text": "Lava fills its space and any unoccupied spaces of its burrowed tunnels within 100 feet. A creature touching the lava for the first time on a turn or starting its turn there takes 55 (10d10) Fire damage (once per round). The lava hardens after 1 hour or when this is used again. Not again until the start of its next turn."
+          },
+          {
+            "name": "Trample",
+            "text": "Moves up to half its Speed and makes one Claw attack; a creature hit is knocked Prone."
+          }
+        ]
+      },
+      "lair": {
+        "text": "Its lair is a vast magma-filled cavern, which becomes a crater once it wakes. In its lair it is worth 90,000 XP. In lair: Legendary Resistance 5/Day and 4 Legendary Action uses. These regional effects end immediately if the creature dies or moves its lair.",
+        "actions": [
+          {
+            "name": "Relentless Blaze",
+            "text": "Within 10 miles, each hour a contained fire has a 10 percent chance to spread to a flammable object within 10 feet; uncontrolled fires rage out of control within 10 minutes."
+          },
+          {
+            "name": "Tenacious Lava",
+            "text": "Within 1 mile, a creature damaged by lava starts burning and takes 1d6 Fire damage (not 1d4) from burning."
+          }
+        ]
+      },
+      "initiativeBonus": 16
+    }
+  },
+  {
+    "id": "monster.the-chained-reaper",
+    "type": "monster",
+    "slug": "the-chained-reaper",
+    "name": "The Chained Reaper",
+    "sourcePage": 549,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A towering, hovering wraith wrapped in chains and wielding a balefire scythe, the Shroud-corrupted remnant of an orc who once tended the dead. Reading aloud the names on the memorial stone it carries wounds it.",
+      "size": "Gargantuan",
+      "creatureType": "Undead",
+      "alignment": "Chaotic Evil",
+      "armorClass": 15,
+      "armorDetail": null,
+      "hitPoints": 201,
+      "hitDice": "13d20 + 65",
+      "speed": {
+        "walk": 5,
+        "fly": 60
+      },
+      "abilities": {
+        "strength": 6,
+        "dexterity": 15,
+        "constitution": 20,
+        "intelligence": 10,
+        "wisdom": 16,
+        "charisma": 20
+      },
+      "savingThrows": {
+        "strength": -2,
+        "dexterity": 2,
+        "constitution": 5,
+        "intelligence": 0,
+        "wisdom": 7,
+        "charisma": 9
+      },
+      "skills": {
+        "nature": 4,
+        "perception": 7,
+        "survival": 7
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [
+        "acid",
+        "bludgeoning",
+        "cold",
+        "fire",
+        "lightning",
+        "piercing",
+        "slashing",
+        "thunder"
+      ],
+      "damageImmunities": [
+        "necrotic",
+        "poison"
+      ],
+      "conditionImmunities": [
+        "charmed",
+        "exhaustion",
+        "frightened",
+        "grappled",
+        "paralyzed",
+        "petrified",
+        "poisoned",
+        "prone",
+        "restrained"
+      ],
+      "senses": "darkvision 60 ft., passive Perception 17",
+      "languages": "Common, Orc",
+      "challengeRating": "11",
+      "experiencePoints": 7200,
+      "proficiencyBonus": 4,
+      "traits": [
+        {
+          "name": "Hover",
+          "text": "It can hover."
+        },
+        {
+          "name": "Ancestral Shame",
+          "text": "If a creature within 30 feet that speaks Orc uses an action to read aloud the names carved on the stone on its back, the reaper takes 20 Radiant damage."
+        },
+        {
+          "name": "Ethereal Sight",
+          "text": "Sees 60 feet into the Ethereal Plane while on the Material Plane."
+        },
+        {
+          "name": "Incorporeal Movement",
+          "text": "Moves through creatures and objects as Difficult Terrain; takes 5 (1d10) Force damage if it ends its turn inside an object."
+        },
+        {
+          "name": "Legendary Resistance (3/Day)",
+          "text": "If the reaper fails a saving throw, it can succeed instead."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "text": "One Balefire Scythe attack and one Chain attack, plus either Chain Slam or Fling."
+        },
+        {
+          "name": "Balefire Scythe",
+          "text": "Melee Attack Roll: +9, reach 15 ft. Hit: 14 (2d8 + 5) Necrotic damage, and the target starts burning, taking Necrotic instead of Fire damage from that burning."
+        },
+        {
+          "name": "Chain",
+          "text": "Melee Attack Roll: +9, reach 20 ft. Hit: 16 (2d10 + 5) Piercing damage. A Large or smaller target is Grappled (escape DC 15) by one of four chains."
+        },
+        {
+          "name": "Chain Slam",
+          "text": "Constitution Saving Throw: DC 17, each creature it has Grappled. Failure: 9 (1d8 + 5) Bludgeoning damage and Stunned until the start of the reaper's next turn. Success: half damage only."
+        },
+        {
+          "name": "Etherealness",
+          "text": "Casts Etherealness (no components, Charisma). It remains visible from the plane it left but can't affect or be affected by anything there."
+        },
+        {
+          "name": "Fling",
+          "text": "Throws a Large or smaller creature it has Grappled to a space on the ground it can see within 30 feet. Dexterity Saving Throw: DC 17, the thrown creature and each creature in the landing space. Failure: 9 (2d8) Bludgeoning damage and Prone. Success: half damage only."
+        }
+      ],
+      "bonusActions": [],
+      "reactions": [],
+      "legendaryActions": {
+        "uses": 3,
+        "text": "Legendary Action Uses: 3. Right after another creature's turn, spend a use to take one of these actions; all uses return at the start of its turn.",
+        "actions": [
+          {
+            "name": "Balefire Scythe",
+            "text": "One Balefire Scythe attack; not again until the start of its next turn."
+          },
+          {
+            "name": "Drift",
+            "text": "Moves up to half its Speed without provoking Opportunity Attacks."
+          },
+          {
+            "name": "Lantern Flare",
+            "text": "Wisdom Saving Throw: DC 17, each creature of its choice in a 20-foot Emanation. Failure: Disadvantage on ability checks and attack rolls until the end of the target's next turn."
+          }
+        ]
+      },
+      "lair": {
+        "text": "Its lair is a mausoleum holding its own empty grave and those of its old companions. These regional effects end immediately if the creature dies or moves its lair.",
+        "actions": [
+          {
+            "name": "Chained Vitality",
+            "text": "A creature other than a Construct or Undead finishing a Long Rest within 1 mile must succeed on a DC 15 Constitution save or its Hit Point maximum drops by 5 (minimum 1)."
+          },
+          {
+            "name": "Falling Shroud",
+            "text": "A thin mist covers the area within 1 mile; Undead with Incorporeal Movement there have Advantage on Dexterity (Stealth) checks."
+          }
+        ]
+      },
+      "initiativeBonus": 10
+    }
+  },
+  {
+    "id": "monster.the-crimson-abbot",
+    "type": "monster",
+    "slug": "the-crimson-abbot",
+    "name": "The Crimson Abbot",
+    "sourcePage": 551,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A once-righteous crusader turned vampire by a devil posing as a goddess, now leading a fanatical blood cult from a monastery. Reminders of the man he was can still shake his pride.",
+      "size": "Large",
+      "creatureType": "Undead",
+      "alignment": "Lawful Evil",
+      "armorClass": 17,
+      "armorDetail": "half plate armor",
+      "hitPoints": 85,
+      "hitDice": "9d10 + 36",
+      "speed": {
+        "walk": 40,
+        "climb": 40,
+        "fly": 80
+      },
+      "abilities": {
+        "strength": 22,
+        "dexterity": 15,
+        "constitution": 18,
+        "intelligence": 11,
+        "wisdom": 12,
+        "charisma": 18
+      },
+      "savingThrows": {
+        "strength": 9,
+        "dexterity": 2,
+        "constitution": 4,
+        "intelligence": 0,
+        "wisdom": 4,
+        "charisma": 4
+      },
+      "skills": {
+        "athletics": 9,
+        "insight": 7,
+        "intimidation": 7,
+        "perception": 7
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [],
+      "damageImmunities": [
+        "necrotic"
+      ],
+      "conditionImmunities": [
+        "charmed",
+        "exhaustion",
+        "frightened"
+      ],
+      "senses": "darkvision 120 ft., passive Perception 17",
+      "languages": "Common, Elvish",
+      "challengeRating": "8",
+      "experiencePoints": 3900,
+      "proficiencyBonus": 3,
+      "traits": [
+        {
+          "name": "Honor Lost",
+          "text": "If a creature uses a Bonus Action to show a memento of, or recount, the abbot's past and succeeds on a DC 15 Charisma (Persuasion) check, he has Disadvantage on his next D20 Test before the start of that creature's next turn."
+        },
+        {
+          "name": "Legendary Resistance (3/Day)",
+          "text": "If the abbot fails a saving throw, it can succeed instead."
+        },
+        {
+          "name": "Spider Climb",
+          "text": "Climbs difficult surfaces, including ceilings, without an ability check."
+        },
+        {
+          "name": "Sunlight Hypersensitivity",
+          "text": "Takes 20 Radiant damage if he starts his turn in sunlight; while in sunlight he has Disadvantage on attack rolls and ability checks."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "text": "Two Sanguine Blade attacks; one can be replaced with Blood Call."
+        },
+        {
+          "name": "Sanguine Blade",
+          "text": "Melee Attack Roll: +9, reach 5 ft. Hit: 11 (1d10 + 6) Slashing damage plus 7 (2d6) Necrotic damage."
+        },
+        {
+          "name": "Blood Call",
+          "text": "Constitution Saving Throw: DC 15, one creature within 30 feet that isn't a Construct or Undead. Failure: 7 (2d6) Necrotic damage, and its Hit Point maximum drops by the damage taken. Success: half damage only. Failure or Success: the abbot regains Hit Points equal to the damage dealt. A Humanoid dropped to 0 Hit Points by this and then buried rises at the next sunset as a Crimson Clergy under his control."
+        },
+        {
+          "name": "Spellcasting",
+          "text": "Charisma (spell save DC 15), no Material components. At will: Command, Disguise Self (Medium Humanoid only, lasts 24 hours), Thaumaturgy. 1/Day: Word of Recall (to his lair only)."
+        }
+      ],
+      "bonusActions": [],
+      "reactions": [
+        {
+          "name": "Parry",
+          "text": "Trigger: hit by an attack roll while holding a weapon. Response: +3 AC against that attack, possibly making it miss."
+        }
+      ],
+      "legendaryActions": {
+        "uses": 3,
+        "text": "Legendary Action Uses: 3. Right after another creature's turn, spend a use to take one of these actions; all uses return at the start of its turn.",
+        "actions": [
+          {
+            "name": "Bloody Strike",
+            "text": "Moves up to half his Speed and makes one Sanguine Blade attack."
+          },
+          {
+            "name": "Castigate",
+            "text": "Wisdom Saving Throw: DC 15, one creature within 60 feet. Failure: Frightened; it repeats the save at the end of each of its turns, ending the effect on a success, and succeeds automatically after 1 minute."
+          },
+          {
+            "name": "Overwhelm",
+            "text": "Casts Command; not again until the start of his next turn."
+          }
+        ]
+      },
+      "lair": {
+        "text": "His lair is a blood-soaked monastery of sacrifice and vampiric study. These regional effects end immediately if the creature dies or moves its lair.",
+        "actions": [
+          {
+            "name": "Fresh Blood",
+            "text": "Within 1 mile, spilled blood stays fresh and liquid for 24 hours."
+          },
+          {
+            "name": "Incinerate Heresy",
+            "text": "Within 1 mile, an enemy of the abbot that takes Fire damage starts burning until the end of its next turn."
+          }
+        ]
+      },
+      "initiativeBonus": 8,
+      "creatureTags": [
+        "Paladin",
+        "Vampire"
+      ]
+    }
+  },
+  {
+    "id": "monster.the-dusk-mother",
+    "type": "monster",
+    "slug": "the-dusk-mother",
+    "name": "The Dusk Mother",
+    "sourcePage": 553,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "An invisible, wailing shade carrying great shears and a funeral bell, forever grieving the children she lost. She turns the souls of her victims into ceramic dolls, and anything of her children's drives her back.",
+      "size": "Large",
+      "creatureType": "Undead",
+      "alignment": "Neutral Evil",
+      "armorClass": 19,
+      "armorDetail": null,
+      "hitPoints": 315,
+      "hitDice": "30d10 + 150",
+      "speed": {
+        "walk": 5,
+        "fly": 50
+      },
+      "abilities": {
+        "strength": 1,
+        "dexterity": 14,
+        "constitution": 20,
+        "intelligence": 12,
+        "wisdom": 14,
+        "charisma": 24
+      },
+      "savingThrows": {
+        "strength": -5,
+        "dexterity": 2,
+        "constitution": 5,
+        "intelligence": 8,
+        "wisdom": 9,
+        "charisma": 14
+      },
+      "skills": {
+        "intimidation": 14,
+        "perception": 9,
+        "stealth": 9
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [
+        "acid",
+        "bludgeoning",
+        "cold",
+        "fire",
+        "lightning",
+        "piercing",
+        "slashing",
+        "thunder"
+      ],
+      "damageImmunities": [
+        "necrotic",
+        "poison",
+        "psychic"
+      ],
+      "conditionImmunities": [
+        "charmed",
+        "exhaustion",
+        "frightened",
+        "grappled",
+        "paralyzed",
+        "petrified",
+        "poisoned",
+        "prone",
+        "restrained",
+        "stunned"
+      ],
+      "senses": "truesight 120 ft., passive Perception 19",
+      "languages": "understands all but can't speak",
+      "challengeRating": "24",
+      "experiencePoints": 62000,
+      "proficiencyBonus": 7,
+      "traits": [
+        {
+          "name": "Hover",
+          "text": "It can hover."
+        },
+        {
+          "name": "Death's Shroud",
+          "text": "She is always Invisible, and Blindsight, Truesight, and similar senses don't reveal her. Any creature that has ever been reduced to 0 Hit Points sees her normally."
+        },
+        {
+          "name": "Incorporeal Movement",
+          "text": "Moves through creatures and objects as Difficult Terrain; takes 5 (1d10) Force damage if she ends her turn inside an object."
+        },
+        {
+          "name": "Legendary Resistance (4/Day, or 5/Day in Lair)",
+          "text": "If the mother fails a saving throw, it can succeed instead."
+        },
+        {
+          "name": "Magic Resistance",
+          "text": "Advantage on saving throws against spells and other magical effects."
+        },
+        {
+          "name": "Steadfast Matron",
+          "text": "Undead of her choice (not herself) in a 60-foot Emanation have Advantage on saving throws. Inactive while she is Incapacitated."
+        },
+        {
+          "name": "Undeniable Guilt",
+          "text": "If at the start of her turn she can see something her living children owned, or see or hear her children's spirits, she is Incapacitated until the start of her next turn and must move as far from it as she can."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "text": "Three Shears attacks."
+        },
+        {
+          "name": "Shears",
+          "text": "Melee Attack Roll: +14, reach 5 ft. Hit: 25 (4d8 + 7) Force damage. A creature hit by two or more Shears in the same turn gains 1 Exhaustion level."
+        },
+        {
+          "name": "Mournful Tolling (1/Day)",
+          "text": "Wisdom Saving Throw: DC 22, each creature in a 30-foot Emanation (Constructs, Undead, and anyone ever raised from the dead succeed automatically). Failure: 77 (14d10) Psychic damage that ignores Resistance, and Stunned until the end of her next turn. Success: half damage only."
+        }
+      ],
+      "bonusActions": [
+        {
+          "name": "Soul Doll",
+          "text": "Targets the corpse of a creature she killed within the last minute; its soul becomes a ceramic doll (Tiny object, AC 15, HP equal to half the creature's Hit Point maximum, Vulnerability to Thunder, Immunity to Poison). The soul dimly perceives its surroundings and can be reached by telepathy. If the doll is destroyed, the soul rises as a Shadow under her control. The creature can't be revived unless the soul is freed by Wish or the resulting shadow is destroyed."
+        }
+      ],
+      "reactions": [],
+      "legendaryActions": {
+        "uses": 3,
+        "text": "Legendary Action Uses: 3 (4 in lair). Right after another creature's turn, spend a use to take one of these actions; all uses return at the start of its turn.",
+        "actions": [
+          {
+            "name": "Drift",
+            "text": "Moves up to her Speed without provoking Opportunity Attacks. Each creature whose space she enters takes 16 (3d10) Cold damage (once per turn) and has Disadvantage on its next attack roll before the end of its next turn. Not again until the start of her next turn."
+          },
+          {
+            "name": "Endless Keening",
+            "text": "Constitution Saving Throw: DC 22, each non-Deafened creature in a 30-foot Emanation (Constructs, Undead, and anyone ever raised from the dead succeed automatically). Failure: 28 (8d6) Necrotic damage that ignores Resistance. Failure by 5 or More: the target drops to 0 Hit Points. Success: half damage. Not again until the start of her next turn."
+          },
+          {
+            "name": "Snip",
+            "text": "One Shears attack."
+          }
+        ]
+      },
+      "lair": {
+        "text": "Her lair is a home or other place in a settlement where tragedy struck a family, often involving children. In its lair it is worth 75,000 XP. In lair: Legendary Resistance 5/Day and 4 Legendary Action uses. These regional effects end immediately if the creature dies or moves its lair.",
+        "actions": [
+          {
+            "name": "Enduring Dirge",
+            "text": "Within 1 mile, creatures with Intelligence above 4 that speak a language absent-mindedly sing nursery rhymes or funeral songs."
+          },
+          {
+            "name": "Thoughts of Loss",
+            "text": "A living creature that finishes a Short Rest within 1 mile must succeed on a DC 15 Charisma save or gain no benefit from it."
+          }
+        ]
+      },
+      "initiativeBonus": 16
+    }
+  },
+  {
+    "id": "monster.the-galloping-headsman",
+    "type": "monster",
+    "slug": "the-galloping-headsman",
+    "name": "The Galloping Headsman",
+    "sourcePage": 555,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A headless, horse-bodied executioner wreathed in flame, carrying a great axe and a burning pumpkin-skull as it rides down those it hunts for vengeance. Whoever holds its original skull becomes its bane.",
+      "size": "Large",
+      "creatureType": "Undead",
+      "alignment": "Lawful Evil",
+      "armorClass": 19,
+      "armorDetail": null,
+      "hitPoints": 220,
+      "hitDice": "21d10 + 105",
+      "speed": {
+        "walk": 60
+      },
+      "abilities": {
+        "strength": 22,
+        "dexterity": 17,
+        "constitution": 20,
+        "intelligence": 11,
+        "wisdom": 14,
+        "charisma": 18
+      },
+      "savingThrows": {
+        "strength": 6,
+        "dexterity": 3,
+        "constitution": 5,
+        "intelligence": 0,
+        "wisdom": 8,
+        "charisma": 10
+      },
+      "skills": {
+        "athletics": 12,
+        "intimidation": 10,
+        "perception": 8
+      },
+      "damageVulnerabilities": [
+        "damage dealt by a creature holding its original skull"
+      ],
+      "damageResistances": [
+        "necrotic"
+      ],
+      "damageImmunities": [
+        "fire",
+        "poison"
+      ],
+      "conditionImmunities": [
+        "charmed",
+        "frightened",
+        "exhaustion",
+        "poisoned"
+      ],
+      "senses": "darkvision 120 ft., passive Perception 18",
+      "languages": "Common; telepathy 120 ft.",
+      "challengeRating": "18",
+      "experiencePoints": 20000,
+      "proficiencyBonus": 6,
+      "traits": [
+        {
+          "name": "Binding Skull",
+          "text": "Vulnerable to all damage from a creature holding its original skull, and has Disadvantage on ability checks and attack rolls against that creature."
+        },
+        {
+          "name": "Legendary Resistance (3/Day, or 4/Day in Lair)",
+          "text": "If the headsman fails a saving throw, it can succeed instead."
+        },
+        {
+          "name": "Magic Resistance",
+          "text": "Advantage on saving throws against spells and other magical effects."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "text": "Two Headsman's Axe attacks and one Hooves attack."
+        },
+        {
+          "name": "Headsman's Axe",
+          "text": "Melee Attack Roll: +12, reach 5 ft. Hit: 19 (2d12 + 6) Slashing damage plus 16 (3d10) Fire damage. On a roll of 20 against a creature with a head, the target must succeed on a DC 20 Constitution save or be beheaded (dying if it can't live without a head). Creatures that take none of the damage, have Legendary Actions, or are Huge or larger are immune and instead take an extra 28 (8d6) Force damage."
+        },
+        {
+          "name": "Hooves",
+          "text": "Melee Attack Roll: +12, reach 5 ft. Hit: 24 (4d8 + 6) Bludgeoning damage. If it moved at least 20 feet straight before the hit, the target takes an extra 9 (2d8) Necrotic damage and is Prone."
+        },
+        {
+          "name": "Flaming Skull (Recharge 5–6)",
+          "text": "Hurls its skull, which returns to its hand. Dexterity Saving Throw: DC 20, each creature in a 90-foot-long, 10-foot-wide Line. Failure: 63 (14d8) Fire damage. Success: half damage. Failure or Success: the target starts burning."
+        }
+      ],
+      "bonusActions": [],
+      "reactions": [],
+      "legendaryActions": {
+        "uses": 3,
+        "text": "Legendary Action Uses: 3 (4 in lair). Right after another creature's turn, spend a use to take one of these actions; all uses return at the start of its turn.",
+        "actions": [
+          {
+            "name": "Move",
+            "text": "Moves up to half its Speed without provoking Opportunity Attacks."
+          },
+          {
+            "name": "Rancorous Gaze",
+            "text": "Wisdom Saving Throw: DC 18, one creature it can see within 90 feet. Failure: Frightened; it repeats the save at the end of each of its turns, ending the effect on a success, and succeeds automatically after 1 minute. Not again until the start of its next turn."
+          },
+          {
+            "name": "Relentless Execution",
+            "text": "One Headsman's Axe attack with Advantage; against a Frightened target a 19 on the d20 counts as a 20. Not again until the start of its next turn."
+          }
+        ]
+      },
+      "lair": {
+        "text": "Its lair is the stretch of road that anchors its hunt for vengeance. In its lair it is worth 22,000 XP. In lair: Legendary Resistance 4/Day and 4 Legendary Action uses. These regional effects end immediately if the creature dies or moves its lair.",
+        "actions": [
+          {
+            "name": "Encroaching Doom",
+            "text": "Within 6 miles, creatures have Disadvantage on saves to avoid or end the Frightened condition from sources other than the headsman."
+          },
+          {
+            "name": "Interminable Journey",
+            "text": "Within 6 miles, roads warp and stretch, halving travel pace outside combat."
+          }
+        ]
+      },
+      "initiativeBonus": 15
+    }
+  },
+  {
+    "id": "monster.the-ghostlight-locomotive",
+    "type": "monster",
+    "slug": "the-ghostlight-locomotive",
+    "name": "The Ghostlight Locomotive",
+    "sourcePage": 557,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "The spectral engine that pulls the Ghostlight Express between life and death, burning doomed souls for fuel. Normally indifferent, it turns malevolent when its corrupted fuel overwhelms it.",
+      "size": "Gargantuan",
+      "creatureType": "Construct",
+      "alignment": "Neutral",
+      "armorClass": 15,
+      "armorDetail": null,
+      "hitPoints": 94,
+      "hitDice": "7d20 + 21",
+      "speed": {
+        "walk": 50
+      },
+      "abilities": {
+        "strength": 18,
+        "dexterity": 12,
+        "constitution": 17,
+        "intelligence": 10,
+        "wisdom": 10,
+        "charisma": 10
+      },
+      "savingThrows": {
+        "strength": 4,
+        "dexterity": 1,
+        "constitution": 3,
+        "intelligence": 0,
+        "wisdom": 2,
+        "charisma": 2
+      },
+      "skills": {
+        "athletics": 6
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [
+        "fire",
+        "necrotic"
+      ],
+      "damageImmunities": [
+        "poison"
+      ],
+      "conditionImmunities": [
+        "charmed",
+        "exhaustion",
+        "frightened",
+        "poisoned"
+      ],
+      "senses": "blindsight 60 ft., passive Perception 10",
+      "languages": "understands all but can't speak",
+      "challengeRating": "4",
+      "experiencePoints": 1100,
+      "proficiencyBonus": 2,
+      "traits": [
+        {
+          "name": "Crooked Switch (1/Day)",
+          "text": "When it becomes Bloodied, it regains all Legendary Resistance uses and turns malevolent for 12 hours: its alignment becomes Chaotic Evil and it can use Multiattack."
+        },
+        {
+          "name": "Legendary Resistance (2/Day)",
+          "text": "If the locomotive fails a saving throw, it can succeed instead."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack (Crooked Switch Only)",
+          "text": "Two Rail Slam attacks."
+        },
+        {
+          "name": "Rail Slam",
+          "text": "Melee Attack Roll: +6, reach 10 ft. Hit: 9 (1d10 + 4) Bludgeoning damage, and the target is pushed up to 10 feet straight away."
+        },
+        {
+          "name": "Spirit Exhaust (Recharge 6)",
+          "text": "Constitution Saving Throw: DC 13, each creature in a 30-foot Cone. Failure: 10 (3d6) Necrotic damage. Success: half damage."
+        }
+      ],
+      "bonusActions": [],
+      "reactions": [],
+      "legendaryActions": {
+        "uses": 3,
+        "text": "Legendary Action Uses: 3. Right after another creature's turn, spend a use to take one of these actions; all uses return at the start of its turn.",
+        "actions": [
+          {
+            "name": "Ghostly Rails",
+            "text": "Moves up to half its Speed in a straight line without provoking Opportunity Attacks. Each Large or smaller creature whose space it crosses is Grappled (escape DC 14) by spectral rails."
+          },
+          {
+            "name": "Haunting Whistle",
+            "text": "Wisdom Saving Throw: DC 13, one creature within 30 feet. Failure: 4 (1d8) Psychic damage and Frightened until the end of its next turn. Not again until the start of the locomotive's next turn."
+          }
+        ]
+      },
+      "lair": {
+        "text": "Its lair is a 1-mile Emanation of shrouding mist around it (not inside the Ghostlight Express's cars). These effects end immediately if the locomotive dies. These regional effects end immediately if the creature dies or moves its lair.",
+        "actions": [
+          {
+            "name": "Ghastly Shroud",
+            "text": "A non-Undead creature finishing a Short or Long Rest within 1 mile must succeed on a DC 15 Constitution save or regain only half the normal Hit Points from any healing until it finishes a Long Rest or receives Lesser Restoration or similar magic."
+          },
+          {
+            "name": "Spirit Calling",
+            "text": "Within 1 mile, hostile Shrouded and Specters abound and converge on anyone attacking the locomotive or trying to keep pace with, climb, or board the Express."
+          }
+        ]
+      },
+      "initiativeBonus": 5
+    }
+  },
+  {
+    "id": "monster.the-grinning-sinner",
+    "type": "monster",
+    "slug": "the-grinning-sinner",
+    "name": "The Grinning Sinner",
+    "sourcePage": 559,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A crocodile-folk pirate captain turned warlock who trapped his own patron, Snake Eye Jack, in a coffin and now siphons its cursed power. He rides that coffin across swamp waters and deals in souls from a derelict riverboat casino.",
+      "size": "Large",
+      "creatureType": "Humanoid",
+      "alignment": "Neutral Evil",
+      "armorClass": 15,
+      "armorDetail": null,
+      "hitPoints": 152,
+      "hitDice": "16d10 + 64",
+      "speed": {
+        "walk": 30
+      },
+      "abilities": {
+        "strength": 19,
+        "dexterity": 16,
+        "constitution": 19,
+        "intelligence": 14,
+        "wisdom": 16,
+        "charisma": 20
+      },
+      "savingThrows": {
+        "strength": 8,
+        "dexterity": 3,
+        "constitution": 4,
+        "intelligence": 2,
+        "wisdom": 3,
+        "charisma": 9
+      },
+      "skills": {
+        "arcana": 10,
+        "deception": 9,
+        "intimidation": 9
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [
+        "necrotic"
+      ],
+      "damageImmunities": [],
+      "conditionImmunities": [
+        "charmed"
+      ],
+      "senses": "darkvision 120 ft. (unimpeded by magical Darkness), passive Perception 13",
+      "languages": "Common, Infernal, Primordial (Aquan)",
+      "challengeRating": "9",
+      "experiencePoints": 5000,
+      "proficiencyBonus": 4,
+      "traits": [
+        {
+          "name": "Coffin Rider",
+          "text": "His magic coffin has Immunity to all damage. While standing on it he rides a ghostly wave of swamp water with Speed 60 feet and can cross liquids as if solid."
+        },
+        {
+          "name": "Curse Bottle",
+          "text": "His bottle of cursed magic has AC 15, HP 25, and Immunity to all damage except Force. If destroyed, he can create a new one when he finishes a Long Rest."
+        },
+        {
+          "name": "Legendary Resistance (3/Day)",
+          "text": "If the sinner fails a saving throw, it can succeed instead."
+        },
+        {
+          "name": "Overweening Pride",
+          "text": "A creature can use a Bonus Action to mock his skill and reputation as a pirate captain; he must succeed on a DC 15 Wisdom save or take 10 Psychic damage and have Disadvantage on attack rolls against anyone but that creature."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "text": "Two attacks in any mix of Hex Grasp and Blunderbuss; one can be replaced by casting Bane."
+        },
+        {
+          "name": "Hex Grasp",
+          "text": "Melee Attack Roll: +9, reach 5 ft. Hit: 12 (2d6 + 5) Necrotic damage. A creature hit is cursed until the start of his next turn (or until he curses it again): Disadvantage on attack rolls and on ability checks using an ability he chooses."
+        },
+        {
+          "name": "Blunderbuss",
+          "text": "Ranged Attack Roll: +9, range 30/90 ft. Hit: 18 (3d8 + 5) Force damage, and a Large or smaller target is pushed up to 10 feet straight away."
+        },
+        {
+          "name": "Curse Blast (Recharge 5–6)",
+          "text": "Fires one curse: **Jack's Anguish.** Wisdom Saving Throw: DC 17, each creature in a 30-foot Cone. Failure: 11 (2d10) Psychic damage and Frightened (repeat save at the end of each turn; automatic success after 1 minute). Success: half damage only. **Shadowy Friends.** Dexterity Saving Throw: DC 17, each creature in a 15-foot Cone. Failure: Paralyzed until the end of his next turn, ending early if the target takes damage."
+        },
+        {
+          "name": "Spellcasting (Requires Curse Bottle)",
+          "text": "Charisma (spell save DC 17), using the bottle as the only Material component. At will: Bane, Bestow Curse, Major Image, Remove Curse. 1/Day each: Animate Dead, Creation, Darkness."
+        }
+      ],
+      "bonusActions": [],
+      "reactions": [],
+      "legendaryActions": {
+        "uses": 3,
+        "text": "Legendary Action Uses: 3. Right after another creature's turn, spend a use to take one of these actions; all uses return at the start of its turn.",
+        "actions": [
+          {
+            "name": "Barbed Curse",
+            "text": "Wisdom Saving Throw: DC 17, one creature within 30 feet that he has cursed or that is under his Bane. Failure: 6 (1d12) Force damage."
+          },
+          {
+            "name": "Grinning Grasp",
+            "text": "Teleports to an unoccupied space he can see within 30 feet and makes one Hex Grasp attack before or after. Not again until the start of his next turn."
+          },
+          {
+            "name": "Jinxed Ground",
+            "text": "Charisma Saving Throw: DC 17, each creature in a 20-foot Emanation. Failure: Prone. Not again until the start of his next turn."
+          }
+        ]
+      },
+      "lair": {
+        "text": "His lair is the derelict riverboat casino, the Dead Man's Hand. These regional effects end immediately if the creature dies or moves its lair.",
+        "actions": [
+          {
+            "name": "Fate's Wheel",
+            "text": "Within 1 mile, an even number rolled on a die that restores Hit Points is increased by 1, and an odd number is reduced by 1."
+          },
+          {
+            "name": "Run of Bad Luck",
+            "text": "Within 1 mile, a creature that rolls a 1 on a D20 Test subtracts 1d4 from its next D20 Test."
+          }
+        ]
+      },
+      "initiativeBonus": 11,
+      "creatureTags": [
+        "Lizardfolk",
+        "Warlock"
+      ],
+      "speedNote": "60 ft. while riding his coffin"
+    }
+  },
+  {
+    "id": "monster.the-harvest-terror",
+    "type": "monster",
+    "slug": "the-harvest-terror",
+    "name": "The Harvest Terror",
+    "sourcePage": 561,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A four-winged, crow-headed scarecrow demon of rotting wicker that hungers for secrets, built from the stolen body of the once-kindly scarecrow Ol' Jericho Sticks. Jericho's favorite song can still sway it.",
+      "size": "Large",
+      "creatureType": "Fiend",
+      "alignment": "Chaotic Evil",
+      "armorClass": 16,
+      "armorDetail": null,
+      "hitPoints": 105,
+      "hitDice": "10d10 + 50",
+      "speed": {
+        "walk": 30,
+        "fly": 90
+      },
+      "abilities": {
+        "strength": 19,
+        "dexterity": 19,
+        "constitution": 20,
+        "intelligence": 13,
+        "wisdom": 15,
+        "charisma": 18
+      },
+      "savingThrows": {
+        "strength": 4,
+        "dexterity": 7,
+        "constitution": 8,
+        "intelligence": 1,
+        "wisdom": 2,
+        "charisma": 4
+      },
+      "skills": {
+        "deception": 10,
+        "perception": 8,
+        "stealth": 7
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [
+        "cold",
+        "fire",
+        "lightning"
+      ],
+      "damageImmunities": [
+        "poison"
+      ],
+      "conditionImmunities": [
+        "charmed",
+        "exhaustion",
+        "frightened",
+        "poisoned"
+      ],
+      "senses": "blindsight 30 ft., darkvision 120 ft., passive Perception 18",
+      "languages": "All; telepathy 120 ft.",
+      "challengeRating": "6",
+      "experiencePoints": 2300,
+      "proficiencyBonus": 3,
+      "traits": [
+        {
+          "name": "Demonic Mimicry",
+          "text": "Mimics voices and sounds it has heard; a DC 18 Wisdom (Insight) check reveals the trick."
+        },
+        {
+          "name": "Legendary Resistance (3/Day)",
+          "text": "If the terror fails a saving throw, it can succeed instead."
+        },
+        {
+          "name": "Magic Resistance",
+          "text": "Advantage on saving throws against spells and other magical effects."
+        },
+        {
+          "name": "Unraveling Song",
+          "text": "A creature can take an Influence action to play or sing Jericho Sticks' favorite song, \"Coal-Eyed Birds,\" Charming the terror until the end of that creature's next turn. This ends early if that creature damages the terror or forces it to make a save."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "text": "One Claw attack and one Scythe attack."
+        },
+        {
+          "name": "Claw",
+          "text": "Melee Attack Roll: +7, reach 5 ft. Hit: 8 (1d8 + 4) Slashing damage, and a Medium or smaller target is Prone."
+        },
+        {
+          "name": "Scythe",
+          "text": "Melee Attack Roll: +7, reach 10 ft. Hit: 9 (1d10 + 4) Slashing damage plus 4 (1d8) Psychic damage."
+        },
+        {
+          "name": "Dirge of Secrets (Recharge 5–6)",
+          "text": "Wisdom Saving Throw: DC 15, each creature in a 30-foot Emanation. Failure: 11 (2d10) Psychic damage and Disadvantage on ability checks and attack rolls; it repeats the save at the end of each of its turns, ending the effect on a success, and succeeds automatically after 1 minute. Success: half damage only."
+        }
+      ],
+      "bonusActions": [],
+      "reactions": [],
+      "legendaryActions": {
+        "uses": 3,
+        "text": "Legendary Action Uses: 3. Right after another creature's turn, spend a use to take one of these actions; all uses return at the start of its turn.",
+        "actions": [
+          {
+            "name": "Averting Winds",
+            "text": "Casts Wind Wall (no components, Charisma); the wall can't appear in a creature's space."
+          },
+          {
+            "name": "Crow's Swoop",
+            "text": "Moves up to half its Speed without provoking Opportunity Attacks."
+          },
+          {
+            "name": "Devour Secrets",
+            "text": "Wisdom Saving Throw: DC 15, each creature in a 20-foot Emanation (with Disadvantage if it has told the terror one of its secrets). Failure: 7 (2d6) Psychic damage and Speed 0 until the end of its next turn. Success: half damage only. Not again until the start of its next turn."
+          }
+        ]
+      },
+      "lair": {
+        "text": "Its lair is the extraplanar corn maze called the Fields of the Crow. These regional effects end immediately if the creature dies or moves its lair.",
+        "actions": [
+          {
+            "name": "Amber Eyes",
+            "text": "Within 1 mile, amber-eyed crows watch everything; the terror's enemies have Disadvantage on Dexterity (Stealth) checks."
+          },
+          {
+            "name": "Spilled Secrets",
+            "text": "Within 1 mile, other creatures have Disadvantage on Charisma (Deception) checks made to keep secrets."
+          }
+        ]
+      },
+      "initiativeBonus": 10,
+      "creatureTags": [
+        "Demon"
+      ],
+      "conditionImmunityNote": "Charmed immunity doesn't apply to its Unraveling Song trait."
+    }
+  },
+  {
+    "id": "monster.the-horned-king",
+    "type": "monster",
+    "slug": "the-horned-king",
+    "name": "The Horned King",
+    "sourcePage": 563,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A gargantuan fiend formed from every selfish sin committed in the world, which takes physical shape in times of upheaval. It tempts mortals with gifts that carry curses.",
+      "size": "Gargantuan",
+      "creatureType": "Fiend",
+      "alignment": "Neutral Evil",
+      "armorClass": 19,
+      "armorDetail": null,
+      "hitPoints": 217,
+      "hitDice": "14d20 + 70",
+      "speed": {
+        "walk": 50,
+        "fly": 100
+      },
+      "abilities": {
+        "strength": 22,
+        "dexterity": 14,
+        "constitution": 20,
+        "intelligence": 10,
+        "wisdom": 10,
+        "charisma": 22
+      },
+      "savingThrows": {
+        "strength": 12,
+        "dexterity": 2,
+        "constitution": 11,
+        "intelligence": 0,
+        "wisdom": 6,
+        "charisma": 6
+      },
+      "skills": {
+        "athletics": 12,
+        "intimidation": 12,
+        "perception": 12
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [
+        "cold",
+        "fire"
+      ],
+      "damageImmunities": [
+        "poison",
+        "psychic"
+      ],
+      "conditionImmunities": [
+        "charmed",
+        "frightened",
+        "poisoned"
+      ],
+      "senses": "truesight 120 ft., passive Perception 22",
+      "languages": "All; telepathy 120 ft.",
+      "challengeRating": "17",
+      "experiencePoints": 18000,
+      "proficiencyBonus": 6,
+      "traits": [
+        {
+          "name": "Enduring Restoration",
+          "text": "When it dies, its body vanishes in ash and it becomes an intangible, Invisible spirit in its home forest, unable to form a new body for 10d10 years."
+        },
+        {
+          "name": "Legendary Resistance (5/Day)",
+          "text": "If the Horned King fails a saving throw, it can succeed instead."
+        },
+        {
+          "name": "Magic Resistance",
+          "text": "Advantage on saving throws against spells and other magical effects."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "text": "Three Cursed Strike attacks; one can be replaced with Terrorizing Breath."
+        },
+        {
+          "name": "Cursed Strike",
+          "text": "Melee Attack Roll: +12 (Critical Hit on a 19 or 20 against a cursed target), reach 10 ft. Hit: 17 (2d10 + 6) Bludgeoning, Piercing, or Slashing damage (its choice) plus 7 (2d6) Necrotic damage. A creature hit is cursed until the end of the king's next turn, subtracting 1d4 from its D20 Tests."
+        },
+        {
+          "name": "Breath of Corruption (Recharge 5–6)",
+          "text": "Dexterity Saving Throw: DC 19, each creature in a 60-foot Cone. Failure: 21 (6d6) Necrotic plus 21 (6d6) Psychic damage, and 1 Exhaustion level that ends at the end of the target's next turn. Success: half damage only."
+        },
+        {
+          "name": "Terrorizing Breath",
+          "text": "Wisdom Saving Throw: DC 19, each creature in a 60-foot Cone. Failure: Frightened; it repeats the save at the end of each of its turns, ending the effect on a success, and succeeds automatically after 1 minute."
+        }
+      ],
+      "bonusActions": [
+        {
+          "name": "Sense Desire",
+          "text": "Casts Detect Thoughts (no components, Charisma, spell save DC 20)."
+        }
+      ],
+      "reactions": [],
+      "legendaryActions": {
+        "uses": 3,
+        "text": "Legendary Action Uses: 3. Right after another creature's turn, spend a use to take one of these actions; all uses return at the start of its turn.",
+        "actions": [
+          {
+            "name": "Taste of Wickedness",
+            "text": "Charisma Saving Throw: DC 20, one cursed creature it can see within 15 feet. Failure: 16 (3d10) Psychic damage; the king regains Hit Points equal to the damage, and one curse of its choice on the target ends."
+          },
+          {
+            "name": "Temptation",
+            "text": "Offers a creature it can see within 120 feet either Heroic Inspiration or 20 Hit Points of healing. If accepted, the creature gains it but is cursed for 1 minute, during which the king has Resistance to all damage that creature deals. Not again until the start of its next turn."
+          },
+          {
+            "name": "Trample",
+            "text": "Moves up to half its Speed and makes one Cursed Strike attack. Not again until the start of its next turn."
+          }
+        ]
+      },
+      "lair": {
+        "text": "Its lair is a forest clearing where a twisted tree focuses the malice that gave it form. These regional effects end immediately if the creature dies or moves its lair.",
+        "actions": [
+          {
+            "name": "Sweet Temptation",
+            "text": "Within 1 mile, a creature that knowingly acts on a sinful impulse to the detriment of a Friendly or Indifferent creature gains 10 to its Hit Point maximum and current Hit Points until it finishes a Long Rest; this can happen once per Long Rest, and creatures know of this effect."
+          },
+          {
+            "name": "Tenacious Curses",
+            "text": "Within 1 mile, saving throws against curses have Disadvantage."
+          }
+        ]
+      },
+      "initiativeBonus": 14
+    }
+  },
+  {
+    "id": "monster.the-jinxed-leviathan",
+    "type": "monster",
+    "slug": "the-jinxed-leviathan",
+    "name": "The Jinxed Leviathan",
+    "sourcePage": 565,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A colossal swamp alligator warped by hexes into an embodiment of misfortune, which devoured the magicians who made it. A blessed idol of Snake Eye Jack turns its curses back on it.",
+      "size": "Gargantuan",
+      "creatureType": "Monstrosity",
+      "alignment": "Unaligned",
+      "armorClass": 21,
+      "armorDetail": null,
+      "hitPoints": 437,
+      "hitDice": "25d20 + 175",
+      "speed": {
+        "walk": 40,
+        "swim": 80
+      },
+      "abilities": {
+        "strength": 30,
+        "dexterity": 14,
+        "constitution": 25,
+        "intelligence": 6,
+        "wisdom": 12,
+        "charisma": 21
+      },
+      "savingThrows": {
+        "strength": 17,
+        "dexterity": 2,
+        "constitution": 14,
+        "intelligence": -2,
+        "wisdom": 8,
+        "charisma": 5
+      },
+      "skills": {
+        "perception": 8,
+        "stealth": 9
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [
+        "force",
+        "necrotic"
+      ],
+      "damageImmunities": [],
+      "conditionImmunities": [
+        "frightened"
+      ],
+      "senses": "darkvision 120 ft., passive Perception 18",
+      "languages": "understands Draconic but can't speak",
+      "challengeRating": "23",
+      "experiencePoints": 50000,
+      "proficiencyBonus": 7,
+      "traits": [
+        {
+          "name": "Amphibious",
+          "text": "Breathes air and water."
+        },
+        {
+          "name": "Legendary Resistance (4/Day, or 5/Day in Lair)",
+          "text": "If the leviathan fails a saving throw, it can succeed instead."
+        },
+        {
+          "name": "Returned Curse",
+          "text": "If it curses a creature holding an idol of Snake Eye Jack blessed by one of his devotees, the curse fails and the leviathan takes 20 Radiant damage and has Disadvantage on D20 Tests until the end of its next turn."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "text": "One Bite attack and one Tail attack."
+        },
+        {
+          "name": "Bite",
+          "text": "Melee Attack Roll: +17, reach 15 ft. Hit: 23 (2d12 + 10) Piercing damage plus 13 (3d8) Force damage, and the target is Grappled (escape DC 20) and Restrained until the grapple ends."
+        },
+        {
+          "name": "Tail",
+          "text": "Melee Attack Roll: +17, reach 20 ft. Hit: 23 (3d8 + 10) Bludgeoning damage, and a Huge or smaller target is knocked Prone and pushed up to 20 feet straight away."
+        },
+        {
+          "name": "Accursed Breath (Recharge 5–6)",
+          "text": "Dexterity Saving Throw: DC 22, each creature in a 120-foot-long, 10-foot-wide Line. Failure: 78 (12d12) Necrotic damage, and the target is cursed: Disadvantage on D20 Tests and can't regain Hit Points. It can end the curse by deliberately failing a saving throw an enemy forces on it. Success: half damage only."
+        },
+        {
+          "name": "Swallow",
+          "text": "Dexterity Saving Throw: DC 25, one Large or smaller creature it has Grappled (up to four swallowed at once). Failure: the target is swallowed and no longer Grappled; it is Blinded and Restrained, has Total Cover from outside, and takes 24 (7d6) Force damage at the start of each of its turns. If the leviathan takes 50 or more damage in one turn from inside, it must succeed on a DC 25 Constitution save at the end of that turn or disgorge everyone, Prone within 10 feet. If it dies, swallowed creatures are no longer Restrained and can crawl out using 15 feet of movement, exiting Prone."
+        }
+      ],
+      "bonusActions": [],
+      "reactions": [
+        {
+          "name": "Jinxed Hide",
+          "text": "Trigger: a creature within 60 feet hits it with an attack roll or targets it with a spell. Response: that creature must succeed on a DC 20 Wisdom save or be cursed until the end of its next turn (Disadvantage on D20 Tests, can't regain Hit Points)."
+        }
+      ],
+      "legendaryActions": {
+        "uses": 3,
+        "text": "Legendary Action Uses: 3 (4 in lair). Right after another creature's turn, spend a use to take one of these actions; all uses return at the start of its turn.",
+        "actions": [
+          {
+            "name": "Devour",
+            "text": "Uses Swallow."
+          },
+          {
+            "name": "Swamp Surge",
+            "text": "Strength Saving Throw: DC 20, each creature in a 20-foot Emanation. Failure: 21 (6d6) Bludgeoning damage and Speed 0 until the end of its next turn. Success: half damage only. Not again until the start of its next turn."
+          },
+          {
+            "name": "Tail Sweep",
+            "text": "Moves up to half its Speed without provoking Opportunity Attacks and makes one Tail attack."
+          }
+        ]
+      },
+      "lair": {
+        "text": "Its lair is a cursed swamp steeped in confounding magic. In its lair it is worth 62,000 XP. In lair: Legendary Resistance 5/Day and 4 Legendary Action uses. These regional effects end immediately if the creature dies or moves its lair.",
+        "actions": [
+          {
+            "name": "Hanging Hex",
+            "text": "Within 1 mile, when a creature other than the leviathan rolls a 1 or 20 on a D20 Test, its next D20 Test has Disadvantage and can't have Advantage."
+          },
+          {
+            "name": "Murky Waters",
+            "text": "Within 1 mile, the cloudy swamp water grants creatures in it Advantage on Dexterity (Stealth) checks."
+          }
+        ]
+      },
+      "initiativeBonus": 16
+    }
+  },
+  {
+    "id": "monster.the-lord-of-fools",
+    "type": "monster",
+    "slug": "the-lord-of-fools",
+    "name": "The Lord of Fools",
+    "sourcePage": 567,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A huge fiendish master of revels who leads a carnival procession, compelling onlookers to celebrate until they drop. He sends an illusory jester to do his mischief and flies into a rage at anyone who won't laugh.",
+      "size": "Huge",
+      "creatureType": "Fiend",
+      "alignment": "Chaotic Evil",
+      "armorClass": 16,
+      "armorDetail": null,
+      "hitPoints": 190,
+      "hitDice": "20d12 + 60",
+      "speed": {
+        "walk": 50
+      },
+      "abilities": {
+        "strength": 20,
+        "dexterity": 16,
+        "constitution": 20,
+        "intelligence": 16,
+        "wisdom": 14,
+        "charisma": 23
+      },
+      "savingThrows": {
+        "strength": 5,
+        "dexterity": 3,
+        "constitution": 5,
+        "intelligence": 3,
+        "wisdom": 7,
+        "charisma": 11
+      },
+      "skills": {
+        "deception": 11,
+        "intimidation": 11,
+        "perception": 7,
+        "performance": 11
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [],
+      "damageImmunities": [
+        "poison"
+      ],
+      "conditionImmunities": [
+        "frightened",
+        "poisoned"
+      ],
+      "senses": "truesight 120 ft., passive Perception 17",
+      "languages": "All; telepathy 120 ft.",
+      "challengeRating": "13",
+      "experiencePoints": 10000,
+      "proficiencyBonus": 5,
+      "traits": [
+        {
+          "name": "Bitter Medicine",
+          "text": "A creature can use a Bonus Action to scorn his jokes; on a successful DC 16 Charisma (Deception) check he has Disadvantage on attack rolls against anyone else until the start of that creature's next turn."
+        },
+        {
+          "name": "Infinite Jest",
+          "text": "He keeps an illusory Small jester in his space. Unless he is Incapacitated, he can move it up to 60 feet on his turn (no action) and perceive and speak through it. It is insubstantial but can handle objects as if it had Strength 10."
+        },
+        {
+          "name": "Legendary Resistance (3/Day)",
+          "text": "If the lord fails a saving throw, it can succeed instead."
+        },
+        {
+          "name": "Reactive",
+          "text": "He can take one Reaction on every turn of combat."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "text": "Two attacks in any mix of Ribbon and Joy Buzzer. If Project Image is active, he can make melee Joy Buzzer attacks from the image's space."
+        },
+        {
+          "name": "Ribbon",
+          "text": "Melee Attack Roll: +10, reach 15 ft. Hit: 12 (2d6 + 5) Slashing damage. A Large or smaller target is Grappled (escape DC 15) by one of six ribbons and Restrained until the grapple ends."
+        },
+        {
+          "name": "Joy Buzzer",
+          "text": "The Infinite Jest jester darts to the target. Melee or Ranged Attack Roll: +10, reach 5 ft. or range 60 ft. Hit: 24 (3d12 + 5) Lightning damage, and the target can't take Reactions until the end of his next turn. Hit or Miss: the jester reappears in his space."
+        },
+        {
+          "name": "Exploding Pie (Recharge 5–6)",
+          "text": "Dexterity Saving Throw: DC 18, each creature in a 20-foot-radius Sphere centered on a point he can see within 100 feet. Failure: 16 (3d10) Acid damage and Blinded until the end of his next turn. Success: half damage only."
+        },
+        {
+          "name": "Spellcasting",
+          "text": "Charisma (spell save DC 19), no Material components. At will: Hideous Laughter, Project Image (as a Small Humanoid jester), Vicious Mockery (4d6 Psychic damage). 1/Day each: Irresistible Dance, Magnificent Mansion."
+        }
+      ],
+      "bonusActions": [
+        {
+          "name": "Ribbon Step",
+          "text": "Teleports in a burst of confetti to an unoccupied space he can see within 30 feet."
+        }
+      ],
+      "reactions": [],
+      "legendaryActions": {
+        "uses": 3,
+        "text": "Legendary Action Uses: 3. Right after another creature's turn, spend a use to take one of these actions; all uses return at the start of its turn.",
+        "actions": [
+          {
+            "name": "Frolic",
+            "text": "Moves up to half his Speed without provoking Opportunity Attacks, passing through creatures' spaces at no extra cost; each creature whose space he enters takes 7 (2d6) Psychic damage (once per turn)."
+          },
+          {
+            "name": "Joke's on You",
+            "text": "Uses Spellcasting to cast Irresistible Dance or Vicious Mockery."
+          },
+          {
+            "name": "Ribbon Dance",
+            "text": "Strength Saving Throw: DC 18, each creature he is grappling. Failure: 22 (4d10) Bludgeoning damage. Success: half damage. Not again until the start of his next turn."
+          }
+        ]
+      },
+      "lair": {
+        "text": "His lair is the Fool's Revel carnival. These regional effects end immediately if the creature dies or moves its lair.",
+        "actions": [
+          {
+            "name": "Empty Treats",
+            "text": "Within 1 mile, tasty carnival food is everywhere but gives no nourishment; a creature that eats it doesn't feel starvation (though still suffers its effects) for 24 hours."
+          },
+          {
+            "name": "Pratfalls",
+            "text": "Within 1 mile, checks and saves to avoid the Prone condition have Disadvantage."
+          }
+        ]
+      },
+      "initiativeBonus": 13
+    }
+  },
+  {
+    "id": "monster.the-tall-man",
+    "type": "monster",
+    "slug": "the-tall-man",
+    "name": "The Tall Man",
+    "sourcePage": 569,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A fallen archfey who once ruled a forgotten dancing court and now stalks his rotting forest, luring travelers into deadly games of hide-and-seek. The lost dances of his court tear at his being.",
+      "size": "Huge",
+      "creatureType": "Fey",
+      "alignment": "Chaotic Evil",
+      "armorClass": 18,
+      "armorDetail": null,
+      "hitPoints": 322,
+      "hitDice": "28d12 + 140",
+      "speed": {
+        "walk": 40
+      },
+      "abilities": {
+        "strength": 18,
+        "dexterity": 22,
+        "constitution": 20,
+        "intelligence": 18,
+        "wisdom": 16,
+        "charisma": 20
+      },
+      "savingThrows": {
+        "strength": 10,
+        "dexterity": 6,
+        "constitution": 11,
+        "intelligence": 4,
+        "wisdom": 9,
+        "charisma": 11
+      },
+      "skills": {
+        "acrobatics": 12,
+        "perception": 15,
+        "stealth": 18
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [],
+      "damageImmunities": [
+        "psychic"
+      ],
+      "conditionImmunities": [
+        "charmed",
+        "exhaustion",
+        "frightened"
+      ],
+      "senses": "truesight 120 ft., passive Perception 25",
+      "languages": "Common, Sylvan; telepathy 120 ft.",
+      "challengeRating": "20",
+      "experiencePoints": 25000,
+      "proficiencyBonus": 6,
+      "traits": [
+        {
+          "name": "Legendary Resistance (4/Day, or 5/Day in Lair)",
+          "text": "If the Tall Man fails a saving throw, it can succeed instead."
+        },
+        {
+          "name": "Magic Resistance",
+          "text": "Advantage on saving throws against spells and other magical effects."
+        },
+        {
+          "name": "Memory's Dance",
+          "text": "A creature can use a Bonus Action to dance steps from his old court and make a DC 20 Charisma (Performance) check; on a success he takes 20 Force damage and has Disadvantage on D20 Tests until the start of that creature's next turn."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "text": "Two Claw attacks, and he uses Spellcasting to cast Vicious Mockery (4d6 Psychic damage)."
+        },
+        {
+          "name": "Claw",
+          "text": "Melee Attack Roll: +12, reach 15 ft. Hit: 13 (2d6 + 6) Slashing damage plus 14 (4d6) Psychic damage. A Large or smaller target is Grappled (escape DC 14) by one of two claws and Restrained until the grapple ends."
+        },
+        {
+          "name": "Spellcasting",
+          "text": "Charisma (spell save DC 19), no Material components. At will: Invisibility, Minor Illusion, Vicious Mockery (4d6 Psychic damage). 2/Day: Darkness."
+        }
+      ],
+      "bonusActions": [
+        {
+          "name": "Elusive Disguise",
+          "text": "Shape-shifts into a Small or Medium Humanoid or back. Only his size changes; his gear adapts. He can choose any features but is always unnaturally tall. He reverts on death."
+        }
+      ],
+      "reactions": [
+        {
+          "name": "Evasive Blink",
+          "text": "Trigger: he takes damage. Response: he has Resistance to that damage and teleports up to 30 feet to an unoccupied space he can see."
+        }
+      ],
+      "legendaryActions": {
+        "uses": 3,
+        "text": "Legendary Action Uses: 3 (4 in lair). Right after another creature's turn, spend a use to take one of these actions; all uses return at the start of its turn.",
+        "actions": [
+          {
+            "name": "Spellcasting",
+            "text": "Uses Spellcasting."
+          },
+          {
+            "name": "Strike",
+            "text": "One Claw attack; not again until the start of his next turn."
+          },
+          {
+            "name": "Teleport",
+            "text": "Teleports up to 60 feet to an unoccupied space he can see. A creature he is grappling must succeed on a DC 18 Charisma save or be teleported with him to the nearest unoccupied space."
+          }
+        ]
+      },
+      "lair": {
+        "text": "His lair is the dark forest where his forgotten court once thrived. In its lair it is worth 33,000 XP. In lair: Legendary Resistance 5/Day and 4 Legendary Action uses. These regional effects end immediately if the creature dies or moves its lair.",
+        "actions": [
+          {
+            "name": "Deepening Shadows",
+            "text": "Within 1 mile, shadows stretch unnaturally; a creature can find a shadowy spot to hide in, even without cover, 50 percent of the time."
+          },
+          {
+            "name": "Too Quiet",
+            "text": "Within 1 mile, sounds are muffled, halving the distance at which they can be heard."
+          }
+        ]
+      },
+      "initiativeBonus": 18
+    }
+  },
+  {
+    "id": "monster.the-vermintoll-abomination",
+    "type": "monster",
+    "slug": "the-vermintoll-abomination",
+    "name": "The Vermintoll Abomination",
+    "sourcePage": 571,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "Three hags of a coven (centipede, pigeon, and weasel) fused by runaway coven magic into one three-headed mass bound to their cauldron. Its heads regrow unless all three are slain.",
+      "size": "Large",
+      "creatureType": "Fey",
+      "alignment": "Chaotic Evil",
+      "armorClass": 17,
+      "armorDetail": null,
+      "hitPoints": 178,
+      "hitDice": "21d10 + 63",
+      "speed": {
+        "walk": 30
+      },
+      "abilities": {
+        "strength": 19,
+        "dexterity": 14,
+        "constitution": 16,
+        "intelligence": 17,
+        "wisdom": 12,
+        "charisma": 20
+      },
+      "savingThrows": {
+        "strength": 4,
+        "dexterity": 2,
+        "constitution": 8,
+        "intelligence": 3,
+        "wisdom": 1,
+        "charisma": 10
+      },
+      "skills": {
+        "arcana": 8,
+        "intimidation": 10,
+        "perception": 6
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [
+        "psychic"
+      ],
+      "damageImmunities": [
+        "poison"
+      ],
+      "conditionImmunities": [
+        "charmed",
+        "frightened",
+        "poisoned"
+      ],
+      "senses": "darkvision 120 ft., passive Perception 16",
+      "languages": "Common, Deep Speech, Infernal, Primordial (Auran), Sylvan",
+      "challengeRating": "14",
+      "experiencePoints": 11500,
+      "proficiencyBonus": 5,
+      "traits": [
+        {
+          "name": "Legendary Resistance (4/Day)",
+          "text": "If the abomination fails a saving throw, it can succeed instead."
+        },
+        {
+          "name": "Magic Resistance",
+          "text": "Advantage on saving throws against spells and other magical effects."
+        },
+        {
+          "name": "Multiple Heads",
+          "text": "It has three heads (centipede hag, pigeon hag, weasel hag). Whenever it takes 50 or more damage in a single turn, a random head dies; it dies when all heads are dead. At the end of each of its turns, if it has at least 1 Hit Point and a head is dead, it regains 20 Hit Points and one dead head revives."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "text": "Three attacks in any mix of Cauldron Slam and Brew Spray."
+        },
+        {
+          "name": "Cauldron Slam",
+          "text": "Melee Attack Roll: +9, reach 5 ft. Hit: 11 (2d6 + 4) Bludgeoning damage plus 9 (2d8) Acid damage."
+        },
+        {
+          "name": "Brew Spray",
+          "text": "Ranged Attack Roll: +7, range 90 ft. Hit: 20 (4d8 + 2) Acid damage, and the target takes a −2 penalty to AC until the end of the abomination's next turn."
+        },
+        {
+          "name": "Spellcasting",
+          "text": "Charisma (spell save DC 18), no Material components. At will: Dispel Magic, Hypnotic Pattern. 1/Day each: Contagion, Dream, Dominate Person."
+        }
+      ],
+      "bonusActions": [],
+      "reactions": [],
+      "legendaryActions": {
+        "uses": 3,
+        "text": "Legendary Action Uses: 3. Right after another creature's turn, spend a use to take one of these actions; all uses return at the start of its turn.",
+        "actions": [
+          {
+            "name": "Corrosive Teleport",
+            "text": "Teleports up to 60 feet to an unoccupied space it can see. Dexterity Saving Throw: DC 18, each creature in a 10-foot Emanation at its destination. Failure: 7 (2d6) Acid damage. Success: half damage."
+          },
+          {
+            "name": "Crushing Leap",
+            "text": "Jumps to a space within 30 feet containing one or more Large or smaller creatures. Dexterity Saving Throw: DC 17, each creature in that space. Failure: 15 (2d10 + 4) Bludgeoning damage and Prone. Success: half damage only, and pushed 5 feet straight away. Not again until the start of its next turn."
+          },
+          {
+            "name": "Hag's Head",
+            "text": "Uses one option below if that head is alive; each option can't be reused until the start of its next turn. **Contagious Miasma (Centipede).** Constitution Saving Throw: DC 18, one creature it can see within 5 feet. Failure: 13 (3d8) Poison damage and Poisoned; while Poisoned it can't regain Hit Points, repeating the save each time it finishes a Long Rest. Success: half damage only. **Overwhelming Doubt (Pigeon).** Wisdom Saving Throw: DC 18, one creature it can see within 30 feet. Failure: 10 (3d6) Psychic damage and Incapacitated until the end of its next turn. Success: half damage only. **Waking Nightmare (Weasel).** Charisma Saving Throw: DC 18, one creature it can see within 30 feet. Failure: 11 (2d10) Psychic damage and Frightened, seeing its allies as enemies (without being forced to act); it repeats the save at the end of each of its turns, ending the effect on a success, and succeeds automatically after 1 minute. Success: half damage only."
+          }
+        ]
+      },
+      "lair": {
+        "text": "Its lair is a decrepit hideaway, often hidden in plain sight in an attic, cellar, or seized home. These regional effects end immediately if the creature dies or moves its lair.",
+        "actions": [
+          {
+            "name": "Endless Vermin",
+            "text": "Within 1 mile, Giant Centipedes, Giant Weasels, and pigeons (use the Raven stat block) are common pests that steal Tiny objects and spoil food."
+          },
+          {
+            "name": "Loyal Dwelling",
+            "text": "The lair and any larger structure containing it resist intruders: checks to pick locks or find secret doors have Disadvantage."
+          }
+        ]
+      },
+      "initiativeBonus": 12
+    }
+  },
+  {
+    "id": "monster.the-weeping-widow",
+    "type": "monster",
+    "slug": "the-weeping-widow",
+    "name": "The Weeping Widow",
+    "sourcePage": 573,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A former healing priestess who abandoned her gods after a personal loss and now runs a sanitorium of forced alchemical experiments. Mementos of her lost husband make her confront what she has become.",
+      "size": "Medium",
+      "creatureType": "Aberration",
+      "alignment": "Lawful Evil",
+      "armorClass": 15,
+      "armorDetail": null,
+      "hitPoints": 104,
+      "hitDice": "19d8 + 19",
+      "speed": {
+        "walk": 30
+      },
+      "abilities": {
+        "strength": 10,
+        "dexterity": 14,
+        "constitution": 12,
+        "intelligence": 20,
+        "wisdom": 16,
+        "charisma": 16
+      },
+      "savingThrows": {
+        "strength": 0,
+        "dexterity": 2,
+        "constitution": 1,
+        "intelligence": 8,
+        "wisdom": 6,
+        "charisma": 3
+      },
+      "skills": {
+        "arcana": 8,
+        "history": 8,
+        "medicine": 9,
+        "religion": 8
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [
+        "poison",
+        "psychic"
+      ],
+      "damageImmunities": [],
+      "conditionImmunities": [
+        "charmed",
+        "frightened",
+        "poisoned",
+        "unconscious"
+      ],
+      "senses": "darkvision 60 ft., passive Perception 13",
+      "languages": "Common, Elvish, Giant; telepathy 120 ft.",
+      "challengeRating": "8",
+      "experiencePoints": 3900,
+      "proficiencyBonus": 3,
+      "traits": [
+        {
+          "name": "Legendary Resistance (3/Day)",
+          "text": "If the widow fails a saving throw, it can succeed instead."
+        },
+        {
+          "name": "Reopened Memories",
+          "text": "If at the start of her turn she can see a memento of her husband or a similar reminder of her loss, she has Disadvantage on D20 Tests and can spend only 2 Legendary Action uses until the start of her next turn."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "text": "Two Injection attacks."
+        },
+        {
+          "name": "Injection",
+          "text": "Melee or Ranged Attack Roll: +8, reach 5 ft. or range 60 ft. Hit: 1 Piercing damage plus 10 (3d6) Poison damage, and a creature is Poisoned until the end of its next turn. While Poisoned it suffers one effect of her choice (each option at most once per turn): **Hyperphobic Stimulant.** Frightened; at the start of its turn it must succeed on a DC 16 Wisdom save or Dash away from her by the safest, shortest route. **Soporific Infusion.** Constitution Saving Throw: DC 16. Failure: Speed halved, only an action or a Bonus Action on its turn (not both), and only one attack with the Attack action. Failure by 5 or More: Unconscious for 1 minute, until it takes damage, or until someone uses an action to wake it. **Thaumaturgic Inhibitor.** If it casts a spell, it must succeed on a DC 16 Constitution save or the spell fails (any spell slot isn't expended)."
+        }
+      ],
+      "bonusActions": [],
+      "reactions": [],
+      "legendaryActions": {
+        "uses": 3,
+        "text": "Legendary Action Uses: 3. Right after another creature's turn, spend a use to take one of these actions; all uses return at the start of its turn.",
+        "actions": [
+          {
+            "name": "Alacrity",
+            "text": "She or a creature she is riding moves up to half its Speed without provoking Opportunity Attacks."
+          },
+          {
+            "name": "Dose",
+            "text": "One Injection attack; not again until the start of her next turn."
+          },
+          {
+            "name": "Hypertrophic Injections",
+            "text": "She or an ally within 5 feet gains one of: **Aggression** (Advantage on attack rolls until the end of its next turn); **Fortitude** (one of Charmed, Frightened, Grappled, Paralyzed, Poisoned, Restrained, or Stunned ends, her choice); **Vigor** (regains 10 Hit Points). Not again until the start of her next turn."
+          }
+        ]
+      },
+      "lair": {
+        "text": "Her lair is the sanitorium where she conducts her experiments. These regional effects end immediately if the creature dies or moves its lair.",
+        "actions": [
+          {
+            "name": "Dulled Memories",
+            "text": "Within 1 mile, Intelligence checks to recall painful or emotional memories have Disadvantage."
+          },
+          {
+            "name": "Faded Dreams",
+            "text": "Within 1 mile, creatures that sleep or Trance recall only vague impressions of their dreams."
+          }
+        ]
+      },
+      "initiativeBonus": 8
+    }
+  },
+  {
+    "id": "monster.the-white-worm",
+    "type": "monster",
+    "slug": "the-white-worm",
+    "name": "The White Worm",
+    "sourcePage": 575,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A colossal pallid grub from a realm beyond the stars that devours memories and rules a hivemind of parasitic spawn. Consuming the memory of a certain path of constellations poisons it.",
+      "size": "Gargantuan",
+      "creatureType": "Aberration",
+      "alignment": "Chaotic Evil",
+      "armorClass": 18,
+      "armorDetail": null,
+      "hitPoints": 330,
+      "hitDice": "20d20 + 120",
+      "speed": {
+        "walk": 50,
+        "burrow": 30,
+        "swim": 50
+      },
+      "abilities": {
+        "strength": 28,
+        "dexterity": 7,
+        "constitution": 22,
+        "intelligence": 7,
+        "wisdom": 19,
+        "charisma": 21
+      },
+      "savingThrows": {
+        "strength": 9,
+        "dexterity": -2,
+        "constitution": 12,
+        "intelligence": -2,
+        "wisdom": 10,
+        "charisma": 5
+      },
+      "skills": {},
+      "damageVulnerabilities": [],
+      "damageResistances": [],
+      "damageImmunities": [],
+      "conditionImmunities": [
+        "charmed",
+        "exhaustion",
+        "frightened"
+      ],
+      "senses": "tremorsense 60 ft., truesight 60 ft., passive Perception 14",
+      "languages": "understands all but can't speak; telepathy 120 ft.",
+      "challengeRating": "19",
+      "experiencePoints": 22000,
+      "proficiencyBonus": 6,
+      "traits": [
+        {
+          "name": "Inscrutable Mind",
+          "text": "A creature that tries to read its mind must succeed on a DC 19 Intelligence save or be Stunned, repeating the save at the end of each of its turns (automatic success after 1 minute)."
+        },
+        {
+          "name": "Legendary Resistance (3/Day, or 4/Day in Lair)",
+          "text": "If the worm fails a saving throw, it can succeed instead."
+        },
+        {
+          "name": "Poisoned Knowledge",
+          "text": "If it uses Devour Mind on a creature that knows a special sequence of constellations and their path across the sky, at the start of the target's next turn the worm takes 50 Psychic damage and Devour Mind ends."
+        },
+        {
+          "name": "Tunneler",
+          "text": "Burrows through solid rock at half its Burrow Speed, leaving a 10-foot-diameter tunnel."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "text": "One Bite attack, and it uses Psychic Caress on one or two creatures."
+        },
+        {
+          "name": "Bite",
+          "text": "Melee Attack Roll: +15, reach 10 ft. Hit: 25 (3d10 + 9) Piercing damage plus 7 (2d6) Force damage, and a Large or smaller target is Grappled (escape DC 19)."
+        },
+        {
+          "name": "Psychic Caress",
+          "text": "Intelligence Saving Throw: DC 19, one creature it can see within 60 feet. Failure: 17 (5d6) Psychic damage and Frightened until the start of the worm's next turn. Success: half damage only."
+        },
+        {
+          "name": "Devour Mind (1/Day)",
+          "text": "The worm vanishes into the mind of a creature it can see within 60 feet (not one protected by Mind Blank or Protection from Evil and Good). While inside it can't take actions, and the target takes 88 (16d10) Psychic damage at the end of each of its turns; if this drops it to 0 Hit Points it is Stable but permanently loses all memories (only Wish restores them), and the worm reappears in an unoccupied space within 60 feet. It also ends if: the target uses an action to make a DC 20 Intelligence, Wisdom, or Charisma check and, on a success, the worm fails a Charisma save against a DC equal to the check's total; the target receives an effect that ends possession (such as Dispel Evil and Good); or the target takes damage, in which case the worm takes Psychic damage equal to half that amount and must succeed on a Charisma save (DC equal to that Psychic damage) or the effect ends."
+        }
+      ],
+      "bonusActions": [],
+      "reactions": [],
+      "legendaryActions": {
+        "uses": 3,
+        "text": "Legendary Action Uses: 3 (4 in lair). Right after another creature's turn, spend a use to take one of these actions; all uses return at the start of its turn.",
+        "actions": [
+          {
+            "name": "Slither",
+            "text": "Moves up to its Speed without provoking Opportunity Attacks."
+          },
+          {
+            "name": "Spawn Parasites",
+            "text": "Constitution Saving Throw: DC 20, each creature in a 60-foot Cone. Failure: the target is infested and Poisoned; at the start of each of its turns while Poisoned it takes 7 (2d6) Necrotic plus 7 (2d6) Psychic damage. A creature killed by this rises 24 hours later as a Wormhost Surgeon. Any effect ending the Poisoned condition, or taking 10 or more Poison damage, kills the worms. Not again until the start of its next turn."
+          },
+          {
+            "name": "Strike",
+            "text": "One Bite attack; not again until the start of its next turn."
+          }
+        ]
+      },
+      "lair": {
+        "text": "Its lair is a secluded lake and its shores. In its lair it is worth 25,000 XP. In lair: Legendary Resistance 4/Day and 4 Legendary Action uses. These regional effects end immediately if the creature dies or moves its lair.",
+        "actions": [
+          {
+            "name": "Alien Growth",
+            "text": "Within 1 mile, Gricks, Purple Worms, and Wormhost Surgeons are common."
+          },
+          {
+            "name": "Psychic Phantoms",
+            "text": "A creature that sleeps or Trances and finishes a Long Rest within 1 mile must succeed on a DC 15 Wisdom save or gain no benefit from the rest."
+          }
+        ]
+      },
+      "initiativeBonus": 10
+    }
+  },
+  {
+    "id": "monster.the-wicker-man",
+    "type": "monster",
+    "slug": "the-wicker-man",
+    "name": "The Wicker Man",
+    "sourcePage": 577,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A towering cult effigy of wicker, wire, and iron with hollow limbs for holding sacrifices. Set ablaze while full, it rises to burn unbelievers and absorb their souls.",
+      "size": "Gargantuan",
+      "creatureType": "Construct",
+      "alignment": "Chaotic Evil",
+      "armorClass": 18,
+      "armorDetail": null,
+      "hitPoints": 155,
+      "hitDice": "10d20 + 50",
+      "speed": {
+        "walk": 40
+      },
+      "abilities": {
+        "strength": 22,
+        "dexterity": 14,
+        "constitution": 20,
+        "intelligence": 10,
+        "wisdom": 10,
+        "charisma": 10
+      },
+      "savingThrows": {
+        "strength": 6,
+        "dexterity": 7,
+        "constitution": 5,
+        "intelligence": 0,
+        "wisdom": 0,
+        "charisma": 0
+      },
+      "skills": {
+        "perception": 5
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [],
+      "damageImmunities": [
+        "fire",
+        "poison"
+      ],
+      "conditionImmunities": [
+        "charmed",
+        "exhaustion",
+        "frightened",
+        "incapacitated",
+        "paralyzed",
+        "petrified",
+        "poisoned",
+        "stunned",
+        "unconscious"
+      ],
+      "senses": "truesight 120 ft., passive Perception 15",
+      "languages": "understands all but can't speak",
+      "challengeRating": "15",
+      "experiencePoints": 13000,
+      "proficiencyBonus": 5,
+      "traits": [
+        {
+          "name": "Burning Aura",
+          "text": "At the end of each of its turns, each creature of its choice in a 15-foot Emanation takes 5 (1d10) Fire damage; creatures and flammable objects there start burning."
+        },
+        {
+          "name": "Legendary Resistance (4/Day)",
+          "text": "If the Wicker Man fails a saving throw, it can succeed instead."
+        },
+        {
+          "name": "Magic Resistance",
+          "text": "Advantage on saving throws against spells and other magical effects."
+        },
+        {
+          "name": "Reactive",
+          "text": "It can take one Reaction on every turn of combat."
+        },
+        {
+          "name": "Soul Motes",
+          "text": "It has 3 Soul Motes, gaining 1 whenever a creature other than a Construct or Undead dies within 30 feet. Motes fuel its Soul Mote Reactions; the total resets to 3 when it finishes a Long Rest."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "text": "Two Blazing Slam attacks."
+        },
+        {
+          "name": "Blazing Slam",
+          "text": "Melee Attack Roll: +11, reach 15 ft. Hit: 15 (2d8 + 6) Bludgeoning damage plus 9 (2d8) Fire damage."
+        },
+        {
+          "name": "Cremating Flame (Recharge 6)",
+          "text": "Dexterity Saving Throw: DC 18, each creature in a 60-foot Cone. Failure: 35 (10d6) Fire damage. Success: half damage. Failure or Success: a creature reduced to 0 Hit Points by this is burned to ash and its soul absorbed; it can't be revived by any means until the Wicker Man is destroyed."
+        }
+      ],
+      "bonusActions": [],
+      "reactions": [
+        {
+          "name": "Crushing Blow (Soul Mote)",
+          "text": "Trigger: it hits with an attack roll. Response: spend 1 Soul Mote to make the hit a Critical Hit."
+        },
+        {
+          "name": "Repair (Soul Mote)",
+          "text": "Trigger: it starts its turn. Response: spend 1 Soul Mote to regain 20 Hit Points."
+        }
+      ],
+      "legendaryActions": {
+        "uses": 3,
+        "text": "Legendary Action Uses: 3. Right after another creature's turn, spend a use to take one of these actions; all uses return at the start of its turn.",
+        "actions": [
+          {
+            "name": "Burning Clutch",
+            "text": "Strength Saving Throw: DC 19, one creature within 15 feet. Failure: Grappled (escape DC 16) by one of two hands and Restrained until the grapple ends; the grappled creature takes 10 (3d6) Fire damage at the start of each of the Wicker Man's turns. Not again until the start of its next turn."
+          },
+          {
+            "name": "Slam",
+            "text": "One Blazing Slam attack; not again until the start of its next turn."
+          },
+          {
+            "name": "Stride",
+            "text": "Moves up to half its Speed without provoking Opportunity Attacks."
+          }
+        ]
+      },
+      "lair": {
+        "text": "Its lair is the hilltop where its cult built and venerates it. These regional effects end immediately if the creature dies or moves its lair.",
+        "actions": [
+          {
+            "name": "Biting Flames",
+            "text": "Within 1 mile, when a creature outside its cult that has Resistance or Immunity to Fire takes Fire damage, it also takes 1d6 Necrotic damage."
+          },
+          {
+            "name": "Endless Praise",
+            "text": "Within 1 mile, its cultists' hymns carry up to 300 feet, even through Silence."
+          }
+        ]
+      },
+      "initiativeBonus": 12
+    }
+  },
+  {
+    "id": "monster.the-wild-titan",
+    "type": "monster",
+    "slug": "the-wild-titan",
+    "name": "The Wild Titan",
+    "sourcePage": 579,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A mountain-sized giant embodying untamed wilderness, made long ago by a forgotten creator for an unknown purpose. It drives civilized folk to savagery or crushes them; a stone carved with its creator's glyph severs its power.",
+      "size": "Gargantuan",
+      "creatureType": "Giant",
+      "alignment": "Chaotic Evil",
+      "armorClass": 20,
+      "armorDetail": null,
+      "hitPoints": 350,
+      "hitDice": "20d20 + 140",
+      "speed": {
+        "walk": 50
+      },
+      "abilities": {
+        "strength": 30,
+        "dexterity": 11,
+        "constitution": 24,
+        "intelligence": 8,
+        "wisdom": 16,
+        "charisma": 10
+      },
+      "savingThrows": {
+        "strength": 10,
+        "dexterity": 7,
+        "constitution": 7,
+        "intelligence": -1,
+        "wisdom": 3,
+        "charisma": 7
+      },
+      "skills": {
+        "athletics": 17,
+        "perception": 10,
+        "survival": 10
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [],
+      "damageImmunities": [
+        "cold"
+      ],
+      "conditionImmunities": [
+        "charmed",
+        "frightened",
+        "stunned"
+      ],
+      "senses": "blindsight 30 ft., darkvision 120 ft., passive Perception 20",
+      "languages": "Common, Giant, Primordial (Terran)",
+      "challengeRating": "21",
+      "experiencePoints": 33000,
+      "proficiencyBonus": 7,
+      "traits": [
+        {
+          "name": "Legendary Resistance (4/Day, or 5/Day in Lair)",
+          "text": "If the titan fails a saving throw, it can succeed instead."
+        },
+        {
+          "name": "Magic Resistance",
+          "text": "Advantage on saving throws against spells and other magical effects."
+        },
+        {
+          "name": "Runic Sever",
+          "text": "If it starts its turn within 50 feet of a stone at least 10 feet high and 10 feet wide carved with its forgotten creator's glyph, it takes 50 Necrotic damage and is Poisoned until the start of its next turn."
+        },
+        {
+          "name": "Siege Monster",
+          "text": "Double damage to objects and structures."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "text": "Two Massive Fist attacks; either or both can be replaced with Thrown Boulder."
+        },
+        {
+          "name": "Massive Fist",
+          "text": "Melee Attack Roll: +17, reach 20 ft. Hit: 28 (4d8 + 10) Bludgeoning damage. A Huge or smaller target is Grappled (escape DC 20) by one of two fists and Restrained until the grapple ends."
+        },
+        {
+          "name": "Thrown Boulder",
+          "text": "Dexterity Saving Throw: DC 25, each creature in a 10-foot-radius Sphere centered on a point it can see within 150 feet. Failure: 14 (4d6) Bludgeoning damage and Prone. Success: half damage only."
+        },
+        {
+          "name": "Wild Roar (Recharge 5–6)",
+          "text": "Wisdom Saving Throw: DC 19, each enemy in a 100-foot Emanation. Failure: Charmed until the start of the titan's next turn; while Charmed, the target must use its action on its most powerful melee or ranged attacks against the nearest creature it can see."
+        }
+      ],
+      "bonusActions": [],
+      "reactions": [],
+      "legendaryActions": {
+        "uses": 3,
+        "text": "Legendary Action Uses: 3 (4 in lair). Right after another creature's turn, spend a use to take one of these actions; all uses return at the start of its turn.",
+        "actions": [
+          {
+            "name": "Arm Sweep",
+            "text": "Dexterity Saving Throw: DC 25, each creature in a 20-foot Cone. Failure: 9 (2d8) Bludgeoning damage and Prone. Success: half damage only. Not again until the start of its next turn."
+          },
+          {
+            "name": "Crushing Hurl",
+            "text": "Throws an object it holds, a creature it is grappling, or a Large clod of earth to a space within 100 feet. Dexterity Saving Throw: DC 25, each creature in that space, including a thrown creature. Failure: 19 (2d8 + 10) Bludgeoning damage and Prone. Success: half damage only. Not again until the start of its next turn."
+          },
+          {
+            "name": "Stomping Stride",
+            "text": "Moves up to its Speed without provoking Opportunity Attacks; it can enter a Huge or smaller creature's space, pushing that creature to the nearest unoccupied space."
+          }
+        ]
+      },
+      "lair": {
+        "text": "Its lair is a hollowed-out peak in the mountains it roams. In its lair it is worth 41,000 XP. In lair: Legendary Resistance 5/Day and 4 Legendary Action uses. These regional effects end immediately if the creature dies or moves its lair.",
+        "actions": [
+          {
+            "name": "Whiteout",
+            "text": "Within 1 mile, there's a 75 percent chance each day of heavy precipitation."
+          },
+          {
+            "name": "Wild Hunger",
+            "text": "Within 1 mile, creatures always feel ravenous; one that finishes a Long Rest there must succeed on a DC 15 Constitution save or gain 1 Exhaustion level (creatures that don't need food succeed automatically)."
+          }
+        ]
+      },
+      "initiativeBonus": 14,
+      "creatureTags": [
+        "Titan"
+      ]
+    }
+  },
+  {
+    "id": "monster.corn-dolly",
+    "type": "monster",
+    "slug": "corn-dolly",
+    "name": "Corn Dolly",
+    "sourcePage": 581,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A little doll of dried corn husks with an inked, too-wide smile, animated by the spirit of a dead Humanoid. It is both a quiet guardian and a vengeful presence.",
+      "size": "Tiny",
+      "creatureType": "Construct",
+      "alignment": "Neutral",
+      "armorClass": 10,
+      "armorDetail": null,
+      "hitPoints": 38,
+      "hitDice": "11d4 + 11",
+      "speed": {
+        "walk": 20
+      },
+      "abilities": {
+        "strength": 3,
+        "dexterity": 10,
+        "constitution": 12,
+        "intelligence": 12,
+        "wisdom": 8,
+        "charisma": 16
+      },
+      "savingThrows": {
+        "strength": -4,
+        "dexterity": 0,
+        "constitution": 1,
+        "intelligence": 1,
+        "wisdom": -1,
+        "charisma": 3
+      },
+      "skills": {
+        "perception": 1
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [],
+      "damageImmunities": [
+        "poison"
+      ],
+      "conditionImmunities": [
+        "exhaustion",
+        "frightened",
+        "poisoned"
+      ],
+      "senses": "passive Perception 11",
+      "languages": "understands Common but can't speak",
+      "challengeRating": "1",
+      "experiencePoints": 200,
+      "proficiencyBonus": 2,
+      "traits": [
+        {
+          "name": "Husk Body",
+          "text": "Moves through spaces as narrow as 1 inch without extra movement."
+        },
+        {
+          "name": "Uneasy Visage",
+          "text": "While a creature holds the dolly, creatures within 10 feet have Disadvantage on Wisdom (Insight) checks against that creature."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Husk Cut",
+          "text": "Melee Attack Roll: +5, reach 5 ft. Hit: 1 Slashing damage plus 4 (1d8) Psychic damage."
+        },
+        {
+          "name": "Blank Stare",
+          "text": "Wisdom Saving Throw: DC 13, one creature it can see within 30 feet. Failure: 10 (3d6) Psychic damage. Success: half damage."
+        },
+        {
+          "name": "Sowing Dread (2/Day)",
+          "text": "Wisdom Saving Throw: DC 13, each creature of its choice in a 15-foot Cone. Failure: Frightened until the end of the target's next turn."
+        }
+      ],
+      "bonusActions": [],
+      "reactions": [
+        {
+          "name": "Silent Protector (Recharges after a Short or Long Rest)",
+          "text": "Trigger: a creature within 60 feet fails a save against an effect that deals no damage. Response: the dolly suffers the failure's effects instead."
+        }
+      ],
+      "legendaryActions": null,
+      "lair": null,
+      "initiativeBonus": 0,
+      "familiar": true,
+      "familiarRules": "Bond ritual materials: a curved blade plated in gold (100+ GP). **Familiar Bond.** A creature (not only spellcasters) performs a 10-minute ritual using materials worth 100+ GP (specific to each familiar); the familiar may agree to bond. The bond ends when the creature dies or the familiar chooses to end it (no action). While bonded: **Bonded Sympathy** — the familiar can exclude its partner from its areas of effect, and any bond-forming feature it has (e.g., Symbiosis) forms as part of the familiar bond. **Channel Magic** — when the partner casts a touch-range spell within 100 feet of the familiar, the familiar can use its Reaction to deliver the touch. **Telepathic Connection** — telepathy within 100 feet; as a Bonus Action the partner can use the familiar's senses (including special senses) until the start of its next turn. **Revival** — if the familiar dies while bonded, a 1-hour version of the ritual restores it to life with full Hit Points. Learning the ritual can be treated as a monster secret. Familiars expect respectful treatment and may break the bond and turn against a partner who wrongs them."
+    }
+  },
+  {
+    "id": "monster.crooked-hare",
+    "type": "monster",
+    "slug": "crooked-hare",
+    "name": "Crooked Hare",
+    "sourcePage": 582,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "An antlered, winged hare that loves stealing travelers' belongings and hiding them in odd places. Its bite leaves a minor twisting curse.",
+      "size": "Tiny",
+      "creatureType": "Fey",
+      "alignment": "Chaotic Neutral",
+      "armorClass": 13,
+      "armorDetail": null,
+      "hitPoints": 21,
+      "hitDice": "6d4 + 6",
+      "speed": {
+        "walk": 30,
+        "fly": 50
+      },
+      "abilities": {
+        "strength": 6,
+        "dexterity": 16,
+        "constitution": 13,
+        "intelligence": 10,
+        "wisdom": 14,
+        "charisma": 16
+      },
+      "savingThrows": {
+        "strength": -2,
+        "dexterity": 3,
+        "constitution": 1,
+        "intelligence": 0,
+        "wisdom": 2,
+        "charisma": 3
+      },
+      "skills": {
+        "deception": 5,
+        "history": 2,
+        "sleight-of-hand": 5,
+        "stealth": 5
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [],
+      "damageImmunities": [],
+      "conditionImmunities": [],
+      "senses": "darkvision 60 ft., passive Perception 12",
+      "languages": "Common, Sylvan",
+      "challengeRating": "1",
+      "experiencePoints": 200,
+      "proficiencyBonus": 2,
+      "traits": [
+        {
+          "name": "Trackless Step",
+          "text": "Leaves no tracks, or the tracks of any Large or smaller creature it chooses. Unless Incapacitated, it can extend this to one creature within 5 feet (no action)."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Twisting Bite",
+          "text": "Melee Attack Roll: +5, reach 5 ft. Hit: 5 (1d4 + 3) Piercing damage plus 7 (2d6) Poison damage. A creature hit must succeed on a DC 11 Charisma save or be cursed for 24 hours, its limbs twitching unnaturally: Disadvantage on attack rolls and on Charisma-based ability checks."
+        }
+      ],
+      "bonusActions": [],
+      "reactions": [],
+      "legendaryActions": null,
+      "lair": null,
+      "initiativeBonus": 3,
+      "familiar": true,
+      "familiarRules": "Bond ritual materials: anything stolen or gained by trickery (100+ GP). **Familiar Bond.** A creature (not only spellcasters) performs a 10-minute ritual using materials worth 100+ GP (specific to each familiar); the familiar may agree to bond. The bond ends when the creature dies or the familiar chooses to end it (no action). While bonded: **Bonded Sympathy** — the familiar can exclude its partner from its areas of effect, and any bond-forming feature it has (e.g., Symbiosis) forms as part of the familiar bond. **Channel Magic** — when the partner casts a touch-range spell within 100 feet of the familiar, the familiar can use its Reaction to deliver the touch. **Telepathic Connection** — telepathy within 100 feet; as a Bonus Action the partner can use the familiar's senses (including special senses) until the start of its next turn. **Revival** — if the familiar dies while bonded, a 1-hour version of the ritual restores it to life with full Hit Points. Learning the ritual can be treated as a monster secret. Familiars expect respectful treatment and may break the bond and turn against a partner who wrongs them."
+    }
+  },
+  {
+    "id": "monster.devils-glove",
+    "type": "monster",
+    "slug": "devils-glove",
+    "name": "Devil's Glove",
+    "sourcePage": 583,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A hand-shaped fungus of five blood-red, slime-slick tendrils that reeks of rot. It feeds on decay and can share its resilience with a partner.",
+      "size": "Tiny",
+      "creatureType": "Plant",
+      "alignment": "Unaligned",
+      "armorClass": 13,
+      "armorDetail": null,
+      "hitPoints": 27,
+      "hitDice": "6d4 + 12",
+      "speed": {
+        "walk": 30,
+        "climb": 30
+      },
+      "abilities": {
+        "strength": 14,
+        "dexterity": 10,
+        "constitution": 15,
+        "intelligence": 3,
+        "wisdom": 8,
+        "charisma": 4
+      },
+      "savingThrows": {
+        "strength": 2,
+        "dexterity": 0,
+        "constitution": 2,
+        "intelligence": -4,
+        "wisdom": -1,
+        "charisma": -3
+      },
+      "skills": {},
+      "damageVulnerabilities": [],
+      "damageResistances": [],
+      "damageImmunities": [],
+      "conditionImmunities": [
+        "deafened",
+        "frightened",
+        "poisoned"
+      ],
+      "senses": "blindsight 60 ft., passive Perception 9",
+      "languages": "understands Common but can't speak",
+      "challengeRating": "1",
+      "experiencePoints": 200,
+      "proficiencyBonus": 2,
+      "traits": [
+        {
+          "name": "Scent of Death",
+          "text": "Creatures that can smell have Advantage on Wisdom (Perception) checks to find it."
+        },
+        {
+          "name": "Spider Climb",
+          "text": "Climbs difficult surfaces, including ceilings, without an ability check."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Tendril",
+          "text": "Melee Attack Roll: +4, reach 5 ft. Hit: 4 (1d4 + 2) Bludgeoning damage plus 7 (2d6) Necrotic damage, and it attaches to the target. While attached it can't use Tendril on other targets, and a creature that can smell it is Poisoned until the start of its next turn. It detaches by spending 5 feet of movement; the target or a creature within 5 feet can pull it off as an action."
+        },
+        {
+          "name": "Decaying Bloom (2/Day)",
+          "text": "Constitution Saving Throw: DC 12, each creature in a 10-foot Emanation. Failure: 9 (2d8) Necrotic damage, and the target can't regain Hit Points until the start of the glove's next turn. Success: half damage only."
+        }
+      ],
+      "bonusActions": [
+        {
+          "name": "Symbiosis",
+          "text": "Bonds with a willing creature it touches: the creature needn't eat or drink and has Advantage on saves to avoid or end Poisoned. Ends if either dies, if the glove ends it (no action), or if it uses Symbiosis again."
+        }
+      ],
+      "reactions": [],
+      "legendaryActions": null,
+      "lair": null,
+      "initiativeBonus": 0,
+      "familiar": true,
+      "familiarRules": "Bond ritual materials: rare wood chips (100+ GP). **Familiar Bond.** A creature (not only spellcasters) performs a 10-minute ritual using materials worth 100+ GP (specific to each familiar); the familiar may agree to bond. The bond ends when the creature dies or the familiar chooses to end it (no action). While bonded: **Bonded Sympathy** — the familiar can exclude its partner from its areas of effect, and any bond-forming feature it has (e.g., Symbiosis) forms as part of the familiar bond. **Channel Magic** — when the partner casts a touch-range spell within 100 feet of the familiar, the familiar can use its Reaction to deliver the touch. **Telepathic Connection** — telepathy within 100 feet; as a Bonus Action the partner can use the familiar's senses (including special senses) until the start of its next turn. **Revival** — if the familiar dies while bonded, a 1-hour version of the ritual restores it to life with full Hit Points. Learning the ritual can be treated as a monster secret. Familiars expect respectful treatment and may break the bond and turn against a partner who wrongs them."
+    }
+  },
+  {
+    "id": "monster.dingpot",
+    "type": "monster",
+    "slug": "dingpot",
+    "name": "Dingpot",
+    "sourcePage": 584,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A cheerful animated cauldron that helps with cooking and alchemy, brewing tea, meals, and the odd magical draught.",
+      "size": "Tiny",
+      "creatureType": "Construct",
+      "alignment": "Neutral Good",
+      "armorClass": 15,
+      "armorDetail": null,
+      "hitPoints": 22,
+      "hitDice": "4d4 + 12",
+      "speed": {
+        "walk": 10,
+        "fly": 20
+      },
+      "abilities": {
+        "strength": 6,
+        "dexterity": 14,
+        "constitution": 16,
+        "intelligence": 10,
+        "wisdom": 12,
+        "charisma": 12
+      },
+      "savingThrows": {
+        "strength": -2,
+        "dexterity": 2,
+        "constitution": 3,
+        "intelligence": 0,
+        "wisdom": 1,
+        "charisma": 1
+      },
+      "skills": {
+        "medicine": 3,
+        "perception": 3
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [],
+      "damageImmunities": [
+        "fire",
+        "poison"
+      ],
+      "conditionImmunities": [
+        "poisoned"
+      ],
+      "senses": "blindsight 30 ft., passive Perception 13",
+      "languages": "Common plus one other language",
+      "challengeRating": "1",
+      "experiencePoints": 200,
+      "proficiencyBonus": 2,
+      "traits": [
+        {
+          "name": "Hover",
+          "text": "It can hover."
+        },
+        {
+          "name": "Boil and Bubble",
+          "text": "Unless Incapacitated, it can heat water in its vessel to a boil."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Steam Spray",
+          "text": "Ranged Attack Roll: +4, range 60 ft. Hit: 7 (2d4 + 2) Fire damage, and the target has Disadvantage on its next attack roll before the start of the dingpot's next turn. Being underwater doesn't grant Resistance to this damage."
+        },
+        {
+          "name": "Brew (1/Day)",
+          "text": "Brews one magical elixir that stays potent for 24 hours. A creature drinks it as a Bonus Action: **Healing Draught** — regain 4 (1d6 + 1) Hit Points. **Lucky Draught** — for 10 minutes, when it fails an ability check or saving throw it can reroll the d20 and use the new roll; the elixir ends once a reroll turns a failure into a success."
+        }
+      ],
+      "bonusActions": [],
+      "reactions": [],
+      "legendaryActions": null,
+      "lair": null,
+      "initiativeBonus": 2,
+      "familiar": true,
+      "familiarRules": "Bond ritual materials: spices and rose quartz (100+ GP). **Familiar Bond.** A creature (not only spellcasters) performs a 10-minute ritual using materials worth 100+ GP (specific to each familiar); the familiar may agree to bond. The bond ends when the creature dies or the familiar chooses to end it (no action). While bonded: **Bonded Sympathy** — the familiar can exclude its partner from its areas of effect, and any bond-forming feature it has (e.g., Symbiosis) forms as part of the familiar bond. **Channel Magic** — when the partner casts a touch-range spell within 100 feet of the familiar, the familiar can use its Reaction to deliver the touch. **Telepathic Connection** — telepathy within 100 feet; as a Bonus Action the partner can use the familiar's senses (including special senses) until the start of its next turn. **Revival** — if the familiar dies while bonded, a 1-hour version of the ritual restores it to life with full Hit Points. Learning the ritual can be treated as a monster secret. Familiars expect respectful treatment and may break the bond and turn against a partner who wrongs them."
+    }
+  },
+  {
+    "id": "monster.ghost-crawler",
+    "type": "monster",
+    "slug": "ghost-crawler",
+    "name": "Ghost Crawler",
+    "sourcePage": 585,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A near-invisible spectral spider with smoky body and oddly solid legs. It spins ethereal webs it can watch and listen through from any distance.",
+      "size": "Tiny",
+      "creatureType": "Undead",
+      "alignment": "Unaligned",
+      "armorClass": 13,
+      "armorDetail": null,
+      "hitPoints": 25,
+      "hitDice": "10d4",
+      "speed": {
+        "walk": 30,
+        "climb": 30
+      },
+      "abilities": {
+        "strength": 2,
+        "dexterity": 16,
+        "constitution": 10,
+        "intelligence": 1,
+        "wisdom": 10,
+        "charisma": 2
+      },
+      "savingThrows": {
+        "strength": -4,
+        "dexterity": 3,
+        "constitution": 0,
+        "intelligence": -5,
+        "wisdom": 0,
+        "charisma": -4
+      },
+      "skills": {
+        "stealth": 5
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [],
+      "damageImmunities": [],
+      "conditionImmunities": [],
+      "senses": "darkvision 30 ft., Seer's Strand, passive Perception 10",
+      "languages": "understands Common but can't speak",
+      "challengeRating": "1",
+      "experiencePoints": 200,
+      "proficiencyBonus": 2,
+      "traits": [
+        {
+          "name": "Ephemeral Body",
+          "text": "Moves through spaces as narrow as 1 inch without extra movement."
+        },
+        {
+          "name": "Seer's Strand",
+          "text": "Sees and hears from the space of any of its Ether Webs as if it were there."
+        },
+        {
+          "name": "Spider Climb",
+          "text": "Climbs difficult surfaces, including ceilings, without an ability check."
+        },
+        {
+          "name": "Web Walker",
+          "text": "Ignores movement restrictions from webs and knows the location of any other creature touching the same web."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "text": "Two Bite attacks."
+        },
+        {
+          "name": "Bite",
+          "text": "Melee Attack Roll: +5, reach 5 ft. Hit: 5 (1d4 + 3) Piercing damage, and a creature is Poisoned until the start of the crawler's next turn."
+        },
+        {
+          "name": "Ether Webs (2/Day)",
+          "text": "Fills a 5-foot Cube with Invisible ethereal webbing lasting 8 hours. Unless anchored between two solid masses or laid across a floor, wall, or ceiling, it collapses and vanishes. When a creature touches it, the crawler knows that creature's location while they share a plane."
+        }
+      ],
+      "bonusActions": [],
+      "reactions": [],
+      "legendaryActions": null,
+      "lair": null,
+      "initiativeBonus": 3,
+      "familiar": true,
+      "familiarRules": "Bond ritual materials: silk threads soaked in wine (100+ GP). **Familiar Bond.** A creature (not only spellcasters) performs a 10-minute ritual using materials worth 100+ GP (specific to each familiar); the familiar may agree to bond. The bond ends when the creature dies or the familiar chooses to end it (no action). While bonded: **Bonded Sympathy** — the familiar can exclude its partner from its areas of effect, and any bond-forming feature it has (e.g., Symbiosis) forms as part of the familiar bond. **Channel Magic** — when the partner casts a touch-range spell within 100 feet of the familiar, the familiar can use its Reaction to deliver the touch. **Telepathic Connection** — telepathy within 100 feet; as a Bonus Action the partner can use the familiar's senses (including special senses) until the start of its next turn. **Revival** — if the familiar dies while bonded, a 1-hour version of the ritual restores it to life with full Hit Points. Learning the ritual can be treated as a monster secret. Familiars expect respectful treatment and may break the bond and turn against a partner who wrongs them."
+    }
+  },
+  {
+    "id": "monster.goatstealer",
+    "type": "monster",
+    "slug": "goatstealer",
+    "name": "Goatstealer",
+    "sourcePage": 586,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A hairless, foul-smelling predator that preys on livestock, latching on with venomous needle teeth. Packs of them are especially dangerous.",
+      "size": "Small",
+      "creatureType": "Monstrosity",
+      "alignment": "Unaligned",
+      "armorClass": 12,
+      "armorDetail": null,
+      "hitPoints": 22,
+      "hitDice": "4d6 + 8",
+      "speed": {
+        "walk": 40
+      },
+      "abilities": {
+        "strength": 14,
+        "dexterity": 15,
+        "constitution": 14,
+        "intelligence": 3,
+        "wisdom": 12,
+        "charisma": 8
+      },
+      "savingThrows": {
+        "strength": 2,
+        "dexterity": 2,
+        "constitution": 2,
+        "intelligence": -4,
+        "wisdom": 1,
+        "charisma": -1
+      },
+      "skills": {
+        "perception": 5,
+        "stealth": 6,
+        "survival": 5
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [],
+      "damageImmunities": [],
+      "conditionImmunities": [],
+      "senses": "darkvision 60 ft., passive Perception 15",
+      "languages": "None",
+      "challengeRating": "1",
+      "experiencePoints": 200,
+      "proficiencyBonus": 2,
+      "traits": [
+        {
+          "name": "Pack Tactics",
+          "text": "Advantage on attack rolls against a creature if an ally that isn't Incapacitated is within 5 feet of it."
+        },
+        {
+          "name": "Stench",
+          "text": "Constitution Saving Throw: DC 12, any creature that starts its turn in a 5-foot Emanation from the goatstealer. Failure: Poisoned until the start of its next turn. Success: immune to all goatstealers' Stench for 1 hour."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Bite",
+          "text": "Melee Attack Roll: +4, reach 5 ft. Hit: 5 (1d6 + 2) Piercing damage plus 3 (1d6) Poison damage. A Medium or smaller target is Grappled (escape DC 12) and, until the grapple ends, takes 3 (1d6) Poison damage at the start of each of the goatstealer's turns."
+        }
+      ],
+      "bonusActions": [],
+      "reactions": [],
+      "legendaryActions": null,
+      "lair": null,
+      "initiativeBonus": 2,
+      "familiar": true,
+      "familiarRules": "Bond ritual materials: incense and spoiled meat (100+ GP). **Familiar Bond.** A creature (not only spellcasters) performs a 10-minute ritual using materials worth 100+ GP (specific to each familiar); the familiar may agree to bond. The bond ends when the creature dies or the familiar chooses to end it (no action). While bonded: **Bonded Sympathy** — the familiar can exclude its partner from its areas of effect, and any bond-forming feature it has (e.g., Symbiosis) forms as part of the familiar bond. **Channel Magic** — when the partner casts a touch-range spell within 100 feet of the familiar, the familiar can use its Reaction to deliver the touch. **Telepathic Connection** — telepathy within 100 feet; as a Bonus Action the partner can use the familiar's senses (including special senses) until the start of its next turn. **Revival** — if the familiar dies while bonded, a 1-hour version of the ritual restores it to life with full Hit Points. Learning the ritual can be treated as a monster secret. Familiars expect respectful treatment and may break the bond and turn against a partner who wrongs them."
+    }
+  },
+  {
+    "id": "monster.hemonculus",
+    "type": "monster",
+    "slug": "hemonculus",
+    "name": "Hemonculus",
+    "sourcePage": 587,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A small winged fiend bound into a body of blood by a blood-magic ritual. It spies for its maker and gathers more blood for magic.",
+      "size": "Tiny",
+      "creatureType": "Fiend",
+      "alignment": "Neutral Evil",
+      "armorClass": 13,
+      "armorDetail": null,
+      "hitPoints": 27,
+      "hitDice": "6d4 + 12",
+      "speed": {
+        "walk": 20,
+        "fly": 40
+      },
+      "abilities": {
+        "strength": 6,
+        "dexterity": 16,
+        "constitution": 14,
+        "intelligence": 7,
+        "wisdom": 10,
+        "charisma": 6
+      },
+      "savingThrows": {
+        "strength": -2,
+        "dexterity": 3,
+        "constitution": 2,
+        "intelligence": -2,
+        "wisdom": 0,
+        "charisma": -2
+      },
+      "skills": {
+        "athletics": 2,
+        "stealth": 7
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [
+        "cold",
+        "fire"
+      ],
+      "damageImmunities": [
+        "poison"
+      ],
+      "conditionImmunities": [
+        "charmed",
+        "frightened",
+        "poisoned"
+      ],
+      "senses": "blindsight 60 ft., passive Perception 10",
+      "languages": "Common",
+      "challengeRating": "1",
+      "experiencePoints": 200,
+      "proficiencyBonus": 2,
+      "traits": [
+        {
+          "name": "Blood Sense",
+          "text": "Knows the location of every Bloodied creature within 60 feet other than Constructs and Undead."
+        },
+        {
+          "name": "Flyby",
+          "text": "Doesn't provoke Opportunity Attacks when it flies out of an enemy's reach."
+        },
+        {
+          "name": "Magic Resistance",
+          "text": "Advantage on saving throws against spells and other magical effects."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Claw",
+          "text": "Melee Attack Roll: +5, reach 5 ft. Hit: 5 (1d4 + 3) Slashing damage plus 3 (1d6) Necrotic damage, and it attaches to the target; while attached its Claw attacks against that target hit automatically. It detaches by spending 5 feet of movement; the target or a creature within 5 feet can pull it off as an action."
+        },
+        {
+          "name": "Exsanguinate (1/Day)",
+          "text": "Constitution Saving Throw: DC 13, each creature of its choice in a 15-foot Emanation. Failure: 10 (3d6) Necrotic damage, and the target can't regain Hit Points until the start of the hemonculus's next turn. Success: half damage only. Failure or Success: if attached to a creature, the hemonculus regains Hit Points equal to the Necrotic damage that creature took."
+        }
+      ],
+      "bonusActions": [],
+      "reactions": [],
+      "legendaryActions": null,
+      "lair": null,
+      "initiativeBonus": 3,
+      "familiar": true,
+      "familiarRules": "Bond ritual materials: fresh blood and gem dust (100+ GP). **Familiar Bond.** A creature (not only spellcasters) performs a 10-minute ritual using materials worth 100+ GP (specific to each familiar); the familiar may agree to bond. The bond ends when the creature dies or the familiar chooses to end it (no action). While bonded: **Bonded Sympathy** — the familiar can exclude its partner from its areas of effect, and any bond-forming feature it has (e.g., Symbiosis) forms as part of the familiar bond. **Channel Magic** — when the partner casts a touch-range spell within 100 feet of the familiar, the familiar can use its Reaction to deliver the touch. **Telepathic Connection** — telepathy within 100 feet; as a Bonus Action the partner can use the familiar's senses (including special senses) until the start of its next turn. **Revival** — if the familiar dies while bonded, a 1-hour version of the ritual restores it to life with full Hit Points. Learning the ritual can be treated as a monster secret. Familiars expect respectful treatment and may break the bond and turn against a partner who wrongs them."
+    }
+  },
+  {
+    "id": "monster.magpie-of-omens",
+    "type": "monster",
+    "slug": "magpie-of-omens",
+    "name": "Magpie of Omens",
+    "sourcePage": 588,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A black-and-white fey bird that brings omens of joy and sorrow alike, always truthful. It can twist luck for good or ill.",
+      "size": "Tiny",
+      "creatureType": "Fey",
+      "alignment": "Neutral",
+      "armorClass": 13,
+      "armorDetail": null,
+      "hitPoints": 25,
+      "hitDice": "10d4",
+      "speed": {
+        "walk": 10,
+        "fly": 50
+      },
+      "abilities": {
+        "strength": 2,
+        "dexterity": 17,
+        "constitution": 10,
+        "intelligence": 5,
+        "wisdom": 12,
+        "charisma": 6
+      },
+      "savingThrows": {
+        "strength": -4,
+        "dexterity": 3,
+        "constitution": 0,
+        "intelligence": -3,
+        "wisdom": 1,
+        "charisma": -2
+      },
+      "skills": {
+        "perception": 3
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [],
+      "damageImmunities": [],
+      "conditionImmunities": [],
+      "senses": "darkvision 60 ft., passive Perception 13",
+      "languages": "None",
+      "challengeRating": "1",
+      "experiencePoints": 200,
+      "proficiencyBonus": 2,
+      "traits": [
+        {
+          "name": "Flyby",
+          "text": "Doesn't provoke Opportunity Attacks when it flies out of an enemy's reach."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "text": "Two Beak attacks."
+        },
+        {
+          "name": "Beak",
+          "text": "Melee Attack Roll: +5, reach 5 ft. Hit: 5 (1d4 + 3) Piercing damage plus 3 (1d6) Radiant damage."
+        }
+      ],
+      "bonusActions": [
+        {
+          "name": "Bonded Voice",
+          "text": "Forms or ends a bond with a willing creature within 5 feet. While bonded, that creature can speak through the magpie in its own voice and language (with a birdlike lilt). Ends if the creature dies or the magpie bonds another."
+        }
+      ],
+      "reactions": [
+        {
+          "name": "One for Sorrow (1/Day)",
+          "text": "Trigger: a creature within 30 feet makes a D20 Test with Advantage. Response: it subtracts 1d6 from the total."
+        },
+        {
+          "name": "Two for Joy (2/Day)",
+          "text": "Trigger: the magpie or another creature within 30 feet makes an ability check or saving throw. Response: it adds 1d4 to the total."
+        }
+      ],
+      "legendaryActions": null,
+      "lair": null,
+      "initiativeBonus": 3,
+      "familiar": true,
+      "familiarRules": "Bond ritual materials: crystal or gemstone shards (100+ GP). **Familiar Bond.** A creature (not only spellcasters) performs a 10-minute ritual using materials worth 100+ GP (specific to each familiar); the familiar may agree to bond. The bond ends when the creature dies or the familiar chooses to end it (no action). While bonded: **Bonded Sympathy** — the familiar can exclude its partner from its areas of effect, and any bond-forming feature it has (e.g., Symbiosis) forms as part of the familiar bond. **Channel Magic** — when the partner casts a touch-range spell within 100 feet of the familiar, the familiar can use its Reaction to deliver the touch. **Telepathic Connection** — telepathy within 100 feet; as a Bonus Action the partner can use the familiar's senses (including special senses) until the start of its next turn. **Revival** — if the familiar dies while bonded, a 1-hour version of the ritual restores it to life with full Hit Points. Learning the ritual can be treated as a monster secret. Familiars expect respectful treatment and may break the bond and turn against a partner who wrongs them."
+    }
+  },
+  {
+    "id": "monster.moonshine",
+    "type": "monster",
+    "slug": "moonshine",
+    "name": "Moonshine",
+    "sourcePage": 589,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A glowing, grumpy-faced spirit that settled its unfinished business yet chose to linger as a guide and helper for the living.",
+      "size": "Tiny",
+      "creatureType": "Undead",
+      "alignment": "Neutral",
+      "armorClass": 13,
+      "armorDetail": null,
+      "hitPoints": 22,
+      "hitDice": "5d4 + 10",
+      "speed": {
+        "walk": 5,
+        "fly": 30
+      },
+      "abilities": {
+        "strength": 1,
+        "dexterity": 16,
+        "constitution": 14,
+        "intelligence": 11,
+        "wisdom": 13,
+        "charisma": 9
+      },
+      "savingThrows": {
+        "strength": -5,
+        "dexterity": 3,
+        "constitution": 2,
+        "intelligence": 0,
+        "wisdom": 1,
+        "charisma": -1
+      },
+      "skills": {},
+      "damageVulnerabilities": [],
+      "damageResistances": [
+        "acid",
+        "bludgeoning",
+        "cold",
+        "fire",
+        "lightning",
+        "necrotic",
+        "piercing",
+        "slashing",
+        "thunder"
+      ],
+      "damageImmunities": [
+        "poison"
+      ],
+      "conditionImmunities": [
+        "exhaustion",
+        "grappled",
+        "paralyzed",
+        "petrified",
+        "poisoned",
+        "prone",
+        "restrained",
+        "unconscious"
+      ],
+      "senses": "darkvision 60 ft., Detect Life, passive Perception 11",
+      "languages": "Common plus one other language",
+      "challengeRating": "1",
+      "experiencePoints": 200,
+      "proficiencyBonus": 2,
+      "traits": [
+        {
+          "name": "Hover",
+          "text": "It can hover."
+        },
+        {
+          "name": "Detect Life",
+          "text": "Senses the direction of creatures within 60 feet that aren't Constructs or Undead."
+        },
+        {
+          "name": "Ephemeral",
+          "text": "Can't wear or carry anything."
+        },
+        {
+          "name": "Illumination",
+          "text": "Sheds Bright Light in a 15-foot radius and Dim Light for another 15 feet."
+        },
+        {
+          "name": "Incorporeal Movement",
+          "text": "Moves through creatures and objects as Difficult Terrain; takes 5 (1d10) Force damage if it ends its turn inside an object."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "text": "Two Gloomy Touch attacks."
+        },
+        {
+          "name": "Gloomy Touch",
+          "text": "Melee Attack Roll: +5, reach 5 ft. Hit: 7 (1d8 + 3) Psychic damage."
+        },
+        {
+          "name": "Siphon Life (2/Day)",
+          "text": "Constitution Saving Throw: DC 11, one creature it can see within 5 feet that isn't a Construct or Undead. Failure: Stunned until the end of the moonshine's next turn, and the moonshine or a creature of its choice within 30 feet regains 3 (1d6) Hit Points."
+        }
+      ],
+      "bonusActions": [],
+      "reactions": [],
+      "legendaryActions": null,
+      "lair": null,
+      "initiativeBonus": 3,
+      "familiar": true,
+      "familiarRules": "Bond ritual materials: broken glass and powdered onyx (100+ GP). **Familiar Bond.** A creature (not only spellcasters) performs a 10-minute ritual using materials worth 100+ GP (specific to each familiar); the familiar may agree to bond. The bond ends when the creature dies or the familiar chooses to end it (no action). While bonded: **Bonded Sympathy** — the familiar can exclude its partner from its areas of effect, and any bond-forming feature it has (e.g., Symbiosis) forms as part of the familiar bond. **Channel Magic** — when the partner casts a touch-range spell within 100 feet of the familiar, the familiar can use its Reaction to deliver the touch. **Telepathic Connection** — telepathy within 100 feet; as a Bonus Action the partner can use the familiar's senses (including special senses) until the start of its next turn. **Revival** — if the familiar dies while bonded, a 1-hour version of the ritual restores it to life with full Hit Points. Learning the ritual can be treated as a monster secret. Familiars expect respectful treatment and may break the bond and turn against a partner who wrongs them."
+    }
+  },
+  {
+    "id": "monster.nameless-thing",
+    "type": "monster",
+    "slug": "nameless-thing",
+    "name": "Nameless Thing",
+    "sourcePage": 590,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "An alien mind from beyond, bound into a small vessel such as a tiny animal, object, or monster part. It is usually invited in deliberately.",
+      "size": "Tiny",
+      "creatureType": "Aberration",
+      "alignment": "Neutral",
+      "armorClass": 13,
+      "armorDetail": null,
+      "hitPoints": 17,
+      "hitDice": "5d4 + 5",
+      "speed": {
+        "walk": 10,
+        "fly": 40
+      },
+      "abilities": {
+        "strength": 6,
+        "dexterity": 14,
+        "constitution": 12,
+        "intelligence": 16,
+        "wisdom": 10,
+        "charisma": 9
+      },
+      "savingThrows": {
+        "strength": -2,
+        "dexterity": 2,
+        "constitution": 1,
+        "intelligence": 3,
+        "wisdom": 0,
+        "charisma": -1
+      },
+      "skills": {
+        "arcana": 5,
+        "perception": 2,
+        "stealth": 4
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [],
+      "damageImmunities": [
+        "psychic"
+      ],
+      "conditionImmunities": [
+        "charmed",
+        "frightened"
+      ],
+      "senses": "blindsight 30 ft., passive Perception 12",
+      "languages": "Deep Speech; telepathy 30 ft.",
+      "challengeRating": "1",
+      "experiencePoints": 200,
+      "proficiencyBonus": 2,
+      "traits": [
+        {
+          "name": "Hover",
+          "text": "It can hover."
+        },
+        {
+          "name": "Flyby",
+          "text": "Doesn't provoke Opportunity Attacks when it flies out of an enemy's reach."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Psychic Strike",
+          "text": "Melee Attack Roll: +5, reach 5 ft. Hit: 9 (1d12 + 3) Psychic damage, and a creature is Frightened until the start of the nameless thing's next turn."
+        },
+        {
+          "name": "Invisibility",
+          "text": "Casts Invisibility on itself (no components, Intelligence). Once per Long Rest it can also extend the spell to a creature it is touching; the spell ends early if either breaks it or they stop touching."
+        }
+      ],
+      "bonusActions": [],
+      "reactions": [],
+      "legendaryActions": null,
+      "lair": null,
+      "initiativeBonus": 2,
+      "familiar": true,
+      "familiarRules": "Bond ritual materials: meteorite fragments (100+ GP). **Familiar Bond.** A creature (not only spellcasters) performs a 10-minute ritual using materials worth 100+ GP (specific to each familiar); the familiar may agree to bond. The bond ends when the creature dies or the familiar chooses to end it (no action). While bonded: **Bonded Sympathy** — the familiar can exclude its partner from its areas of effect, and any bond-forming feature it has (e.g., Symbiosis) forms as part of the familiar bond. **Channel Magic** — when the partner casts a touch-range spell within 100 feet of the familiar, the familiar can use its Reaction to deliver the touch. **Telepathic Connection** — telepathy within 100 feet; as a Bonus Action the partner can use the familiar's senses (including special senses) until the start of its next turn. **Revival** — if the familiar dies while bonded, a 1-hour version of the ritual restores it to life with full Hit Points. Learning the ritual can be treated as a monster secret. Familiars expect respectful treatment and may break the bond and turn against a partner who wrongs them."
+    }
+  },
+  {
+    "id": "monster.ravencraft",
+    "type": "monster",
+    "slug": "ravencraft",
+    "name": "Ravencraft",
+    "sourcePage": 591,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A crudely stitched undead bird of feathers, sinew, and bone. It can hold death at bay for its allies or shriek terror at its foes.",
+      "size": "Tiny",
+      "creatureType": "Undead",
+      "alignment": "Unaligned",
+      "armorClass": 12,
+      "armorDetail": null,
+      "hitPoints": 30,
+      "hitDice": "12d4",
+      "speed": {
+        "walk": 10,
+        "fly": 50
+      },
+      "abilities": {
+        "strength": 2,
+        "dexterity": 14,
+        "constitution": 11,
+        "intelligence": 8,
+        "wisdom": 12,
+        "charisma": 4
+      },
+      "savingThrows": {
+        "strength": -4,
+        "dexterity": 2,
+        "constitution": 0,
+        "intelligence": -1,
+        "wisdom": 1,
+        "charisma": -3
+      },
+      "skills": {
+        "perception": 3
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [],
+      "damageImmunities": [
+        "poison"
+      ],
+      "conditionImmunities": [
+        "exhaustion",
+        "poisoned"
+      ],
+      "senses": "darkvision 60 ft., passive Perception 13",
+      "languages": "None",
+      "challengeRating": "1",
+      "experiencePoints": 200,
+      "proficiencyBonus": 2,
+      "traits": [
+        {
+          "name": "Undead Fortitude",
+          "text": "When damage drops it to 0 Hit Points, it makes a Constitution save (DC 5 + the damage taken) unless the damage is Radiant or from a Critical Hit; on a success it drops to 1 Hit Point instead."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Beak",
+          "text": "Melee Attack Roll: +4, reach 5 ft. Hit: 4 (1d4 + 2) Piercing damage plus 3 (1d6) Necrotic damage."
+        },
+        {
+          "name": "Harbinger of Doom (2/Day)",
+          "text": "Wisdom Saving Throw: DC 11, one creature within 60 feet. Failure: 5 (1d10) Psychic damage and Frightened until the end of its next turn. Success: half damage only."
+        }
+      ],
+      "bonusActions": [],
+      "reactions": [
+        {
+          "name": "Death Veil",
+          "text": "Trigger: a creature within 30 feet makes a Death Saving Throw. Response: that creature has Advantage on the save."
+        }
+      ],
+      "legendaryActions": null,
+      "lair": null,
+      "initiativeBonus": 2,
+      "familiar": true,
+      "familiarRules": "Bond ritual materials: silver wire (100+ GP). **Familiar Bond.** A creature (not only spellcasters) performs a 10-minute ritual using materials worth 100+ GP (specific to each familiar); the familiar may agree to bond. The bond ends when the creature dies or the familiar chooses to end it (no action). While bonded: **Bonded Sympathy** — the familiar can exclude its partner from its areas of effect, and any bond-forming feature it has (e.g., Symbiosis) forms as part of the familiar bond. **Channel Magic** — when the partner casts a touch-range spell within 100 feet of the familiar, the familiar can use its Reaction to deliver the touch. **Telepathic Connection** — telepathy within 100 feet; as a Bonus Action the partner can use the familiar's senses (including special senses) until the start of its next turn. **Revival** — if the familiar dies while bonded, a 1-hour version of the ritual restores it to life with full Hit Points. Learning the ritual can be treated as a monster secret. Familiars expect respectful treatment and may break the bond and turn against a partner who wrongs them."
+    }
+  },
+  {
+    "id": "monster.salmon-of-knowledge",
+    "type": "monster",
+    "slug": "salmon-of-knowledge",
+    "name": "Salmon of Knowledge",
+    "sourcePage": 592,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A shimmering elemental salmon that swims inside a floating orb of water, said to carry the wisdom of the ages. It grants flashes of foresight and insight.",
+      "size": "Tiny",
+      "creatureType": "Elemental",
+      "alignment": "Neutral",
+      "armorClass": 13,
+      "armorDetail": null,
+      "hitPoints": 25,
+      "hitDice": "10d4",
+      "speed": {
+        "walk": 5,
+        "fly": 30,
+        "swim": 30
+      },
+      "abilities": {
+        "strength": 5,
+        "dexterity": 16,
+        "constitution": 10,
+        "intelligence": 14,
+        "wisdom": 18,
+        "charisma": 10
+      },
+      "savingThrows": {
+        "strength": -3,
+        "dexterity": 3,
+        "constitution": 0,
+        "intelligence": 2,
+        "wisdom": 4,
+        "charisma": 0
+      },
+      "skills": {
+        "arcana": 4,
+        "history": 6,
+        "insight": 6,
+        "perception": 6
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [
+        "psychic"
+      ],
+      "damageImmunities": [],
+      "conditionImmunities": [
+        "charmed",
+        "frightened"
+      ],
+      "senses": "darkvision 60 ft., passive Perception 16",
+      "languages": "understands all but can't speak; telepathy 60 ft.",
+      "challengeRating": "1",
+      "experiencePoints": 200,
+      "proficiencyBonus": 2,
+      "traits": [
+        {
+          "name": "Hover",
+          "text": "It can hover."
+        },
+        {
+          "name": "Orb of Water",
+          "text": "A sphere of flowing water surrounds and moves with it, granting Resistance to Fire damage while it's inside. A creature grappling the salmon can pull it out of the orb. At the start of each of the salmon's turns the orb moves up to 20 feet toward it; if it reaches the salmon's space, the salmon's Grappled condition ends."
+        },
+        {
+          "name": "Water Breathing",
+          "text": "Can breathe only underwater."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "text": "Two Water Spray attacks; one can be replaced with Prophetic Guidance."
+        },
+        {
+          "name": "Water Spray",
+          "text": "Ranged Attack Roll: +5, range 20/60 ft. Hit: 6 (1d6 + 3) Cold damage."
+        },
+        {
+          "name": "Prophetic Guidance (2/Day)",
+          "text": "A creature it can see within 30 feet gains foresight: once within the next minute, when it fails a D20 Test, it can add 1d4 to the roll, possibly turning it into a success."
+        }
+      ],
+      "bonusActions": [],
+      "reactions": [
+        {
+          "name": "Echo from the Current",
+          "text": "Trigger: a creature within 5 feet makes an Intelligence or Wisdom check. Response: the creature can use the salmon's Wisdom modifier (+4) instead of its own for that check."
+        }
+      ],
+      "legendaryActions": null,
+      "lair": null,
+      "initiativeBonus": 3,
+      "familiar": true,
+      "speedNote": "Fly speed (hover) only while in its Orb of Water.",
+      "resistanceNote": "Also resists Fire while in its Orb of Water.",
+      "familiarRules": "Bond ritual materials: crushed opal (100+ GP). **Familiar Bond.** A creature (not only spellcasters) performs a 10-minute ritual using materials worth 100+ GP (specific to each familiar); the familiar may agree to bond. The bond ends when the creature dies or the familiar chooses to end it (no action). While bonded: **Bonded Sympathy** — the familiar can exclude its partner from its areas of effect, and any bond-forming feature it has (e.g., Symbiosis) forms as part of the familiar bond. **Channel Magic** — when the partner casts a touch-range spell within 100 feet of the familiar, the familiar can use its Reaction to deliver the touch. **Telepathic Connection** — telepathy within 100 feet; as a Bonus Action the partner can use the familiar's senses (including special senses) until the start of its next turn. **Revival** — if the familiar dies while bonded, a 1-hour version of the ritual restores it to life with full Hit Points. Learning the ritual can be treated as a monster secret. Familiars expect respectful treatment and may break the bond and turn against a partner who wrongs them."
+    }
+  },
+  {
+    "id": "monster.witchwoven",
+    "type": "monster",
+    "slug": "witchwoven",
+    "name": "Witchwoven",
+    "sourcePage": 593,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A little effigy of sticks and twine brought to life, sometimes by old nature magic but usually by Old Ways practitioners as a familiar. It shields its allies at its own expense.",
+      "size": "Tiny",
+      "creatureType": "Construct",
+      "alignment": "Neutral",
+      "armorClass": 13,
+      "armorDetail": null,
+      "hitPoints": 21,
+      "hitDice": "6d4 + 6",
+      "speed": {
+        "walk": 20
+      },
+      "abilities": {
+        "strength": 6,
+        "dexterity": 17,
+        "constitution": 12,
+        "intelligence": 10,
+        "wisdom": 14,
+        "charisma": 10
+      },
+      "savingThrows": {
+        "strength": -2,
+        "dexterity": 3,
+        "constitution": 1,
+        "intelligence": 0,
+        "wisdom": 2,
+        "charisma": 0
+      },
+      "skills": {
+        "nature": 4,
+        "stealth": 5
+      },
+      "damageVulnerabilities": [
+        "fire"
+      ],
+      "damageResistances": [],
+      "damageImmunities": [
+        "poison"
+      ],
+      "conditionImmunities": [
+        "deafened",
+        "exhaustion",
+        "paralyzed",
+        "petrified",
+        "poisoned"
+      ],
+      "senses": "blindsight 60 ft., passive Perception 12",
+      "languages": "understands Sylvan but can't speak",
+      "challengeRating": "1",
+      "experiencePoints": 200,
+      "proficiencyBonus": 2,
+      "traits": [],
+      "actions": [
+        {
+          "name": "Cursed Scratch",
+          "text": "Melee Attack Roll: +5, reach 5 ft. Hit: 6 (1d6 + 3) Piercing damage plus 3 (1d6) Necrotic damage, and a creature has Disadvantage on attack rolls until the start of the witchwoven's next turn."
+        }
+      ],
+      "bonusActions": [],
+      "reactions": [
+        {
+          "name": "Protective Bond",
+          "text": "Trigger: a creature it can see within 60 feet takes damage. Response: that creature gains Resistance to the triggering damage, and the witchwoven takes 10 (3d6) Force damage."
+        }
+      ],
+      "legendaryActions": null,
+      "lair": null,
+      "initiativeBonus": 3,
+      "familiar": true,
+      "familiarRules": "Bond ritual materials: a ruby wrapped in a wicker cage (100+ GP). **Familiar Bond.** A creature (not only spellcasters) performs a 10-minute ritual using materials worth 100+ GP (specific to each familiar); the familiar may agree to bond. The bond ends when the creature dies or the familiar chooses to end it (no action). While bonded: **Bonded Sympathy** — the familiar can exclude its partner from its areas of effect, and any bond-forming feature it has (e.g., Symbiosis) forms as part of the familiar bond. **Channel Magic** — when the partner casts a touch-range spell within 100 feet of the familiar, the familiar can use its Reaction to deliver the touch. **Telepathic Connection** — telepathy within 100 feet; as a Bonus Action the partner can use the familiar's senses (including special senses) until the start of its next turn. **Revival** — if the familiar dies while bonded, a 1-hour version of the ritual restores it to life with full Hit Points. Learning the ritual can be treated as a monster secret. Familiars expect respectful treatment and may break the bond and turn against a partner who wrongs them."
+    }
+  }
+]

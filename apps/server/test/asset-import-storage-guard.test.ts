@@ -16,7 +16,7 @@ afterEach(() => {
 
 describe("FA import storage guard", () => {
   it("refuses to extract an archive when storage is critically low, without touching it", async () => {
-    const { app, db } = await createTestApp();
+    const { app, db } = await createTestApp({ seedRules: false });
 
     const libraryId = randomUUID();
     await db.insert(assetLibraries).values({
@@ -54,7 +54,7 @@ describe("FA import storage guard", () => {
   });
 
   it("does not block on storage when space is healthy (fails for the real reason instead)", async () => {
-    const { app, db } = await createTestApp();
+    const { app, db } = await createTestApp({ seedRules: false });
     const libraryId = randomUUID();
     await db.insert(assetLibraries).values({
       id: libraryId,

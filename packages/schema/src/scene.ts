@@ -127,6 +127,13 @@ export const TokenSchema = z.object({
   // Grid cells; null means "doesn't contribute to fog reveal" (e.g. most
   // monster/prop tokens - only player-facing tokens usually need this set).
   visionRadius: z.number().min(0).max(100).nullable(),
+  // Monster tokens: the compendium stat block (e.g. "monster.goblin-warrior")
+  // and this token's own HP and AC. Character tokens leave these null and
+  // use the linked character sheet instead.
+  monsterId: z.string().nullable(),
+  currentHp: z.number().int().min(0).nullable(),
+  maxHp: z.number().int().min(0).nullable(),
+  armorClass: z.number().int().min(0).nullable(),
 });
 export type Token = z.infer<typeof TokenSchema>;
 
@@ -140,6 +147,11 @@ export const CreateTokenInputSchema = z.object({
   ownerUserId: z.string().uuid().nullable().default(null),
   gmOnly: z.boolean().default(false),
   visionRadius: z.number().min(0).max(100).nullable().default(null),
+  // When set, HP and AC default from the stat block (average HP).
+  monsterId: z.string().nullable().default(null),
+  currentHp: z.number().int().min(0).nullable().optional(),
+  maxHp: z.number().int().min(0).nullable().optional(),
+  armorClass: z.number().int().min(0).nullable().optional(),
 });
 export type CreateTokenInput = z.infer<typeof CreateTokenInputSchema>;
 
@@ -155,6 +167,9 @@ export const UpdateTokenInputSchema = z.object({
   image: z.string().nullable().optional(),
   gmOnly: z.boolean().optional(),
   visionRadius: z.number().min(0).max(100).nullable().optional(),
+  currentHp: z.number().int().min(0).nullable().optional(),
+  maxHp: z.number().int().min(0).nullable().optional(),
+  armorClass: z.number().int().min(0).nullable().optional(),
 });
 export type UpdateTokenInput = z.infer<typeof UpdateTokenInputSchema>;
 
@@ -170,51 +185,30 @@ export const ClientGameMessageSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("token:move"), tokenId: z.string().uuid(), x: z.number(), y: z.number() }),
   z.object({ type: z.literal("chat:message"), text: z.string().min(1).max(2000) }),
   z.object({ type: z.literal("dice:roll"), expression: z.string().min(1).max(100), mode: RollModeSchema.default("normal") }),
-  z.object({
-    type: z.literal("test:roll"),
-    tokenId: z.string().uuid(),
-    label: z.string().trim().min(1).max(80),
-    characteristic: z.enum(["strength", "agility", "mind"]),
-    expertiseId: z.string().uuid().optional(),
-    edges: z.number().int().min(0).default(0),
-    banes: z.number().int().min(0).default(0),
-  }),
   z.object({ type: z.literal("ping"), x: z.number(), y: z.number() }),
-  // An attack test (2d10 + characteristic, see rules/alpha/tests.ts) made
-  // with a specific wielded weapon - weaponItemId is normally the
-  // attacker's character_inventory_items row id, resolved server-side to
-  // its real compendium weapon data (rules/playtest2/items-weapons-armor.json),
-  // OR the UNARMED_STRIKE_WEAPON_ID sentinel, which every character can
-  // always attack with regardless of inventory (see game-socket.ts's
-  // combat:attack handler). characteristic is only needed for a weapon
-  // offering a choice (e.g. the Hammer's "A or S") - the server derives it
-  // itself for single-option weapons and ignores/validates a redundant
-  // client value.
+  // A weapon attack (d20 + attack bonus vs the target's AC). For a
+  // character, weaponItemId is one of its inventory rows (or the Unarmed
+  // Strike sentinel) and the bonus and damage come from its sheet. For a
+  // monster token, actionName names one of its stat block's attack actions.
   z.object({
     type: z.literal("combat:attack"),
     attackerTokenId: z.string().uuid(),
     targetTokenId: z.string().uuid(),
-    weaponItemId: z.union([z.string().uuid(), z.literal(UNARMED_STRIKE_WEAPON_ID)]),
-    characteristic: z.enum(["agility", "strength"]).optional(),
-    edges: z.number().int().min(0).default(0),
-    banes: z.number().int().min(0).default(0),
-    expertiseId: z.string().uuid().optional(),
+    weaponItemId: z.union([z.string().uuid(), z.literal(UNARMED_STRIKE_WEAPON_ID)]).optional(),
+    actionName: z.string().min(1).max(80).optional(),
+    mode: RollModeSchema.default("normal"),
   }),
-  // GM-only fiat damage (a trap, an area effect, a spell not yet modeled)
-  // that isn't the automatic result of a combat:attack hit - a weapon hit's
-  // damage is applied automatically by the attack handler itself, through
-  // the same Armor Defense -> Stamina chain (see rules/alpha/damage.ts).
+  // GM damage or healing from outside an attack (a trap, a spell, a potion).
   z.object({
     type: z.literal("combat:damage"),
     targetTokenId: z.string().uuid(),
     expression: z.string().min(1).max(100),
-    piercing: z.boolean().default(false),
+    damageType: z.string().max(40).optional(),
+    healing: z.boolean().default(false),
   }),
-  // Crooked Moon (5e) ability check / skill check / saving throw. The
-  // server resolves the bonus authoritatively from the linked
-  // character's sheet (proficiencies included); the client only names
-  // what is being rolled. `mode` rides the generic d20
-  // advantage/disadvantage handling in rules/dice.ts.
+  // Ability check, skill check, saving throw or initiative roll. The server
+  // works out the bonus from the character sheet or monster stat block; the
+  // client only names what is rolled.
   z.object({
     type: z.literal("check:roll"),
     tokenId: z.string().uuid(),
@@ -252,47 +246,24 @@ export const ServerGameEventSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("ping"), x: z.number(), y: z.number(), authorName: z.string() }),
   z.object({ type: z.literal("error"), message: z.string() }),
   z.object({
-    type: z.literal("test:result"),
-    tokenId: z.string().uuid(),
-    characterName: z.string(),
-    label: z.string(),
-    characteristic: z.enum(["strength", "agility", "mind"]),
-    expertiseName: z.string().nullable(),
-    rolls: z.tuple([z.number(), z.number()]),
-    total: z.number(),
-    tier: z.union([z.literal(1), z.literal(2), z.literal(3)]),
-    isCrit: z.boolean(),
-    isDoom: z.boolean(),
-    at: z.string().datetime(),
-  }),
-  z.object({
     type: z.literal("combat:attack-result"),
     attackerTokenId: z.string().uuid(),
     attackerName: z.string(),
     targetTokenId: z.string().uuid(),
     targetName: z.string(),
     weaponName: z.string(),
-    characteristic: z.enum(["agility", "strength"]),
-    expertiseName: z.string().nullable(),
-    rolls: z.tuple([z.number(), z.number()]),
-    total: z.number(),
-    tier: z.union([z.literal(1), z.literal(2), z.literal(3)]),
-    isCrit: z.boolean(),
-    isDoom: z.boolean(),
+    mode: RollModeSchema,
+    d20Rolls: z.array(z.number().int()),
+    attackBonus: z.number().int(),
+    attackTotal: z.number().int(),
+    targetAc: z.number().int(),
+    hit: z.boolean(),
+    critical: z.boolean(),
+    damageExpression: z.string().nullable(),
+    damageRolls: z.array(z.number()),
+    damageTotal: z.number().int(),
+    damageType: z.string().nullable(),
     at: z.string().datetime(),
-    // Crooked Moon (5e) resolution fields - present when the attacker is
-    // a crooked-moon character (d20 vs AC). Legacy tier/rolls/total above
-    // are still populated (mapped: miss=1, hit=2, crit=3) so older
-    // clients keep rendering something sensible.
-    d20Roll: z.number().int().optional(),
-    attackTotal: z.number().int().optional(),
-    targetAc: z.number().int().optional(),
-    hit: z.boolean().optional(),
-    ability: AbilityNameSchema.optional(),
-    damageRolls: z.array(z.number()).optional(),
-    damageTotal: z.number().int().optional(),
-    damageType: z.string().optional(),
-    proficient: z.boolean().optional(),
   }),
   z.object({
     type: z.literal("check:result"),
@@ -309,36 +280,28 @@ export const ServerGameEventSchema = z.discriminatedUnion("type", [
     isNatural1: z.boolean(),
     at: z.string().datetime(),
   }),
-  // Fired both automatically (a tier-2/3 combat:attack hit, source "weapon")
-  // and for GM-fiat combat:damage (source "expression") - either way this is
-  // the real Armor Defense -> Stamina chain (rules/alpha/damage.ts), not a
-  // flat Stamina subtraction.
+  // HP change on a token from an attack hit or GM damage/healing.
   z.object({
     type: z.literal("combat:damage-result"),
     targetTokenId: z.string().uuid(),
     targetName: z.string(),
     source: z.union([
-      z.object({ kind: z.literal("weapon"), weaponName: z.string() }),
+      z.object({ kind: z.literal("attack"), weaponName: z.string() }),
       z.object({ kind: z.literal("expression"), expression: z.string(), rolls: z.array(z.number()) }),
     ]),
-    rawDamage: z.number(),
-    armorAbsorbed: z.number(),
-    staminaLost: z.number(),
-    previousStamina: z.number(),
-    newStamina: z.number(),
-    maxStamina: z.number(),
+    healing: z.boolean(),
+    amount: z.number().int(),
+    damageType: z.string().nullable(),
+    // Damage after resistance/vulnerability/immunity, and how much of it
+    // temporary HP soaked up.
+    adjustedAmount: z.number().int(),
+    temporaryHpLost: z.number().int(),
+    previousHp: z.number().int(),
+    newHp: z.number().int(),
+    maxHp: z.number().int(),
     at: z.string().datetime(),
-    // Crooked Moon (5e): Hit Points instead of Stamina/Armor Defense.
-    // staminaLost mirrors hpLost for legacy-shaped consumers.
-    hpLost: z.number().optional(),
-    previousHp: z.number().optional(),
-    newHp: z.number().optional(),
-    maxHp: z.number().optional(),
-    damageType: z.string().optional(),
   }),
-  // A dropped item appeared on this scene's map - either a deliberate drop
-  // or an item forced out of a wounded Backpack slot (see the wound/drop
-  // routes in apps/server/src/routes/characters.ts).
+  // A dropped item appeared on this scene's map.
   z.object({ type: z.literal("dropped-item:created"), item: DroppedItemSchema }),
   // Picked up (moved back into someone's inventory) or removed by a GM.
   z.object({ type: z.literal("dropped-item:removed"), itemId: z.string().uuid() }),
@@ -349,7 +312,7 @@ export const ServerGameEventSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("map-asset:updated"), mapAsset: SceneMapAssetSchema }),
   z.object({ type: z.literal("map-asset:deleted"), mapAssetId: z.string().uuid() }),
   // Fired whenever a character's live-play state changes - HP, conditions,
-  // inventory, Favor, Stamina, wounds, or anything else on the sheet.
+  // inventory, spell slots, or anything else on the sheet.
   // Carries the full recomputed sheet rather than a per-field diff (same
   // "don't trust partial client state, refetch the authoritative version"
   // philosophy as scene reconnect rehydration) so one event type and one

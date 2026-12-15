@@ -1,0 +1,793 @@
+[
+ {
+  "id": "subclass.path-of-the-experiment",
+  "type": "subclass",
+  "slug": "path-of-the-experiment",
+  "name": "Path of the Experiment",
+  "sourcePage": null,
+  "wikiPageRef": null,
+  "grants": [],
+  "choices": [],
+  "data": {
+   "source": "crooked-moon",
+   "summary": "A barbarian fitted with alchemical implants that pump serums into the body while raging.",
+   "class": "barbarian",
+   "features": [
+    {
+     "name": "Alchemical Experiments",
+     "level": 3,
+     "text": "You gain alchemist's supplies and proficiency with them. You can use alchemist's supplies in place of an herbalism kit to craft Potions of Healing, even if you aren't a spellcaster."
+    },
+    {
+     "name": "Volatile Serum",
+     "level": 3,
+     "text": "When you enter your rage, pick one serum below. It lasts until the rage ends or until you switch to another serum as a Bonus Action.\n\n**Ferocity.** You ignore difficult terrain. Once per turn, when you hit a creature with a melee attack roll using a weapon or Unarmed Strike, you can attack a second creature within 5 feet of the first and within your reach with the same weapon; on a hit it takes the weapon's damage without your ability modifier (unless the modifier is negative).\n\n**Monstrosity.** Your reach increases by 5 feet, and if you are smaller than Large you become Large (with your gear) if there is room. Once per turn when you miss with a Strength-based attack roll, you can add your Rage Damage bonus to the roll, possibly turning it into a hit. You may also change your appearance cosmetically.\n\n**Reconstruction.** When you activate it and at the start of each of your turns, you can expend and roll one Hit Die, regaining that many HP plus your Constitution modifier (minimum 1). HP beyond your maximum become Temporary Hit Points. If you take Acid or Fire damage, this serum doesn't work at the start of your next turn."
+    },
+    {
+     "name": "Augmentation Compounds",
+     "level": 6,
+     "text": "When you enter your rage or change serums, you can also activate one compound below (in addition to the serum). It lasts until the rage ends or you choose a different compound.\n\n**Stimulated Senses.** You gain Blindsight 30 feet, or +30 feet to existing Blindsight.\n\n**Maddening Fumes.** Enemies within 30 feet of you have their Speed halved. An enemy that starts its turn there must succeed on a Wisdom save (DC 8 + your Constitution modifier + Proficiency Bonus) or have Disadvantage on attack rolls against anyone other than you until the start of its next turn.\n\n**Corrosive Expulsion.** When you take the Attack action, you can replace one attack with a 15-foot Cone or a 30-foot by 5-foot Line of caustic spray (choose each time). Each creature there makes a Dexterity save (DC 8 + your Constitution modifier + Proficiency Bonus), taking Acid damage equal to a number of d6s equal to your Rage Damage bonus on a failure, or half as much on a success."
+    },
+    {
+     "name": "Reactive Catalyst",
+     "level": 10,
+     "text": "When you take damage or gain the Blinded, Deafened, Poisoned, or Stunned condition, you can take a Reaction to enter your rage before the damage or condition applies. Entering your rage ends those conditions on you, including the triggering one. While raging, you have Advantage on Constitution saving throws."
+    },
+    {
+     "name": "Biochemical Admixture",
+     "level": 14,
+     "text": "Whenever you activate a Volatile Serum option, you activate two options instead of one. While raging, a creature within 5 feet of you that damages you with a melee attack takes 1d12 Acid damage (once per turn per creature)."
+    }
+   ]
+  }
+ },
+ {
+  "id": "subclass.college-of-whistles",
+  "type": "subclass",
+  "slug": "college-of-whistles",
+  "name": "College of Whistles",
+  "sourcePage": null,
+  "wikiPageRef": null,
+  "grants": [],
+  "choices": [],
+  "data": {
+   "source": "crooked-moon",
+   "summary": "A wandering bard who whistles up helpful spirits and a ghostly train.",
+   "class": "bard",
+   "features": [
+    {
+     "name": "Handy Haints",
+     "level": 3,
+     "text": "When you give a creature Bardic Inspiration, you can summon a haint (spirit) around it that projects a 15-foot aura from the target. The haint lasts 1 minute, or until you summon another, use the Reaction it grants, or are Incapacitated or die. Choose its form:\n\n**Grump.** The target and its allies in the aura have Advantage on Charisma (Intimidation) checks and Strength saving throws. When a creature in the aura deals damage, you can take a Reaction to add your Bardic Inspiration die + your Charisma modifier to the damage against one target.\n\n**Sad Sack.** The target and its allies in the aura have Half Cover against ranged attacks. When a creature in the aura takes damage, you can take a Reaction to reduce it by your Bardic Inspiration die + your Charisma modifier.\n\n**Scamp.** When the target or one of its allies starts its turn in the aura, its Speed increases by 10 feet until the end of its next turn. When a creature in the aura fails a saving throw, you can take a Reaction to let it reroll the d20."
+    },
+    {
+     "name": "Whistling Wanderer",
+     "level": 3,
+     "text": "**Wanderer's Bindle.** When you finish a Long Rest, you can touch a nonmagical bag or similar container to make it a bindle that works as a Handy Haversack. It loses its magic if you make another bindle, if it is more than 1 mile from you, or if you die; its contents then appear in the nearest unoccupied spaces.\n\n**Whistled Spells.** You can whistle instead of speaking the Verbal components of your Bard spells. Someone unfamiliar with the practice must succeed on a DC 15 Intelligence (Arcana) check to recognize it as spellcasting from the whistling alone."
+    },
+    {
+     "name": "Homeward Bound",
+     "level": 6,
+     "text": "When you finish a Long Rest, you can mark that location (paint, chalk, carving, etc.; the mark can be destroyed normally). You can then cast Teleportation Circle with a mark as the destination, with a phantom train carrying away those who enter; once you do so, you can't cast it this way again until you finish a Long Rest. You can maintain a number of marks equal to your Charisma modifier (minimum 1); making another removes an old one of your choice. From Bard level 9, Teleportation Circle is always prepared for you and any of your marks can be its destination."
+    },
+    {
+     "name": "Ride the Rails",
+     "level": 6,
+     "text": "As an action, you summon a spectral train that rushes out in a 120-foot-long, 10-foot-wide Line from you, passing through objects and creatures. You and up to six willing creatures within 30 feet of you teleport to unoccupied spaces of your choice in the Line (companions appear nearest you). Every other creature in the Line must succeed on a Wisdom save against your spell save DC or be Deafened until the start of your next turn, pushed up to 10 feet straight away from the Line's origin, and take Psychic damage equal to three rolls of your Bardic Inspiration die. Once per Long Rest, or restore the use by expending a spell slot of level 3+ (no action)."
+    },
+    {
+     "name": "Last Stop",
+     "level": 14,
+     "text": "As an action, you blow a whistle audible to 300 feet. Up to six creatures of your choice you can see within that range must succeed on a Charisma save against your spell save DC or be cursed for 1 minute. While cursed, a target that takes Psychic damage is Frightened of the damage's source until the end of its next turn, and it has Vulnerability to the first Psychic damage it takes. It repeats the save at the end of each of its turns, ending the curse on a success. Once per Long Rest, or restore the use by expending a spell slot of level 7+ (no action)."
+    }
+   ]
+  }
+ },
+ {
+  "id": "subclass.harvest-domain",
+  "type": "subclass",
+  "slug": "harvest-domain",
+  "name": "Harvest Domain",
+  "sourcePage": null,
+  "wikiPageRef": null,
+  "grants": [],
+  "choices": [
+   {
+    "kind": "skill_proficiency",
+    "count": 1,
+    "options": [
+     "nature",
+     "survival"
+    ]
+   }
+  ],
+  "data": {
+   "source": "crooked-moon",
+   "summary": "A cleric of the harvest cycle who shifts between the aspects of Sowing, Growing, and Reaping.",
+   "class": "cleric",
+   "features": [
+    {
+     "name": "Community Almanac",
+     "level": 1,
+     "text": "You gain an Herbalism Kit and proficiency with it, and proficiency in your choice of the Nature or Survival skill."
+    },
+    {
+     "name": "Domain Spells",
+     "level": 1,
+     "text": "When you finish a Short or Long Rest, choose an aspect: Sowing, Growing, or Reaping. You have that aspect's domain spells (for your Cleric level and lower) as described by the Divine Domain feature.\n\n| Cleric Level | Sowing | Growing | Reaping |\n|---|---|---|---|\n| 1 | Druidcraft, Goodberry | Guidance, Entangle | Chill Touch, Inflict Wounds |\n| 3 | Lesser Restoration | Summer Winds | Hold Person |\n| 5 | Harvest Moonglow | Plant Growth | Culling Sickle |\n| 7 | Death Ward | Sanctum of the Shepherd | Consuming Pyre |\n| 9 | Awaken | Mass Cure Wounds | Field of Reaping |"
+    },
+    {
+     "name": "Cornucopia",
+     "level": 1,
+     "text": "When you start a Short Rest, you can create a cornucopia with food for a number of creatures equal to twice your Proficiency Bonus. When those who ate finish the Short Rest, you divide a number of d4s equal to your Cleric level among them; each rolls its dice and regains that many HP. The cornucopia and leftover food vanish when the rest ends. Once per Long Rest."
+    },
+    {
+     "name": "Channel Divinity: Bountiful Harvest",
+     "level": 2,
+     "text": "As an action, you present your Holy Symbol and up to six creatures of your choice within 60 feet gain Heroic Inspiration (a creature can't gain it from this feature again until it finishes a Long Rest). Choose one benefit for all targets; your current aspect changes to match it:\n\n**Sowing.** Temporary Hit Points equal to your Proficiency Bonus + your Wisdom modifier.\n\n**Growing.** Until the end of your next turn, add 1d4 to attack rolls and ability checks.\n\n**Reaping.** The first time before the end of your next turn that the target damages a creature, it deals extra Necrotic damage equal to your Proficiency Bonus."
+    },
+    {
+     "name": "Blessing of the Seasons",
+     "level": 6,
+     "text": "When a creature you can see within 30 feet fails a saving throw of a type set by your aspect, you can take a Reaction to let it reroll the d20 and use the new roll. Sowing: Dexterity and Charisma. Growing: Constitution and Intelligence. Reaping: Wisdom and Strength. Whatever the result, the target then regains HP equal to a number of d4s equal to your Proficiency Bonus. Uses equal to your Wisdom modifier (minimum 1) per Long Rest."
+    },
+    {
+     "name": "Potent Spellcasting",
+     "level": 8,
+     "text": "Add your Wisdom modifier to the damage you deal with any Cleric cantrip."
+    },
+    {
+     "name": "Eternal Wheel",
+     "level": 17,
+     "text": "When you use Bountiful Harvest, you and the affected creatures also gain a benefit by your current aspect:\n\n**Sowing.** The effects of Regenerate for 1 minute or until you lose concentration.\n\n**Growing.** Advantage on saving throws and ability checks for up to 1 hour or until you lose concentration (as if concentrating on a spell).\n\n**Reaping.** Resistance to Necrotic, Psychic, and Poison damage for 1 hour.\n\nOnce per Long Rest, or restore the use by expending a spell slot of level 7+ (no action)."
+    }
+   ]
+  }
+ },
+ {
+  "id": "subclass.circle-of-the-old-ways",
+  "type": "subclass",
+  "slug": "circle-of-the-old-ways",
+  "name": "Circle of the Old Ways",
+  "sourcePage": null,
+  "wikiPageRef": null,
+  "grants": [],
+  "choices": [],
+  "data": {
+   "source": "crooked-moon",
+   "summary": "A druid who draws on the primeval Elderwood to become a wooden, thorned guardian of the deep forest.",
+   "class": "druid",
+   "features": [
+    {
+     "name": "Circle Spells",
+     "level": 2,
+     "text": "You learn the Shillelagh cantrip if you don't already know it. You always have the Circle of the Old Ways spells for your Druid level and lower prepared; they don't count against your prepared spells and are Druid spells for you."
+    },
+    {
+     "name": "Bough and Branch",
+     "level": 2,
+     "text": "When you cast Shillelagh, a shield of gnarled wood can grow in your free hand (no action to don) and lasts until the spell ends. You can't be forced to drop the weapon or shield unless Incapacitated. While the spell lasts, you ignore Somatic components of your Druid spells and the weapon is a Druidic Focus for you."
+    },
+    {
+     "name": "Wood Wose",
+     "level": 2,
+     "text": "As a Bonus Action, or as part of casting Shillelagh, you can expend a use of Wild Shape to gain these benefits for 10 minutes (ends early if you dismiss it, are Incapacitated, or die):\n\n**Bark Bulwark.** While not wearing armor, your base AC is 10 + your Dexterity and Wisdom modifiers.\n\n**Elderwood Sap.** A creature you hit with an attack roll is coated in sap until the start of your next turn and has Disadvantage on attack rolls against targets other than you.\n\n**Oaken Resolve.** You have Advantage on Strength and Constitution saving throws."
+    },
+    {
+     "name": "Oak and Thorn",
+     "level": 6,
+     "text": "While Wood Wose is active you also gain:\n\n**Oakenfist.** You can attack twice when you take the Attack action on your turn.\n\n**Gnarled Thorns.** Once on each of your turns when you hit a creature with a melee weapon attack, it takes an extra 1d6 Piercing damage."
+    },
+    {
+     "name": "Deepwood Elder",
+     "level": 10,
+     "text": "While Wood Wose is active you also gain:\n\n**Primeval Wrath.** Once per turn when you hit a creature with a melee attack, it must succeed on a Strength save against your spell save DC or have the Prone condition.\n\n**Bramblebark.** A creature within 5 feet that hits you with a melee attack takes 1d8 Piercing damage (once per turn per creature).\n\n**Rampant Growth.** When you activate Wood Wose and at the start of each of your later turns, you gain Temporary Hit Points equal to your Wisdom modifier + your Proficiency Bonus."
+    },
+    {
+     "name": "Ancient Protector",
+     "level": 14,
+     "text": "While Wood Wose is active you also gain:\n\n**Old Growth.** You become Large (with your gear) if there is room, and your reach increases by 5 feet.\n\n**Mighty Trunk.** Resistance to Bludgeoning and Piercing damage.\n\n**Vengeance of the Elders.** When a creature coated in Elderwood Sap within your reach makes an attack roll, you can take a Reaction to make a melee attack against it."
+    }
+   ],
+   "spells": {
+    "2": [
+     "ancestral-communion",
+     "shield-of-faith",
+     "shillelagh"
+    ],
+    "3": [
+     "barkskin",
+     "spike-growth"
+    ],
+    "5": [
+     "magic-circle",
+     "plant-growth"
+    ],
+    "7": [
+     "freedom-of-movement",
+     "private-sanctum"
+    ],
+    "9": [
+     "awaken",
+     "tree-stride"
+    ]
+   }
+  }
+ },
+ {
+  "id": "subclass.circle-of-wicker",
+  "type": "subclass",
+  "slug": "circle-of-wicker",
+  "name": "Circle of Wicker",
+  "sourcePage": null,
+  "wikiPageRef": null,
+  "grants": [],
+  "choices": [],
+  "data": {
+   "source": "crooked-moon",
+   "summary": "A druid who weaves wicker effigies, tokens, and poppets that protect allies and punish foes.",
+   "class": "druid",
+   "features": [
+    {
+     "name": "Bewitched Effigy",
+     "level": 2,
+     "text": "As a Bonus Action, you can expend a use of Wild Shape to create a wicker effigy in an unoccupied space you can see within 30 feet: a Small object with AC 15, HP equal to five times your Druid level, Vulnerability to Fire damage, and Immunity to Poison and Psychic damage. It lasts 1 minute, until reduced to 0 HP, or until you use this feature again. It fills a 30-foot-radius aura with Dim Light and has one of these auras (chosen on creation):\n\n**Sacrifice.** When a creature in the aura takes damage, you can take a Reaction to deal 1d8 + your Wisdom modifier Fire damage to it.\n\n**Soothe.** When you create the effigy, and as a Bonus Action on later turns while it lasts, one creature you can see in the aura regains 1d6 HP. The effigy can heal this way a number of times equal to twice your spellcasting ability modifier.\n\n**Ward.** You and your allies in the aura gain a +1 bonus to AC."
+    },
+    {
+     "name": "Circle Spells",
+     "level": 2,
+     "text": "You always have the Circle of Wicker spells for your Druid level and lower prepared; they don't count against your prepared spells and are Druid spells for you."
+    },
+    {
+     "name": "Wicker Token",
+     "level": 2,
+     "text": "When you finish a Long Rest, you can make a number of wicker tokens equal to your Proficiency Bonus (Tiny objects; AC 5; HP 1; Immunity to Poison and Psychic damage). They vanish when you finish your next Long Rest. You can cast spells with a range of Touch on a creature carrying one of your tokens while you are both on the same plane of existence."
+    },
+    {
+     "name": "Wicker Rising",
+     "level": 6,
+     "text": "Your effigy's auras improve:\n\n**Sacrifice.** The Fire damage becomes 2d8 + your Wisdom modifier.\n\n**Soothe.** The healing becomes 1d8. When the effigy heals a target, you can spend 5 of the effigy's HP to end one of these conditions on it: Charmed, Frightened, Paralyzed, Poisoned, or Stunned.\n\n**Ward.** Choose a damage type other than Force; you and your allies in the aura have Resistance to it."
+    },
+    {
+     "name": "Soulbound Poppet",
+     "level": 10,
+     "text": "As an action, you can expend a use of Wild Shape to create a wicker doll of a creature you can see within 60 feet (Tiny object; AC 10; HP 10; Vulnerability to Fire damage; Immunity to Poison and Psychic damage). It lasts 1 minute or until reduced to 0 HP. While it exists, the target has Disadvantage on attack rolls against whoever carries the doll, and the first time on a turn that the doll's carrier damages the target, the target takes an extra 2d10 Necrotic damage."
+    },
+    {
+     "name": "Wicker Zenith",
+     "level": 14,
+     "text": "At the start of your turn, you can switch your effigy to a different aura. The auras improve:\n\n**Sacrifice.** The Fire damage becomes 3d8 + your Wisdom modifier.\n\n**Soothe.** When you or an ally starts a turn in the aura, the Charmed or Frightened condition (its choice) ends on it.\n\n**Ward.** Choose an ability; you and your allies in the aura have Advantage on saving throws with it."
+    }
+   ],
+   "spells": {
+    "2": [
+     "bane",
+     "bless"
+    ],
+    "3": [
+     "summer-winds",
+     "zone-of-truth"
+    ],
+    "5": [
+     "bestow-curse",
+     "tiny-hut"
+    ],
+    "7": [
+     "death-ward",
+     "sanctum-of-the-shepherd"
+    ],
+    "9": [
+     "hold-monster",
+     "lucky-charm"
+    ]
+   }
+  }
+ },
+ {
+  "id": "subclass.barrow-guard",
+  "type": "subclass",
+  "slug": "barrow-guard",
+  "name": "Barrow Guard",
+  "sourcePage": null,
+  "wikiPageRef": null,
+  "grants": [],
+  "choices": [],
+  "data": {
+   "source": "crooked-moon",
+   "summary": "A grave-sentinel fighter who channels the dead through Draugr Dice to ride a ghostly steed, ward off harm, and grasp foes with spectral hands.",
+   "class": "fighter",
+   "features": [
+    {
+     "name": "Death Knight",
+     "level": 3,
+     "text": "You gain Draugr Dice that fuel this subclass's powers:\n\n| Fighter Level | Die | Number |\n|---|---|---|\n| 3 | d6 | 4 |\n| 5 | d8 | 6 |\n| 9 | d8 | 8 |\n| 11 | d10 | 8 |\n| 13 | d10 | 10 |\n| 17 | d12 | 12 |\n\nYou can't use a power that needs a die if you have none left. You regain one expended die on a Short Rest and all of them on a Long Rest. Your power save DC is 8 + your Constitution modifier + your Proficiency Bonus.\n\n**Dark Rider.** As a Bonus Action, you summon a ghostly steed only you can ride. It uses the Warhorse stat block but is Undead, has Resistance to Bludgeoning, Piercing, and Slashing damage, and can take only the Dash, Disengage, and Dodge actions. When it Dashes, you can expend and roll a Draugr Die to add 5 times the roll in feet to its Speed for that move. It vanishes after 1 hour, at 0 HP, or if you are Incapacitated or die. Once per Short or Long Rest, or restore the use by expending a Draugr Die (no action).\n\n**Grave Guard.** When you take damage, you can take a Reaction to expend and roll a Draugr Die, reducing the damage by the roll + your Constitution modifier.\n\n**Soul Reaper.** When you take the Attack action, you can give up one attack to target a creature within 60 feet with ghostly hands: expend and roll a Draugr Die, and the target makes a Strength save. On a failure it takes Necrotic damage equal to the roll + your Constitution modifier and has the Grappled condition (escape DC equals your power save DC) for 1 minute; on a success it takes half damage only."
+    },
+    {
+     "name": "Siphoning Souls",
+     "level": 7,
+     "text": "**Mortal Coil.** When an enemy within 30 feet that isn't a Construct or Undead dies, you can take a Reaction to regain one expended Draugr Die.\n\n**Whisper of the Departed.** When you make an ability check, you can expend and roll a Draugr Die and add it to the total."
+    },
+    {
+     "name": "Tomb Castellan",
+     "level": 10,
+     "text": "**Phantom Charger.** Your steed ignores Difficult Terrain. When it takes the Dash, Disengage, or Dodge action, you can expend and roll a Draugr Die to teleport it (and you, if riding) to an unoccupied space it can see within 60 feet. Each creature of your choice within 10 feet of where it appears makes a Constitution save, taking Necrotic damage equal to the roll + your Constitution modifier on a failure, or half as much on a success.\n\n**Death Knell.** When you use Grave Guard against damage from a creature, that creature takes Psychic damage equal to half the amount prevented.\n\n**Spectral Shrieking.** A creature Grappled by Soul Reaper takes Psychic damage equal to your Proficiency Bonus when it starts its turn; you can then take a Reaction to expend and roll a Draugr Die and add it to that damage."
+    },
+    {
+     "name": "Grave Lord",
+     "level": 15,
+     "text": "**On a Pale Horse.** One creature of your choice can ride your Dark Rider steed with you. When you expend a Draugr Die on the steed's Dash, it and its riders can move through creatures and objects as if they were Difficult Terrain; if it ends its turn inside an object, it and its riders take 1d10 Force damage and are shunted to the nearest unoccupied space.\n\n**Sepulchral Shield.** When you use Grave Guard, choose one of the triggering damage types; you have Resistance to it (including the triggering damage) until the start of your next turn.\n\n**Death Grip.** A creature Grappled by Soul Reaper also has the Restrained condition until the grapple ends."
+    },
+    {
+     "name": "Might of the Necropolis",
+     "level": 18,
+     "text": "**Eternal Vigil.** You stop aging, can't be magically aged, and can't die of old age. You no longer need air, food, drink, or sleep.\n\n**Restless Dead.** When you roll Initiative with fewer than 3 Draugr Dice, you regain dice until you have 3."
+    }
+   ]
+  }
+ },
+ {
+  "id": "subclass.way-of-the-pestilent-haze",
+  "type": "subclass",
+  "slug": "way-of-the-pestilent-haze",
+  "name": "Way of the Pestilent Haze",
+  "sourcePage": null,
+  "wikiPageRef": null,
+  "grants": [],
+  "choices": [],
+  "data": {
+   "source": "crooked-moon",
+   "summary": "A monk who carries plague within and spreads a cursing miasma with clawed strikes.",
+   "class": "monk",
+   "features": [
+    {
+     "name": "Contagious Discipline",
+     "level": 3,
+     "text": "**Claws of Pestilence.** Your Unarmed Strikes can deal Slashing damage instead of Bludgeoning. When you hit with an attack from Flurry of Blows, you deal extra Necrotic damage equal to one roll of your Martial Arts die.\n\n**Miasmic Plague.** When you hit a creature with an Unarmed Strike, you can spend 1 Focus Point (ki point) to force a Constitution save; on a failure it is cursed for 1 minute. While cursed it has the Poisoned condition and takes extra Necrotic damage equal to one roll of your Martial Arts die from your Unarmed Strikes (once per turn). It repeats the save at the end of each of its turns, ending the curse on a success. If you give up the extra damage from Claws of Pestilence on that hit, Miasmic Plague costs no points."
+    },
+    {
+     "name": "Gift of Pestilence",
+     "level": 3,
+     "text": "**Inoculation.** You have Advantage on saving throws to avoid or end the Poisoned condition or diseases, and Resistance to Poison and Necrotic damage.\n\n**Vermin Kinship.** You can share simple ideas with vermin (rats, pigeons, insects and the like) and understand theirs; friendly vermin can tell you what they recently saw or heard. Once per Long Rest, you can cast Animal Messenger (Wisdom as spellcasting ability) targeting a Tiny Beast considered a plague-carrying vermin."
+    },
+    {
+     "name": "Potent Plague",
+     "level": 6,
+     "text": "Your Necrotic and Poison damage ignores Resistance to those types."
+    },
+    {
+     "name": "Tolling Censer",
+     "level": 6,
+     "text": "As an action, spend 2 Focus Points (ki points) to release miasma in a 20-foot radius around you. Each creature of your choice there makes a Constitution save. On a failure it takes Necrotic damage equal to two rolls of your Martial Arts die and is cursed by your Miasmic Plague; on a success it takes half damage only."
+    },
+    {
+     "name": "Miasmic Contagion",
+     "level": 11,
+     "text": "**Choking Miasma.** Constitution saves against your Miasmic Plague are made with Disadvantage.\n\n**Scurrying Spread.** When you use Step of the Wind, until the end of the turn, a creature of your choice that you move within 5 feet of must succeed on a Constitution save or be cursed by your Miasmic Plague (once per turn per creature)."
+    },
+    {
+     "name": "Epidemic",
+     "level": 17,
+     "text": "Your Miasmic Plague ignores immunity to the Poisoned condition. When you deal Necrotic damage to a creature cursed by your Miasmic Plague, it takes extra Necrotic damage equal to one roll of your Martial Arts die."
+    }
+   ]
+  }
+ },
+ {
+  "id": "subclass.oath-of-castigation",
+  "type": "subclass",
+  "slug": "oath-of-castigation",
+  "name": "Oath of Castigation",
+  "sourcePage": null,
+  "wikiPageRef": null,
+  "grants": [],
+  "choices": [],
+  "data": {
+   "source": "crooked-moon",
+   "summary": "A paladin sworn to hunt down wickedness and burn it away with holy fire.",
+   "class": "paladin",
+   "features": [
+    {
+     "name": "Tenets of Castigation",
+     "level": 3,
+     "text": "**Certainty.** Let no doubt slow your duty.\n\n**Burn Wickedness.** Destroy the corrupt to protect the innocent.\n\n**Purge Sin.** Sin is atoned for by suffering equal to the harm it caused."
+    },
+    {
+     "name": "Oath Spells",
+     "level": 3,
+     "text": "You always have the Oath of Castigation spells for your Paladin level and lower prepared (see the Sacred Oath feature)."
+    },
+    {
+     "name": "Channel Divinity",
+     "level": 3,
+     "text": "You gain these Channel Divinity options.\n\n**Castigate.** As an action, choose up to a number of creatures equal to your Charisma modifier (minimum 1) that you can see within 30 feet. Each must succeed on a Strength save or be bound in fiery shackles with Speed 0 for 1 minute. As a Bonus Action, you can make the shackles flare, dealing 2d6 Fire damage to each bound creature. A bound creature repeats the save at the end of each of its turns, ending the effect on a success.\n\n**Incite.** As an action, you gain Advantage on Intelligence (Investigation) and Wisdom (Insight) checks for 10 minutes. During that time, as a Bonus Action you can target a creature you can see within 10 feet; it must succeed on a Charisma save or be Frightened for 1 minute, during which it can't knowingly lie. This ends early if the target takes damage or you use the Bonus Action again."
+    },
+    {
+     "name": "Kindling Aura",
+     "level": 7,
+     "text": "You and allies in your Aura of Protection ignore Resistance to Fire and Radiant damage, and can have weapon hits deal Fire damage instead of their normal type. You and those allies also add your Charisma modifier (minimum +1) to Intelligence (Investigation) and Wisdom (Insight) checks."
+    },
+    {
+     "name": "Fervent Inquisitor",
+     "level": 15,
+     "text": "When a creature damages you or an ally you can see within 30 feet, you can take a Reaction to gain Advantage on your next attack roll against that creature. When you deal Fire or Radiant damage to a creature that has half its HP or fewer, you learn of any lies it knowingly told you in the past 24 hours."
+    },
+    {
+     "name": "Fire and Brimstone",
+     "level": 20,
+     "text": "As a Bonus Action, you gain these benefits for 10 minutes or until you end them (no action):\n\n- Immunity to Fire damage.\n- Your reach increases by 10 feet, and your melee attacks ignore Half Cover and Three-Quarters Cover.\n- When you hit a creature with an Opportunity Attack, or a hostile creature ends its turn within your reach, it must succeed on a Charisma save or have the Prone condition and Speed 0 until the start of its next turn.\n\nOnce per Long Rest, or restore the use by expending a level 5 spell slot (no action)."
+    }
+   ],
+   "spells": {
+    "3": [
+     "divine-favor",
+     "inflict-wounds"
+    ],
+    "5": [
+     "chain-of-conviction",
+     "hold-person"
+    ],
+    "9": [
+     "counterspell",
+     "speak-with-dead"
+    ],
+    "13": [
+     "consuming-pyre",
+     "locate-creature"
+    ],
+    "17": [
+     "flame-strike",
+     "hold-monster"
+    ]
+   }
+  }
+ },
+ {
+  "id": "subclass.grim-harbinger",
+  "type": "subclass",
+  "slug": "grim-harbinger",
+  "name": "Grim Harbinger",
+  "sourcePage": null,
+  "wikiPageRef": null,
+  "grants": [],
+  "choices": [],
+  "data": {
+   "source": "crooked-moon",
+   "summary": "A ranger who marks foes for doom and is accompanied by the Grim, a spectral hound that serves as an omen of death.",
+   "class": "ranger",
+   "features": [
+    {
+     "name": "Grim Harbinger Magic",
+     "level": 3,
+     "text": "You gain the Grim Harbinger spells at the listed Ranger levels. They count as Ranger spells for you and don't count against your number of Ranger spells."
+    },
+    {
+     "name": "Omen of Doom",
+     "level": 3,
+     "text": "As a Bonus Action, you doom a creature you can see within 90 feet for 1 hour. Once per turn when you hit it with an attack, it takes an extra 1d6 Necrotic damage. The Grim (stat block below) also appears in an unoccupied space within 30 feet of the target; it is friendly to you and your allies and obeys you. It vanishes if you die, the doomed creature dies, the Grim drops to 0 HP, or you use this feature again. Uses equal to your Wisdom modifier (minimum 1), regained on a Short or Long Rest; you can also expend a spell slot to restore a use (no action).\n\n**The Grim in Combat.** It acts on your turn and can move and take Reactions on its own, but takes only the Dodge action unless you command it with a Bonus Action (including the Bonus Action used for Omen of Doom). You can also give up one attack of your Attack action to have it use Ominous Rend. If you are Incapacitated, it acts freely.\n\n**Grim** (Medium Undead, Neutral). AC 13 + your Wisdom modifier. HP 5 + five times your Ranger level (d8 Hit Dice equal to your Ranger level). Speed 40 ft. STR 16 (+3), DEX 16 (+3), CON 14 (+2), INT 14 (+2), WIS 10 (+0), CHA 10 (+0). Damage Immunities Necrotic. Condition Immunities Frightened, Grappled, Petrified, Poisoned, Prone, Restrained. Senses Darkvision 60 ft., Passive Perception 10. Languages understands the languages you know. Proficiency Bonus equals yours.\n*Incorporeal Movement.* Moves through creatures and objects as Difficult Terrain; takes 1d10 Force damage if it ends its turn inside an object.\n*Shared Fate.* Adds your Proficiency Bonus to its ability checks and saving throws.\n*Ominous Rend (Action).* Melee attack using your spell attack modifier, reach 5 ft. Hit: 1d6 + 3 + your Wisdom modifier Necrotic damage, and a creature target is Frightened until the start of your next turn.\n*Baleful Howl (Reaction).* When a creature leaves its reach, the creature must succeed on a Wisdom save against your spell save DC or have Speed 0 until the end of the turn."
+    },
+    {
+     "name": "Harbinger of Doom",
+     "level": 7,
+     "text": "**Graveyard Hunter.** Ominous Rend deals an extra 1d6 Necrotic damage.\n\n**Mortal Reminder.** Damage you deal to your doomed target can be changed to Necrotic.\n\n**Mounting Dread.** Necrotic damage from you or the Grim ignores Resistance."
+    },
+    {
+     "name": "Grave Bond",
+     "level": 11,
+     "text": "**Ghastly Hound.** The Grim has Resistance to Bludgeoning, Piercing, and Slashing damage.\n\n**Grave Fortitude.** You have Resistance to Necrotic damage.\n\n**Inescapable Fate.** When your doomed target succeeds on a saving throw, you can take a Reaction to make it reroll with Disadvantage and use the new roll. After this turns a success into a failure, you can't use it again until the current Omen of Doom ends."
+    },
+    {
+     "name": "Sealed Fate",
+     "level": 15,
+     "text": "While Omen of Doom is active:\n\n**Jaws of Doom.** Ominous Rend deals another extra 1d6 Necrotic damage (2d6 extra in total).\n\n**Marked for Death.** When you use Omen of Doom, the target must make a Charisma save against your spell save DC; on a failure it has Vulnerability to the Grim's damage and to your Omen of Doom extra damage until the Omen ends. Once per Long Rest, or restore the use by expending a spell slot of level 4+ (no action)."
+    }
+   ],
+   "spells": {
+    "3": [
+     "bane"
+    ],
+    "5": [
+     "hold-person"
+    ],
+    "9": [
+     "fear"
+    ],
+    "13": [
+     "intrusive-despair"
+    ],
+    "17": [
+     "dream"
+    ]
+   }
+  }
+ },
+ {
+  "id": "subclass.sinner",
+  "type": "subclass",
+  "slug": "sinner",
+  "name": "Sinner",
+  "sourcePage": null,
+  "wikiPageRef": null,
+  "grants": [],
+  "choices": [],
+  "data": {
+   "source": "crooked-moon",
+   "summary": "A vice-ridden rogue who channels jinxcraft through Sneak Attack dice to hex foes and bend luck.",
+   "class": "rogue",
+   "features": [
+    {
+     "name": "Hex Slinger",
+     "level": 3,
+     "text": "When you deal Sneak Attack damage, you can designate two of your Sneak Attack dice before rolling (e.g., a different colour). Their total sets a jinx on the target from the table below. Uses equal to your Charisma modifier (minimum 1), regained on a Short Rest.\n\n| 2d6 | Jinx |\n|---|---|\n| 2 | **Snake Eyes.** On its next turn the target can only move, take an action, or take a Bonus Action (one of them). If it attacks you or your allies that turn, it takes 2d6 Psychic damage. |\n| 3-4 | **The Nightmare.** The target is Frightened until the end of its next turn and must immediately use its Reaction to move as far away from you as its Speed allows. |\n| 5-6 | **Whiskey Bottle.** The target drops what it holds. Until the end of its next turn, whenever it picks up an item it must succeed on a DC 15 Dexterity save or drop it again. |\n| 7 | **Cheap Shot.** Until the end of its next turn, the target's Speed is halved and attack rolls against it have Advantage. |\n| 8-9 | **Withered Arm.** Until the end of its next turn, the target has Disadvantage on Strength checks, Strength saves, and Strength-based attack rolls. |\n| 10-11 | **Bad Luck.** Until the end of its next turn, the target subtracts 1d6 from its attack rolls and saving throws. |\n| 12 | **Dead Man.** Your next attack roll before the end of your next turn hits even if it would miss; if it would hit anyway, it's a Critical Hit. If you roll a 20, roll the attack's damage dice three times instead of twice. |"
+    },
+    {
+     "name": "Get Jinxed",
+     "level": 3,
+     "text": "**Cards and Bones.** You gain proficiency with two Gaming Sets of your choice.\n\n**Jinx Weapon.** With a 1-hour ritual using a Gaming Set, you create a jinx weapon shaped as a pistol or a gaming set. For you it is a Simple Ranged weapon (range 30/90 feet) dealing 1d8 Force damage. Alternatively, you can imbue a Simple or Martial weapon you are proficient with so it deals Force damage instead of its normal type. Making a new jinx weapon ends the previous one.\n\n**Parlor Trick.** You learn one cantrip: Dancing Lights, Mage Hand, Minor Illusion, Mysterious Presence, or Prestidigitation. Charisma is your spellcasting ability for it."
+    },
+    {
+     "name": "Borrowed Luck",
+     "level": 9,
+     "text": "When you use Hex Slinger, you gain Heroic Inspiration if you lack it. If you already have it, you can spend it instead of a use of Hex Slinger."
+    },
+    {
+     "name": "Pick Your Poison",
+     "level": 13,
+     "text": "When you use Hex Slinger, you can roll the designated dice twice and choose either total. If the chosen roll is doubles, the target takes Psychic damage equal to half your Rogue level. If the chosen total is 2 or 12, the Hex Slinger use isn't expended."
+    },
+    {
+     "name": "The Other Side",
+     "level": 17,
+     "text": "**Crossroads Devilry.** When you miss with an attack roll or fail a saving throw, you can expend and roll any number of your Sneak Attack dice (choose how many first) and add the total, possibly turning the result into a success.\n\n**Lady Luck's Smiling.** When a creature hits you with an attack roll, you can expend and roll any number of your Sneak Attack dice (choose how many first) and add the total to your AC against that attack.\n\nDice expended by either benefit return after you next use Sneak Attack."
+    }
+   ]
+  }
+ },
+ {
+  "id": "subclass.crimson-dynasty",
+  "type": "subclass",
+  "slug": "crimson-dynasty",
+  "name": "Crimson Dynasty",
+  "sourcePage": null,
+  "wikiPageRef": null,
+  "grants": [],
+  "choices": [],
+  "data": {
+   "source": "crooked-moon",
+   "summary": "A sorcerer whose magic draws on blood and life essence, both to bolster allies and to drain enemies.",
+   "class": "sorcerer",
+   "features": [
+    {
+     "name": "Blood Well",
+     "level": 1,
+     "text": "You have a Blood Well. When you deal damage to or restore HP to a creature, you can expend it to add 1d8 to the total for one target. You regain it when you finish a Long Rest or when a creature takes 10 or more Necrotic damage from you at once."
+    },
+    {
+     "name": "Crimson Spells",
+     "level": 1,
+     "text": "You gain the Crimson spells at the listed Sorcerer levels; they are Sorcerer spells for you and don't count against your spells. Whenever you gain a Sorcerer level, you can swap one of them for another spell of the same level that is a Necromancy or Transmutation spell from the Sorcerer, Warlock, or Wizard list."
+    },
+    {
+     "name": "Pool of Blood",
+     "level": 6,
+     "text": "As a Bonus Action, expend your Blood Well to turn into a pool of blood (with your gear) for 1 hour, ending early if you drop to 0 HP or choose to end it (no action). While transformed:\n\n- Your Speed becomes 10 feet, and you gain Climb and Swim Speeds equal to it; you can climb difficult surfaces, including ceilings, without checks.\n- You have Resistance to Bludgeoning, Piercing, and Slashing damage, Immunity to the Prone condition, and Advantage on Strength, Dexterity, and Constitution saves.\n- You can pass through tiny gaps and cracks and can occupy another creature's space.\n- You can't use or drop what you carry, speak, manipulate objects, attack, or cast spells."
+    },
+    {
+     "name": "Scarlet Vigor",
+     "level": 6,
+     "text": "You have Resistance to Necrotic damage. When you finish a Short Rest, you can expend your Blood Well to reduce your Exhaustion level by 1."
+    },
+    {
+     "name": "Vital Siphoning",
+     "level": 14,
+     "text": "As a Bonus Action, expend a Hit Die and choose one:\n\n**Blood Boil.** Regain your Blood Well.\n\n**Crimson Pulse.** Expend your Blood Well so the next Metamagic option you use this turn costs no Sorcery Points."
+    },
+    {
+     "name": "Sanguine Feast",
+     "level": 18,
+     "text": "As an action, blood tendrils strike any creatures you choose within 30 feet. Each makes a Constitution save, taking 5d8 Necrotic damage on a failure or half as much on a success; if your Blood Well is already expended, they have Disadvantage on the save. If at least one creature takes damage, you regain HP equal to the damage roll. Once per Long Rest, or spend 5 Sorcery Points to use it again."
+    }
+   ],
+   "spells": {
+    "1": [
+     "blood-bolt",
+     "cure-wounds",
+     "inflict-wounds"
+    ],
+    "3": [
+     "aid",
+     "blood-sacrifice"
+    ],
+    "5": [
+     "crimson-harvest",
+     "vampiric-touch"
+    ],
+    "7": [
+     "death-ward",
+     "sacrificial-siphon"
+    ],
+    "9": [
+     "field-of-reaping",
+     "mass-cure-wounds"
+    ]
+   }
+  }
+ },
+ {
+  "id": "subclass.the-great-fool",
+  "type": "subclass",
+  "slug": "the-great-fool",
+  "name": "The Great Fool",
+  "sourcePage": null,
+  "wikiPageRef": null,
+  "grants": [],
+  "choices": [],
+  "data": {
+   "source": "crooked-moon",
+   "summary": "A warlock pledged to a capricious patron of laughter, using mockery and clownish curses to humble foes.",
+   "class": "warlock",
+   "features": [
+    {
+     "name": "Expanded Spell List",
+     "level": 1,
+     "text": "You learn the Vicious Mockery cantrip. These spells are added to the Warlock spell list for you:\n\n| Spell Level | Spells |\n|---|---|\n| 1 | Disguise Self, Hideous Laughter, Vicious Mockery |\n| 2 | Rope Trick, Spiritual Weapon |\n| 3 | Blink, Stinking Cloud |\n| 4 | Phantasmal Killer, Puppet Master |\n| 5 | Arcane Hand, Mislead |"
+    },
+    {
+     "name": "Killing Joke",
+     "level": 1,
+     "text": "When a creature you can see within 60 feet takes damage or fails a saving throw, you can take a Reaction to cast Vicious Mockery on it. Uses equal to your Charisma modifier (minimum 1); regain one use on a Short Rest and all on a Long Rest."
+    },
+    {
+     "name": "Jester's Japes",
+     "level": 6,
+     "text": "As an action, target a creature you can see within 60 feet; it must succeed on a Charisma save against your spell save DC or suffer one curse of your choice for 1 minute, repeating the save at the end of each of its turns to end it:\n\n**Flower Spurt.** It is Blinded.\n\n**Clown Shoes.** Its Speed is halved and it has Disadvantage on Dexterity checks and saves.\n\n**Honk Honk.** Its every movement makes noise audible to 100 feet; it can't hide or benefit from the Invisible condition.\n\n**Folly Arms.** It deals half damage with weapon attacks and Unarmed Strikes (including natural weapons).\n\nOnce per Short or Long Rest."
+    },
+    {
+     "name": "Mocking Banter",
+     "level": 10,
+     "text": "When a creature damages you, you can take a Reaction to force a Wisdom save against your spell save DC. It takes Psychic damage equal to the damage you took on a failure, or half as much on a success. Once per Short or Long Rest."
+    },
+    {
+     "name": "Send in the Clowns",
+     "level": 14,
+     "text": "As an action, summon three intangible ghostly fools for 1 minute (or until you are Incapacitated or die) and make up to three melee spell attacks against creatures within 60 feet. On a hit, the target takes 2d10 Psychic damage and, your choice, is Frightened of the fools until the end of its next turn or has the Prone condition. You can repeat the attacks as your action on later turns. Once per Long Rest."
+    }
+   ]
+  }
+ },
+ {
+  "id": "subclass.the-horned-king",
+  "type": "subclass",
+  "slug": "the-horned-king",
+  "name": "The Horned King",
+  "sourcePage": null,
+  "wikiPageRef": null,
+  "grants": [],
+  "choices": [],
+  "data": {
+   "source": "crooked-moon",
+   "summary": "A warlock sworn to a horned forest lord, practising witchcraft that curses enemies and empowers a coven of allies.",
+   "class": "warlock",
+   "features": [
+    {
+     "name": "Expanded Spell List",
+     "level": 1,
+     "text": "These spells are added to the Warlock spell list for you:\n\n| Spell Level | Spells |\n|---|---|\n| 1 | Animal Friendship, Bane |\n| 2 | Spike Growth, Suggestion |\n| 3 | Bestow Curse, Fly |\n| 4 | Phantasmal Killer, Polymorph |\n| 5 | Dominate Person, Scrying |"
+    },
+    {
+     "name": "Witch Mark",
+     "level": 1,
+     "text": "When you finish a Long Rest, you can mark a nonmagical Tiny object you hold with one Warlock spell you know that has a casting time of an action. A creature holding it can take an action to cast that spell, using your Charisma modifier, spell attack bonus, and spell save DC. The mark fades when the spell is cast or when you finish a Long Rest."
+    },
+    {
+     "name": "Malediction",
+     "level": 1,
+     "text": "As an action, curse a creature you can see within 60 feet until the end of its next turn; or, when a creature within 60 feet targets you with an attack roll or spell, take a Reaction to curse it. Choose a curse. Uses equal to your Charisma modifier (minimum 1) per Long Rest.\n\n**Agony.** Disadvantage on its next attack roll or its next Constitution save to maintain Concentration (your choice).\n\n**Hate.** Disadvantage on its next Intelligence, Wisdom, or Charisma save (your choice).\n\n**Rot.** The next time it takes damage, it takes an extra 1d10 Necrotic damage, and it can't regain HP until the end of its next turn."
+    },
+    {
+     "name": "Spiteful Curse",
+     "level": 6,
+     "text": "Once per Long Rest, when you use Malediction you can cast Bestow Curse without a spell slot as that action or Reaction. Cast this way, its range is 60 feet and it lasts 1 minute without Concentration. If the target succeeds on its save, it suffers a Malediction curse of your choice instead, and this use isn't expended."
+    },
+    {
+     "name": "Crown of Horns",
+     "level": 10,
+     "text": "As a Bonus Action, you take on a visible mark of the Horned King (such as a crown of horns or antlers) for 1 minute, gaining:\n\n**Dark Heart.** Once on each of your turns when you damage a creature, it takes an extra 1d8 Necrotic damage.\n\n**King of All.** You have a 20-foot aura. On activation and at the start of each of your turns, you can choose a creature you can see in it; it must succeed on a Charisma save against your spell save DC or suffer one effect of your choice until the start of your next turn: *Enticement* (Charmed by you), *Wickedness* (Disadvantage on attack rolls and ability checks), or *Terror* (Frightened of you and must move away from you by the safest route on its turn if it can).\n\nOnce per Long Rest, or restore the use by expending a Warlock spell slot (no action)."
+    },
+    {
+     "name": "Gather the Coven",
+     "level": 14,
+     "text": "With a 1-hour ritual (can be during a rest), you bond up to six willing creatures that stay within 10 feet of you throughout. You can end the bond for any of them (no action); it ends if you die. Benefits:\n\n**Witchcraft.** Choose one Malediction curse; each bonded creature can use it as the Reaction option once per Long Rest.\n\n**Fly by Night.** As a Bonus Action, teleport to the nearest unoccupied space next to a bonded creature on the same plane. Once per Short or Long Rest; not expended if Crown of Horns is active.\n\n**Hand of the King.** While Crown of Horns is active, the first time on its turn that a bonded creature damages a creature, the target takes an extra 1d10 Necrotic damage."
+    }
+   ]
+  }
+ },
+ {
+  "id": "subclass.occultism",
+  "type": "subclass",
+  "slug": "occultism",
+  "name": "Occultism",
+  "sourcePage": null,
+  "wikiPageRef": null,
+  "grants": [],
+  "choices": [],
+  "data": {
+   "source": "crooked-moon",
+   "summary": "A wizard who draws power from forbidden realms beyond reality, risking alien Intrusions with each push.",
+   "class": "wizard",
+   "features": [
+    {
+     "name": "Forbidden Knowledge",
+     "level": 2,
+     "text": "You learn Deep Speech or another language of your choice. Choose a level 1 spell from the Warlock spell list; add it to your spellbook if absent. It is a Wizard spell for you."
+    },
+    {
+     "name": "Intrusion",
+     "level": 2,
+     "text": "You have an Intrusion Die that moves along d2, d3, d4, d6, d8, d10, d12. Its starting size (and maximum) is d6, rising to d8 at Wizard level 5, d10 at level 11, and d12 at level 17.\n\nWhen a feature makes you risk Intrusion, roll the die: on 2+ nothing happens and the die shrinks one step; on a 1 the die grows one step and you roll on the Intrusion table. Intrusions use your spell save DC. The die grows one step (up to its starting size) on a Short Rest and resets to its starting size on a Long Rest.\n\nWhen you cast a spell with a spell slot, you can risk Intrusion for one benefit:\n\n**Overwhelming Mind.** One target has Disadvantage on its first save against the spell.\n\n**Seeking Eye.** You have Advantage on your first attack roll for the spell.\n\n| 1d12 | Intrusion |\n|---|---|\n| 1 | Until the end of your next turn, you can only do one of these per turn: take an action, take a Bonus Action, or move. |\n| 2 | Each creature (you included) within 30 feet of you has its Speed halved until the end of your next turn. |\n| 3 | The nearest other creature within 60 feet must succeed on a Constitution save or take Necrotic damage equal to two rolls of your Intrusion Die (starting size); you regain HP equal to the damage. |\n| 4 | A tear in reality fills your space until the end of your next turn. You and each creature that can see it must succeed on a Wisdom save or be Frightened of it while it lasts. |\n| 5 | For 1 minute, one arm becomes an alien limb. Your Unarmed Strikes with it use your spell attack bonus and deal Acid damage equal to a number of Intrusion Dice (starting size) equal to your Proficiency Bonus. |\n| 6 | You are Blinded until the end of your next turn. |\n| 7 | You regain an expended spell slot of level 5 or lower (your choice) and take Necrotic damage equal to twice its level; this damage can't be reduced or prevented. |\n| 8 | You take Psychic damage equal to two rolls of your Intrusion Die (starting size), and your spell save DC increases by 2 for 1 minute. |\n| 9 | For 1 hour, you have Disadvantage on Wisdom checks and saving throws. |\n| 10 | Immediately and at the end of each of your turns for 1 minute, you and each creature within 15 feet of you have the Prone condition. |\n| 11 | An Aberration or Fiend with CR no higher than your Wizard level (GM's choice) appears within 30 feet; the GM sets its attitude and actions. |\n| 12 | You are Incapacitated until the end of your next turn. |"
+    },
+    {
+     "name": "Reality Tear",
+     "level": 6,
+     "text": "Choose a Warlock spell of level 3 or lower; add it to your spellbook if absent. It is a Wizard spell for you. When you cast it, you can risk Intrusion to remove its Concentration requirement; it then lasts 1 minute or its normal duration, whichever is shorter. Once per Long Rest, you can cast it without a spell slot by causing an automatic Intrusion (the die grows one step, up to its starting size)."
+    },
+    {
+     "name": "Occult Presence",
+     "level": 10,
+     "text": "When you cause an Intrusion, you can roll twice and choose the result, and you can negate the Intrusion by gaining 1 Exhaustion level. You also gain one benefit below, which you can change on a Long Rest, or as a Bonus Action by causing an automatic Intrusion (die grows one step, up to its starting size):\n\n**Alien Consciousness.** Immunity to the Charmed and Frightened conditions, and you can't be possessed.\n\n**Cosmic Resistance.** Resistance to Necrotic and Psychic damage.\n\n**Spatial Domination.** A Fly Speed equal to your Speed, and you can hover."
+    },
+    {
+     "name": "Beyond Space",
+     "level": 14,
+     "text": "You add Scrying to your spellbook if absent. When you cast it, you can risk Intrusion for one benefit: **All Knowing** (treat your connection to the target as if you had part of its body) or **All Seeing** (casting time becomes an action). During the spell, once per Long Rest, you can cause an automatic Intrusion (die grows one step, up to its starting size) to teleport yourself and willing creatures within 10 feet of you to unoccupied spaces you can see through the sensor."
+    }
+   ]
+  }
+ },
+ {
+  "id": "subclass.philosophy",
+  "type": "subclass",
+  "slug": "philosophy",
+  "name": "Philosophy",
+  "sourcePage": null,
+  "wikiPageRef": null,
+  "grants": [],
+  "choices": [],
+  "data": {
+   "source": "crooked-moon",
+   "summary": "An alchemist wizard who dissolves matter into Quintessence and uses it to power spells, culminating in a philosopher's stone.",
+   "class": "wizard",
+   "features": [
+    {
+     "name": "Alchemical Knowledge",
+     "level": 2,
+     "text": "You gain Alchemist's Supplies and proficiency with them, and can use them as an Arcane Focus. You can use them in place of any other tool required to craft a magic item."
+    },
+    {
+     "name": "Quintessence",
+     "level": 2,
+     "text": "You know the Dissolution cantrip. A creature or object you reduce to 0 HP with it is destroyed; if it was Small or larger, it leaves one measure (about an ounce) of Quintessence. You can hold up to twice your Intelligence modifier in Quintessence (minimum 2); making more removes the oldest. You can spend Quintessence you touch as follows:\n\n**Material Component.** Each measure covers up to 100 GP of a spell's Material components.\n\n**Reagent.** Each measure counts as 50 GP of materials when scribing a spell into your spellbook or crafting a magic item with Alchemist's Supplies.\n\n**Vitriolic Enhancement.** When you cast a damaging spell, spend 1 measure to change one of its damage types to Force."
+    },
+    {
+     "name": "Albedo",
+     "level": 6,
+     "text": "When you cast a spell with a spell slot, you can spend 1 Quintessence to raise the slot's level by 1 (max level 9). You can spend at most half your Proficiency Bonus (round up) this way on one spell."
+    },
+    {
+     "name": "Citrinitas",
+     "level": 10,
+     "text": "You add Creation and Fabricate to your spellbook if absent. You can cast each once per Long Rest without a spell slot, with a casting time of an action; you can also cast them normally with slots. When you cast Creation, you can spend Quintessence up to your Intelligence modifier (minimum 1) to multiply its duration by 1 + the amount spent."
+    },
+    {
+     "name": "Rubedo",
+     "level": 14,
+     "text": "When you finish a Short or Long Rest, you can spend 10 Quintessence to create a philosopher's stone (Tiny magical object; AC 18; HP 20; immune to all damage but Force). Making another destroys the first. While you carry it:\n\n**Amplification.** When you cast a spell, spend up to 2 Quintessence to raise that spell's save DC by the same amount.\n\n**Equivalent Exchange.** When you fail a saving throw, take a Reaction and spend 5 Quintessence to succeed instead.\n\n**Longevity.** You stop aging and suffer no effects of old age, including death.\n\n**Sympathy.** The stone counts as part of your body for Scrying and for spells that return you to life, and serves as such a spell's Material component (if any), being destroyed when the spell is cast."
+    }
+   ],
+   "spells": {
+    "2": [
+     "dissolution"
+    ]
+   }
+  }
+ }
+]

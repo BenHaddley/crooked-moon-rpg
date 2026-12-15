@@ -1,0 +1,5129 @@
+[
+  {
+    "id": "monster.alpengrendel",
+    "type": "monster",
+    "slug": "alpengrendel",
+    "name": "Alpengrendel",
+    "sourcePage": 487,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A hulking, tusked mountain brute of ice-blue fur that breathes freezing wind and shrugs off wounds, loathing all things holy.",
+      "size": "Large",
+      "creatureType": "Giant",
+      "alignment": "Chaotic Evil",
+      "armorClass": 15,
+      "armorDetail": null,
+      "hitPoints": 85,
+      "hitDice": "9d10 + 36",
+      "speed": {
+        "walk": 40,
+        "climb": 40
+      },
+      "abilities": {
+        "strength": 20,
+        "dexterity": 12,
+        "constitution": 18,
+        "intelligence": 9,
+        "wisdom": 14,
+        "charisma": 10
+      },
+      "savingThrows": {
+        "strength": 5,
+        "dexterity": 4,
+        "constitution": 4,
+        "intelligence": -1,
+        "wisdom": 2,
+        "charisma": 0
+      },
+      "skills": {
+        "athletics": 8,
+        "perception": 5,
+        "survival": 5
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [
+        "fire"
+      ],
+      "damageImmunities": [
+        "cold"
+      ],
+      "conditionImmunities": [],
+      "senses": "darkvision 60 ft., passive Perception 15",
+      "languages": "Common, Giant",
+      "challengeRating": "6",
+      "experiencePoints": 2300,
+      "proficiencyBonus": 3,
+      "initiativeBonus": 1,
+      "traits": [
+        {
+          "name": "Aversion to Faith",
+          "text": "Disadvantage on attack rolls while in a consecrated area, and on attack rolls against a creature holding or wearing a Holy Symbol."
+        },
+        {
+          "name": "Regeneration",
+          "text": "Regains 10 HP at the start of each of its turns. Acid or Lightning damage stops this at the start of its next turn. It dies only if it starts its turn at 0 HP and doesn't regenerate."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "text": "One Claws attack and one Tusks attack."
+        },
+        {
+          "name": "Claws",
+          "text": "Melee Attack Roll: +8, reach 5 ft. Hit: 12 (2d6 + 5) Slashing damage plus 5 (1d10) Cold damage."
+        },
+        {
+          "name": "Tusks",
+          "text": "Melee Attack Roll: +8, reach 5 ft. Hit: 9 (1d8 + 5) Piercing damage plus 5 (1d10) Cold damage. A Medium or smaller target has the Prone condition."
+        },
+        {
+          "name": "Frost Breath (Recharge 5–6)",
+          "text": "Constitution Saving Throw: DC 15, each creature in a 30-foot Cone. Failure: 21 (6d6) Cold damage, and until the start of the alpengrendel's next turn the target's Speed is halved and it has Disadvantage on attack rolls. Success: Half damage only."
+        }
+      ],
+      "bonusActions": [],
+      "reactions": [],
+      "legendaryActions": null,
+      "lair": null
+    }
+  },
+  {
+    "id": "monster.bat-hound",
+    "type": "monster",
+    "slug": "bat-hound",
+    "name": "Bat Hound",
+    "sourcePage": 488,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A hound twisted by vampiric blood magic into a winged, wall-crawling tracker that drains blood and drags prey back to its master.",
+      "size": "Medium",
+      "creatureType": "Monstrosity",
+      "alignment": "Neutral Evil",
+      "armorClass": 13,
+      "armorDetail": null,
+      "hitPoints": 27,
+      "hitDice": "5d8 + 5",
+      "speed": {
+        "walk": 40,
+        "climb": 40
+      },
+      "abilities": {
+        "strength": 16,
+        "dexterity": 12,
+        "constitution": 13,
+        "intelligence": 4,
+        "wisdom": 15,
+        "charisma": 10
+      },
+      "savingThrows": {
+        "strength": 3,
+        "dexterity": 1,
+        "constitution": 1,
+        "intelligence": -3,
+        "wisdom": 2,
+        "charisma": 0
+      },
+      "skills": {
+        "perception": 6,
+        "survival": 6
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [],
+      "damageImmunities": [],
+      "conditionImmunities": [],
+      "senses": "blindsight 60 ft., passive Perception 16",
+      "languages": "Understands Common plus one other language but can't speak",
+      "challengeRating": "1",
+      "experiencePoints": 200,
+      "proficiencyBonus": 2,
+      "initiativeBonus": 1,
+      "traits": [
+        {
+          "name": "Barred by Water",
+          "text": "Can't willingly enter running water or a space within 20 feet above it. If it starts its turn in running water, it takes 10 Acid damage and has the Frightened condition until the start of its next turn."
+        },
+        {
+          "name": "Glide",
+          "text": "Unless Incapacitated or in heavy armor, it can glide 5 feet horizontally for every 1 foot it descends."
+        },
+        {
+          "name": "Spider Climb",
+          "text": "Climbs difficult surfaces, including ceilings, without an ability check."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Bite",
+          "text": "Melee Attack Roll: +5, reach 5 ft. Hit: 8 (1d10 + 3) Piercing damage plus 3 (1d6) Necrotic damage. If the target is a creature, the bat hound regains HP equal to the Necrotic damage, and a Medium or smaller target has the Grappled condition (escape DC 13)."
+        }
+      ],
+      "bonusActions": [
+        {
+          "name": "Outmaneuver",
+          "text": "Takes the Dash and Disengage actions; until the end of the turn, moving a creature it grapples costs no extra movement."
+        }
+      ],
+      "reactions": [
+        {
+          "name": "Safe Descent",
+          "text": "Trigger: It takes falling damage and isn't in heavy armor. Response: It spreads its wings and reduces the damage to 0."
+        }
+      ],
+      "legendaryActions": null,
+      "lair": null
+    }
+  },
+  {
+    "id": "monster.bayou-beast",
+    "type": "monster",
+    "slug": "bayou-beast",
+    "name": "Bayou Beast",
+    "sourcePage": 489,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "An elemental spirit hex-bound into a hulking mound of swamp muck by jinxcraft, obeying its maker's last orders long after they die.",
+      "size": "Large",
+      "creatureType": "Elemental",
+      "alignment": "Unaligned",
+      "armorClass": 14,
+      "armorDetail": null,
+      "hitPoints": 105,
+      "hitDice": "10d10 + 50",
+      "speed": {
+        "walk": 30,
+        "swim": 30
+      },
+      "abilities": {
+        "strength": 20,
+        "dexterity": 10,
+        "constitution": 20,
+        "intelligence": 5,
+        "wisdom": 10,
+        "charisma": 6
+      },
+      "savingThrows": {
+        "strength": 5,
+        "dexterity": 0,
+        "constitution": 5,
+        "intelligence": -3,
+        "wisdom": 0,
+        "charisma": -2
+      },
+      "skills": {
+        "stealth": 6
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [
+        "fire"
+      ],
+      "damageImmunities": [
+        "poison"
+      ],
+      "conditionImmunities": [
+        "exhaustion",
+        "grappled",
+        "paralyzed",
+        "poisoned",
+        "prone",
+        "restrained",
+        "unconscious"
+      ],
+      "senses": "darkvision 60 ft., passive Perception 10",
+      "languages": "Understands Primordial (Aquan) but can't speak",
+      "challengeRating": "6",
+      "experiencePoints": 2300,
+      "proficiencyBonus": 3,
+      "initiativeBonus": 0,
+      "traits": [
+        {
+          "name": "Spirits Susceptibility",
+          "text": "Each bottle of alcohol splashed on it deals 9 (2d8) Force damage and reduces its Speed to 0 until the end of its next turn."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "text": "Two Hexed Slam attacks."
+        },
+        {
+          "name": "Hexed Slam",
+          "text": "Melee Attack Roll: +8, reach 10 ft. Hit: 18 (3d8 + 5) Bludgeoning damage. A creature target must succeed on a DC 16 Wisdom save or be cursed until the start of the elemental's next turn, subtracting 1d4 from its attack rolls and saving throws."
+        },
+        {
+          "name": "Swamp Grasp (Recharge 5–6)",
+          "text": "Strength Saving Throw: DC 16, each creature on the ground in a 20-foot Emanation from the elemental. Failure: 11 (2d10) Poison damage, and the target has the Restrained condition for 1 minute, until the elemental is Incapacitated, or until it dies. The target or a creature within 5 feet can take an action to make a DC 16 Strength (Athletics) check, ending the condition on a success."
+        }
+      ],
+      "bonusActions": [],
+      "reactions": [],
+      "legendaryActions": null,
+      "lair": null
+    }
+  },
+  {
+    "id": "monster.boneflayer",
+    "type": "monster",
+    "slug": "boneflayer",
+    "name": "Boneflayer",
+    "sourcePage": 490,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A cruel vulture-like monstrosity born of a broken fey pact that carries prey aloft and drops it to make its own carrion.",
+      "size": "Large",
+      "creatureType": "Monstrosity",
+      "alignment": "Chaotic Evil",
+      "armorClass": 14,
+      "armorDetail": null,
+      "hitPoints": 94,
+      "hitDice": "9d10 + 45",
+      "speed": {
+        "walk": 10,
+        "fly": 80
+      },
+      "abilities": {
+        "strength": 19,
+        "dexterity": 14,
+        "constitution": 20,
+        "intelligence": 8,
+        "wisdom": 16,
+        "charisma": 6
+      },
+      "savingThrows": {
+        "strength": 4,
+        "dexterity": 2,
+        "constitution": 5,
+        "intelligence": -1,
+        "wisdom": 3,
+        "charisma": -2
+      },
+      "skills": {
+        "athletics": 7,
+        "perception": 6,
+        "survival": 6
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [
+        "fire",
+        "necrotic"
+      ],
+      "damageImmunities": [],
+      "conditionImmunities": [
+        "poisoned"
+      ],
+      "senses": "darkvision 60 ft., passive Perception 16",
+      "languages": "Sylvan; understands Common but can't speak it",
+      "challengeRating": "6",
+      "experiencePoints": 2300,
+      "proficiencyBonus": 3,
+      "initiativeBonus": 2,
+      "traits": [
+        {
+          "name": "Flyby",
+          "text": "Doesn't provoke Opportunity Attacks when it flies out of an enemy's reach."
+        },
+        {
+          "name": "Thunderous Ward",
+          "text": "When it hears a drum or gong, or takes Thunder damage, it has Disadvantage on D20 Tests until the end of its next turn."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "text": "One Beak attack and one Talons attack."
+        },
+        {
+          "name": "Beak",
+          "text": "Melee Attack Roll: +7, reach 5 ft. Hit: 13 (2d8 + 4) Slashing damage, and the target has the Poisoned condition until the end of its next turn."
+        },
+        {
+          "name": "Talons",
+          "text": "Melee Attack Roll: +7, reach 5 ft. Hit: 11 (2d6 + 4) Piercing damage. A Medium or smaller target has the Grappled condition (escape DC 14) from both talons, and has the Restrained condition while Grappled."
+        }
+      ],
+      "bonusActions": [
+        {
+          "name": "Swoop (Recharge 5–6)",
+          "text": "If it is grappling a creature, it flies up to half its Fly Speed without provoking Opportunity Attacks and drops that creature."
+        }
+      ],
+      "reactions": [],
+      "legendaryActions": null,
+      "lair": null
+    }
+  },
+  {
+    "id": "monster.boogleswarm",
+    "type": "monster",
+    "slug": "boogleswarm",
+    "name": "Boogleswarm",
+    "sourcePage": 491,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A slinking mob of tooth-hoarding fey weasels that steals teeth to speak in their owners' voices and can't resist sugar.",
+      "size": "Large",
+      "creatureType": "Fey",
+      "alignment": "Neutral Evil",
+      "armorClass": 12,
+      "armorDetail": null,
+      "hitPoints": 27,
+      "hitDice": "5d10",
+      "speed": {
+        "walk": 30,
+        "climb": 30
+      },
+      "abilities": {
+        "strength": 12,
+        "dexterity": 14,
+        "constitution": 10,
+        "intelligence": 12,
+        "wisdom": 14,
+        "charisma": 16
+      },
+      "savingThrows": {
+        "strength": 1,
+        "dexterity": 2,
+        "constitution": 0,
+        "intelligence": 1,
+        "wisdom": 2,
+        "charisma": 3
+      },
+      "skills": {
+        "deception": 5,
+        "intimidation": 5,
+        "persuasion": 5,
+        "stealth": 6
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ],
+      "damageImmunities": [],
+      "conditionImmunities": [
+        "charmed",
+        "frightened",
+        "grappled",
+        "paralyzed",
+        "petrified",
+        "prone",
+        "restrained",
+        "stunned"
+      ],
+      "senses": "darkvision 60 ft., passive Perception 12",
+      "languages": "Understands Common but can speak only if it has gathered at least one Humanoid tooth",
+      "challengeRating": "2",
+      "experiencePoints": 450,
+      "proficiencyBonus": 2,
+      "initiativeBonus": 2,
+      "traits": [
+        {
+          "name": "Mimicry (Only if the Swarm Can Speak)",
+          "text": "Can speak in the voice of any creature whose tooth it has implanted. A listener sees through it with a successful DC 13 Wisdom (Insight) check."
+        },
+        {
+          "name": "Swarm",
+          "text": "A Large swarm of Tiny fey. It can occupy another creature's space and vice versa, and move through any opening large enough for a Tiny weasel. It can't regain HP or gain Temporary HP."
+        },
+        {
+          "name": "Sweet Tooth",
+          "text": "If it sees or smells sugar at the start of its turn, it must spend all its movement approaching it. On reaching the sugar, it has the Incapacitated condition until the start of its next turn while eating, and this trait stops working until it finishes a Short or Long Rest."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "text": "Two Bite attacks against different targets."
+        },
+        {
+          "name": "Bite",
+          "text": "Melee Attack Roll: +4, reach 5 ft. Hit: 10 (4d4) Piercing damage, or 5 (2d4) Piercing damage if the swarm is Bloodied. A target with teeth must succeed on a DC 12 Constitution save or lose a tooth, which the swarm implants in one of its mouths. A creature that has already lost a tooth to this attack automatically succeeds."
+        }
+      ],
+      "bonusActions": [],
+      "reactions": [],
+      "legendaryActions": null,
+      "lair": null
+    }
+  },
+  {
+    "id": "monster.centipede-hag",
+    "type": "monster",
+    "slug": "centipede-hag",
+    "name": "Centipede Hag",
+    "sourcePage": 492,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A filth-caked hag of pestilence who warps flesh, stitching corpses into new horrors; soapy water burns her.",
+      "size": "Medium",
+      "creatureType": "Fey",
+      "alignment": "Neutral Evil",
+      "armorClass": 17,
+      "armorDetail": null,
+      "hitPoints": 178,
+      "hitDice": "21d8 + 84",
+      "speed": {
+        "walk": 30,
+        "climb": 30
+      },
+      "abilities": {
+        "strength": 20,
+        "dexterity": 16,
+        "constitution": 18,
+        "intelligence": 16,
+        "wisdom": 18,
+        "charisma": 21
+      },
+      "savingThrows": {
+        "strength": 5,
+        "dexterity": 3,
+        "constitution": 8,
+        "intelligence": 7,
+        "wisdom": 4,
+        "charisma": 9
+      },
+      "skills": {
+        "deception": 9,
+        "intimidation": 9,
+        "medicine": 12,
+        "perception": 8,
+        "stealth": 7
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [],
+      "damageImmunities": [
+        "poison"
+      ],
+      "conditionImmunities": [
+        "poisoned"
+      ],
+      "senses": "darkvision 60 ft., passive Perception 18",
+      "languages": "Common, Deep Speech, Sylvan",
+      "challengeRating": "10",
+      "experiencePoints": 5900,
+      "proficiencyBonus": 4,
+      "initiativeBonus": 7,
+      "traits": [
+        {
+          "name": "Coven Magic",
+          "text": "While within 30 feet of at least two hag allies, it can cast one of these spells with no Material components, at normal casting time, using Intelligence: Augury, Find Familiar, Identify, Locate Object, Lucky Charm (lasts until cast again or dismissed), or Unseen Servant. Each spell needs a Long Rest before it can be cast this way again."
+        },
+        {
+          "name": "Scoured Filth",
+          "text": "Soapy water burns it: a bucket or flask splashed on it counts as a vial of Acid. If it starts its turn fully immersed in soapy water, it takes 20 Acid damage."
+        },
+        {
+          "name": "Spider Climb",
+          "text": "Climbs difficult surfaces, including ceilings, without an ability check."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "text": "Two Bite attacks, or Spellcasting to cast Contagion. It can also use Warping Caress."
+        },
+        {
+          "name": "Bite",
+          "text": "Melee Attack Roll: +9, reach 5 ft. Hit: 14 (2d8 + 5) Piercing damage plus 4 (1d8) Necrotic damage, and the target has the Poisoned condition until the start of the hag's next turn."
+        },
+        {
+          "name": "Spellcasting",
+          "text": "Casts one of the following, no Material components, using Charisma (spell save DC 17):\n**At Will:** Contagion, Disguise Self (24-hour duration), Hold Person, Invisibility (self only)\n**1/Day Each:** Insect Plague (level 8 version), Polymorph"
+        },
+        {
+          "name": "Warping Caress",
+          "text": "Constitution Saving Throw: DC 17, one creature within 5 feet. Failure: 19 (4d6 + 5) Necrotic damage and 1 Exhaustion level; until its Exhaustion returns to 0, the target is warped and has Disadvantage on Strength and Dexterity ability checks and saves. Success: Half damage only. Failure or Success: If a Humanoid dies from this, the hag can spend 2 days reshaping its corpse into a Deepdreck, or merge it with a horse's corpse to make a Fleshdobbin."
+        }
+      ],
+      "bonusActions": [],
+      "reactions": [],
+      "legendaryActions": null,
+      "lair": null
+    }
+  },
+  {
+    "id": "monster.corvodaemon",
+    "type": "monster",
+    "slug": "corvodaemon",
+    "name": "Corvodaemon",
+    "sourcePage": 493,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A six-eyed, crow-like demon that mimics trusted voices to lure victims and devours flesh and souls alike.",
+      "size": "Medium",
+      "creatureType": "Fiend",
+      "alignment": "Chaotic Evil",
+      "armorClass": 15,
+      "armorDetail": null,
+      "hitPoints": 84,
+      "hitDice": "13d8 + 26",
+      "speed": {
+        "walk": 20,
+        "fly": 60
+      },
+      "abilities": {
+        "strength": 16,
+        "dexterity": 15,
+        "constitution": 19,
+        "intelligence": 12,
+        "wisdom": 11,
+        "charisma": 19
+      },
+      "savingThrows": {
+        "strength": 5,
+        "dexterity": 2,
+        "constitution": 4,
+        "intelligence": 1,
+        "wisdom": 0,
+        "charisma": 4
+      },
+      "skills": {
+        "deception": 8,
+        "perception": 2,
+        "stealth": 4
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [
+        "acid",
+        "fire"
+      ],
+      "damageImmunities": [
+        "poison"
+      ],
+      "conditionImmunities": [
+        "poisoned"
+      ],
+      "senses": "darkvision 120 ft., passive Perception 12",
+      "languages": "Abyssal, Common; telepathy 90 ft.",
+      "challengeRating": "4",
+      "experiencePoints": 1100,
+      "proficiencyBonus": 2,
+      "initiativeBonus": 2,
+      "traits": [
+        {
+          "name": "Ashen Forbiddance",
+          "text": "Can't cross a line of ash made from burned feathers sprinkled with Holy Water."
+        },
+        {
+          "name": "Demonic Restoration",
+          "text": "If it dies outside the Abyss, its body dissolves into ichor and it instantly revives in a new body, at full HP, somewhere in the Abyss."
+        },
+        {
+          "name": "Devour Anima",
+          "text": "A creature it reduces to 0 HP is cursed until it regains any HP. If the cursed creature fails a Death Saving Throw at the start of its turn, it dies regardless of its failure count."
+        },
+        {
+          "name": "Mimicry",
+          "text": "Can mimic the voice of any creature it has heard, or one known to a creature within range of its telepathy. A hearer recognizes the imitation with a successful DC 14 Wisdom (Insight) check."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "text": "Uses Feeding Frenzy if available, then makes one Beak attack and one Claws attack."
+        },
+        {
+          "name": "Beak",
+          "text": "Melee Attack Roll: +5, reach 5 ft. Hit: 6 (1d6 + 3) Piercing damage plus 7 (2d6) Psychic damage."
+        },
+        {
+          "name": "Claws",
+          "text": "Melee Attack Roll: +5, reach 5 ft. Hit: 8 (2d4 + 3) Slashing damage. A Medium or smaller target has the Prone condition."
+        },
+        {
+          "name": "Feeding Frenzy (Recharge 5–6)",
+          "text": "Until the start of its next turn, its Speed doubles, and whenever it damages a creature it gains Temporary HP equal to half the damage dealt."
+        }
+      ],
+      "bonusActions": [],
+      "reactions": [],
+      "legendaryActions": null,
+      "lair": null
+    }
+  },
+  {
+    "id": "monster.crimson-clergy",
+    "type": "monster",
+    "slug": "crimson-clergy",
+    "name": "Crimson Clergy",
+    "sourcePage": 494,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A vampiric cultist-priest that treats blood as sacrament, drawing it from victims in scarlet ribbons, yet can't bear its own reflection.",
+      "size": "Medium",
+      "creatureType": "Undead",
+      "alignment": "Lawful Evil",
+      "armorClass": 13,
+      "armorDetail": null,
+      "hitPoints": 52,
+      "hitDice": "8d8 + 16",
+      "speed": {
+        "walk": 30,
+        "climb": 30
+      },
+      "abilities": {
+        "strength": 16,
+        "dexterity": 15,
+        "constitution": 15,
+        "intelligence": 10,
+        "wisdom": 16,
+        "charisma": 14
+      },
+      "savingThrows": {
+        "strength": 3,
+        "dexterity": 2,
+        "constitution": 2,
+        "intelligence": 0,
+        "wisdom": 5,
+        "charisma": 2
+      },
+      "skills": {
+        "deception": 4
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [],
+      "damageImmunities": [],
+      "conditionImmunities": [],
+      "senses": "darkvision 60 ft., passive Perception 13",
+      "languages": "Common plus one other language",
+      "challengeRating": "3",
+      "experiencePoints": 700,
+      "proficiencyBonus": 2,
+      "initiativeBonus": 2,
+      "traits": [
+        {
+          "name": "Size",
+          "text": "Can be Medium or Small."
+        },
+        {
+          "name": "Spider Climb",
+          "text": "Climbs difficult surfaces, including ceilings, without an ability check."
+        },
+        {
+          "name": "Vampire Weakness",
+          "text": "**Self-Loathing.** Disadvantage on D20 Tests while it can see its reflection. **Sunlight Hypersensitivity.** Takes 20 Radiant damage if it starts its turn in sunlight; while in sunlight it has Disadvantage on attack rolls and ability checks."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Consume",
+          "text": "Melee or Ranged Attack Roll: +5, reach 5 ft. or range 60 ft. Hit: 10 (2d6 + 3) Necrotic damage. The target's Hit Point maximum decreases by the damage taken, and the clergy regains that many HP."
+        },
+        {
+          "name": "Spellcasting",
+          "text": "Casts one of the following, no Material components, using Wisdom (spell save DC 13):\n**At Will:** Disguise Self, Thaumaturgy"
+        }
+      ],
+      "bonusActions": [
+        {
+          "name": "Crimson Blessing (1/Day)",
+          "text": "Casts Bless, using the same spellcasting ability as Spellcasting."
+        }
+      ],
+      "reactions": [],
+      "legendaryActions": null,
+      "lair": null
+    }
+  },
+  {
+    "id": "monster.crooked-effigy",
+    "type": "monster",
+    "slug": "crooked-effigy",
+    "name": "Crooked Effigy",
+    "sourcePage": 495,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A gnarled wooden servant of the Crooked Queen that impales foes on branch arms and recoils from the tools of smith and tinker.",
+      "size": "Medium",
+      "creatureType": "Plant",
+      "alignment": "Chaotic Evil",
+      "armorClass": 14,
+      "armorDetail": null,
+      "hitPoints": 45,
+      "hitDice": "6d8 + 18",
+      "speed": {
+        "walk": 30
+      },
+      "abilities": {
+        "strength": 16,
+        "dexterity": 13,
+        "constitution": 16,
+        "intelligence": 9,
+        "wisdom": 16,
+        "charisma": 9
+      },
+      "savingThrows": {
+        "strength": 5,
+        "dexterity": 1,
+        "constitution": 3,
+        "intelligence": -1,
+        "wisdom": 5,
+        "charisma": -1
+      },
+      "skills": {
+        "perception": 5,
+        "stealth": 5,
+        "survival": 5
+      },
+      "damageVulnerabilities": [
+        "fire"
+      ],
+      "damageResistances": [
+        "bludgeoning",
+        "piercing"
+      ],
+      "damageImmunities": [],
+      "conditionImmunities": [],
+      "senses": "blindsight 60 ft., passive Perception 15",
+      "languages": "Common, Sylvan",
+      "challengeRating": "2",
+      "experiencePoints": 450,
+      "proficiencyBonus": 2,
+      "initiativeBonus": 1,
+      "traits": [
+        {
+          "name": "Crooked Thorns",
+          "text": "At the start of each of its turns, deals 5 (1d10) Psychic damage to each creature it is grappling or that is grappling it."
+        },
+        {
+          "name": "Old Bindings",
+          "text": "Takes an extra 10 Force damage when hit by an attack roll made with Smith's Tools or Tinker's Tools (used as a Club or Light Hammer)."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Impale",
+          "text": "Melee Attack Roll: +5, reach 5 ft. Hit: 8 (1d10 + 3) Piercing damage. A Medium or smaller target has the Grappled condition (escape DC 13) from one of two branch arms, and has the Restrained condition until the grapple ends."
+        }
+      ],
+      "bonusActions": [],
+      "reactions": [],
+      "legendaryActions": null,
+      "lair": null
+    }
+  },
+  {
+    "id": "monster.crooked-man",
+    "type": "monster",
+    "slug": "crooked-man",
+    "name": "Crooked Man",
+    "sourcePage": 496,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A grinning undead of snapped bones risen from one who betrayed what they held sacred; it breaks limbs and turns allies on each other, but withers before self-sacrifice.",
+      "size": "Medium",
+      "creatureType": "Undead",
+      "alignment": "Neutral Evil",
+      "armorClass": 17,
+      "armorDetail": null,
+      "hitPoints": 221,
+      "hitDice": "26d8 + 104",
+      "speed": {
+        "walk": 40
+      },
+      "abilities": {
+        "strength": 22,
+        "dexterity": 18,
+        "constitution": 19,
+        "intelligence": 13,
+        "wisdom": 14,
+        "charisma": 19
+      },
+      "savingThrows": {
+        "strength": 6,
+        "dexterity": 9,
+        "constitution": 4,
+        "intelligence": 1,
+        "wisdom": 7,
+        "charisma": 4
+      },
+      "skills": {
+        "deception": 9,
+        "perception": 7,
+        "stealth": 9
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [],
+      "damageImmunities": [
+        "poison"
+      ],
+      "conditionImmunities": [
+        "exhaustion",
+        "poisoned"
+      ],
+      "senses": "blindsight 60 ft., passive Perception 17",
+      "languages": "Common plus one other language",
+      "challengeRating": "14",
+      "experiencePoints": 11500,
+      "proficiencyBonus": 5,
+      "initiativeBonus": 9,
+      "traits": [
+        {
+          "name": "Aversion to Self-Sacrifice",
+          "text": "Takes 20 Necrotic damage whenever it sees a creature willingly take damage or a condition in someone else's place or for someone else's benefit."
+        },
+        {
+          "name": "Magic Resistance",
+          "text": "Advantage on saving throws against spells and other magical effects."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "text": "Two Crooked Claw attacks; it can replace one with Snap Limb. It can also use Confusion if available."
+        },
+        {
+          "name": "Crooked Claw",
+          "text": "Melee Attack Roll: +11, reach 5 ft. Hit: 15 (2d8 + 6) Slashing damage plus 21 (6d6) Psychic damage. A Medium or smaller target has the Grappled condition (escape DC 16) from one of two claws, and has the Restrained condition until the grapple ends."
+        },
+        {
+          "name": "Snap Limb",
+          "text": "Constitution Saving Throw: DC 19, one creature it is grappling that has breakable limbs. Failure: 35 (10d6) Force damage, and one limb of its choice breaks (heals after 40 days, or when the creature regains any HP from magic or Regeneration). Success: Half damage only.\n**Broken Arm.** Disadvantage on attack rolls; can't hold or manipulate objects with that limb.\n**Broken Leg.** Speed halved; if it takes the Dash action, it must succeed on a DC 15 Dexterity save or have the Prone condition.\n**Broken Wing.** Fly Speed becomes 0."
+        },
+        {
+          "name": "Confusion (1/Day)",
+          "text": "Casts Confusion, no Material components, using Charisma (spell save DC 17)."
+        }
+      ],
+      "bonusActions": [
+        {
+          "name": "Blinking Teleport",
+          "text": "Has the Invisible condition for 1 minute and teleports to an unoccupied space it can see within 60 feet. The invisibility ends immediately after it deals any damage."
+        }
+      ],
+      "reactions": [],
+      "legendaryActions": null,
+      "lair": null
+    }
+  },
+  {
+    "id": "monster.crowstorm",
+    "type": "monster",
+    "slug": "crowstorm",
+    "name": "Crowstorm",
+    "sourcePage": 497,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A shrieking swarm of fiendish crows whose caws twist into pleading whispers; it tears flesh, grounds fliers, and is held off by crow effigies.",
+      "size": "Large",
+      "creatureType": "Fiend",
+      "alignment": "Chaotic Evil",
+      "armorClass": 13,
+      "armorDetail": null,
+      "hitPoints": 44,
+      "hitDice": "8d6 + 16",
+      "speed": {
+        "walk": 10,
+        "fly": 60
+      },
+      "abilities": {
+        "strength": 10,
+        "dexterity": 16,
+        "constitution": 14,
+        "intelligence": 15,
+        "wisdom": 14,
+        "charisma": 16
+      },
+      "savingThrows": {
+        "strength": 0,
+        "dexterity": 3,
+        "constitution": 2,
+        "intelligence": 2,
+        "wisdom": 2,
+        "charisma": 3
+      },
+      "skills": {
+        "perception": 4,
+        "stealth": 5
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [
+        "bludgeoning",
+        "cold",
+        "fire",
+        "piercing",
+        "slashing"
+      ],
+      "damageImmunities": [
+        "poison"
+      ],
+      "conditionImmunities": [
+        "charmed",
+        "frightened",
+        "grappled",
+        "paralyzed",
+        "petrified",
+        "poisoned",
+        "prone",
+        "restrained",
+        "stunned"
+      ],
+      "senses": "darkvision 60 ft., passive Perception 14",
+      "languages": "Abyssal, Common; telepathy 120 ft.",
+      "challengeRating": "3",
+      "experiencePoints": 700,
+      "proficiencyBonus": 2,
+      "initiativeBonus": 5,
+      "traits": [
+        {
+          "name": "False Crows",
+          "text": "Can't enter a space containing a drawn or painted image or crafted effigy of a crow. A creature holding such an icon has Advantage on saves the swarm forces."
+        },
+        {
+          "name": "Swarm",
+          "text": "A Large swarm of Tiny fiends. It can occupy another creature's space and vice versa, and move through any opening large enough for a Tiny crow. It can't regain HP or gain Temporary HP."
+        },
+        {
+          "name": "Wing Bind",
+          "text": "Wisdom Saving Throw: DC 13, any non-Fiend creature with a Fly Speed that starts its turn in a 30-foot Emanation from the swarm. Failure: Its Fly Speed is 0 until the start of its next turn."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Peck",
+          "text": "Melee Attack Roll: +5, reach 5 ft. Hit: 12 (2d8 + 3) Piercing damage, or 7 (1d8 + 3) Piercing damage if the swarm is Bloodied. A creature target has Disadvantage on attack rolls until the start of the swarm's next turn."
+        },
+        {
+          "name": "Cacophony (Recharge 5–6)",
+          "text": "Wisdom Saving Throw: DC 13, each creature in a 30-foot Emanation from the swarm. Failure: 10 (3d6) Psychic damage, and the target has the Frightened condition until the start of the swarm's next turn. Success: Half damage only."
+        }
+      ],
+      "bonusActions": [],
+      "reactions": [],
+      "legendaryActions": null,
+      "lair": null
+    }
+  },
+  {
+    "id": "monster.deepdreck",
+    "type": "monster",
+    "slug": "deepdreck",
+    "name": "Deepdreck",
+    "sourcePage": 498,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A cursed, gas-bloated miner-turned-monster that tunnels through rock, spits poison, and bursts when slain; pleasant scents disrupt it.",
+      "size": "Medium",
+      "creatureType": "Monstrosity",
+      "alignment": "Neutral Evil",
+      "armorClass": 15,
+      "armorDetail": null,
+      "hitPoints": 75,
+      "hitDice": "10d8 + 30",
+      "speed": {
+        "walk": 40,
+        "burrow": 40
+      },
+      "abilities": {
+        "strength": 18,
+        "dexterity": 16,
+        "constitution": 16,
+        "intelligence": 9,
+        "wisdom": 12,
+        "charisma": 6
+      },
+      "savingThrows": {
+        "strength": 4,
+        "dexterity": 3,
+        "constitution": 3,
+        "intelligence": -1,
+        "wisdom": 1,
+        "charisma": -2
+      },
+      "skills": {
+        "perception": 3,
+        "stealth": 5
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [],
+      "damageImmunities": [
+        "poison"
+      ],
+      "conditionImmunities": [
+        "poisoned"
+      ],
+      "senses": "darkvision 120 ft., tremorsense 120 ft., passive Perception 13",
+      "languages": "Common plus one other language",
+      "challengeRating": "4",
+      "experiencePoints": 1100,
+      "proficiencyBonus": 2,
+      "initiativeBonus": 3,
+      "traits": [
+        {
+          "name": "Explosive Death",
+          "text": "When it dies it explodes. Dexterity Saving Throw: DC 14, each creature in a 15-foot Emanation from it. Failure: 13 (3d8) Poison damage. Success: Half damage."
+        },
+        {
+          "name": "Fragrance Aversion",
+          "text": "Disadvantage on attack rolls and saving throws while within 10 feet of burning incense or a creature wearing Perfume."
+        },
+        {
+          "name": "Tunneler",
+          "text": "Can burrow through solid rock at half its Burrow Speed, leaving a 5-foot-diameter tunnel."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "text": "Two attacks, using Claw or Putrid Emission in any combination."
+        },
+        {
+          "name": "Claw",
+          "text": "Melee Attack Roll: +6, reach 5 ft. Hit: 7 (1d6 + 4) Slashing damage plus 7 (2d6) Poison damage."
+        },
+        {
+          "name": "Putrid Emission",
+          "text": "Ranged Attack Roll: +6, range 60 ft. Hit: 8 (1d8 + 4) Poison damage, and the target has the Poisoned condition until the start of the deepdreck's next turn."
+        }
+      ],
+      "bonusActions": [],
+      "reactions": [],
+      "legendaryActions": null,
+      "lair": null
+    }
+  },
+  {
+    "id": "monster.drakkenhob",
+    "type": "monster",
+    "slug": "drakkenhob",
+    "name": "Drakkenhob",
+    "sourcePage": 499,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A dragon that disguises itself as a festive hobby-horse rider to stalk crowds at fairs, calling hunting hounds and breathing pure terror; gold or drink drives it off.",
+      "size": "Large",
+      "creatureType": "Dragon",
+      "alignment": "Chaotic Evil",
+      "armorClass": 16,
+      "armorDetail": null,
+      "hitPoints": 136,
+      "hitDice": "16d10 + 48",
+      "speed": {
+        "walk": 50
+      },
+      "abilities": {
+        "strength": 21,
+        "dexterity": 14,
+        "constitution": 16,
+        "intelligence": 11,
+        "wisdom": 16,
+        "charisma": 11
+      },
+      "savingThrows": {
+        "strength": 5,
+        "dexterity": 6,
+        "constitution": 3,
+        "intelligence": 0,
+        "wisdom": 3,
+        "charisma": 0
+      },
+      "skills": {
+        "deception": 4,
+        "perception": 7,
+        "stealth": 6
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [
+        "fire"
+      ],
+      "damageImmunities": [],
+      "conditionImmunities": [],
+      "senses": "blindsight 60 ft., passive Perception 17",
+      "languages": "Common, Draconic",
+      "challengeRating": "9",
+      "experiencePoints": 5000,
+      "proficiencyBonus": 4,
+      "initiativeBonus": 2,
+      "traits": [
+        {
+          "name": "Irresistible Payment",
+          "text": "A creature that offers it alcohol or any amount of gold as an Influence action and succeeds on a DC 16 Charisma (Persuasion) check forces it to accept and immediately use its Reaction to move up to half its Speed away by the safest route."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "text": "Two Rend attacks."
+        },
+        {
+          "name": "Rend",
+          "text": "Melee Attack Roll: +9, reach 5 ft. Hit: 12 (2d6 + 5) Piercing damage plus 11 (2d10) Psychic damage."
+        },
+        {
+          "name": "Terrifying Breath (Recharge 5–6)",
+          "text": "Wisdom Saving Throw: DC 15, each creature in a 30-foot Cone. Failure: 14 (4d6) Psychic damage; the target drops what it holds and has the Frightened condition. While Frightened, it must Dash away from the drakkenhob by the safest route on each of its turns unless it has nowhere to go. It repeats the save at the end of each of its turns, ending the effect on a success, and succeeds automatically after 1 minute. Success: Half damage only."
+        }
+      ],
+      "bonusActions": [
+        {
+          "name": "Call the Hounds",
+          "text": "Howls and summons three hunting hounds (Wolf stat block) in unoccupied spaces within 60 feet. They act immediately after it on its Initiative count and obey its mental commands, vanishing when they or the drakkenhob drop to 0 HP or when it uses this again."
+        }
+      ],
+      "reactions": [],
+      "legendaryActions": null,
+      "lair": null
+    }
+  },
+  {
+    "id": "monster.dream-eater",
+    "type": "monster",
+    "slug": "dream-eater",
+    "name": "Dream Eater",
+    "sourcePage": 500,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A great owl-like horror with a snaking tongue that mesmerizes prey with rainbow wings and devours their dreams, leaving them hollow; moth wings confound it.",
+      "size": "Large",
+      "creatureType": "Monstrosity",
+      "alignment": "Neutral Evil",
+      "armorClass": 15,
+      "armorDetail": null,
+      "hitPoints": 180,
+      "hitDice": "19d10 + 76",
+      "speed": {
+        "walk": 30,
+        "climb": 30,
+        "fly": 80
+      },
+      "abilities": {
+        "strength": 18,
+        "dexterity": 14,
+        "constitution": 18,
+        "intelligence": 8,
+        "wisdom": 16,
+        "charisma": 19
+      },
+      "savingThrows": {
+        "strength": 4,
+        "dexterity": 6,
+        "constitution": 4,
+        "intelligence": -1,
+        "wisdom": 7,
+        "charisma": 4
+      },
+      "skills": {
+        "perception": 7,
+        "stealth": 6
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [],
+      "damageImmunities": [],
+      "conditionImmunities": [
+        "charmed",
+        "frightened"
+      ],
+      "senses": "darkvision 60 ft., passive Perception 17",
+      "languages": "Understands Common but can't speak",
+      "challengeRating": "10",
+      "experiencePoints": 5900,
+      "proficiencyBonus": 4,
+      "initiativeBonus": 2,
+      "traits": [
+        {
+          "name": "Flyby",
+          "text": "Doesn't provoke Opportunity Attacks when it flies out of an enemy's reach."
+        },
+        {
+          "name": "Moth Ward",
+          "text": "A creature holding a moth's wing automatically succeeds on saves against Hypnotic Wings."
+        },
+        {
+          "name": "Spider Climb",
+          "text": "Climbs difficult surfaces, including ceilings, without an ability check."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "text": "Two Talons attacks, and it can use Devour Dreams."
+        },
+        {
+          "name": "Talons",
+          "text": "Melee Attack Roll: +8, reach 5 ft. Hit: 11 (2d6 + 4) Slashing damage. A Medium or smaller target has the Grappled condition (escape DC 14) from one of two talons, and has the Restrained condition until the grapple ends."
+        },
+        {
+          "name": "Devour Dreams",
+          "text": "Charisma Saving Throw: DC 16, one creature it is grappling or an Incapacitated creature within 5 feet (Incapacitated creatures fail automatically). Failure: 18 (4d8) Psychic damage, and the target's Charisma score decreases by 1d6. A creature reduced to 0 Charisma this way doesn't recover it on a Long Rest and has the Incapacitated condition until restored by Greater Restoration, Heal, or Wish. Success: Half damage only."
+        }
+      ],
+      "bonusActions": [
+        {
+          "name": "Hypnotic Wings",
+          "text": "Until the start of its next turn its wings shed Bright Light in a 30-foot Emanation and Dim Light for another 30 feet. Wisdom Saving Throw: DC 16, each creature in the Bright Light. Failure: Until the start of the dream eater's next turn, the target has the Incapacitated condition and its Speed is 0."
+        }
+      ],
+      "reactions": [],
+      "legendaryActions": null,
+      "lair": null
+    }
+  },
+  {
+    "id": "monster.ferryman",
+    "type": "monster",
+    "slug": "ferryman",
+    "name": "Ferryman",
+    "sourcePage": 501,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A jinx-cursed undead boatman who poles a coffin boat on a swell of swamp water and hexes those who ride without paying three copper.",
+      "size": "Medium",
+      "creatureType": "Undead",
+      "alignment": "Neutral Evil",
+      "armorClass": 15,
+      "armorDetail": null,
+      "hitPoints": 75,
+      "hitDice": "10d8 + 30",
+      "speed": {
+        "walk": 30
+      },
+      "abilities": {
+        "strength": 18,
+        "dexterity": 14,
+        "constitution": 16,
+        "intelligence": 8,
+        "wisdom": 10,
+        "charisma": 14
+      },
+      "savingThrows": {
+        "strength": 4,
+        "dexterity": 2,
+        "constitution": 3,
+        "intelligence": -1,
+        "wisdom": 3,
+        "charisma": 5
+      },
+      "skills": {},
+      "damageVulnerabilities": [],
+      "damageResistances": [
+        "necrotic"
+      ],
+      "damageImmunities": [
+        "poison"
+      ],
+      "conditionImmunities": [
+        "charmed",
+        "exhaustion",
+        "frightened",
+        "poisoned"
+      ],
+      "senses": "darkvision 60 ft., passive Perception 10",
+      "languages": "Common plus one other language",
+      "challengeRating": "6",
+      "experiencePoints": 2300,
+      "proficiencyBonus": 3,
+      "initiativeBonus": 2,
+      "traits": [
+        {
+          "name": "Gear",
+          "text": "Hooded Lantern."
+        },
+        {
+          "name": "Coffin Boat",
+          "text": "Rides an open coffin on a swell of swamp water, giving it a Speed of 40 ft. over any surface, including liquids, ignoring Difficult Terrain. The coffin holds two other Medium creatures (two Small or four Tiny count as one Medium). While riding it, the ferryman has Immunity to the Prone condition, and the coffin moves with it unless it is Incapacitated. Coffin: AC 15, HP 25, Immunity to Necrotic, Poison, and Psychic damage. If destroyed, the ferryman can make a new one with a 10-minute ritual."
+        },
+        {
+          "name": "Payment",
+          "text": "Must peacefully offer a boat ride to a creature that takes the Influence action to offer it 3 CP, and any curse it placed on that creature ends. If the boat is full, it returns for that creature once current passengers leave. If the creature or its allies damage the ferryman or force it to make a save, this ends and that creature can't use this ferryman's Payment again."
+        },
+        {
+          "name": "Regeneration",
+          "text": "Regains 10 HP at the start of each of its turns if it has at least 1 HP."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "text": "Two Lantern Pole attacks, and uses Hexed Lantern if available."
+        },
+        {
+          "name": "Lantern Pole",
+          "text": "Melee Attack Roll: +7, reach 10 ft. Hit: 9 (1d10 + 4) Bludgeoning damage plus 7 (2d6) Necrotic damage. A Medium or smaller target has the Prone condition."
+        },
+        {
+          "name": "Hexed Lantern (1/Day)",
+          "text": "Wisdom Saving Throw: DC 13, each creature of its choice in a 30-foot Cone. Failure: The target is cursed for 1 minute and subtracts 1d4 from its D20 Tests."
+        }
+      ],
+      "bonusActions": [],
+      "reactions": [],
+      "legendaryActions": null,
+      "lair": null
+    }
+  },
+  {
+    "id": "monster.festerhulk",
+    "type": "monster",
+    "slug": "festerhulk",
+    "name": "Festerhulk",
+    "sourcePage": 502,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A dead giant hollowed out and animated by decay-fed fungus, exhaling spores that raise its victims as new undead; sunlight sears it.",
+      "size": "Huge",
+      "creatureType": "Undead",
+      "alignment": "Neutral Evil",
+      "armorClass": 14,
+      "armorDetail": null,
+      "hitPoints": 207,
+      "hitDice": "18d12 + 90",
+      "speed": {
+        "walk": 40
+      },
+      "abilities": {
+        "strength": 25,
+        "dexterity": 9,
+        "constitution": 20,
+        "intelligence": 3,
+        "wisdom": 6,
+        "charisma": 3
+      },
+      "savingThrows": {
+        "strength": 7,
+        "dexterity": -1,
+        "constitution": 5,
+        "intelligence": -4,
+        "wisdom": -2,
+        "charisma": -4
+      },
+      "skills": {
+        "perception": 2
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [],
+      "damageImmunities": [
+        "necrotic",
+        "poison"
+      ],
+      "conditionImmunities": [
+        "exhaustion",
+        "poisoned",
+        "stunned",
+        "unconscious"
+      ],
+      "senses": "blindsight 60 ft., passive Perception 12",
+      "languages": "Understands Common and Giant but can't speak",
+      "challengeRating": "11",
+      "experiencePoints": 7200,
+      "proficiencyBonus": 4,
+      "initiativeBonus": -1,
+      "traits": [
+        {
+          "name": "Fungal Step",
+          "text": "Ignores Difficult Terrain created by plants or fungi."
+        },
+        {
+          "name": "Spore Cloud",
+          "text": "At the end of each of its turns, each creature in a 5-foot Emanation from it takes 10 (3d6) Necrotic damage and has the Poisoned condition until the end of its next turn. A Giant killed this way rises 24 hours later as a Festerhulk; a Humanoid rises as a Zombie."
+        },
+        {
+          "name": "Sunlight Hypersensitivity",
+          "text": "Takes 10 Radiant damage if it starts its turn in sunlight; while in sunlight it has Disadvantage on attack rolls and ability checks."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "text": "Two Fetid Slam attacks, and uses Slime Mold if available."
+        },
+        {
+          "name": "Fetid Slam",
+          "text": "Melee Attack Roll: +11, reach 10 ft. Hit: 20 (2d12 + 7) Bludgeoning damage plus 13 (3d8) Necrotic damage."
+        },
+        {
+          "name": "Slime Mold (1/Day)",
+          "text": "Disgorges a mass of slime mold into an unoccupied space within 20 feet. It uses the Black Pudding stat block, except it is a Medium Plant. It acts on the festerhulk's Initiative; it and any masses it splits into dry up and die after 1 hour."
+        }
+      ],
+      "bonusActions": [],
+      "reactions": [],
+      "legendaryActions": null,
+      "lair": null
+    }
+  },
+  {
+    "id": "monster.fleshdobbin",
+    "type": "monster",
+    "slug": "fleshdobbin",
+    "name": "Fleshdobbin",
+    "sourcePage": 503,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A horse and its knight melded by fleshcraft into one shrieking, clawed steed that still bears saddle and polearm; a bridle tames it.",
+      "size": "Large",
+      "creatureType": "Monstrosity",
+      "alignment": "Chaotic Evil",
+      "armorClass": 16,
+      "armorDetail": "Chain Mail",
+      "hitPoints": 104,
+      "hitDice": "11d10 + 44",
+      "speed": {
+        "walk": 50
+      },
+      "abilities": {
+        "strength": 20,
+        "dexterity": 15,
+        "constitution": 19,
+        "intelligence": 7,
+        "wisdom": 14,
+        "charisma": 10
+      },
+      "savingThrows": {
+        "strength": 8,
+        "dexterity": 2,
+        "constitution": 4,
+        "intelligence": -2,
+        "wisdom": 2,
+        "charisma": 0
+      },
+      "skills": {
+        "athletics": 8,
+        "intimidation": 6,
+        "perception": 5
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [],
+      "damageImmunities": [
+        "psychic"
+      ],
+      "conditionImmunities": [
+        "exhaustion",
+        "paralyzed",
+        "petrified"
+      ],
+      "senses": "blindsight 60 ft., passive Perception 15",
+      "languages": "Common",
+      "challengeRating": "6",
+      "experiencePoints": 2300,
+      "proficiencyBonus": 3,
+      "initiativeBonus": 2,
+      "traits": [
+        {
+          "name": "Gear",
+          "text": "Chain Mail, Glaive."
+        },
+        {
+          "name": "Bridle Binding",
+          "text": "If a creature puts a bridle on it (as securing Manacles), it has the Charmed condition while bridled and can't remove the bridle itself."
+        },
+        {
+          "name": "Immutable Form",
+          "text": "Can't shape-shift."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "text": "One Claw attack and one Wailing Halberd attack."
+        },
+        {
+          "name": "Claw",
+          "text": "Melee Attack Roll: +8, reach 10 ft. Hit: 8 (1d6 + 5) Piercing damage. A Large or smaller target has the Prone condition."
+        },
+        {
+          "name": "Wailing Halberd",
+          "text": "Melee Attack Roll: +8, reach 15 ft. Hit: 10 (1d10 + 5) Slashing damage plus 5 (1d10) Psychic damage."
+        },
+        {
+          "name": "Shriek (Recharge 5–6)",
+          "text": "Wisdom Saving Throw: DC 15, each creature in a 30-foot Cone. Failure: 28 (8d6) Psychic damage, and the target has the Frightened condition; it repeats the save at the end of each of its turns, ending the effect on a success, and succeeds automatically after 1 minute. Success: Half damage only."
+        }
+      ],
+      "bonusActions": [],
+      "reactions": [
+        {
+          "name": "Parry",
+          "text": "Trigger: A creature it can see hits it with a melee attack roll while it wields a Melee weapon. Response: +3 AC against that attack, possibly causing a miss."
+        }
+      ],
+      "legendaryActions": null,
+      "lair": null
+    }
+  },
+  {
+    "id": "monster.gloomwood",
+    "type": "monster",
+    "slug": "gloomwood",
+    "name": "Gloomwood",
+    "sourcePage": 504,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A once-noble treant bored through by fungal blight, now spreading rot wherever it walks; carving its forest's Sylvan name into its trunk calms it.",
+      "size": "Huge",
+      "creatureType": "Plant",
+      "alignment": "Chaotic Evil",
+      "armorClass": 17,
+      "armorDetail": null,
+      "hitPoints": 161,
+      "hitDice": "17d12 + 51",
+      "speed": {
+        "walk": 30
+      },
+      "abilities": {
+        "strength": 23,
+        "dexterity": 8,
+        "constitution": 17,
+        "intelligence": 12,
+        "wisdom": 16,
+        "charisma": 12
+      },
+      "savingThrows": {
+        "strength": 6,
+        "dexterity": -1,
+        "constitution": 3,
+        "intelligence": 1,
+        "wisdom": 7,
+        "charisma": 5
+      },
+      "skills": {
+        "perception": 7,
+        "stealth": 3
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [
+        "bludgeoning",
+        "piercing"
+      ],
+      "damageImmunities": [
+        "necrotic"
+      ],
+      "conditionImmunities": [],
+      "senses": "darkvision 60 ft., passive Perception 17",
+      "languages": "Common, Sylvan",
+      "challengeRating": "10",
+      "experiencePoints": 5900,
+      "proficiencyBonus": 4,
+      "initiativeBonus": -1,
+      "traits": [
+        {
+          "name": "Blighted Aura",
+          "text": "The ground in a 20-foot Emanation from it is Difficult Terrain thick with fungus. A creature that ends its turn there takes 5 (1d10) Necrotic damage."
+        },
+        {
+          "name": "Carved Past",
+          "text": "As an action, a creature can use a Dagger or Woodcarver's Tools to carve the Sylvan name of the gloomwoods' ancient home into its trunk. Until it finishes a Long Rest, it can't use Fungal Fling or Spore Stomp."
+        },
+        {
+          "name": "Fungal Step",
+          "text": "Ignores Difficult Terrain created by plants or fungi."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "text": "Two attacks, using Slam or Fungal Fling in any combination."
+        },
+        {
+          "name": "Slam",
+          "text": "Melee Attack Roll: +10, reach 10 ft. Hit: 13 (2d6 + 6) Bludgeoning damage plus 7 (2d6) Necrotic damage. A Medium or smaller target has the Grappled condition (escape DC 16) from one of two branches, and has the Restrained condition until the grapple ends."
+        },
+        {
+          "name": "Fungal Fling",
+          "text": "Ranged Attack Roll: +10, range 60/180 ft. Hit: 23 (5d6 + 6) Bludgeoning damage plus 10 (3d6) Necrotic damage."
+        },
+        {
+          "name": "Spore Stomp (Recharge 5–6)",
+          "text": "Melee Attack Roll: +10, reach 5 ft. Hit: 17 (2d10 + 6) Bludgeoning damage. Hit or Miss: Constitution Saving Throw: DC 15, each creature in a 20-foot Sphere centered on the target. Failure: 36 (8d8) Poison damage, and the Poisoned condition until the end of its next turn. Success: Half damage only."
+        }
+      ],
+      "bonusActions": [],
+      "reactions": [],
+      "legendaryActions": null,
+      "lair": null
+    }
+  },
+  {
+    "id": "monster.gobblegeist",
+    "type": "monster",
+    "slug": "gobblegeist",
+    "name": "Gobblegeist",
+    "sourcePage": 505,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A huge one-eyed, tentacle-faced bird of prey that snatches victims from the canopy to drink their blood; seven-pointed stars ward it off.",
+      "size": "Huge",
+      "creatureType": "Monstrosity",
+      "alignment": "Neutral Evil",
+      "armorClass": 16,
+      "armorDetail": null,
+      "hitPoints": 114,
+      "hitDice": "12d12 + 36",
+      "speed": {
+        "walk": 30,
+        "fly": 80
+      },
+      "abilities": {
+        "strength": 20,
+        "dexterity": 14,
+        "constitution": 16,
+        "intelligence": 5,
+        "wisdom": 16,
+        "charisma": 8
+      },
+      "savingThrows": {
+        "strength": 5,
+        "dexterity": 2,
+        "constitution": 3,
+        "intelligence": -3,
+        "wisdom": 3,
+        "charisma": -1
+      },
+      "skills": {
+        "perception": 6,
+        "stealth": 5
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [],
+      "damageImmunities": [],
+      "conditionImmunities": [],
+      "senses": "darkvision 120 ft., passive Perception 16",
+      "languages": "None",
+      "challengeRating": "8",
+      "experiencePoints": 3900,
+      "proficiencyBonus": 3,
+      "initiativeBonus": 2,
+      "traits": [
+        {
+          "name": "Flyby",
+          "text": "Doesn't provoke Opportunity Attacks when it flies out of an enemy's reach."
+        },
+        {
+          "name": "Repelled by Stars",
+          "text": "Can't willingly move within 10 feet of a seven-pointed star drawn on a surface or woven from wicker."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "text": "Two Beak attacks; it can replace one with a Talons attack."
+        },
+        {
+          "name": "Beak",
+          "text": "Melee Attack Roll: +8, reach 5 ft. Hit: 9 (1d8 + 5) Piercing damage plus 10 (3d6) Necrotic damage. The target's Hit Point maximum decreases by the Necrotic damage taken, and the gobblegeist regains that many HP."
+        },
+        {
+          "name": "Talons",
+          "text": "Melee Attack Roll: +8, reach 5 ft. Hit: 14 (2d8 + 5) Piercing damage. A Large or smaller target has the Grappled condition (escape DC 15) from both talons, and has the Restrained condition until the grapple ends."
+        },
+        {
+          "name": "Eye Beam",
+          "text": "Dexterity Saving Throw: DC 14, each creature in a 120-foot-long, 5-foot-wide Line. Failure: 6 (1d12) Psychic damage, and the target has the Stunned condition until the start of the gobblegeist's next turn."
+        }
+      ],
+      "bonusActions": [],
+      "reactions": [],
+      "legendaryActions": null,
+      "lair": null
+    }
+  },
+  {
+    "id": "monster.herald-of-fools",
+    "type": "monster",
+    "slug": "herald-of-fools",
+    "name": "Herald of Fools",
+    "sourcePage": 506,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A dancing jester-fiend that leads revels for the Lord of Fools, whirling a banner pole with deadly grace; if it ever stops moving, it withers.",
+      "size": "Medium",
+      "creatureType": "Fiend",
+      "alignment": "Chaotic Evil",
+      "armorClass": 17,
+      "armorDetail": null,
+      "hitPoints": 153,
+      "hitDice": "18d8 + 72",
+      "speed": {
+        "walk": 40
+      },
+      "abilities": {
+        "strength": 10,
+        "dexterity": 22,
+        "constitution": 18,
+        "intelligence": 13,
+        "wisdom": 15,
+        "charisma": 16
+      },
+      "savingThrows": {
+        "strength": 4,
+        "dexterity": 6,
+        "constitution": 4,
+        "intelligence": 1,
+        "wisdom": 2,
+        "charisma": 7
+      },
+      "skills": {
+        "acrobatics": 10,
+        "insight": 6,
+        "performance": 7
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [],
+      "damageImmunities": [],
+      "conditionImmunities": [
+        "exhaustion"
+      ],
+      "senses": "darkvision 60 ft., passive Perception 12",
+      "languages": "Abyssal, Common",
+      "challengeRating": "10",
+      "experiencePoints": 5900,
+      "proficiencyBonus": 4,
+      "initiativeBonus": 6,
+      "traits": [
+        {
+          "name": "Endless Footwork",
+          "text": "While its Speed is 0, attack rolls against it have Advantage, and if its Speed is 0 at the start of its turn it takes 20 Necrotic damage."
+        },
+        {
+          "name": "Perfect Grace",
+          "text": "Doesn't provoke Opportunity Attacks when it leaves an enemy's reach."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "text": "Three Banner Pole attacks; it can replace one with Lethal Jape."
+        },
+        {
+          "name": "Banner Pole",
+          "text": "Melee Attack Roll: +10 (with Advantage if the target's Speed is 0), reach 10 ft. Hit: 11 (1d10 + 6) Slashing damage plus 13 (3d8) Thunder damage, and the herald can move a Large or smaller target to another unoccupied space within the pole's reach."
+        },
+        {
+          "name": "Lethal Jape",
+          "text": "Wisdom Saving Throw: DC 15, one creature it can see within 60 feet. Failure: 24 (7d6) Psychic damage, and the target's Speed is 0 until the end of its next turn. Success: Half damage only."
+        }
+      ],
+      "bonusActions": [],
+      "reactions": [
+        {
+          "name": "Wave the Banner",
+          "text": "Trigger: An ally within 60 feet misses with an attack roll or fails a saving throw. Response: The ally rerolls the d20 and must use the new roll."
+        }
+      ],
+      "legendaryActions": null,
+      "lair": null
+    }
+  },
+  {
+    "id": "monster.hospital-horror",
+    "type": "monster",
+    "slug": "hospital-horror",
+    "name": "Hospital Horror",
+    "sourcePage": 507,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A surgically mutated person driven by chemical rage, with blades grafted to its arms; being pierced by needles unravels it.",
+      "size": "Medium",
+      "creatureType": "Aberration",
+      "alignment": "Chaotic Evil",
+      "armorClass": 13,
+      "armorDetail": null,
+      "hitPoints": 30,
+      "hitDice": "4d8 + 12",
+      "speed": {
+        "walk": 40,
+        "climb": 30
+      },
+      "abilities": {
+        "strength": 18,
+        "dexterity": 16,
+        "constitution": 16,
+        "intelligence": 7,
+        "wisdom": 9,
+        "charisma": 6
+      },
+      "savingThrows": {
+        "strength": 6,
+        "dexterity": 5,
+        "constitution": 3,
+        "intelligence": -2,
+        "wisdom": -1,
+        "charisma": -2
+      },
+      "skills": {
+        "acrobatics": 5,
+        "athletics": 6
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [
+        "acid",
+        "poison"
+      ],
+      "damageImmunities": [],
+      "conditionImmunities": [
+        "charmed",
+        "exhaustion",
+        "frightened"
+      ],
+      "senses": "darkvision 60 ft., passive Perception 9",
+      "languages": "Understands Common and Deep Speech but can't speak",
+      "challengeRating": "1",
+      "experiencePoints": 200,
+      "proficiencyBonus": 2,
+      "initiativeBonus": 3,
+      "traits": [
+        {
+          "name": "Aversion to Needles",
+          "text": "When it takes Piercing damage, it has Disadvantage on attack rolls until the end of its next turn."
+        },
+        {
+          "name": "Pack Tactics",
+          "text": "Advantage on an attack roll against a creature if at least one of its allies is within 5 feet of that creature and isn't Incapacitated."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "text": "Two Graft Blade attacks."
+        },
+        {
+          "name": "Graft Blade",
+          "text": "Melee Attack Roll: +6, reach 5 ft. Hit: 7 (1d6 + 4) Slashing damage."
+        }
+      ],
+      "bonusActions": [
+        {
+          "name": "Stim Burst",
+          "text": "Takes the Dash action, and can jump up to 30 feet by spending 10 feet of movement."
+        }
+      ],
+      "reactions": [],
+      "legendaryActions": null,
+      "lair": null
+    }
+  },
+  {
+    "id": "monster.house-of-horror",
+    "type": "monster",
+    "slug": "house-of-horror",
+    "name": "House of Horror",
+    "sourcePage": 508,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A building awakened by potent life-and-death magic that torments trespassers with its own furniture and the souls trapped within; exorcism rites quell it.",
+      "size": "Gargantuan",
+      "creatureType": "Construct",
+      "alignment": "Neutral Evil",
+      "armorClass": 17,
+      "armorDetail": null,
+      "hitPoints": 217,
+      "hitDice": "14d20 + 70",
+      "speed": {
+        "walk": 10
+      },
+      "abilities": {
+        "strength": 22,
+        "dexterity": 10,
+        "constitution": 20,
+        "intelligence": 5,
+        "wisdom": 16,
+        "charisma": 7
+      },
+      "savingThrows": {
+        "strength": 6,
+        "dexterity": 0,
+        "constitution": 5,
+        "intelligence": -3,
+        "wisdom": 3,
+        "charisma": 3
+      },
+      "skills": {
+        "athletics": 11,
+        "deception": 8
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [],
+      "damageImmunities": [
+        "poison"
+      ],
+      "conditionImmunities": [
+        "exhaustion",
+        "grappled",
+        "petrified",
+        "poisoned",
+        "prone",
+        "restrained"
+      ],
+      "senses": "blindsight 60 ft., passive Perception 13",
+      "languages": "Understands Common plus one other language but can't speak",
+      "challengeRating": "13",
+      "experiencePoints": 10000,
+      "proficiencyBonus": 5,
+      "initiativeBonus": 5,
+      "traits": [
+        {
+          "name": "Construction",
+          "text": "Creatures can enter its space and move through it like a normal building. It attacks from any surface or unworn, uncarried object in its space, and doesn't have Disadvantage on ranged attacks from enemies within 5 feet. If a creature deals 30 or more damage in one turn to a 5-foot section of the structure, the house must succeed on a DC 18 Constitution save or a 5-foot opening appears there until the start of that creature's next turn."
+        },
+        {
+          "name": "Exorcism Susceptibility",
+          "text": "If targeted by Dispel Evil and Good, it has the Stunned condition; it makes a DC 15 Charisma save at the end of each of its turns, ending the condition on a success, and succeeds automatically after 1 minute. A creature inside the house can take a Magic action to throw a flask of Holy Water at it and make a DC 20 Charisma check, with the same effect on a success."
+        },
+        {
+          "name": "Soul Trap",
+          "text": "The soul of a Humanoid that dies inside is trapped until the house dies; that creature can be returned to life only by True Resurrection or Wish."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "text": "Three attacks, using Structure Slam or Object Fling in any combination, and it uses Agonized Souls."
+        },
+        {
+          "name": "Structure Slam",
+          "text": "Melee Attack Roll: +11, reach 5 ft. Hit: 15 (2d8 + 6) Bludgeoning damage plus 9 (2d8) Force damage. A Large or smaller target has the Grappled condition (escape DC 16). It can grapple up to two creatures at once."
+        },
+        {
+          "name": "Object Fling",
+          "text": "Ranged Attack Roll: +11, range 20/60 ft. Hit: 11 (2d4 + 6) Bludgeoning or Piercing damage (its choice). A Large or smaller target has the Prone condition."
+        },
+        {
+          "name": "Agonized Souls",
+          "text": "Wisdom Saving Throw: DC 16, one creature within 10 feet of the house. Failure: 36 (8d8) Necrotic damage. Success: Half damage."
+        }
+      ],
+      "bonusActions": [
+        {
+          "name": "Alter Structure",
+          "text": "Rearranges its walls, doors, floors, and other features. A creature within 5 feet of a feature that appears or vanishes can make a DC 18 Dexterity save; on a success, it chooses which side of the feature it ends up on, or moves to the nearest unoccupied space to avoid falling."
+        }
+      ],
+      "reactions": [],
+      "legendaryActions": null,
+      "lair": null
+    }
+  },
+  {
+    "id": "monster.hypnovulfen",
+    "type": "monster",
+    "slug": "hypnovulfen",
+    "name": "Hypnovulfen",
+    "sourcePage": 509,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A huge, stealthy wolf with great orange eyes whose gaze shows prey a beckoning loved one, then swallows them and devours their memories.",
+      "size": "Large",
+      "creatureType": "Monstrosity",
+      "alignment": "Chaotic Evil",
+      "armorClass": 17,
+      "armorDetail": null,
+      "hitPoints": 253,
+      "hitDice": "22d10 + 132",
+      "speed": {
+        "walk": 60
+      },
+      "abilities": {
+        "strength": 24,
+        "dexterity": 16,
+        "constitution": 22,
+        "intelligence": 14,
+        "wisdom": 16,
+        "charisma": 22
+      },
+      "savingThrows": {
+        "strength": 7,
+        "dexterity": 8,
+        "constitution": 6,
+        "intelligence": 2,
+        "wisdom": 8,
+        "charisma": 6
+      },
+      "skills": {
+        "perception": 8,
+        "stealth": 8
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [],
+      "damageImmunities": [],
+      "conditionImmunities": [],
+      "senses": "blindsight 60 ft., passive Perception 18",
+      "languages": "Common, Sylvan",
+      "challengeRating": "15",
+      "experiencePoints": 13000,
+      "proficiencyBonus": 5,
+      "initiativeBonus": 3,
+      "traits": [
+        {
+          "name": "Magic Resistance",
+          "text": "Advantage on saving throws against spells and other magical effects."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "text": "One Bite attack and one Claw attack, and it can use Swallow."
+        },
+        {
+          "name": "Bite",
+          "text": "Melee Attack Roll: +12, reach 5 ft. Hit: 18 (2d10 + 7) Piercing damage plus 7 (2d6) Psychic damage. A Medium or smaller target has the Grappled condition (escape DC 17), and has the Restrained condition until the grapple ends."
+        },
+        {
+          "name": "Claw",
+          "text": "Melee Attack Roll: +12, reach 5 ft. Hit: 14 (2d6 + 7) Piercing damage plus 7 (2d6) Psychic damage. A Large or smaller target has the Prone condition."
+        },
+        {
+          "name": "Swallow",
+          "text": "Strength Saving Throw: DC 20, one Medium or smaller creature it is grappling (only one swallowed creature at a time). Failure: The target is swallowed and no longer Grappled. A swallowed creature has the Blinded and Restrained conditions, has Total Cover from outside effects, and takes 21 (6d6) Psychic damage at the start of each of the hypnovulfen's turns. If this damage kills it, the hypnovulfen absorbs its memories and regains 25 HP. If the hypnovulfen takes 30+ damage in one turn from the swallowed creature, it must succeed on a DC 16 Constitution save at the end of that turn or regurgitate it, Prone, within 10 feet. If the hypnovulfen dies, the creature is no longer Restrained and can exit the corpse using 15 feet of movement, exiting Prone."
+        }
+      ],
+      "bonusActions": [
+        {
+          "name": "Hypnotic Gaze (Recharge 5–6)",
+          "text": "Wisdom Saving Throw: DC 19, each creature in a 30-foot Cone; a creature holding a keepsake from a loved one succeeds automatically. Failure: The target has the Charmed condition until it takes damage; while Charmed it has the Incapacitated condition and must move as close to the hypnovulfen as possible by the safest route. It repeats the save at the end of each of its turns, ending the effect on a success, and succeeds automatically after 1 minute."
+        }
+      ],
+      "reactions": [],
+      "legendaryActions": null,
+      "lair": null
+    }
+  },
+  {
+    "id": "monster.invader-out-of-space",
+    "type": "monster",
+    "slug": "invader-out-of-space",
+    "name": "Invader Out of Space",
+    "sourcePage": 510,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A robed, hovering alien that arrived with a falling star, blinking between glances and reducing victims to gray dust; earthly poisons and diseases ravage it.",
+      "size": "Medium",
+      "creatureType": "Aberration",
+      "alignment": "Neutral Evil",
+      "armorClass": 18,
+      "armorDetail": null,
+      "hitPoints": 156,
+      "hitDice": "24d8 + 48",
+      "speed": {
+        "walk": 40
+      },
+      "abilities": {
+        "strength": 14,
+        "dexterity": 18,
+        "constitution": 15,
+        "intelligence": 14,
+        "wisdom": 12,
+        "charisma": 19
+      },
+      "savingThrows": {
+        "strength": 2,
+        "dexterity": 4,
+        "constitution": 2,
+        "intelligence": 6,
+        "wisdom": 5,
+        "charisma": 8
+      },
+      "skills": {
+        "arcana": 6,
+        "intimidation": 8,
+        "stealth": 8
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [
+        "psychic"
+      ],
+      "damageImmunities": [],
+      "conditionImmunities": [],
+      "senses": "darkvision 60 ft., passive Perception 11",
+      "languages": "Deep Speech; telepathy 120 ft.",
+      "challengeRating": "11",
+      "experiencePoints": 7200,
+      "proficiencyBonus": 4,
+      "initiativeBonus": 4,
+      "traits": [
+        {
+          "name": "Alien Mind",
+          "text": "A creature that tries to read its mind or deals Psychic damage to it must succeed on a DC 16 Intelligence save or have the Stunned condition for 1 minute, repeating the save at the end of each of its turns and ending the effect on a success."
+        },
+        {
+          "name": "Gliding Levitation",
+          "text": "Hovers 6 inches off the ground and leaves no tracks. It ignores Difficult Terrain from ground conditions, can move over liquids, and takes no falling damage."
+        },
+        {
+          "name": "Magic Resistance",
+          "text": "Advantage on saving throws against spells and other magical effects."
+        },
+        {
+          "name": "Weak Constitution",
+          "text": "Disadvantage on saves to avoid or end the Poisoned condition. If it is Poisoned at the start of its turn, it takes 20 Necrotic damage."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "text": "Three Disrupting Touch attacks, and uses Unnerving Glare if available."
+        },
+        {
+          "name": "Disrupting Touch",
+          "text": "Melee Attack Roll: +8, reach 5 ft. Hit: 15 (2d10 + 4) Force damage. A creature or object destroyed by this damage becomes fine gray dust; magic items and gear worn or carried aren't disintegrated."
+        },
+        {
+          "name": "Unnerving Glare (Recharge 5–6)",
+          "text": "Wisdom Saving Throw: DC 16, one creature it can see within 60 feet. Failure: The target has the Incapacitated condition until the start of the invader's next turn."
+        }
+      ],
+      "bonusActions": [],
+      "reactions": [
+        {
+          "name": "Otherworldly Slip",
+          "text": "Trigger: It takes damage. Response: It teleports to an unoccupied space it can see within 60 feet and can trigger an Intelligence Saving Throw: DC 16, each creature in a 30-foot Emanation from the space it left or arrived in (its choice). Failure: 16 (3d10) Psychic damage, and the target's Speed is halved until the end of its next turn. Success: Half damage only."
+        }
+      ],
+      "legendaryActions": null,
+      "lair": null
+    }
+  },
+  {
+    "id": "monster.kackle",
+    "type": "monster",
+    "slug": "kackle",
+    "name": "Kackle",
+    "sourcePage": 511,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "The cackling ghost of a sadist, flitting just out of sight with a ghost-flame lantern whose color shifts with its chosen cruelty; smashing the lantern ends it.",
+      "size": "Medium",
+      "creatureType": "Undead",
+      "alignment": "Chaotic Evil",
+      "armorClass": 16,
+      "armorDetail": null,
+      "hitPoints": 67,
+      "hitDice": "15d8",
+      "speed": {
+        "walk": 5,
+        "fly": 60
+      },
+      "abilities": {
+        "strength": 6,
+        "dexterity": 17,
+        "constitution": 10,
+        "intelligence": 10,
+        "wisdom": 14,
+        "charisma": 18
+      },
+      "savingThrows": {
+        "strength": -2,
+        "dexterity": 3,
+        "constitution": 0,
+        "intelligence": 0,
+        "wisdom": 2,
+        "charisma": 4
+      },
+      "skills": {
+        "stealth": 6
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [
+        "acid",
+        "bludgeoning",
+        "cold",
+        "fire",
+        "lightning",
+        "piercing",
+        "slashing",
+        "thunder"
+      ],
+      "damageImmunities": [
+        "necrotic",
+        "poison"
+      ],
+      "conditionImmunities": [
+        "charmed",
+        "exhaustion",
+        "frightened",
+        "grappled",
+        "paralyzed",
+        "petrified",
+        "poisoned",
+        "prone",
+        "restrained"
+      ],
+      "senses": "darkvision 60 ft., passive Perception 12",
+      "languages": "Common plus one other language",
+      "challengeRating": "7",
+      "experiencePoints": 2900,
+      "proficiencyBonus": 3,
+      "initiativeBonus": 3,
+      "traits": [
+        {
+          "name": "Gear",
+          "text": "Hooded Lantern."
+        },
+        {
+          "name": "Hover",
+          "text": "It can hover."
+        },
+        {
+          "name": "Incorporeal Movement",
+          "text": "Can move through creatures and objects as Difficult Terrain; takes 5 (1d10) Force damage if it ends its turn inside an object."
+        },
+        {
+          "name": "Lantern Vulnerability",
+          "text": "Its lantern has AC 15 and Immunity to Poison and Psychic damage. Damage dealt to the lantern also deals half that amount as Force damage to the kackle."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Lantern Flame",
+          "text": "Melee or Ranged Attack Roll: +7, reach 5 ft. or range 90 ft. Hit: depends on the lantern's color (kackle's choice):\n**Blue.** 7 (1d6 + 4) Cold damage, and the target has the Restrained condition until the end of its next turn.\n**Green.** 20 (3d10 + 4) Necrotic damage, and the target's Speed is 0 until the end of its next turn.\n**Purple.** 10 (1d12 + 4) Psychic damage, and the target has the Frightened condition until the end of its next turn.\n**Red.** 15 (2d10 + 4) Fire damage, and the target starts burning, taking 5 (1d10) Fire damage instead of normal burning damage."
+        }
+      ],
+      "bonusActions": [
+        {
+          "name": "Flickering Teleport",
+          "text": "Teleports up to 60 feet to an unoccupied space it can see, then can change its lantern color and trigger a Dexterity Saving Throw: DC 15, each creature in a 5-foot Emanation from its destination. Failure: 13 (3d8) damage of the current Lantern Flame color's type. Success: Half damage."
+        }
+      ],
+      "reactions": [],
+      "legendaryActions": null,
+      "lair": null
+    }
+  },
+  {
+    "id": "monster.keeper-of-the-blight",
+    "type": "monster",
+    "slug": "keeper-of-the-blight",
+    "name": "Keeper of the Blight",
+    "sourcePage": 512,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A centaur-like fey guardian consumed by rot, now channeling fungus and mold to drive its land toward decay; the fungus that sustains it is its weakness.",
+      "size": "Large",
+      "creatureType": "Fey",
+      "alignment": "Chaotic Evil",
+      "armorClass": 16,
+      "armorDetail": null,
+      "hitPoints": 97,
+      "hitDice": "13d10 + 26",
+      "speed": {
+        "walk": 50
+      },
+      "abilities": {
+        "strength": 14,
+        "dexterity": 16,
+        "constitution": 14,
+        "intelligence": 11,
+        "wisdom": 20,
+        "charisma": 12
+      },
+      "savingThrows": {
+        "strength": 2,
+        "dexterity": 3,
+        "constitution": 2,
+        "intelligence": 0,
+        "wisdom": 5,
+        "charisma": 1
+      },
+      "skills": {
+        "arcana": 6,
+        "medicine": 8,
+        "stealth": 6
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [],
+      "damageImmunities": [
+        "necrotic",
+        "poison"
+      ],
+      "conditionImmunities": [
+        "exhaustion",
+        "poisoned"
+      ],
+      "senses": "darkvision 60 ft., passive Perception 15",
+      "languages": "Common, Sylvan",
+      "challengeRating": "6",
+      "experiencePoints": 2300,
+      "proficiencyBonus": 3,
+      "initiativeBonus": 3,
+      "traits": [
+        {
+          "name": "Blight Dependent",
+          "text": "When targeted by an effect that ends the Poisoned condition, it takes 10 (3d6) Force damage and has Disadvantage on D20 Tests until the end of its next turn."
+        },
+        {
+          "name": "Fungal Step",
+          "text": "Ignores Difficult Terrain created by plants or fungi."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "text": "Two attacks, using Blight Staff or Spore Spray in any combination, and it uses Rotting Ritual."
+        },
+        {
+          "name": "Blight Staff",
+          "text": "Melee Attack Roll: +8, reach 5 ft. Hit: 9 (1d8 + 5) Bludgeoning damage plus 7 (2d6) Necrotic damage."
+        },
+        {
+          "name": "Spore Spray",
+          "text": "Ranged Attack Roll: +8, range 60 ft. Hit: 9 (2d8) Poison damage, and a creature target has the Poisoned condition until the end of the keeper's next turn."
+        },
+        {
+          "name": "Rotting Ritual",
+          "text": "Creates one of these effects, not the same one twice in a row:\n**Frenzying Spores.** Wisdom Saving Throw: DC 16, one creature it can see within 30 feet. Failure: 10 (3d6) Psychic damage, and the target must immediately use its Reaction to make a melee or ranged attack against a creature of the keeper's choice within reach or range. Success: Half damage only.\n**Blight Spawn.** Summons a Rotweaver (without a Hunting Horn) in an unoccupied space within 30 feet. It acts immediately after the keeper on its Initiative count, obeys it, and vanishes after 1 minute or when it or the keeper dies.\n**Devouring Fungus.** Fungus covers a 60-foot radius centered on the keeper for 1 minute, until it uses this again, or until it dies. The area is Difficult Terrain, and creatures in it have the Poisoned condition."
+        },
+        {
+          "name": "Spellcasting",
+          "text": "Casts one of the following, no Material components, using Wisdom (spell save DC 16, +8 to hit with spell attacks):\n**At Will:** Druidcraft, Ray of Sickness\n**1/Day:** Blight"
+        }
+      ],
+      "bonusActions": [],
+      "reactions": [],
+      "legendaryActions": null,
+      "lair": null
+    }
+  },
+  {
+    "id": "monster.ketgrinn",
+    "type": "monster",
+    "slug": "ketgrinn",
+    "name": "Ketgrinn",
+    "sourcePage": 513,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A grinning, catlike fey trickster that steals voices and mimics them to sow confusion; a hard riddle sends its mind spiraling.",
+      "size": "Medium",
+      "creatureType": "Fey",
+      "alignment": "Chaotic Neutral",
+      "armorClass": 13,
+      "armorDetail": null,
+      "hitPoints": 65,
+      "hitDice": "10d8 + 20",
+      "speed": {
+        "walk": 40,
+        "climb": 40
+      },
+      "abilities": {
+        "strength": 12,
+        "dexterity": 17,
+        "constitution": 14,
+        "intelligence": 16,
+        "wisdom": 10,
+        "charisma": 18
+      },
+      "savingThrows": {
+        "strength": 1,
+        "dexterity": 5,
+        "constitution": 2,
+        "intelligence": 3,
+        "wisdom": 0,
+        "charisma": 6
+      },
+      "skills": {
+        "deception": 8,
+        "perception": 2,
+        "persuasion": 8,
+        "stealth": 5
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [],
+      "damageImmunities": [],
+      "conditionImmunities": [],
+      "senses": "darkvision 60 ft., passive Perception 12",
+      "languages": "Common, Sylvan; telepathy 100 ft.",
+      "challengeRating": "4",
+      "experiencePoints": 1100,
+      "proficiencyBonus": 2,
+      "initiativeBonus": 3,
+      "traits": [
+        {
+          "name": "Magic Resistance",
+          "text": "Advantage on saving throws against spells and other magical effects."
+        },
+        {
+          "name": "Mimicry",
+          "text": "Can mimic any voice it has heard or stolen. A hearer recognizes the imitation with a successful DC 14 Wisdom (Insight) check, or DC 19 for a stolen voice."
+        },
+        {
+          "name": "Riddle Bound",
+          "text": "A creature that poses it a riddle as an Influence action and succeeds on a DC 16 Charisma (Deception) check gives it the Incapacitated condition until the start of that creature's next turn. Each riddle posed raises the DC for later riddles by 1 for 24 hours."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "text": "Two Claw attacks; it can replace one with Consume Voice."
+        },
+        {
+          "name": "Claw",
+          "text": "Melee Attack Roll: +6, reach 5 ft. Hit: 9 (2d4 + 4) Slashing damage plus 7 (2d6) Psychic damage, and a creature target has Disadvantage on the next save the ketgrinn forces it to make before the end of the ketgrinn's next turn."
+        },
+        {
+          "name": "Consume Voice",
+          "text": "Charisma Saving Throw: DC 14, one creature within 5 feet. Failure: 18 (4d8) Psychic damage, and its voice is stolen; it can't speak or make vocal sounds. It repeats the save at the end of each of its turns, ending the effect on a success; after three failures the loss is permanent until the ketgrinn dies. Success: Half damage only."
+        },
+        {
+          "name": "Invisibility",
+          "text": "Casts Invisibility on itself, no spell components, using Charisma."
+        }
+      ],
+      "bonusActions": [
+        {
+          "name": "Teleport",
+          "text": "Teleports up to 40 feet to an unoccupied space it can see."
+        }
+      ],
+      "reactions": [],
+      "legendaryActions": null,
+      "lair": null
+    }
+  },
+  {
+    "id": "monster.lake-dredger",
+    "type": "monster",
+    "slug": "lake-dredger",
+    "name": "Lake Dredger",
+    "sourcePage": 514,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "An undead leviathan of rotting whale or fish risen from the fear of what lurks in the deep, impaling the devoured on its cracked ribs; a depiction of it unmakes it.",
+      "size": "Huge",
+      "creatureType": "Undead",
+      "alignment": "Neutral Evil",
+      "armorClass": 12,
+      "armorDetail": null,
+      "hitPoints": 157,
+      "hitDice": "15d12 + 60",
+      "speed": {
+        "walk": 20,
+        "swim": 50
+      },
+      "abilities": {
+        "strength": 22,
+        "dexterity": 10,
+        "constitution": 18,
+        "intelligence": 4,
+        "wisdom": 12,
+        "charisma": 4
+      },
+      "savingThrows": {
+        "strength": 6,
+        "dexterity": 0,
+        "constitution": 4,
+        "intelligence": -3,
+        "wisdom": 1,
+        "charisma": -3
+      },
+      "skills": {
+        "stealth": 8
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [
+        "necrotic",
+        "psychic"
+      ],
+      "damageImmunities": [
+        "poison"
+      ],
+      "conditionImmunities": [
+        "exhaustion",
+        "poisoned"
+      ],
+      "senses": "darkvision 60 ft., passive Perception 11",
+      "languages": "None",
+      "challengeRating": "9",
+      "experiencePoints": 5000,
+      "proficiencyBonus": 4,
+      "initiativeBonus": 0,
+      "traits": [
+        {
+          "name": "Depicted Demise",
+          "text": "Takes 20 Force damage at the start of its turn if it can see a creature holding a made depiction of it (drawing, painting, carving, or the like)."
+        },
+        {
+          "name": "Silt Stealth",
+          "text": "Advantage on Dexterity (Stealth) checks in areas with aquatic plants or seaweed."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "text": "One Bite attack and one Tail attack."
+        },
+        {
+          "name": "Bite",
+          "text": "Melee Attack Roll: +10, reach 10 ft. Hit: 15 (2d8 + 6) Piercing damage plus 4 (1d8) Necrotic damage. A Large or smaller target has the Grappled condition (escape DC 16), and has the Restrained condition until the grapple ends."
+        },
+        {
+          "name": "Tail",
+          "text": "Melee Attack Roll: +10, reach 15 ft. Hit: 24 (4d8 + 6) Bludgeoning damage. A Huge or smaller target has the Prone condition."
+        }
+      ],
+      "bonusActions": [
+        {
+          "name": "Swallow",
+          "text": "Dexterity Saving Throw: DC 18, one Large or smaller creature it is grappling (only one swallowed creature at a time). Failure: The target is swallowed and no longer Grappled. A swallowed creature has the Restrained condition, has Three-Quarters Cover from outside effects, and takes 21 (6d6) Necrotic damage at the start of each of the dredger's turns. As an action, it can escape through the ribcage, taking 11 (2d10) Piercing damage and emerging within 5 feet. If the dredger dies, the creature is no longer Restrained and can exit the corpse using 15 feet of movement, exiting Prone."
+        }
+      ],
+      "reactions": [],
+      "legendaryActions": null,
+      "lair": null
+    }
+  },
+  {
+    "id": "monster.lurker-in-the-dark",
+    "type": "monster",
+    "slug": "lurker-in-the-dark",
+    "name": "Lurker in the Dark",
+    "sourcePage": 515,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A contorted, gray-skinned fey bogey that squeezes into impossibly small spaces and whispers to the frightened before dragging them into darkness; a child's stuffed animal wards it off.",
+      "size": "Medium",
+      "creatureType": "Fey",
+      "alignment": "Neutral Evil",
+      "armorClass": 14,
+      "armorDetail": null,
+      "hitPoints": 65,
+      "hitDice": "10d8 + 20",
+      "speed": {
+        "walk": 30,
+        "climb": 30
+      },
+      "abilities": {
+        "strength": 18,
+        "dexterity": 14,
+        "constitution": 14,
+        "intelligence": 11,
+        "wisdom": 13,
+        "charisma": 16
+      },
+      "savingThrows": {
+        "strength": 4,
+        "dexterity": 4,
+        "constitution": 2,
+        "intelligence": 0,
+        "wisdom": 3,
+        "charisma": 3
+      },
+      "skills": {
+        "deception": 5,
+        "intimidation": 5,
+        "perception": 3,
+        "stealth": 6
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [
+        "bludgeoning"
+      ],
+      "damageImmunities": [],
+      "conditionImmunities": [
+        "grappled",
+        "restrained"
+      ],
+      "senses": "darkvision 60 ft., passive Perception 13",
+      "languages": "Common plus one other language",
+      "challengeRating": "4",
+      "experiencePoints": 1100,
+      "proficiencyBonus": 2,
+      "initiativeBonus": 4,
+      "traits": [
+        {
+          "name": "Nightmarish Contortion",
+          "text": "Can fit into a space as small as a 1-foot Cube and pass through a gap 1 inch wide without spending extra movement."
+        },
+        {
+          "name": "Spider Climb",
+          "text": "Climbs difficult surfaces, including ceilings, without an ability check."
+        },
+        {
+          "name": "Ward of Innocence",
+          "text": "Can't attack or willingly move within 10 feet of a creature holding a stuffed animal once owned by a child."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "text": "Two Claw attacks."
+        },
+        {
+          "name": "Claw",
+          "text": "Melee Attack Roll: +6, reach 10 ft. Hit: 9 (1d10 + 4) Slashing damage. A Medium or smaller target has the Grappled condition (escape DC 14) from one of two claws, and has the Restrained condition until the grapple ends."
+        }
+      ],
+      "bonusActions": [
+        {
+          "name": "Dark Teleport",
+          "text": "While not in Bright Light, teleports up to 120 feet to an unoccupied space it can see (or one it can't see, if that space isn't in Bright Light). Each creature it is grappling must succeed on a DC 13 Charisma save or teleport with it to the nearest unoccupied space to its destination."
+        }
+      ],
+      "reactions": [],
+      "legendaryActions": null,
+      "lair": null
+    }
+  },
+  {
+    "id": "monster.maidenwood",
+    "type": "monster",
+    "slug": "maidenwood",
+    "name": "Maidenwood",
+    "sourcePage": 516,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A cursed stump that scuttles on its roots, luring prey with a lifelike figure blossomed from its tendrils before grinding them in its trunk-maw; an offered apple undoes it.",
+      "size": "Huge",
+      "creatureType": "Plant",
+      "alignment": "Chaotic Evil",
+      "armorClass": 15,
+      "armorDetail": null,
+      "hitPoints": 103,
+      "hitDice": "9d12 + 45",
+      "speed": {
+        "walk": 30
+      },
+      "abilities": {
+        "strength": 22,
+        "dexterity": 8,
+        "constitution": 20,
+        "intelligence": 10,
+        "wisdom": 12,
+        "charisma": 16
+      },
+      "savingThrows": {
+        "strength": 6,
+        "dexterity": -1,
+        "constitution": 5,
+        "intelligence": 0,
+        "wisdom": 1,
+        "charisma": 3
+      },
+      "skills": {
+        "deception": 7,
+        "stealth": 7
+      },
+      "damageVulnerabilities": [
+        "fire"
+      ],
+      "damageResistances": [
+        "bludgeoning",
+        "piercing"
+      ],
+      "damageImmunities": [],
+      "conditionImmunities": [],
+      "senses": "darkvision 60 ft., passive Perception 11",
+      "languages": "Common, Druidic, Sylvan",
+      "challengeRating": "9",
+      "experiencePoints": 5000,
+      "proficiencyBonus": 4,
+      "initiativeBonus": -1,
+      "traits": [
+        {
+          "name": "Undoing Gift (1/Day)",
+          "text": "It must accept and eat an apple offered to it or its lure, then takes 55 (10d10) Poison damage and has the Poisoned condition for 1 minute."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "text": "Two Tendril attacks; it can replace one with a Chew attack."
+        },
+        {
+          "name": "Tendril",
+          "text": "Melee Attack Roll: +10, reach 10 ft. Hit: 15 (2d8 + 6) Bludgeoning damage. A Large or smaller target has the Grappled condition (escape DC 16) from one of two tendrils, and has the Restrained condition until the grapple ends."
+        },
+        {
+          "name": "Chew",
+          "text": "Melee Attack Roll: +10, reach 5 ft. Hit: 11 (1d10 + 6) Piercing damage, plus an extra 18 (4d8) Piercing damage if the target has the Restrained condition."
+        }
+      ],
+      "bonusActions": [
+        {
+          "name": "Lure",
+          "text": "Shapes its lure into a Small or Medium Humanoid, or retracts it. It can speak through the lure and move it anywhere within its tendrils' reach, and triggers an Intelligence Saving Throw: DC 15, one creature within 30 feet of the lure. Failure: The target has the Charmed condition until the start of the maidenwood's next turn and must approach the lure as closely as it can; the maidenwood has Advantage on attack rolls against it. If the target takes damage, the condition ends at the end of the current turn."
+        }
+      ],
+      "reactions": [
+        {
+          "name": "Absorb Magic",
+          "text": "Trigger: It succeeds on a save against a spell or other magical effect, or a spell attack roll misses it. Response: It gains 10 Temporary HP."
+        }
+      ],
+      "legendaryActions": null,
+      "lair": null
+    }
+  },
+  {
+    "id": "monster.mutant-nurse",
+    "type": "monster",
+    "slug": "mutant-nurse",
+    "name": "Mutant Nurse",
+    "sourcePage": 517,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A porcelain-masked caretaker hollowed by alien mutation, serving whoever altered it with syringe and tentacle; without its mask it goes berserk.",
+      "size": "Medium",
+      "creatureType": "Aberration",
+      "alignment": "Lawful Evil",
+      "armorClass": 13,
+      "armorDetail": null,
+      "hitPoints": 63,
+      "hitDice": "14d8",
+      "speed": {
+        "walk": 30
+      },
+      "abilities": {
+        "strength": 15,
+        "dexterity": 16,
+        "constitution": 11,
+        "intelligence": 14,
+        "wisdom": 17,
+        "charisma": 11
+      },
+      "savingThrows": {
+        "strength": 4,
+        "dexterity": 3,
+        "constitution": 0,
+        "intelligence": 2,
+        "wisdom": 5,
+        "charisma": 2
+      },
+      "skills": {
+        "medicine": 5,
+        "perception": 7,
+        "stealth": 7
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [
+        "poison",
+        "psychic"
+      ],
+      "damageImmunities": [],
+      "conditionImmunities": [],
+      "senses": "truesight 30 ft., passive Perception 17",
+      "languages": "Common, Deep Speech",
+      "challengeRating": "3",
+      "experiencePoints": 700,
+      "proficiencyBonus": 2,
+      "initiativeBonus": 3,
+      "traits": [
+        {
+          "name": "Anchoring Mask",
+          "text": "Wears a porcelain mask (AC 15; HP 15; Immunity to Poison and Psychic damage). If it starts its turn without the mask, it must move as far as it can to retrieve it, or else toward the nearest creature it can see or hear and attack that creature. If it perceives no creatures, it either stands motionless or wrecks nearby objects (50 percent chance each)."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "text": "Two Stab attacks. If it hits a creature with Stab, it can use Inject if available."
+        },
+        {
+          "name": "Stab",
+          "text": "Melee Attack Roll: +5, reach 5 ft. Hit: 5 (1d4 + 3) Piercing damage plus 3 (1d6) Poison damage."
+        },
+        {
+          "name": "Inject (Recharge 5–6)",
+          "text": "Constitution Saving Throw: DC 13, a creature it hit with Stab this turn. Failure: 10 (3d6) Psychic damage, and the Poisoned condition for 1 hour. Failure by 5 or More: The target also has the Unconscious condition until it takes damage or a creature within 5 feet uses an action to wake it. Success: Half damage only."
+        },
+        {
+          "name": "Mutation",
+          "text": "The nurse has one of these action options:\n**Cerebral Graft.** Intelligence Saving Throw: DC 13, one creature within 30 feet. Failure: 11 (2d10) Psychic damage, and the Stunned condition until the end of its next turn. Success: Half damage only.\n**Tentacle Lash.** Dexterity Saving Throw: DC 13, each creature in a 30-foot Cone. Failure: 10 (3d6) Bludgeoning damage, and the Prone condition. Success: Half damage only."
+        }
+      ],
+      "bonusActions": [
+        {
+          "name": "Catalyst (Recharge after a Short or Long Rest)",
+          "text": "Until the start of its next turn, its Speed doubles, it makes one extra Stab attack when it takes the Multiattack action, and it gains +2 AC."
+        }
+      ],
+      "reactions": [],
+      "legendaryActions": null,
+      "lair": null
+    }
+  },
+  {
+    "id": "monster.necrolisk",
+    "type": "monster",
+    "slug": "necrolisk",
+    "name": "Necrolisk",
+    "sourcePage": 518,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A burrowing drake that defiles graves to stir up restless spirits, snaring them in ghostly saliva to devour; a certain herbal concoction makes it vomit.",
+      "size": "Huge",
+      "creatureType": "Dragon",
+      "alignment": "Neutral Evil",
+      "armorClass": 17,
+      "armorDetail": null,
+      "hitPoints": 178,
+      "hitDice": "17d12 + 68",
+      "speed": {
+        "walk": 40,
+        "burrow": 40,
+        "climb": 40
+      },
+      "abilities": {
+        "strength": 22,
+        "dexterity": 13,
+        "constitution": 19,
+        "intelligence": 7,
+        "wisdom": 13,
+        "charisma": 10
+      },
+      "savingThrows": {
+        "strength": 6,
+        "dexterity": 5,
+        "constitution": 4,
+        "intelligence": -2,
+        "wisdom": 5,
+        "charisma": 0
+      },
+      "skills": {
+        "perception": 5,
+        "stealth": 5
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [
+        "necrotic"
+      ],
+      "damageImmunities": [],
+      "conditionImmunities": [
+        "frightened"
+      ],
+      "senses": "blindsight 60 ft., tremorsense 120 ft., passive Perception 15",
+      "languages": "Understands Draconic but can't speak",
+      "challengeRating": "10",
+      "experiencePoints": 5900,
+      "proficiencyBonus": 4,
+      "initiativeBonus": 1,
+      "traits": [
+        {
+          "name": "Entrapping Saliva",
+          "text": "Ignores Immunity to the Grappled and Restrained conditions of creatures with the Incorporeal Movement trait. Swallowed creatures can't pass through it via Incorporeal Movement or the Ethereal Plane, and can't teleport out of its stomach."
+        },
+        {
+          "name": "Herb Allergy",
+          "text": "If it eats a specific herbal concoction worth 25 GP (for example, poured into its stomach by a swallowed creature as a Utilize action), at the end of the turn it regurgitates everything in its stomach as if it had failed the save in its Swallow bonus action."
+        },
+        {
+          "name": "Spider Climb",
+          "text": "Climbs difficult surfaces, including ceilings, without an ability check."
+        },
+        {
+          "name": "Tunneler",
+          "text": "Can burrow through solid rock at half its Burrow Speed, leaving a 10-foot-diameter tunnel."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "text": "One Bite attack and one Claws attack."
+        },
+        {
+          "name": "Bite",
+          "text": "Melee Attack Roll: +10, reach 15 ft. Hit: 15 (2d8 + 6) Piercing damage plus 3 (1d6) Force damage. A Large or smaller target has the Grappled condition (escape DC 16), and has the Restrained condition until the grapple ends."
+        },
+        {
+          "name": "Claws",
+          "text": "Melee Attack Roll: +10, reach 10 ft. Hit: 9 (1d6 + 6) Slashing damage plus 4 (1d8) Force damage."
+        },
+        {
+          "name": "Ephemeral Spit (Recharge 5–6)",
+          "text": "Dexterity Saving Throw: DC 16, each creature in a 60-foot-long, 5-foot-wide Line. Failure: 42 (12d6) Force damage, and the Restrained condition until the end of its next turn. Success: Half damage only."
+        }
+      ],
+      "bonusActions": [
+        {
+          "name": "Swallow",
+          "text": "Dexterity Saving Throw: DC 18, one Large or smaller creature it is grappling (only one swallowed creature at a time). Failure: The target is swallowed and no longer Grappled. A swallowed creature has the Blinded and Restrained conditions, has Total Cover from outside effects, and takes 21 (6d6) Force damage at the start of each of the necrolisk's turns. If the necrolisk takes 30+ damage in one turn from the swallowed creature, it must succeed on a DC 14 Constitution save at the end of that turn or regurgitate it, Prone, within 10 feet. If the necrolisk dies, the creature is no longer Restrained and can exit the corpse using 15 feet of movement, exiting Prone."
+        }
+      ],
+      "reactions": [],
+      "legendaryActions": null,
+      "lair": null
+    }
+  },
+  {
+    "id": "monster.night-creature",
+    "type": "monster",
+    "slug": "night-creature",
+    "name": "Night Creature",
+    "sourcePage": 519,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A fiendish spirit bound into a vampire-tainted corpse, a hulking bat-like blood hunter fanatically loyal to its maker; salt-wiped weapons undo it.",
+      "size": "Large",
+      "creatureType": "Fiend",
+      "alignment": "Neutral Evil",
+      "armorClass": 15,
+      "armorDetail": null,
+      "hitPoints": 75,
+      "hitDice": "10d10 + 20",
+      "speed": {
+        "walk": 40,
+        "climb": 40
+      },
+      "abilities": {
+        "strength": 18,
+        "dexterity": 15,
+        "constitution": 14,
+        "intelligence": 8,
+        "wisdom": 12,
+        "charisma": 14
+      },
+      "savingThrows": {
+        "strength": 6,
+        "dexterity": 2,
+        "constitution": 2,
+        "intelligence": -1,
+        "wisdom": 1,
+        "charisma": 2
+      },
+      "skills": {
+        "survival": 5
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [],
+      "damageImmunities": [
+        "poison"
+      ],
+      "conditionImmunities": [
+        "charmed",
+        "exhaustion",
+        "poisoned"
+      ],
+      "senses": "darkvision 60 ft., passive Perception 11",
+      "languages": "Common plus one other language",
+      "challengeRating": "4",
+      "experiencePoints": 1100,
+      "proficiencyBonus": 2,
+      "initiativeBonus": 2,
+      "traits": [
+        {
+          "name": "Defenses",
+          "text": "Vulnerable to damage from weapons wiped with salt. Its immunity to the Charmed condition doesn't apply to its creator."
+        },
+        {
+          "name": "Blood Stalker",
+          "text": "Advantage on Wisdom checks to find or track a creature that is missing any HP."
+        },
+        {
+          "name": "Salt Susceptibility",
+          "text": "Has Vulnerability to damage from weapons wiped with salt. A creature can take a Bonus Action to wipe salt on a weapon, which stays coated for 1 minute or until it hits a creature."
+        },
+        {
+          "name": "Spider Climb",
+          "text": "Climbs difficult surfaces, including ceilings, without an ability check."
+        },
+        {
+          "name": "Sunlight Hypersensitivity",
+          "text": "Takes 20 Radiant damage if it starts its turn in sunlight; while in sunlight it has Disadvantage on attack rolls and ability checks."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "text": "One Claw attack, and uses Bite."
+        },
+        {
+          "name": "Claw",
+          "text": "Melee Attack Roll: +6, reach 5 ft. Hit: 7 (1d6 + 4) Slashing damage. A Medium or smaller target has the Grappled condition (escape DC 14) from one of two claws."
+        },
+        {
+          "name": "Bite",
+          "text": "Constitution Saving Throw: DC 14, one creature within 5 feet that is willing or has the Grappled, Incapacitated, or Restrained condition. Failure: 6 (1d4 + 4) Piercing damage plus 7 (2d6) Necrotic damage. The target's Hit Point maximum decreases by the Necrotic damage taken, and the night creature regains that many HP."
+        }
+      ],
+      "bonusActions": [
+        {
+          "name": "Shape-Shift",
+          "text": "If not in sunlight, it shape-shifts into a Medium Humanoid or back to its true form. Its statistics, other than size, are unchanged; its gear isn't transformed."
+        }
+      ],
+      "reactions": [],
+      "legendaryActions": null,
+      "lair": null
+    }
+  },
+  {
+    "id": "monster.old-ways-chosen",
+    "type": "monster",
+    "slug": "old-ways-chosen",
+    "name": "Old Ways Chosen",
+    "sourcePage": 520,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A masked devotee of forgotten gods who sings harvest blessings and sacrificial dirges; its magic is bound into its animal mask and fails without it.",
+      "size": "Medium",
+      "creatureType": "Humanoid",
+      "alignment": "Neutral",
+      "armorClass": 12,
+      "armorDetail": null,
+      "hitPoints": 88,
+      "hitDice": "16d8 + 16",
+      "speed": {
+        "walk": 40
+      },
+      "abilities": {
+        "strength": 8,
+        "dexterity": 14,
+        "constitution": 13,
+        "intelligence": 8,
+        "wisdom": 18,
+        "charisma": 16
+      },
+      "savingThrows": {
+        "strength": -1,
+        "dexterity": 2,
+        "constitution": 1,
+        "intelligence": -1,
+        "wisdom": 4,
+        "charisma": 3
+      },
+      "skills": {
+        "deception": 6,
+        "performance": 6,
+        "religion": 2
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [],
+      "damageImmunities": [],
+      "conditionImmunities": [],
+      "senses": "passive Perception 14",
+      "languages": "Common",
+      "challengeRating": "5",
+      "experiencePoints": 1800,
+      "proficiencyBonus": 3,
+      "initiativeBonus": 2,
+      "traits": [
+        {
+          "name": "Size",
+          "text": "Can be Medium or Small."
+        },
+        {
+          "name": "Gear",
+          "text": "Animal Mask, Daggers (6)."
+        },
+        {
+          "name": "Animal Mask",
+          "text": "Its animal mask channels the old gods. A creature grappling it can remove the mask as an action, or as one attack of the Attack action, with a successful DC 12 Strength (Athletics) check. Without the mask it can't cast spells, its Concentration ends, and the save DC of Songs of the Old Ways drops by 4."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "text": "Three Ritual Dagger attacks."
+        },
+        {
+          "name": "Ritual Dagger",
+          "text": "Melee or Ranged Attack Roll: +7, reach 5 ft. or range 20/60 ft. Hit: 6 (1d4 + 4) Piercing damage plus 7 (2d6) Radiant or Necrotic damage (its choice)."
+        },
+        {
+          "name": "Songs of the Old Ways (Recharge 5–6)",
+          "text": "Sings one of these songs:\n**Blessing of the Harvest.** Each creature of its choice in a 30-foot Emanation from it regains 14 (4d4 + 4) HP.\n**Song of Sacrifice.** Constitution Saving Throw: DC 14, one creature within 30 feet. Failure: 40 (9d8) Necrotic damage, and the Paralyzed condition until the end of the chosen's next turn. Success: Half damage only.\n**Wicker Chant.** Dexterity Saving Throw: DC 14, each creature of its choice in a 20-foot Emanation from it. Failure: 31 (9d6) Fire damage. Success: Half damage."
+        },
+        {
+          "name": "Spellcasting (Requires Animal Mask)",
+          "text": "Casts one of the following, with no Material components other than its Animal Mask, using Wisdom (spell save DC 15, +7 to hit with spell attacks):\n**At Will:** Druidcraft, Minor Illusion\n**2/Day Each:** Entangle, Scorching Ray (level 4 version)"
+        }
+      ],
+      "bonusActions": [
+        {
+          "name": "Jump (Requires Animal Mask)",
+          "text": "Casts Jump, using the same components and ability as Spellcasting."
+        }
+      ],
+      "reactions": [],
+      "legendaryActions": null,
+      "lair": null
+    }
+  },
+  {
+    "id": "monster.phantom-hearse",
+    "type": "monster",
+    "slug": "phantom-hearse",
+    "name": "Phantom Hearse",
+    "sourcePage": 521,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A ghostly carriage of horses and coachmen formed from tormented souls, heralded by a tolling bell, that entombs the living to haul them to the land of the dead; it can't see those who hold their breath.",
+      "size": "Huge",
+      "creatureType": "Undead",
+      "alignment": "Chaotic Evil",
+      "armorClass": 15,
+      "armorDetail": null,
+      "hitPoints": 110,
+      "hitDice": "13d12 + 26",
+      "speed": {
+        "walk": 60
+      },
+      "abilities": {
+        "strength": 6,
+        "dexterity": 15,
+        "constitution": 14,
+        "intelligence": 3,
+        "wisdom": 12,
+        "charisma": 18
+      },
+      "savingThrows": {
+        "strength": -2,
+        "dexterity": 2,
+        "constitution": 2,
+        "intelligence": -4,
+        "wisdom": 1,
+        "charisma": 4
+      },
+      "skills": {
+        "athletics": 6,
+        "perception": 5
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [
+        "acid",
+        "bludgeoning",
+        "cold",
+        "fire",
+        "lightning",
+        "piercing",
+        "slashing",
+        "thunder"
+      ],
+      "damageImmunities": [
+        "necrotic",
+        "poison"
+      ],
+      "conditionImmunities": [
+        "charmed",
+        "exhaustion",
+        "frightened",
+        "grappled",
+        "paralyzed",
+        "petrified",
+        "poisoned",
+        "prone",
+        "restrained"
+      ],
+      "senses": "darkvision 60 ft., passive Perception 15",
+      "languages": "Common plus one other language",
+      "challengeRating": "9",
+      "experiencePoints": 5000,
+      "proficiencyBonus": 4,
+      "initiativeBonus": 2,
+      "traits": [
+        {
+          "name": "Breathless Warding",
+          "text": "A creature holding its breath has the Invisible condition to the hearse. If it takes damage while doing so, it must succeed on a DC 15 Constitution save or exhale, becoming visible to the hearse until the start of its next turn, when it can hold its breath again."
+        },
+        {
+          "name": "Incorporeal Movement",
+          "text": "Can move through creatures and objects as Difficult Terrain; takes 5 (1d10) Force damage if it ends its turn inside an object."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "text": "Two Ghostly Coachman attacks; it can replace one with Trample if available."
+        },
+        {
+          "name": "Ghostly Coachman",
+          "text": "Melee or Ranged Attack Roll: +8, reach 10 ft. or range 60 ft. Hit: 13 (2d8 + 4) Cold damage, and a creature target can't regain HP until the start of the hearse's next turn."
+        },
+        {
+          "name": "Trample (Recharge 5–6)",
+          "text": "Moves in a straight line up to its Speed. Dexterity Saving Throw: DC 16, each creature whose space it enters. Failure: 10 (3d6) Cold damage; a Medium or smaller target has the Grappled condition (escape DC 14) and is Restrained until the grapple ends. Success: Half damage only."
+        },
+        {
+          "name": "Tolling Bell (1/Day)",
+          "text": "Wisdom Saving Throw: DC 16, each creature of its choice it can see in a 30-foot Emanation from it. Failure: 44 (8d10) Psychic damage, and the target's Speed is halved until the start of the hearse's next turn. Success: Half damage only."
+        }
+      ],
+      "bonusActions": [
+        {
+          "name": "Entomb",
+          "text": "Strength Saving Throw: DC 16, one creature it is grappling (up to three entombed at once). Failure: The target is sealed in a coffin inside the hearse and is no longer Grappled. An entombed creature has the Blinded and Restrained conditions, has Total Cover from outside effects, and at the start of each of the hearse's turns takes 21 (6d6) Necrotic damage and gains 1 Exhaustion level. If the hearse takes 20+ damage in one turn from an entombed creature, it must succeed on a DC 12 Constitution save at the end of that turn or release all entombed creatures, Prone, within 5 feet. If the hearse dies, entombed creatures fall Prone in its former space."
+        }
+      ],
+      "reactions": [],
+      "legendaryActions": null,
+      "lair": null
+    }
+  },
+  {
+    "id": "monster.pigeon-hag",
+    "type": "monster",
+    "slug": "pigeon-hag",
+    "name": "Pigeon Hag",
+    "sourcePage": 522,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A vain, feather-cloaked hag who infiltrates towns to twist gossip and control others; flattery leaves her flustered and helpless.",
+      "size": "Medium",
+      "creatureType": "Fey",
+      "alignment": "Neutral Evil",
+      "armorClass": 18,
+      "armorDetail": null,
+      "hitPoints": 228,
+      "hitDice": "24d8 + 120",
+      "speed": {
+        "walk": 30,
+        "fly": 60
+      },
+      "abilities": {
+        "strength": 20,
+        "dexterity": 14,
+        "constitution": 20,
+        "intelligence": 19,
+        "wisdom": 18,
+        "charisma": 22
+      },
+      "savingThrows": {
+        "strength": 5,
+        "dexterity": 2,
+        "constitution": 5,
+        "intelligence": 9,
+        "wisdom": 9,
+        "charisma": 6
+      },
+      "skills": {
+        "deception": 11,
+        "insight": 9,
+        "perception": 9,
+        "sleight-of-hand": 7
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [],
+      "damageImmunities": [],
+      "conditionImmunities": [
+        "charmed"
+      ],
+      "senses": "darkvision 120 ft., passive Perception 19",
+      "languages": "Common, Primordial (Avian), Sylvan",
+      "challengeRating": "13",
+      "experiencePoints": 10000,
+      "proficiencyBonus": 5,
+      "initiativeBonus": 7,
+      "traits": [
+        {
+          "name": "Hover",
+          "text": "It can hover."
+        },
+        {
+          "name": "Coven Magic",
+          "text": "While within 30 feet of at least two hag allies, it can cast one of these spells with no Material components, at normal casting time, using Intelligence: Augury, Find Familiar, Identify, Locate Object, Lucky Charm (lasts until cast again or dismissed), or Unseen Servant. Each spell needs a Long Rest before it can be cast this way again."
+        },
+        {
+          "name": "Disarming Vanity",
+          "text": "A creature that flatters it as an Influence action forces a DC 17 Charisma save; on a failure it has the Incapacitated condition until the end of its next turn."
+        },
+        {
+          "name": "Harrying Wings",
+          "text": "When it rolls Initiative, angry fey pigeons surround it: its enemies in a 10-foot Emanation from it have Disadvantage on ability checks and attack rolls. Doesn't function while it is Incapacitated."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "text": "Three Claw attacks; it can replace one with a use of Spellcasting (at-will spells only)."
+        },
+        {
+          "name": "Claw",
+          "text": "Melee Attack Roll: +10, reach 5 ft. Hit: 12 (2d6 + 5) Slashing damage plus 10 (3d6) Psychic damage."
+        },
+        {
+          "name": "Agonizing Cackle (1/Day)",
+          "text": "Wisdom Saving Throw: DC 19, each creature in a 60-foot Cone. Failure: 45 (10d8) Psychic damage, and the Incapacitated condition until the start of the hag's next turn. Success: Half damage only."
+        },
+        {
+          "name": "Spellcasting",
+          "text": "Casts one of the following, no Material components, using Charisma (spell save DC 19):\n**At Will:** Command (level 2 version), Hold Person, Minor Illusion, Stinking Cloud\n**1/Day Each:** Befuddlement, Dominate Person, Scrying, Word of Recall (lair as sanctuary)"
+        }
+      ],
+      "bonusActions": [
+        {
+          "name": "Shape-Shift",
+          "text": "Shape-shifts into a Small or Medium Humanoid or back to its true form. Its statistics, other than size, are unchanged; its gear isn't transformed."
+        }
+      ],
+      "reactions": [],
+      "legendaryActions": null,
+      "lair": null
+    }
+  },
+  {
+    "id": "monster.pumpkin-head",
+    "type": "monster",
+    "slug": "pumpkin-head",
+    "name": "Pumpkin Head",
+    "sourcePage": 523,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A pumpkin-headed scarecrow animated by a fiend, made in the likeness of a stolen victim whose voice and habits it mimics; a memento of that person confuses it.",
+      "size": "Medium",
+      "creatureType": "Fiend",
+      "alignment": "Chaotic Evil",
+      "armorClass": 13,
+      "armorDetail": null,
+      "hitPoints": 55,
+      "hitDice": "10d8 + 10",
+      "speed": {
+        "walk": 30
+      },
+      "abilities": {
+        "strength": 17,
+        "dexterity": 14,
+        "constitution": 13,
+        "intelligence": 6,
+        "wisdom": 10,
+        "charisma": 14
+      },
+      "savingThrows": {
+        "strength": 3,
+        "dexterity": 2,
+        "constitution": 1,
+        "intelligence": -2,
+        "wisdom": 0,
+        "charisma": 2
+      },
+      "skills": {
+        "deception": 6,
+        "stealth": 4
+      },
+      "damageVulnerabilities": [
+        "fire"
+      ],
+      "damageResistances": [
+        "necrotic"
+      ],
+      "damageImmunities": [
+        "poison"
+      ],
+      "conditionImmunities": [
+        "charmed",
+        "exhaustion",
+        "poisoned"
+      ],
+      "senses": "darkvision 60 ft., passive Perception 10",
+      "languages": "Understands Common plus one other language, but speaks only through Mimicry",
+      "challengeRating": "3",
+      "experiencePoints": 700,
+      "proficiencyBonus": 2,
+      "initiativeBonus": 2,
+      "traits": [
+        {
+          "name": "Mimicry",
+          "text": "Can mimic the voice of the person it replaced or anyone it used Personality Consumption on. A hearer recognizes the imitation only with a successful DC 14 Wisdom (Insight) check."
+        },
+        {
+          "name": "Sorrowful Memento",
+          "text": "Disadvantage on D20 Tests while it can see a creature holding a possession of the person it replaced."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "text": "One Claw attack and one Pitchfork attack, and it can use Personality Consumption if available."
+        },
+        {
+          "name": "Claw",
+          "text": "Melee Attack Roll: +5, reach 5 ft. Hit: 6 (1d6 + 3) Slashing damage plus 7 (2d6) Necrotic damage."
+        },
+        {
+          "name": "Pitchfork",
+          "text": "Melee Attack Roll: +5, reach 10 ft. Hit: 7 (1d8 + 3) Piercing damage, and it can push or pull a Medium or smaller target 5 feet."
+        },
+        {
+          "name": "Personality Consumption (Recharge 5–6)",
+          "text": "Intelligence Saving Throw: DC 12, one creature it can see within 30 feet. Failure: The target has the Stunned condition until the end of its next turn, and its Intelligence score decreases by 1d4; it dies if this reduces the score to 0. A Humanoid killed this way is replaced by a new Pumpkin Head 1d8 hours later unless its body is burned."
+        }
+      ],
+      "bonusActions": [],
+      "reactions": [],
+      "legendaryActions": null,
+      "lair": null
+    }
+  },
+  {
+    "id": "monster.reveler-of-song",
+    "type": "monster",
+    "slug": "reveler-of-song",
+    "name": "Reveler of Song",
+    "sourcePage": 525,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A shaggy, horned fiend of music and dance that plays hurdy-gurdy, drum, or bells to destructive effect and can never refuse a musical challenge.",
+      "size": "Medium",
+      "creatureType": "Fiend",
+      "alignment": "Chaotic Evil",
+      "armorClass": 15,
+      "armorDetail": null,
+      "hitPoints": 97,
+      "hitDice": "15d8 + 30",
+      "speed": {
+        "walk": 40
+      },
+      "abilities": {
+        "strength": 15,
+        "dexterity": 16,
+        "constitution": 14,
+        "intelligence": 11,
+        "wisdom": 12,
+        "charisma": 20
+      },
+      "savingThrows": {
+        "strength": 2,
+        "dexterity": 6,
+        "constitution": 2,
+        "intelligence": 0,
+        "wisdom": 1,
+        "charisma": 8
+      },
+      "skills": {
+        "acrobatics": 6,
+        "perception": 4,
+        "performance": 11
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [
+        "cold",
+        "fire"
+      ],
+      "damageImmunities": [
+        "poison",
+        "thunder"
+      ],
+      "conditionImmunities": [
+        "deafened",
+        "poisoned"
+      ],
+      "senses": "blindsight 10 ft. (Drone only), darkvision 60 ft., passive Perception 14",
+      "languages": "Common; telepathy 120 ft.",
+      "challengeRating": "6",
+      "experiencePoints": 2300,
+      "proficiencyBonus": 3,
+      "initiativeBonus": 3,
+      "traits": [
+        {
+          "name": "Compelled Contest",
+          "text": "Can't refuse a contest of skill with Musical Instruments. As an Influence action, a creature can make a Charisma (Performance) check with a Musical Instrument; the reveler must succeed on a Charisma save with a DC equal to the check's total or take 20 Psychic damage and have the Stunned condition until the end of that creature's next turn."
+        },
+        {
+          "name": "Dancing Step",
+          "text": "Doesn't provoke Opportunity Attacks when it leaves an enemy's reach."
+        },
+        {
+          "name": "Ensemble Form",
+          "text": "It has one form, Drone, Drum, or Bell, which sets its instrument (hurdy-gurdy, frame drum, or handbells) and some of its traits and actions."
+        },
+        {
+          "name": "Droning Swarm (Drone Only)",
+          "text": "Bees surround it. Constitution Saving Throw: DC 16, each creature that ends its turn in a 10-foot Emanation from it. Failure: The Poisoned condition until the end of the target's next turn."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "text": "Two Instrumental Blast attacks."
+        },
+        {
+          "name": "Instrumental Blast",
+          "text": "Melee or Ranged Attack Roll: +8, reach 5 ft. or range 90 ft. Hit: 14 (2d8 + 5) Thunder damage."
+        },
+        {
+          "name": "Infectious Rhythm (Drum Only)",
+          "text": "Wisdom Saving Throw: DC 16, up to two creatures it can see within 30 feet. Failure: 18 (4d8) Psychic damage, and the target is affected by Irresistible Dance (no Concentration needed). Success: Half damage only."
+        },
+        {
+          "name": "Stunning Clangor (Bell Only)",
+          "text": "Constitution Saving Throw: DC 16, one creature it can see within 60 feet. Failure: 40 (9d8) Thunder damage, and the Stunned condition until the end of the reveler's next turn. Success: Half damage only."
+        }
+      ],
+      "bonusActions": [],
+      "reactions": [],
+      "legendaryActions": null,
+      "lair": null
+    }
+  },
+  {
+    "id": "monster.reveler-of-stories",
+    "type": "monster",
+    "slug": "reveler-of-stories",
+    "name": "Reveler of Stories",
+    "sourcePage": 527,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A fiend born from the echoes of old tales, taking the shape of a great beast, a hero, or a witch; reciting the moral of its story saps its power.",
+      "size": "Large",
+      "creatureType": "Fiend",
+      "alignment": "Chaotic Evil",
+      "armorClass": 15,
+      "armorDetail": "AC 17 with Shield (Hero only)",
+      "hitPoints": 127,
+      "hitDice": "15d10 + 45",
+      "speed": {
+        "walk": 40
+      },
+      "abilities": {
+        "strength": 20,
+        "dexterity": 14,
+        "constitution": 16,
+        "intelligence": 14,
+        "wisdom": 15,
+        "charisma": 20
+      },
+      "savingThrows": {
+        "strength": 5,
+        "dexterity": 2,
+        "constitution": 7,
+        "intelligence": 2,
+        "wisdom": 6,
+        "charisma": 5
+      },
+      "skills": {
+        "arcana": 6,
+        "history": 6,
+        "perception": 6,
+        "performance": 13
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [
+        "cold",
+        "fire"
+      ],
+      "damageImmunities": [
+        "poison",
+        "psychic"
+      ],
+      "conditionImmunities": [
+        "charmed",
+        "poisoned"
+      ],
+      "senses": "darkvision 60 ft., truesight 120 ft. (Witch only), passive Perception 16",
+      "languages": "Common; telepathy 120 ft.",
+      "challengeRating": "9",
+      "experiencePoints": 5000,
+      "proficiencyBonus": 4,
+      "initiativeBonus": 2,
+      "traits": [
+        {
+          "name": "Form Variations",
+          "text": "**Hero only:** AC 17 (Shield), Speed 60 ft. **Witch only:** Truesight 120 ft."
+        },
+        {
+          "name": "Moral Quandary",
+          "text": "As a Bonus Action, a creature can recite the moral of a story matching its Storied Form to weaken it for 1 hour: it can't take Reactions and its AC drops by 4."
+        },
+        {
+          "name": "Storied Form",
+          "text": "It takes one form, Great Beast, Hero, or Witch, which sets some traits and the theme of stories it embodies (monsters, heroes, or wicked magicians)."
+        },
+        {
+          "name": "Terror Feeding (Witch Only)",
+          "text": "If at least one Frightened creature is within 30 feet of it at the end of its turn, it gains 15 Temporary HP."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "text": "Three Thrash attacks; it can replace one with Fabled Assault if available."
+        },
+        {
+          "name": "Thrash",
+          "text": "Melee Attack Roll: +9, reach 10 ft. Hit: 18 (3d8 + 5) Force damage."
+        },
+        {
+          "name": "Fabled Assault (Recharge 5–6)",
+          "text": "Uses the option for its Storied Form:\n**Consuming Bite (Great Beast Only).** Constitution Saving Throw: DC 17, one creature within 5 feet (with Disadvantage if the reveler is grappling it). Failure: 36 (8d8) Necrotic damage; a Huge or smaller target has the Grappled condition (escape DC 15) and is Restrained until the grapple ends. Success: Half damage only. Failure or Success: The reveler gains Temporary HP equal to the Necrotic damage dealt.\n**Heroic Charge (Hero Only).** Moves up to its Speed in a straight line without provoking Opportunity Attacks, passing through creatures at no extra cost. Strength Saving Throw: DC 17, each creature whose space it enters. Failure: 26 (4d12) Force damage, and the Prone condition. Success: Half damage only.\n**Wicked Storm (Witch Only).** Dexterity Saving Throw: DC 17, each creature in a 60-foot Cone. Failure: 27 (6d8) Lightning damage, and the Frightened condition, with Speed 0 while Frightened this way; it repeats the save at the end of each of its turns, ending the effect on a success, and succeeds automatically after 1 minute. Success: Half damage only."
+        }
+      ],
+      "bonusActions": [],
+      "reactions": [
+        {
+          "name": "Dramatic Reversal",
+          "text": "Trigger: It is hit by an attack roll. Response: +4 AC against that attack, possibly causing a miss."
+        }
+      ],
+      "legendaryActions": null,
+      "lair": null
+    }
+  },
+  {
+    "id": "monster.rotweaver",
+    "type": "monster",
+    "slug": "rotweaver",
+    "name": "Rotweaver",
+    "sourcePage": 528,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "An antlered fey caretaker corrupted by rot, serving powers of blight as acolyte and hunter; iron bindings sap its strength.",
+      "size": "Medium",
+      "creatureType": "Fey",
+      "alignment": "Chaotic Evil",
+      "armorClass": 13,
+      "armorDetail": null,
+      "hitPoints": 38,
+      "hitDice": "7d8 + 7",
+      "speed": {
+        "walk": 40
+      },
+      "abilities": {
+        "strength": 16,
+        "dexterity": 15,
+        "constitution": 13,
+        "intelligence": 10,
+        "wisdom": 16,
+        "charisma": 8
+      },
+      "savingThrows": {
+        "strength": 3,
+        "dexterity": 2,
+        "constitution": 1,
+        "intelligence": 0,
+        "wisdom": 3,
+        "charisma": -1
+      },
+      "skills": {},
+      "damageVulnerabilities": [],
+      "damageResistances": [],
+      "damageImmunities": [
+        "necrotic",
+        "poison"
+      ],
+      "conditionImmunities": [
+        "poisoned"
+      ],
+      "senses": "darkvision 60 ft., passive Perception 13",
+      "languages": "Common, Sylvan",
+      "challengeRating": "1",
+      "experiencePoints": 200,
+      "proficiencyBonus": 2,
+      "initiativeBonus": 2,
+      "traits": [
+        {
+          "name": "Fungal Step",
+          "text": "Ignores Difficult Terrain created by plants or fungi."
+        },
+        {
+          "name": "Hunting Horn",
+          "text": "Carries a hunting horn (AC 16, HP 10, Immunity to Necrotic, Poison, and Psychic damage)."
+        },
+        {
+          "name": "Iron Binding",
+          "text": "While iron is wrapped around part of its body, such as an iron bracelet, Manacles, or Chain (each treated as applying Manacles), on its turn it can move, take an action, or take a Bonus Action, but not all three."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Staff",
+          "text": "Melee Attack Roll: +5, reach 5 ft. Hit: 7 (1d8 + 3) Necrotic damage."
+        },
+        {
+          "name": "Call the Rot (Requires Hunting Horn; Recharge 5–6)",
+          "text": "Constitution Saving Throw: DC 13, each creature in a 30-foot Cone. Failure: 11 (2d10) Necrotic damage, and the Poisoned condition until the end of its next turn. Success: Half damage only. Failure or Success: The call is audible out to 300 feet, and plants (that aren't creatures) in the Cone die of fungus and rot."
+        }
+      ],
+      "bonusActions": [],
+      "reactions": [],
+      "legendaryActions": null,
+      "lair": null
+    }
+  },
+  {
+    "id": "monster.serum-brute",
+    "type": "monster",
+    "slug": "serum-brute",
+    "name": "Serum Brute",
+    "sourcePage": 529,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A cursed, three-eyed giant whose sewn-shut eyes contain its curse, pumped full of alchemical stimulants and fiercely loyal to anyone who eases its pain.",
+      "size": "Large",
+      "creatureType": "Giant",
+      "alignment": "Neutral",
+      "armorClass": 16,
+      "armorDetail": null,
+      "hitPoints": 115,
+      "hitDice": "11d10 + 55",
+      "speed": {
+        "walk": 40
+      },
+      "abilities": {
+        "strength": 21,
+        "dexterity": 19,
+        "constitution": 20,
+        "intelligence": 9,
+        "wisdom": 14,
+        "charisma": 9
+      },
+      "savingThrows": {
+        "strength": 5,
+        "dexterity": 4,
+        "constitution": 5,
+        "intelligence": -1,
+        "wisdom": 2,
+        "charisma": -1
+      },
+      "skills": {
+        "athletics": 8,
+        "perception": 5
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [],
+      "damageImmunities": [],
+      "conditionImmunities": [],
+      "senses": "blindsight 60 ft. (blind beyond this radius unless Unleashed Eyes is active), passive Perception 15",
+      "languages": "Common, Giant, Sylvan",
+      "challengeRating": "6",
+      "experiencePoints": 2300,
+      "proficiencyBonus": 3,
+      "initiativeBonus": 4,
+      "traits": [
+        {
+          "name": "Curse Dependent",
+          "text": "If targeted by Remove Curse or similar magic, it loses its Blindsight, Withering Eye, and Cursed Gaze until it finishes a Long Rest."
+        },
+        {
+          "name": "Stimulant Rush",
+          "text": "At the start of its turn it picks one option, not the same one twice in a row:\n**Catalyst Infusion.** Until the start of its next turn, its Speed is 50 ft., it doesn't provoke Opportunity Attacks when leaving an enemy's reach, and its Long Jump is up to 30 feet and High Jump up to 15 feet, with or without a running start.\n**Caustic Secretion.** Until the start of its next turn, its Fist deals an extra 11 (2d10) Acid damage.\n**Stim Boost.** It gains 10 Temporary HP."
+        },
+        {
+          "name": "Unleashed Eyes (1/Day)",
+          "text": "When Bloodied, its sealed eyes tear open: it is no longer blind beyond 60 feet and can use Withering Eye and Cursed Gaze until it finishes a Long Rest, when its eyes seal again."
+        },
+        {
+          "name": "Withering Eye (Unleashed Eyes Only)",
+          "text": "When it moves within 5 feet of a creature, that creature takes 4 (1d8) Psychic damage (once per turn per creature)."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "text": "Two Fist attacks, and it can use Cursed Gaze if available."
+        },
+        {
+          "name": "Fist",
+          "text": "Melee Attack Roll: +8, reach 10 ft. Hit: 9 (1d8 + 5) Bludgeoning damage, plus an extra 11 (2d10) Acid damage if Caustic Secretion is active."
+        },
+        {
+          "name": "Cursed Gaze (Unleashed Eyes Only)",
+          "text": "Wisdom Saving Throw: DC 16, each creature in a 30-foot Cone. Failure: 9 (2d8) Psychic damage, and the Frightened condition until the start of the brute's next turn. Success: Half damage only."
+        }
+      ],
+      "bonusActions": [],
+      "reactions": [
+        {
+          "name": "Devotion",
+          "text": "Trigger: An ally within 5 feet takes damage. Response: The ally has Resistance to that damage, and the brute takes Psychic damage equal to the damage the ally takes."
+        }
+      ],
+      "legendaryActions": null,
+      "lair": null
+    }
+  },
+  {
+    "id": "monster.shrouded",
+    "type": "monster",
+    "slug": "shrouded",
+    "name": "Shrouded",
+    "sourcePage": 530,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A mindless spirit of the dead twisted by the deathly mist called the Shroud, whispering a victim's failings as it engulfs and drains them; iron lines bar it.",
+      "size": "Medium",
+      "creatureType": "Undead",
+      "alignment": "Chaotic Evil",
+      "armorClass": 13,
+      "armorDetail": null,
+      "hitPoints": 33,
+      "hitDice": "6d8 + 6",
+      "speed": {
+        "walk": 5,
+        "fly": 30
+      },
+      "abilities": {
+        "strength": 5,
+        "dexterity": 14,
+        "constitution": 12,
+        "intelligence": 6,
+        "wisdom": 12,
+        "charisma": 16
+      },
+      "savingThrows": {
+        "strength": -3,
+        "dexterity": 2,
+        "constitution": 1,
+        "intelligence": -2,
+        "wisdom": 1,
+        "charisma": 3
+      },
+      "skills": {
+        "perception": 3,
+        "stealth": 4
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [
+        "acid",
+        "bludgeoning",
+        "cold",
+        "fire",
+        "lightning",
+        "piercing",
+        "slashing",
+        "thunder"
+      ],
+      "damageImmunities": [
+        "necrotic",
+        "poison"
+      ],
+      "conditionImmunities": [
+        "charmed",
+        "exhaustion",
+        "frightened",
+        "grappled",
+        "paralyzed",
+        "petrified",
+        "prone",
+        "restrained"
+      ],
+      "senses": "blindsight 60 ft., passive Perception 13",
+      "languages": "Common plus one other language",
+      "challengeRating": "4",
+      "experiencePoints": 1100,
+      "proficiencyBonus": 2,
+      "initiativeBonus": 3,
+      "traits": [
+        {
+          "name": "Hover",
+          "text": "It can hover."
+        },
+        {
+          "name": "Mist Form",
+          "text": "Can enter and stop in another creature's space, and pass through a gap 1 inch wide without spending extra movement."
+        },
+        {
+          "name": "Corrupting Mist",
+          "text": "Constitution Saving Throw: DC 13, a creature that starts its turn in the shrouded's space. Failure: 10 (3d6) Necrotic damage. Success: Half damage. Failure or Success: A Humanoid killed by this damage rises as a new shrouded at the start of the shrouded's next turn, acting on that Initiative; it can't be returned to life until the new shrouded is destroyed."
+        },
+        {
+          "name": "Graveyard Warding",
+          "text": "Can't move through a space with a barrier or line of iron, such as a wrought-iron fence or a line of iron filings; the barrier extends 1 mile above the iron."
+        },
+        {
+          "name": "Variation",
+          "text": "It is one of three variants, Devourer, Reaper, or Whisperer, which grants one extra action option."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "text": "Two melee attacks."
+        },
+        {
+          "name": "Corrupting Touch",
+          "text": "Melee Attack Roll: +5, reach 5 ft. Hit: 6 (1d6 + 3) Necrotic damage."
+        },
+        {
+          "name": "Consuming Bite (Devourer Only)",
+          "text": "Melee Attack Roll: +5, reach 10 ft. Hit: 5 (1d4 + 3) Bludgeoning damage. A Medium or smaller target has the Grappled condition (escape DC 13); at the start of each of its turns while Grappled it takes 10 (3d6) Necrotic damage, and the shrouded regains that many HP."
+        },
+        {
+          "name": "Scythe (Reaper Only)",
+          "text": "Melee Attack Roll: +5, reach 5 ft. Hit: 6 (1d6 + 3) Slashing damage plus 10 (3d6) Necrotic damage, and a creature target can't regain HP until the start of the shrouded's next turn."
+        },
+        {
+          "name": "Toxic Thoughts (Whisperer Only)",
+          "text": "Intelligence Saving Throw: DC 13, each creature that isn't a Construct or Undead in a 30-foot Emanation from the shrouded. Failure: 7 (2d6) Psychic damage, and the Frightened condition until the start of the shrouded's next turn. Success: Half damage only."
+        }
+      ],
+      "bonusActions": [],
+      "reactions": [],
+      "legendaryActions": null,
+      "lair": null
+    }
+  },
+  {
+    "id": "monster.skitterswarm",
+    "type": "monster",
+    "slug": "skitterswarm",
+    "name": "Skitterswarm",
+    "sourcePage": 531,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A squirming mass of fey centipedes that spreads flesh-rotting sickness, often serving centipede hags; it can't resist burrowing into Humanoid corpses.",
+      "size": "Medium",
+      "creatureType": "Fey",
+      "alignment": "Neutral",
+      "armorClass": 12,
+      "armorDetail": null,
+      "hitPoints": 19,
+      "hitDice": "3d8 + 6",
+      "speed": {
+        "walk": 30
+      },
+      "abilities": {
+        "strength": 15,
+        "dexterity": 14,
+        "constitution": 14,
+        "intelligence": 7,
+        "wisdom": 10,
+        "charisma": 8
+      },
+      "savingThrows": {
+        "strength": 2,
+        "dexterity": 2,
+        "constitution": 2,
+        "intelligence": -2,
+        "wisdom": 0,
+        "charisma": -1
+      },
+      "skills": {},
+      "damageVulnerabilities": [],
+      "damageResistances": [
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ],
+      "damageImmunities": [],
+      "conditionImmunities": [
+        "charmed",
+        "frightened",
+        "grappled",
+        "paralyzed",
+        "petrified",
+        "prone",
+        "restrained",
+        "stunned"
+      ],
+      "senses": "blindsight 20 ft., passive Perception 10",
+      "languages": "Understands Common and Sylvan but can't speak",
+      "challengeRating": "1/2",
+      "experiencePoints": 100,
+      "proficiencyBonus": 2,
+      "initiativeBonus": 2,
+      "traits": [
+        {
+          "name": "Body Burrowing",
+          "text": "If it sees a Humanoid corpse at the start of its turn, it must move up to its Speed toward it. Once in the corpse's space, it stays there for 1 hour, after which the flesh putrefies."
+        },
+        {
+          "name": "Swarm",
+          "text": "A Medium swarm of Tiny fey. It can occupy another creature's space and vice versa, and move through any opening large enough for a Tiny centipede. It can't regain HP or gain Temporary HP."
+        },
+        {
+          "name": "Vile Vermin",
+          "text": "Constitution Saving Throw: DC 12, any creature that starts its turn in the swarm's space. Failure: The target contracts a magical contagion: it can't regain HP, and it repeats the save after each Long Rest or when targeted by an effect that ends the Poisoned condition, recovering on a success. Success: The target is immune to all skitterswarms' Vile Vermin for 24 hours."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Infesting Bite",
+          "text": "Melee Attack Roll: +4, reach 5 ft. Hit: 7 (2d6) Piercing damage, or 3 (1d6) Piercing damage if the swarm is Bloodied. A creature target is infested by a centipede, taking 3 (1d6) Necrotic damage at the start of each of its turns until it regains HP or is targeted by an effect that ends the Poisoned condition."
+        }
+      ],
+      "bonusActions": [],
+      "reactions": [],
+      "legendaryActions": null,
+      "lair": null
+    }
+  },
+  {
+    "id": "monster.soulfire-stoker",
+    "type": "monster",
+    "slug": "soulfire-stoker",
+    "name": "Soulfire Stoker",
+    "sourcePage": 532,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A fire elemental spirit of ghostly flame and phantom iron born in furnaces that burn bodies or souls; it is compelled to incinerate any corpse it sees.",
+      "size": "Medium",
+      "creatureType": "Elemental",
+      "alignment": "Neutral",
+      "armorClass": 14,
+      "armorDetail": null,
+      "hitPoints": 59,
+      "hitDice": "7d8 + 28",
+      "speed": {
+        "walk": 40
+      },
+      "abilities": {
+        "strength": 6,
+        "dexterity": 16,
+        "constitution": 18,
+        "intelligence": 9,
+        "wisdom": 12,
+        "charisma": 7
+      },
+      "savingThrows": {
+        "strength": -2,
+        "dexterity": 3,
+        "constitution": 4,
+        "intelligence": -1,
+        "wisdom": 1,
+        "charisma": -2
+      },
+      "skills": {
+        "perception": 3
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ],
+      "damageImmunities": [
+        "fire",
+        "poison"
+      ],
+      "conditionImmunities": [
+        "exhaustion",
+        "grappled",
+        "paralyzed",
+        "petrified",
+        "poisoned",
+        "prone",
+        "restrained",
+        "unconscious"
+      ],
+      "senses": "darkvision 60 ft., passive Perception 13",
+      "languages": "Primordial (Ignan)",
+      "challengeRating": "4",
+      "experiencePoints": 1100,
+      "proficiencyBonus": 2,
+      "initiativeBonus": 3,
+      "traits": [
+        {
+          "name": "Corpse Fuel",
+          "text": "If it sees a corpse at the start of its turn, it must move as far as it can into the corpse's space and use its action to burn it: Medium or smaller corpses become ash, and larger ones shrink by one size."
+        },
+        {
+          "name": "Fire Form",
+          "text": "Can pass through a gap 1 inch wide without spending extra movement, and can enter and stop in a creature's space. The first time it enters a creature's space on a turn, that creature takes 4 (1d8) Fire damage."
+        },
+        {
+          "name": "Illumination",
+          "text": "Sheds Dim Light in a 30-foot radius."
+        },
+        {
+          "name": "Soul Burn",
+          "text": "At the end of each of its turns, each creature in a 5-foot Emanation from it takes 4 (1d8) Necrotic damage."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "text": "Two Sear attacks."
+        },
+        {
+          "name": "Sear",
+          "text": "Melee Attack Roll: +5, reach 5 ft. Hit: 7 (1d8 + 3) Fire damage, and the target has Disadvantage on its next attack roll before the start of the stoker's next turn."
+        }
+      ],
+      "bonusActions": [
+        {
+          "name": "Spectral Steam (Recharge 5–6)",
+          "text": "Dexterity Saving Throw: DC 13, each creature in a 30-foot Cone. Failure: For 1 minute, the target sheds Dim Light in a 10-foot radius and can't benefit from the Invisible condition."
+        }
+      ],
+      "reactions": [],
+      "legendaryActions": null,
+      "lair": null
+    }
+  },
+  {
+    "id": "monster.squabswarm",
+    "type": "monster",
+    "slug": "squabswarm",
+    "name": "Squabswarm",
+    "sourcePage": 533,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A flock of fey pigeons used by hags as spies, messengers, and trackers; they can't resist a delivery request.",
+      "size": "Medium",
+      "creatureType": "Fey",
+      "alignment": "Neutral",
+      "armorClass": 12,
+      "armorDetail": null,
+      "hitPoints": 19,
+      "hitDice": "3d8 + 6",
+      "speed": {
+        "walk": 30,
+        "fly": 60
+      },
+      "abilities": {
+        "strength": 12,
+        "dexterity": 14,
+        "constitution": 14,
+        "intelligence": 5,
+        "wisdom": 13,
+        "charisma": 8
+      },
+      "savingThrows": {
+        "strength": 1,
+        "dexterity": 2,
+        "constitution": 2,
+        "intelligence": -3,
+        "wisdom": 1,
+        "charisma": -1
+      },
+      "skills": {
+        "perception": 5,
+        "survival": 5
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ],
+      "damageImmunities": [],
+      "conditionImmunities": [
+        "charmed",
+        "frightened",
+        "grappled",
+        "paralyzed",
+        "petrified",
+        "prone",
+        "restrained",
+        "stunned"
+      ],
+      "senses": "darkvision 60 ft., passive Perception 15",
+      "languages": "Understands Common and Sylvan but can't speak",
+      "challengeRating": "1/2",
+      "experiencePoints": 100,
+      "proficiencyBonus": 2,
+      "initiativeBonus": 2,
+      "traits": [
+        {
+          "name": "Compelled Delivery",
+          "text": "As an Influence action, a creature can direct it to deliver a letter or parcel (which the creature provides) to a recipient the creature knows. The swarm has the Charmed condition until it delivers the item or takes damage, and while so Charmed must deliver it if it knows where the recipient is."
+        },
+        {
+          "name": "Swarm",
+          "text": "A Medium swarm of Tiny fey. It can occupy another creature's space and vice versa, and move through any opening large enough for a Tiny pigeon. It can't regain HP or gain Temporary HP."
+        },
+        {
+          "name": "Unerring Delivery",
+          "text": "While tasked with delivering to a creature, it knows the distance and direction to that creature if they're on the same plane."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Peck",
+          "text": "Melee Attack Roll: +4, reach 5 ft. Hit: 5 (2d4) Piercing damage, or 2 (1d4) Piercing damage if the swarm is Bloodied. If the swarm isn't Bloodied, a creature target has the Charmed condition until the start of the swarm's next turn."
+        }
+      ],
+      "bonusActions": [],
+      "reactions": [
+        {
+          "name": "Many Eyes, One Voice (1/Day)",
+          "text": "Trigger: A creature that tasked it with a delivery, on the same plane, takes an action to see through it. Response: The swarm becomes a scrying sensor as if that creature cast Scrying, and the creature can speak through the swarm for the duration."
+        }
+      ],
+      "legendaryActions": null,
+      "lair": null
+    }
+  },
+  {
+    "id": "monster.vermin-familiar",
+    "type": "monster",
+    "slug": "vermin-familiar",
+    "name": "Vermin Familiar",
+    "sourcePage": 534,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A capricious fey spirit incarnated as a centipede, pigeon, or weasel that serves spellcasters, especially vermin hags; it is terrified of dogs.",
+      "size": "Tiny",
+      "creatureType": "Fey",
+      "alignment": "Neutral Evil",
+      "armorClass": 14,
+      "armorDetail": null,
+      "hitPoints": 31,
+      "hitDice": "7d4 + 14",
+      "speed": {
+        "walk": 30,
+        "climb": 30,
+        "burrow": 30,
+        "fly": 60
+      },
+      "abilities": {
+        "strength": 6,
+        "dexterity": 19,
+        "constitution": 14,
+        "intelligence": 6,
+        "wisdom": 16,
+        "charisma": 15
+      },
+      "savingThrows": {
+        "strength": 0,
+        "dexterity": 4,
+        "constitution": 2,
+        "intelligence": -2,
+        "wisdom": 3,
+        "charisma": 4
+      },
+      "skills": {
+        "deception": 6,
+        "perception": 5,
+        "stealth": 8
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [],
+      "damageImmunities": [],
+      "conditionImmunities": [],
+      "senses": "blindsight 30 ft. (Pigeon only), darkvision 60 ft., tremorsense 30 ft. (Centipede only), passive Perception 15",
+      "languages": "Common, Sylvan",
+      "challengeRating": "2",
+      "experiencePoints": 450,
+      "proficiencyBonus": 2,
+      "initiativeBonus": 4,
+      "traits": [
+        {
+          "name": "Form Speeds",
+          "text": "Burrow Speed only as a Centipede or Weasel; Fly Speed only as a Pigeon."
+        },
+        {
+          "name": "Disparate Incarnation",
+          "text": "It takes a pest-like body, Centipede, Pigeon, or Weasel, which determines some of its traits and actions."
+        },
+        {
+          "name": "Fear of Canines",
+          "text": "If it sees a dog, wolf, or other canine at the start of its turn, it has the Frightened condition until the start of its next turn, and Disadvantage on saving throws while Frightened this way."
+        },
+        {
+          "name": "Flyby (Pigeon Only)",
+          "text": "Doesn't provoke Opportunity Attacks when it flies out of an enemy's reach."
+        },
+        {
+          "name": "Spider Climb (Centipede Only)",
+          "text": "Climbs difficult surfaces, including ceilings, without an ability check."
+        },
+        {
+          "name": "Vermin Telepathy",
+          "text": "Can magically control, by telepathy, Beasts and swarms matching its incarnation (centipedes, pigeons, weasels, their giant versions, and Boogleswarms, Skitterswarms, and Squabswarms) within 120 feet."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "text": "Two Rend attacks."
+        },
+        {
+          "name": "Rend",
+          "text": "Melee Attack Roll: +6, reach 5 ft. Hit: 7 (1d6 + 4) Piercing damage plus 3 (1d6) Psychic damage."
+        },
+        {
+          "name": "Incarnated Assault (Recharge 5–6)",
+          "text": "Uses the option for its incarnation:\n**Confounding Scratch (Weasel Only).** Charisma Saving Throw: DC 12, one creature it can see within 5 feet. Failure: 21 (6d6) Necrotic damage, and the target is affected by Confusion until the start of the familiar's next turn. Success: Half damage only.\n**Infectious Sting (Centipede Only).** Constitution Saving Throw: DC 12, one creature it can see within 5 feet. Failure: 10 (3d6) Poison damage, and the Poisoned condition until the end of the familiar's next turn; while Poisoned this way it has the Paralyzed condition. Success: Half damage only.\n**Terrifying Flutter (Pigeon Only).** Wisdom Saving Throw: DC 12, one creature it can see within 5 feet. Failure: 21 (6d6) Psychic damage, and the Frightened condition until the end of the familiar's next turn; the target must spend its movement getting as far from the familiar as it can by the safest route. Success: Half damage only."
+        },
+        {
+          "name": "Invisibility",
+          "text": "Casts Invisibility on itself, no spell components, using Wisdom."
+        }
+      ],
+      "bonusActions": [],
+      "reactions": [],
+      "legendaryActions": null,
+      "lair": null
+    }
+  },
+  {
+    "id": "monster.vermin-infestation",
+    "type": "monster",
+    "slug": "vermin-infestation",
+    "name": "Vermin Infestation",
+    "sourcePage": 535,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A frenzied, rare swarm of fey centipedes, pigeons, and weasels that tear at foes and at each other; a clever lie can turn them on themselves.",
+      "size": "Medium",
+      "creatureType": "Fey",
+      "alignment": "Chaotic Evil",
+      "armorClass": 14,
+      "armorDetail": null,
+      "hitPoints": 39,
+      "hitDice": "6d8 + 12",
+      "speed": {
+        "walk": 30,
+        "climb": 30,
+        "burrow": 30
+      },
+      "abilities": {
+        "strength": 14,
+        "dexterity": 19,
+        "constitution": 14,
+        "intelligence": 6,
+        "wisdom": 16,
+        "charisma": 15
+      },
+      "savingThrows": {
+        "strength": 4,
+        "dexterity": 4,
+        "constitution": 2,
+        "intelligence": -2,
+        "wisdom": 3,
+        "charisma": 4
+      },
+      "skills": {
+        "deception": 6,
+        "perception": 5,
+        "stealth": 8
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [
+        "bludgeoning",
+        "piercing",
+        "slashing"
+      ],
+      "damageImmunities": [],
+      "conditionImmunities": [
+        "charmed",
+        "frightened",
+        "grappled",
+        "paralyzed",
+        "petrified",
+        "prone",
+        "restrained",
+        "stunned"
+      ],
+      "senses": "blindsight 30 ft., darkvision 60 ft., tremorsense 30 ft., passive Perception 15",
+      "languages": "Common, Sylvan",
+      "challengeRating": "3",
+      "experiencePoints": 700,
+      "proficiencyBonus": 2,
+      "initiativeBonus": 4,
+      "traits": [
+        {
+          "name": "Infighting",
+          "text": "As an Influence action, a creature that suggests the swarm's members are plotting against each other and succeeds on a DC 15 Charisma (Deception) check deals 10 Necrotic damage to the swarm."
+        },
+        {
+          "name": "Spider Climb",
+          "text": "Climbs difficult surfaces, including ceilings, without an ability check."
+        },
+        {
+          "name": "Swarm",
+          "text": "A Medium swarm of Tiny fey. It can occupy another creature's space and vice versa, and fit through any opening large enough for a Tiny creature. It can't regain HP or gain Temporary HP."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Shred",
+          "text": "Melee or Ranged Attack Roll: +6, reach 5 ft. or range 20/60 ft. Hit: 14 (4d4 + 4) Piercing damage, or 9 (2d4 + 4) Piercing damage if the swarm is Bloodied. A Medium or smaller target in the swarm's space has the Grappled condition (escape DC 14); the swarm can grapple only one creature at a time. At the start of each of the Grappled target's turns, roll 1d6:\n**1–2: Centipede Sting.** 4 (1d8) Poison damage, and the Poisoned condition until the start of its next turn.\n**3–4: Pigeon Cry.** 10 (3d6) Psychic damage.\n**5–6: Weasel Drain.** 5 (1d10) Necrotic damage, and its Hit Point maximum decreases by the Necrotic damage taken."
+        }
+      ],
+      "bonusActions": [],
+      "reactions": [],
+      "legendaryActions": null,
+      "lair": null
+    }
+  },
+  {
+    "id": "monster.wayward-haint",
+    "type": "monster",
+    "slug": "wayward-haint",
+    "name": "Wayward Haint",
+    "sourcePage": 536,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A restless ghost bound by unfinished business, endlessly repeating the motions of its sorrow and lashing out with crushing regret; it can be trapped in an empty bottle.",
+      "size": "Medium",
+      "creatureType": "Undead",
+      "alignment": "Neutral",
+      "armorClass": 11,
+      "armorDetail": null,
+      "hitPoints": 13,
+      "hitDice": "3d8",
+      "speed": {
+        "walk": 5,
+        "fly": 30
+      },
+      "abilities": {
+        "strength": 9,
+        "dexterity": 13,
+        "constitution": 10,
+        "intelligence": 10,
+        "wisdom": 14,
+        "charisma": 14
+      },
+      "savingThrows": {
+        "strength": -1,
+        "dexterity": 1,
+        "constitution": 0,
+        "intelligence": 0,
+        "wisdom": 2,
+        "charisma": 4
+      },
+      "skills": {
+        "perception": 4,
+        "stealth": 3
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [
+        "acid",
+        "bludgeoning",
+        "cold",
+        "fire",
+        "lightning",
+        "piercing",
+        "slashing",
+        "thunder"
+      ],
+      "damageImmunities": [
+        "poison"
+      ],
+      "conditionImmunities": [
+        "charmed",
+        "exhaustion",
+        "grappled",
+        "paralyzed",
+        "petrified",
+        "poisoned",
+        "prone",
+        "restrained"
+      ],
+      "senses": "darkvision 60 ft., passive Perception 14",
+      "languages": "Common plus one other language",
+      "challengeRating": "1",
+      "experiencePoints": 200,
+      "proficiencyBonus": 2,
+      "initiativeBonus": 1,
+      "traits": [
+        {
+          "name": "Hover",
+          "text": "It can hover."
+        },
+        {
+          "name": "Bottle Trap",
+          "text": "When it enters the space of an upright, empty bottle, it must succeed on a DC 16 Charisma save or be drawn inside as a cork or stopper appears. Trapped, it can see and hear out to 10 feet and be heard within that range; it is freed if the bottle breaks or another creature opens it."
+        },
+        {
+          "name": "Incorporeal Movement",
+          "text": "Can move through creatures and objects as Difficult Terrain; takes 5 (1d10) Force damage if it ends its turn inside a solid object."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Draining Regret",
+          "text": "Melee Attack Roll: +4, reach 5 ft. Hit: 10 (3d6) Psychic damage, and the target gains 1 Exhaustion level (this can't raise it above 5). All Exhaustion from this attack ends when the target finishes a Short or Long Rest or receives Lesser Restoration or similar magic."
+        }
+      ],
+      "bonusActions": [],
+      "reactions": [],
+      "legendaryActions": null,
+      "lair": null
+    }
+  },
+  {
+    "id": "monster.weasel-hag",
+    "type": "monster",
+    "slug": "weasel-hag",
+    "name": "Weasel Hag",
+    "sourcePage": 537,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A tooth-bedecked fey hag who sows nightmares and temptation, using weasels and boogleswarms as spies and thieves; she can't refuse a freely given tooth.",
+      "size": "Medium",
+      "creatureType": "Fey",
+      "alignment": "Neutral Evil",
+      "armorClass": 15,
+      "armorDetail": null,
+      "hitPoints": 82,
+      "hitDice": "11d8 + 33",
+      "speed": {
+        "walk": 30
+      },
+      "abilities": {
+        "strength": 18,
+        "dexterity": 16,
+        "constitution": 16,
+        "intelligence": 13,
+        "wisdom": 14,
+        "charisma": 16
+      },
+      "savingThrows": {
+        "strength": 4,
+        "dexterity": 3,
+        "constitution": 6,
+        "intelligence": 1,
+        "wisdom": 5,
+        "charisma": 3
+      },
+      "skills": {
+        "deception": 7,
+        "insight": 6,
+        "perception": 4,
+        "stealth": 5
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [
+        "psychic"
+      ],
+      "damageImmunities": [],
+      "conditionImmunities": [
+        "frightened"
+      ],
+      "senses": "darkvision 120 ft., passive Perception 14",
+      "languages": "Common, Infernal, Sylvan",
+      "challengeRating": "4",
+      "experiencePoints": 1100,
+      "proficiencyBonus": 2,
+      "initiativeBonus": 5,
+      "traits": [
+        {
+          "name": "Biting Gift",
+          "text": "If a creature willingly offers her one of its teeth, she must accept and has the Charmed condition for 24 hours, or until that creature or its allies damage her or force her to make a save."
+        },
+        {
+          "name": "Coven Magic",
+          "text": "While within 30 feet of at least two hag allies, she can cast one of these spells with no Material components, at normal casting time, using Intelligence: Augury, Find Familiar, Identify, Locate Object, Lucky Charm (lasts until cast again or dismissed), or Unseen Servant. Each spell needs a Long Rest before it can be cast this way again."
+        },
+        {
+          "name": "Magic Resistance",
+          "text": "Advantage on saving throws against spells and other magical effects."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "text": "One Bite attack, and uses Spellcasting (at-will spells only)."
+        },
+        {
+          "name": "Bite",
+          "text": "Melee Attack Roll: +6, reach 5 ft. Hit: 8 (1d8 + 4) Piercing damage plus 10 (3d6) Psychic damage."
+        },
+        {
+          "name": "Spellcasting",
+          "text": "Casts one of the following, no Material components, using Charisma (spell save DC 13):\n**At Will:** Blindness/Deafness, Detect Magic, Ray of Enfeeblement\n**1/Day Each:** Confusion, Dream"
+        },
+        {
+          "name": "Waking Terrors (Recharge 5–6)",
+          "text": "Wisdom Saving Throw: DC 13, one creature she can see within 30 feet (with Disadvantage if she has one of its teeth). Failure: 21 (6d6) Psychic damage, and the Frightened condition; while Frightened this way it sees its allies as nightmare-born enemies, though it isn't compelled to harm them. It repeats the save at the end of each of its turns, ending the effect on a success, and succeeds automatically after 1 minute. Success: Half damage only."
+        }
+      ],
+      "bonusActions": [
+        {
+          "name": "Shape-Shift",
+          "text": "Shape-shifts into a Tiny weasel (Speed 30 ft., Climb 30 ft.), a Small or Medium Humanoid, or back to her true form. Other than size and weasel Speed, her statistics are unchanged; her gear isn't transformed."
+        }
+      ],
+      "reactions": [],
+      "legendaryActions": null,
+      "lair": null
+    }
+  },
+  {
+    "id": "monster.wellwyrm",
+    "type": "monster",
+    "slug": "wellwyrm",
+    "name": "Wellwyrm",
+    "sourcePage": 538,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A fey-touched serpent that lurks in wells and watering holes to coil around victims and drag them under to drown; the sound of a hunting horn panics it.",
+      "size": "Large",
+      "creatureType": "Dragon",
+      "alignment": "Chaotic Evil",
+      "armorClass": 16,
+      "armorDetail": null,
+      "hitPoints": 153,
+      "hitDice": "18d10 + 54",
+      "speed": {
+        "walk": 40,
+        "burrow": 40,
+        "swim": 60
+      },
+      "abilities": {
+        "strength": 19,
+        "dexterity": 16,
+        "constitution": 17,
+        "intelligence": 5,
+        "wisdom": 14,
+        "charisma": 9
+      },
+      "savingThrows": {
+        "strength": 4,
+        "dexterity": 3,
+        "constitution": 3,
+        "intelligence": -3,
+        "wisdom": 2,
+        "charisma": -1
+      },
+      "skills": {
+        "athletics": 8,
+        "perception": 6,
+        "stealth": 7
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [
+        "bludgeoning",
+        "piercing"
+      ],
+      "damageImmunities": [],
+      "conditionImmunities": [],
+      "senses": "blindsight 10 ft., darkvision 60 ft., passive Perception 16",
+      "languages": "Understands Sylvan but can't speak",
+      "challengeRating": "9",
+      "experiencePoints": 5000,
+      "proficiencyBonus": 4,
+      "initiativeBonus": 3,
+      "traits": [
+        {
+          "name": "Amphibious",
+          "text": "Can breathe air and water."
+        },
+        {
+          "name": "Hunting Terror",
+          "text": "When it hears a creature play a horn or similar Musical Instrument, it has the Frightened condition until the end of its next turn."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "text": "One Bite attack, and uses Constrict."
+        },
+        {
+          "name": "Bite",
+          "text": "Melee Attack Roll: +8, reach 10 ft. Hit: 15 (2d10 + 4) Piercing damage plus 21 (6d6) Poison damage."
+        },
+        {
+          "name": "Constrict",
+          "text": "Strength Saving Throw: DC 16, one Medium or smaller creature it can see within 5 feet. Failure: 13 (2d8 + 4) Bludgeoning damage, and the Grappled condition (escape DC 14), with the Restrained condition until the grapple ends. Moving with this grapple costs the wellwyrm no extra movement."
+        }
+      ],
+      "bonusActions": [],
+      "reactions": [],
+      "legendaryActions": null,
+      "lair": null
+    }
+  },
+  {
+    "id": "monster.wildpyre",
+    "type": "monster",
+    "slug": "wildpyre",
+    "name": "Wildpyre",
+    "sourcePage": 539,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "The ghost of an animal that died in flames, now a beast of spectral fire lashing out at all nearby; water douses it like holy water.",
+      "size": "Medium",
+      "creatureType": "Undead",
+      "alignment": "Chaotic Evil",
+      "armorClass": 14,
+      "armorDetail": null,
+      "hitPoints": 58,
+      "hitDice": "9d8 + 18",
+      "speed": {
+        "walk": 5,
+        "fly": 60
+      },
+      "abilities": {
+        "strength": 6,
+        "dexterity": 18,
+        "constitution": 14,
+        "intelligence": 4,
+        "wisdom": 12,
+        "charisma": 7
+      },
+      "savingThrows": {
+        "strength": -2,
+        "dexterity": 4,
+        "constitution": 2,
+        "intelligence": -3,
+        "wisdom": 1,
+        "charisma": -2
+      },
+      "skills": {
+        "perception": 7,
+        "stealth": 7
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [
+        "acid",
+        "bludgeoning",
+        "lightning",
+        "piercing",
+        "slashing",
+        "thunder"
+      ],
+      "damageImmunities": [
+        "fire",
+        "necrotic",
+        "poison"
+      ],
+      "conditionImmunities": [
+        "charmed",
+        "exhaustion",
+        "frightened",
+        "grappled",
+        "paralyzed",
+        "petrified",
+        "poisoned",
+        "prone",
+        "restrained"
+      ],
+      "senses": "darkvision 60 ft., passive Perception 17",
+      "languages": "None",
+      "challengeRating": "5",
+      "experiencePoints": 1800,
+      "proficiencyBonus": 3,
+      "initiativeBonus": 4,
+      "traits": [
+        {
+          "name": "Size",
+          "text": "Can be Medium or Large."
+        },
+        {
+          "name": "Hover",
+          "text": "It can hover."
+        },
+        {
+          "name": "Incorporeal Movement",
+          "text": "Can move through creatures and objects as Difficult Terrain; takes 5 (1d10) Force damage if it ends its turn inside an object."
+        },
+        {
+          "name": "Quenching Water",
+          "text": "Any water affects it as if it were Holy Water."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "text": "Two Blazing Rend attacks, and uses Flame Bind if available."
+        },
+        {
+          "name": "Blazing Rend",
+          "text": "Melee Attack Roll: +7, reach 5 ft. Hit: 8 (1d8 + 4) Necrotic damage plus 7 (2d6) Fire damage, and the target starts burning. A creature no larger than the wildpyre has the Prone condition."
+        },
+        {
+          "name": "Flame Bind (Recharge 5–6)",
+          "text": "Dexterity Saving Throw: DC 15, one creature it can see within 60 feet. Failure: The Restrained condition; the target repeats the save at the end of each of its turns, ending the effect on a success, and on its turn can end the condition by taking 6 (1d12) Fire damage plus 6 (1d12) Necrotic damage."
+        }
+      ],
+      "bonusActions": [],
+      "reactions": [],
+      "legendaryActions": null,
+      "lair": null
+    }
+  },
+  {
+    "id": "monster.woodwarped",
+    "type": "monster",
+    "slug": "woodwarped",
+    "name": "Woodwarped",
+    "sourcePage": 540,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A crude wooden copy of a person, grown from a cursed vine that twists its host into roots and bark. Axes terrify it, and cutting it with any other blade only spawns more of its kind.",
+      "size": "Medium",
+      "creatureType": "Plant",
+      "alignment": "Neutral Evil",
+      "armorClass": 14,
+      "armorDetail": null,
+      "hitPoints": 82,
+      "hitDice": "11d8 + 33",
+      "speed": {
+        "walk": 30
+      },
+      "abilities": {
+        "strength": 18,
+        "dexterity": 8,
+        "constitution": 17,
+        "intelligence": 1,
+        "wisdom": 10,
+        "charisma": 3
+      },
+      "savingThrows": {
+        "strength": 4,
+        "dexterity": -1,
+        "constitution": 3,
+        "intelligence": -5,
+        "wisdom": 0,
+        "charisma": -4
+      },
+      "skills": {},
+      "damageVulnerabilities": [
+        "slashing from battleaxes, greataxes, and handaxes"
+      ],
+      "damageResistances": [
+        "bludgeoning",
+        "piercing"
+      ],
+      "damageImmunities": [],
+      "conditionImmunities": [
+        "deafened",
+        "exhaustion",
+        "frightened"
+      ],
+      "senses": "blindsight 60 ft., passive Perception 10",
+      "languages": "None",
+      "challengeRating": "4",
+      "experiencePoints": 1100,
+      "proficiencyBonus": 2,
+      "initiativeBonus": -1,
+      "traits": [
+        {
+          "name": "Fear of Axes",
+          "text": "It is not immune to the Frightened condition when a creature holding an axe frightens it. If it starts its turn able to see a creature holding a Battleaxe, Greataxe, or Handaxe, it has the Frightened condition until the start of its next turn."
+        },
+        {
+          "name": "Thorns",
+          "text": "At the start of each of its turns, each creature it is grappling and each creature grappling it takes 5 (2d4) Piercing damage."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "text": "Two Claw attacks."
+        },
+        {
+          "name": "Claw",
+          "text": "Melee Attack Roll: +6, reach 5 ft. Hit: 7 (1d6 + 4) Slashing damage plus 4 (1d8) Poison damage. A Medium or smaller target has the Grappled condition (escape DC 14), and it can hold one creature with each of its two claws."
+        },
+        {
+          "name": "Thorn Spray (Recharge 5–6)",
+          "text": "Dexterity Saving Throw: DC 13, each creature in a 15-foot Emanation from itself. Creatures it is grappling have Disadvantage on the save. Failure: 14 (4d6) Piercing damage and the Poisoned condition. The target repeats the save at the end of each of its turns, ending the effect on a success, and succeeds automatically after 1 minute. Success: Half damage only."
+        }
+      ],
+      "bonusActions": [],
+      "reactions": [
+        {
+          "name": "Splintered Propagation (1/Day)",
+          "text": "Trigger: It takes Slashing damage from anything other than a Battleaxe, Greataxe, or Handaxe. Response: A new woodwarped grows in an unoccupied space within 5 feet of it. The new one is Small, has 10 Hit Points, has only the Claw action, lacks this Reaction, and acts on the original's Initiative."
+        }
+      ],
+      "legendaryActions": null,
+      "lair": null
+    }
+  },
+  {
+    "id": "monster.wormhost-surgeon",
+    "type": "monster",
+    "slug": "wormhost-surgeon",
+    "name": "Wormhost Surgeon",
+    "sourcePage": 541,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A humanoid host whose brain has been taken over by alien parasitic worms. It is obsessed with anatomy and with infesting new victims, and it cannot perceive minds that are shielded from reading.",
+      "size": "Medium",
+      "creatureType": "Aberration",
+      "alignment": "Lawful Evil",
+      "armorClass": 14,
+      "armorDetail": null,
+      "hitPoints": 52,
+      "hitDice": "7d8 + 21",
+      "speed": {
+        "walk": 30,
+        "swim": 30
+      },
+      "abilities": {
+        "strength": 8,
+        "dexterity": 13,
+        "constitution": 16,
+        "intelligence": 13,
+        "wisdom": 18,
+        "charisma": 10
+      },
+      "savingThrows": {
+        "strength": -1,
+        "dexterity": 1,
+        "constitution": 3,
+        "intelligence": 1,
+        "wisdom": 4,
+        "charisma": 0
+      },
+      "skills": {
+        "medicine": 7,
+        "perception": 7
+      },
+      "damageVulnerabilities": [],
+      "damageResistances": [],
+      "damageImmunities": [],
+      "conditionImmunities": [],
+      "senses": "blindsight 60 ft., passive Perception 17",
+      "languages": "Common, Deep Speech",
+      "challengeRating": "5",
+      "experiencePoints": 1800,
+      "proficiencyBonus": 3,
+      "initiativeBonus": 1,
+      "traits": [
+        {
+          "name": "Regeneration",
+          "text": "Regains 10 Hit Points at the start of each of its turns. If it took Poison damage, this trait doesn't work at the start of its next turn. It dies only if it starts its turn at 0 Hit Points and doesn't regenerate."
+        },
+        {
+          "name": "Veiled Ignorance",
+          "text": "A creature whose mind can't be read, or that is under a Mind Blank or Nondetection spell, has the Invisible condition with respect to the surgeon, even against its Blindsight."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Multiattack",
+          "text": "Two Bone Saw attacks."
+        },
+        {
+          "name": "Bone Saw",
+          "text": "Melee Attack Roll: +7, reach 5 ft. Hit: 7 (1d6 + 4) Slashing damage plus 4 (1d8) Psychic damage. Critical Hit: A creature target's Intelligence score decreases by 1d4, and the target dies if this reduces the score to 0."
+        },
+        {
+          "name": "Infested Spray (Recharge 5–6)",
+          "text": "Dexterity Saving Throw: DC 14, each creature in a 20-foot Cone. Failure: 17 (5d6) Psychic damage, and the target is infested with worms. An infested target takes 7 (2d6) Psychic damage at the end of each of its turns, until it takes Poison damage or an effect that ends the Poisoned condition targets it. Success: Half damage only. Failure or Success: A target that this Psychic damage reduces to 0 Hit Points dies. A Humanoid killed this way rises 24 hours later as a wormhost surgeon."
+        }
+      ],
+      "bonusActions": [],
+      "reactions": [
+        {
+          "name": "Protective Parasite",
+          "text": "Trigger: It is reduced to 0 Hit Points. Response: A worm bursts from its brain and spits acid. Dexterity Saving Throw: DC 14, each creature in a 20-foot-long, 5-foot-wide Line. Failure: 10 (3d6) Acid damage. Success: Half damage."
+        }
+      ],
+      "legendaryActions": null,
+      "lair": null
+    }
+  }
+]

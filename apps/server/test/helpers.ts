@@ -1,19 +1,38 @@
-import { readFileSync, readdirSync, statSync, mkdtempSync } from "node:fs";
+import { mkdtempSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve, join } from "node:path";
 import { tmpdir } from "node:os";
 import { migrate } from "drizzle-orm/better-sqlite3/migrator";
-import { CompendiumEntrySchema } from "@crooked-moon/schema";
+import type { CompendiumEntry } from "@crooked-moon/schema";
 import { createDb, type Db } from "../src/db/client.js";
 import { compendiumEntries } from "../src/db/schema.js";
 import { buildApp } from "../src/app.js";
+import { applyItemIcons, loadRulesDirectory } from "../src/scripts/lib/rules-files.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const rulesDir = resolve(__dirname, "../../../rules/legacy");
+const rulesDir = resolve(__dirname, "../../../rules");
 
-export async function createTestApp() {
+// The real rules/ compendium (SRD 5.2 + The Crooked Moon), parsed once per
+// test file and loaded into every test database.
+let rulesCache: CompendiumEntry[] | null = null;
+export function rulesEntries(): CompendiumEntry[] {
+  if (!rulesCache) {
+    rulesCache = loadRulesDirectory(rulesDir).entries;
+    applyItemIcons(rulesCache, resolve(__dirname, "../../web/src/data/item-assets.json"));
+  }
+  return rulesCache;
+}
+
+export function seedCompendiumFromRulesDir(db: Db) {
+  db.transaction((tx) => {
+    for (const entry of rulesEntries()) tx.insert(compendiumEntries).values(entry).run();
+  });
+}
+
+export async function createTestApp(opts: { seedRules?: boolean } = {}) {
   const db = createDb(":memory:");
   migrate(db, { migrationsFolder: "./drizzle" });
+  if (opts.seedRules !== false) seedCompendiumFromRulesDir(db);
   const uploadsDir = mkdtempSync(join(tmpdir(), "crooked-moon-test-uploads-"));
   const assetLibraryDir = mkdtempSync(join(tmpdir(), "crooked-moon-test-asset-library-"));
   const downloadsDir = mkdtempSync(join(tmpdir(), "crooked-moon-test-downloads-"));
@@ -21,28 +40,24 @@ export async function createTestApp() {
   return { app, db };
 }
 
-// Loads the real rules/legacy/*.json compendium data into a test DB, so
-// tests exercise the actual transcribed content (Akkedis, Fighter, the 57
-// backgrounds) rather than a hand-typed duplicate that could drift from it.
-function findJsonFiles(dir: string): string[] {
-  const files: string[] = [];
-  for (const entry of readdirSync(dir)) {
-    const fullPath = join(dir, entry);
-    if (statSync(fullPath).isDirectory()) files.push(...findJsonFiles(fullPath));
-    else if (entry.endsWith(".json")) files.push(fullPath);
-  }
-  return files;
-}
-
-export function seedCompendiumFromRulesDir(db: Db) {
-  for (const file of findJsonFiles(rulesDir)) {
-    const raw = JSON.parse(readFileSync(file, "utf-8"));
-    const items = Array.isArray(raw) ? raw : [raw];
-    for (const item of items) {
-      const entry = CompendiumEntrySchema.parse(item);
-      db.insert(compendiumEntries).values(entry).run();
-    }
-  }
+// A valid level 1 character: a dwarf Fighter with the Soldier background,
+// standard array, +2 Str / +1 Con.
+export function validCharacterPayload(overrides: Record<string, unknown> = {}) {
+  return {
+    name: "Brannoc",
+    speciesId: "dwarf",
+    backgroundId: "soldier",
+    classId: "fighter",
+    abilityMethod: "standard-array",
+    abilities: { strength: 15, dexterity: 13, constitution: 14, intelligence: 8, wisdom: 12, charisma: 10 },
+    abilityIncreases: { strength: 2, constitution: 1 },
+    skillProficiencies: ["perception", "survival"],
+    languages: ["Dwarvish", "Giant"],
+    toolProficiencies: ["Gaming Set (dice)"],
+    classEquipment: "A",
+    backgroundEquipment: "B",
+    ...overrides,
+  };
 }
 
 export async function registerUser(

@@ -33,7 +33,7 @@ function nextGameEvent<T extends ServerGameEvent["type"]>(ws: WebSocket, type: T
 
 describe("fog of war, walls, and pings", () => {
   it("reveals cells around a moving token, respects walls, and lets anyone ping", async () => {
-    const { app } = await createTestApp();
+    const { app } = await createTestApp({ seedRules: false });
     const { cookie: gmCookie } = await registerUser(app, { email: "gm-fog@example.com" });
     const { cookie: playerCookie } = await registerUser(app, { email: "player-fog@example.com" });
 

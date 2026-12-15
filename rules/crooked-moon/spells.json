@@ -1,0 +1,1559 @@
+[
+  {
+    "id": "spell.ancestral-communion",
+    "type": "spell",
+    "slug": "ancestral-communion",
+    "name": "Ancestral Communion",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "Your ancestors' guidance keeps you supplied with Heroic Inspiration for a minute.",
+      "level": 1,
+      "school": "divination",
+      "castingTime": "Action",
+      "ritual": false,
+      "range": "Self",
+      "components": {
+        "verbal": 1,
+        "somatic": 1,
+        "material": null
+      },
+      "duration": "Concentration, up to 1 minute",
+      "concentration": true,
+      "classes": [
+        "cleric",
+        "druid",
+        "ranger",
+        "sorcerer"
+      ],
+      "description": "On casting, and at the start of each of your turns while the spell lasts, you gain Heroic Inspiration if you lack it.",
+      "higherLevels": null,
+      "attackRoll": null,
+      "savingThrow": null,
+      "damage": null
+    }
+  },
+  {
+    "id": "spell.blood-bolt",
+    "type": "spell",
+    "slug": "blood-bolt",
+    "name": "Blood Bolt",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A ranged spell attack of blood that deals necrotic damage and grants you temporary hit points.",
+      "level": 0,
+      "school": "necromancy",
+      "castingTime": "Action",
+      "ritual": false,
+      "range": "90 feet",
+      "components": {
+        "verbal": 1,
+        "somatic": 1,
+        "material": null
+      },
+      "duration": "Instantaneous",
+      "concentration": false,
+      "classes": [
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ],
+      "description": "Make a ranged spell attack against one creature in range. On a hit it takes 1d6 Necrotic damage and you gain Temporary Hit Points equal to your Proficiency Bonus.",
+      "higherLevels": "Cantrip Upgrade. Damage rises by 1d6 at levels 5 (2d6), 11 (3d6), and 17 (4d6).",
+      "attackRoll": "ranged",
+      "savingThrow": null,
+      "damage": {
+        "dice": "1d6",
+        "types": [
+          "necrotic"
+        ]
+      }
+    }
+  },
+  {
+    "id": "spell.blood-sacrifice",
+    "type": "spell",
+    "slug": "blood-sacrifice",
+    "name": "Blood Sacrifice",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "You hurt yourself to add extra damage to your damaging spells for a minute.",
+      "level": 2,
+      "school": "necromancy",
+      "castingTime": "Bonus Action",
+      "ritual": false,
+      "range": "Self",
+      "components": {
+        "verbal": 1,
+        "somatic": 1,
+        "material": "a drop of your own blood"
+      },
+      "duration": "1 minute",
+      "concentration": false,
+      "classes": [
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ],
+      "description": "You take 1d6 Necrotic damage that can't be reduced or prevented. Until the spell ends, whenever you cast a damaging spell, one target of your choice takes an extra 1d6 damage of that spell's damage type (you choose if it has several).",
+      "higherLevels": "Using a level 3+ slot, both the damage you take and the extra damage increase by 1d6 per slot level above 2.",
+      "attackRoll": null,
+      "savingThrow": null,
+      "damage": {
+        "dice": "1d6",
+        "types": [
+          "necrotic"
+        ]
+      }
+    }
+  },
+  {
+    "id": "spell.buried-alive",
+    "type": "spell",
+    "slug": "buried-alive",
+    "name": "Buried Alive",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "The earth swallows a creature, burying it up to 10 feet deep until it digs itself out.",
+      "level": 4,
+      "school": "transmutation",
+      "castingTime": "Action",
+      "ritual": false,
+      "range": "60 feet",
+      "components": {
+        "verbal": 1,
+        "somatic": 1,
+        "material": "a pinch of grave dirt"
+      },
+      "duration": "Instantaneous",
+      "concentration": false,
+      "classes": [
+        "druid",
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ],
+      "description": "One creature you can see in range that is standing on the ground makes a Strength save. **Fail:** it is buried up to 10 feet down; while buried it has Total Cover, is Blinded and Restrained, and can't breathe. **Success:** it is knocked Prone and its Speed is 0 until the end of its next turn.\n\nA buried creature can take an action to make a DC 15 Strength (Athletics) check, rising 5 feet on a success or reaching the surface if it succeeds by 5 or more; it emerges Prone. A target standing on stone or metal of any thickness, or on at least 2 inches of wood, automatically succeeds.",
+      "higherLevels": null,
+      "attackRoll": null,
+      "savingThrow": "strength",
+      "damage": null
+    }
+  },
+  {
+    "id": "spell.call-of-the-wild",
+    "type": "spell",
+    "slug": "call-of-the-wild",
+    "name": "Call of the Wild",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A howl charms nearby Beasts and lets you command them.",
+      "level": 4,
+      "school": "enchantment",
+      "castingTime": "Action",
+      "ritual": false,
+      "range": "Self",
+      "components": {
+        "verbal": 1,
+        "somatic": 1,
+        "material": "a bit of animal fur or hide"
+      },
+      "duration": "Concentration, up to 1 minute",
+      "concentration": true,
+      "classes": [
+        "bard",
+        "druid",
+        "ranger",
+        "warlock"
+      ],
+      "description": "Each Beast within a 100-foot Sphere centred on you makes a Wisdom save. **Fail:** it is Charmed by you for the duration, understands your commands, and obeys them on its next turn as best it can; on later turns you can take an action to give a new command. **Success:** it is Charmed until the start of your next turn but can't be commanded. The howl can be heard 300 feet away.",
+      "higherLevels": null,
+      "attackRoll": null,
+      "savingThrow": "wisdom",
+      "damage": null
+    }
+  },
+  {
+    "id": "spell.captivate-undead",
+    "type": "spell",
+    "slug": "captivate-undead",
+    "name": "Captivate Undead",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "You seize control of an Undead creature's animating energy, charming it.",
+      "level": 1,
+      "school": "necromancy",
+      "castingTime": "Action",
+      "ritual": false,
+      "range": "60 feet",
+      "components": {
+        "verbal": 1,
+        "somatic": 1,
+        "material": "a pinch of bone dust"
+      },
+      "duration": "Concentration, up to 1 hour",
+      "concentration": true,
+      "classes": [
+        "bard",
+        "cleric",
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ],
+      "description": "One Undead you can see in range makes a Charisma save. **Fail:** it is Charmed by you and friendly toward you for the duration, even if normally immune to Charmed. **Success:** it has Disadvantage on its next attack roll against you before the start of your next turn. The spell ends if you or your allies damage the target or force it to make a saving throw.",
+      "higherLevels": "You can target one additional Undead for each slot level above 1.",
+      "attackRoll": null,
+      "savingThrow": "charisma",
+      "damage": null
+    }
+  },
+  {
+    "id": "spell.chain-of-conviction",
+    "type": "spell",
+    "slug": "chain-of-conviction",
+    "name": "Chain of Conviction",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A spectral chain damages a creature, yanks it toward you, and tethers it within 30 feet.",
+      "level": 2,
+      "school": "conjuration",
+      "castingTime": "Bonus Action",
+      "ritual": false,
+      "range": "30 feet",
+      "components": {
+        "verbal": 0,
+        "somatic": 1,
+        "material": null
+      },
+      "duration": "1 minute",
+      "concentration": false,
+      "classes": [
+        "paladin",
+        "warlock"
+      ],
+      "description": "One creature you can see in range makes a Strength save. **Fail:** 2d6 Force damage, it is pulled up to 30 feet toward you, and it is chained: it can't move or teleport more than 30 feet from you, and you have Advantage on attack rolls against it. **Success:** half damage only. A chained target repeats the save at the end of each of its turns, ending the spell on itself on a success. The spell ends if you are ever more than 30 feet from it.",
+      "higherLevels": "Damage increases by 1d6 per slot level above 2.",
+      "attackRoll": null,
+      "savingThrow": "strength",
+      "damage": {
+        "dice": "2d6",
+        "types": [
+          "force"
+        ]
+      }
+    }
+  },
+  {
+    "id": "spell.chorus-of-the-lost",
+    "type": "spell",
+    "slug": "chorus-of-the-lost",
+    "name": "Chorus of the Lost",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "Wailing spirits deal psychic damage and frighten creatures in a 15-foot-radius sphere.",
+      "level": 2,
+      "school": "necromancy",
+      "castingTime": "Action",
+      "ritual": false,
+      "range": "60 feet",
+      "components": {
+        "verbal": 1,
+        "somatic": 1,
+        "material": "a silver bell worth 10+ GP"
+      },
+      "duration": "Concentration, up to 1 minute",
+      "concentration": true,
+      "classes": [
+        "bard",
+        "cleric",
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ],
+      "description": "Each creature in a 15-foot-radius Sphere centred on a point in range makes a Wisdom save. **Fail:** 2d6 Psychic damage and Frightened for the duration. **Success:** half damage and Frightened until the end of its next turn. A Frightened target repeats the save at the end of each of its turns, ending the spell on itself on a success.",
+      "higherLevels": "Damage increases by 1d6 per slot level above 2.",
+      "attackRoll": null,
+      "savingThrow": "wisdom",
+      "damage": {
+        "dice": "2d6",
+        "types": [
+          "psychic"
+        ]
+      }
+    }
+  },
+  {
+    "id": "spell.consuming-pyre",
+    "type": "spell",
+    "slug": "consuming-pyre",
+    "name": "Consuming Pyre",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A creature bursts into lingering flames that deal fire plus necrotic or radiant damage each turn.",
+      "level": 4,
+      "school": "evocation",
+      "castingTime": "Action",
+      "ritual": false,
+      "range": "90 feet",
+      "components": {
+        "verbal": 1,
+        "somatic": 1,
+        "material": null
+      },
+      "duration": "Concentration, up to 1 minute",
+      "concentration": true,
+      "classes": [
+        "druid",
+        "paladin",
+        "warlock"
+      ],
+      "description": "One creature you can see in range makes a Dexterity save. When you cast, choose Necrotic or Radiant. **Fail:** 2d8 Fire plus 2d8 of the chosen type, and the flames persist. **Success:** half damage only. While the flames persist, the target takes that damage again at the start of each of its turns; the target or a creature within its reach can take an action to let it repeat the save, ending the spell on a success. A creature killed by this spell turns to ash along with its nonmagical gear.",
+      "higherLevels": null,
+      "attackRoll": null,
+      "savingThrow": "dexterity",
+      "damage": {
+        "dice": "2d8 + 2d8",
+        "types": [
+          "fire",
+          "necrotic",
+          "radiant"
+        ]
+      }
+    }
+  },
+  {
+    "id": "spell.creeping-rot",
+    "type": "spell",
+    "slug": "creeping-rot",
+    "name": "Creeping Rot",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "Rotting tendrils spread from one target to up to three others, dealing necrotic damage and poisoning them.",
+      "level": 3,
+      "school": "necromancy",
+      "castingTime": "Action",
+      "ritual": false,
+      "range": "90 feet",
+      "components": {
+        "verbal": 1,
+        "somatic": 1,
+        "material": null
+      },
+      "duration": "1 minute",
+      "concentration": false,
+      "classes": [
+        "druid",
+        "ranger",
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ],
+      "description": "Pick a target you can see in range, then up to three other targets within 30 feet of it; each target can be a creature or a nonmagical plant and is hit by only one tendril. A creature makes a Constitution save. **Fail:** 3d8 Necrotic damage and Poisoned for the duration; while Poisoned this way it takes 1d8 Necrotic damage at the start of each of its turns and repeats the save at the end of each of its turns, ending the effect on a success. **Success:** half damage only. Plant creatures automatically fail the first save; non-creature plants wither and die.",
+      "higherLevels": "One additional tendril (extra target) per slot level above 3.",
+      "attackRoll": null,
+      "savingThrow": "constitution",
+      "damage": {
+        "dice": "3d8",
+        "types": [
+          "necrotic"
+        ]
+      }
+    }
+  },
+  {
+    "id": "spell.crimson-harvest",
+    "type": "spell",
+    "slug": "crimson-harvest",
+    "name": "Crimson Harvest",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A wave of blood deals necrotic damage around you and heals one creature with part of it.",
+      "level": 3,
+      "school": "necromancy",
+      "castingTime": "Action",
+      "ritual": false,
+      "range": "Self",
+      "components": {
+        "verbal": 1,
+        "somatic": 1,
+        "material": "a vial of blood"
+      },
+      "duration": "Instantaneous",
+      "concentration": false,
+      "classes": [
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ],
+      "description": "Each creature you choose within 15 feet of you, unless behind Total Cover, makes a Dexterity save, taking 3d10 Necrotic damage on a failure or half on a success. If at least one Small or larger creature is damaged, one creature of your choice you can see in the area regains Hit Points equal to half the damage roll.",
+      "higherLevels": "Damage increases by 1d10 per slot level above 3.",
+      "attackRoll": null,
+      "savingThrow": "dexterity",
+      "damage": {
+        "dice": "3d10",
+        "types": [
+          "necrotic"
+        ]
+      }
+    }
+  },
+  {
+    "id": "spell.crooked-ward",
+    "type": "spell",
+    "slug": "crooked-ward",
+    "name": "Crooked Ward",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A ward on a fixed surface hinders and frightens Aberrations, Fey, Fiends, Monstrosities, and Undead within 30 feet.",
+      "level": 3,
+      "school": "abjuration",
+      "castingTime": "Action",
+      "ritual": false,
+      "range": "Touch",
+      "components": {
+        "verbal": 1,
+        "somatic": 1,
+        "material": "a five-pointed wicker star"
+      },
+      "duration": "Concentration, up to 10 minutes",
+      "concentration": true,
+      "classes": [
+        "druid",
+        "ranger",
+        "warlock",
+        "wizard"
+      ],
+      "description": "Touch an immobile surface to create an invisible 30-foot-radius Sphere centred there. Aberrations, Fey, Fiends, Monstrosities, and Undead in it have Disadvantage on ability checks and attack rolls. When such a creature enters the Sphere for the first time on a turn or starts its turn there, it must succeed on a Wisdom save or be Frightened until the start of its next turn.",
+      "higherLevels": "With a level 4 slot, Concentration can last up to 1 hour; level 5, up to 8 hours; level 6+, no Concentration and a 24-hour duration.",
+      "attackRoll": null,
+      "savingThrow": "wisdom",
+      "damage": null
+    }
+  },
+  {
+    "id": "spell.culling-sickle",
+    "type": "spell",
+    "slug": "culling-sickle",
+    "name": "Culling Sickle",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A floating ghostly sickle strikes foes within 30 feet each turn, healing you with temporary hit points.",
+      "level": 3,
+      "school": "necromancy",
+      "castingTime": "Bonus Action",
+      "ritual": false,
+      "range": "Self",
+      "components": {
+        "verbal": 1,
+        "somatic": 1,
+        "material": null
+      },
+      "duration": "Concentration, up to 1 minute",
+      "concentration": true,
+      "classes": [
+        "druid",
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ],
+      "description": "A spectral sickle hovers in your space for the duration. When you cast the spell, and as a Bonus Action on later turns, make a ranged spell attack with it against a creature within 30 feet of you. On a hit the target takes 2d8 Necrotic damage and you gain Temporary Hit Points equal to half the damage dealt. The sickle then returns to you.",
+      "higherLevels": "Damage increases by 1d8 per slot level above 3.",
+      "attackRoll": "ranged",
+      "savingThrow": null,
+      "damage": {
+        "dice": "2d8",
+        "types": [
+          "necrotic"
+        ]
+      }
+    }
+  },
+  {
+    "id": "spell.cursed-cacophony",
+    "type": "spell",
+    "slug": "cursed-cacophony",
+    "name": "Cursed Cacophony",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "You curse a familiar creature anywhere on your plane with maddening music that hampers its rolls.",
+      "level": 3,
+      "school": "enchantment",
+      "castingTime": "Action",
+      "ritual": true,
+      "range": "Special",
+      "components": {
+        "verbal": 0,
+        "somatic": 1,
+        "material": "a sheet of music"
+      },
+      "duration": "Concentration, up to 10 minutes",
+      "concentration": true,
+      "classes": [
+        "bard",
+        "sorcerer",
+        "warlock"
+      ],
+      "description": "Target a creature you are familiar with on the same plane as you. It must succeed on a Wisdom save or be cursed for the duration: it has Disadvantage on ability checks, attack rolls, and saving throws. The first time in a turn it fails one of those rolls, it repeats the save against this spell (straight roll), ending the spell on a success. After a creature fails its save against this spell, you can't target it with a ritual casting for 24 hours.",
+      "higherLevels": null,
+      "attackRoll": null,
+      "savingThrow": "wisdom",
+      "damage": null
+    }
+  },
+  {
+    "id": "spell.devils-due",
+    "type": "spell",
+    "slug": "devils-due",
+    "name": "Devil's Due",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "You drink in another creature's suffering to heal yourself with your Hit Dice.",
+      "level": 1,
+      "school": "necromancy",
+      "castingTime": "Reaction, which you take when another creature within range takes damage",
+      "ritual": false,
+      "range": "30 feet",
+      "components": {
+        "verbal": 0,
+        "somatic": 1,
+        "material": "a glob of pitch"
+      },
+      "duration": "Instantaneous",
+      "concentration": false,
+      "classes": [
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ],
+      "description": "Spend and roll one Hit Die; regain Hit Points equal to the roll plus your spellcasting ability modifier. If the triggering damage was from a Critical Hit, double the Hit Points regained.",
+      "higherLevels": "You can spend one additional Hit Die per slot level above 1.",
+      "attackRoll": null,
+      "savingThrow": null,
+      "damage": null
+    }
+  },
+  {
+    "id": "spell.dissolution",
+    "type": "spell",
+    "slug": "dissolution",
+    "name": "Dissolution",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A touch that deals force damage and briefly lowers the target's AC.",
+      "level": 0,
+      "school": "transmutation",
+      "castingTime": "Action",
+      "ritual": false,
+      "range": "Touch",
+      "components": {
+        "verbal": 1,
+        "somatic": 1,
+        "material": null
+      },
+      "duration": "Instantaneous",
+      "concentration": false,
+      "classes": [
+        "wizard"
+      ],
+      "description": "Make a melee spell attack against a creature or nonmagical object. On a hit it takes 1d8 Force damage, and its AC is reduced by 1 against the next attack roll made against it before the end of your next turn.",
+      "higherLevels": "Cantrip Upgrade. Damage rises by 1d8 at levels 5 (2d8), 11 (3d8), and 17 (4d8).",
+      "attackRoll": "melee",
+      "savingThrow": null,
+      "damage": {
+        "dice": "1d8",
+        "types": [
+          "force"
+        ]
+      }
+    }
+  },
+  {
+    "id": "spell.eye-burn",
+    "type": "spell",
+    "slug": "eye-burn",
+    "name": "Eye Burn",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A reaction that stings an attacker's eyes, blinding it or weakening its attack.",
+      "level": 0,
+      "school": "transmutation",
+      "castingTime": "Reaction, which you take when a creature you can see within range targets you with an attack",
+      "ritual": false,
+      "range": "30 feet",
+      "components": {
+        "verbal": 1,
+        "somatic": 1,
+        "material": "a smear of camphor"
+      },
+      "duration": "1 round",
+      "concentration": false,
+      "classes": [
+        "druid",
+        "warlock",
+        "wizard"
+      ],
+      "description": "The attacker makes a Constitution save (automatic success if it has Blindsight or is immune to Blinded). **Fail:** it is Blinded until the end of the turn. **Success:** it subtracts 1d4 from the triggering attack roll. The target then automatically succeeds on saves against your later castings of this spell for 24 hours.",
+      "higherLevels": null,
+      "attackRoll": null,
+      "savingThrow": "constitution",
+      "damage": null
+    }
+  },
+  {
+    "id": "spell.field-of-reaping",
+    "type": "spell",
+    "slug": "field-of-reaping",
+    "name": "Field of Reaping",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A shadowy 30-foot cube curses hostile creatures so their first damage each turn is boosted and heals your allies.",
+      "level": 5,
+      "school": "necromancy",
+      "castingTime": "Action",
+      "ritual": false,
+      "range": "90 feet",
+      "components": {
+        "verbal": 1,
+        "somatic": 1,
+        "material": "a dried corn husk or wheat hull"
+      },
+      "duration": "Concentration, up to 1 minute",
+      "concentration": true,
+      "classes": [
+        "cleric",
+        "druid",
+        "warlock"
+      ],
+      "description": "Create a 30-foot Cube from a point in range. A hostile creature in it when it appears, or that enters it for the first time on a turn or ends its turn there, is cursed until the end of its next turn. The first time a cursed creature takes damage on a turn, it takes an extra 1d6 Necrotic damage, and a creature of your choice in the field that isn't cursed by it regains Hit Points equal to that necrotic damage.",
+      "higherLevels": "Damage increases by 1d6 per slot level above 5.",
+      "attackRoll": null,
+      "savingThrow": null,
+      "damage": {
+        "dice": "1d6",
+        "types": [
+          "necrotic"
+        ]
+      }
+    }
+  },
+  {
+    "id": "spell.ghastly-charge",
+    "type": "spell",
+    "slug": "ghastly-charge",
+    "name": "Ghastly Charge",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "Spectral knights charge down a 90-foot line, dealing necrotic damage and sending foes fleeing.",
+      "level": 6,
+      "school": "necromancy",
+      "castingTime": "Action",
+      "ritual": false,
+      "range": "Self",
+      "components": {
+        "verbal": 1,
+        "somatic": 1,
+        "material": "a scrap of a banner"
+      },
+      "duration": "Instantaneous",
+      "concentration": false,
+      "classes": [
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ],
+      "description": "Creatures of your choice in a 90-foot-long, 20-foot-wide Line from you make a Wisdom save. **Fail:** 5d12 Necrotic damage, Frightened of you until the start of your next turn, and it must immediately use its Reaction (if available) to move its full Speed away from you by the safest route. **Success:** half damage only.",
+      "higherLevels": "Damage increases by 1d12 per slot level above 6.",
+      "attackRoll": null,
+      "savingThrow": "wisdom",
+      "damage": {
+        "dice": "5d12",
+        "types": [
+          "necrotic"
+        ]
+      }
+    }
+  },
+  {
+    "id": "spell.harrowing-ballad",
+    "type": "spell",
+    "slug": "harrowing-ballad",
+    "name": "Harrowing Ballad",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A song only the target hears charms it, deals psychic damage each turn, and hampers its concentration.",
+      "level": 2,
+      "school": "enchantment",
+      "castingTime": "Bonus Action",
+      "ritual": false,
+      "range": "120 feet",
+      "components": {
+        "verbal": 1,
+        "somatic": 1,
+        "material": null
+      },
+      "duration": "Concentration, up to 1 minute",
+      "concentration": true,
+      "classes": [
+        "bard",
+        "sorcerer",
+        "wizard"
+      ],
+      "description": "One creature you can see in range with Intelligence 4 or higher must succeed on an Intelligence save or be Charmed for the duration. While Charmed this way it takes 1d6 Psychic damage at the start of each of its turns and has Disadvantage on Wisdom (Perception) checks and on Constitution saves to maintain Concentration. It repeats the save at the end of each of its turns, ending the spell on a success.",
+      "higherLevels": "Damage increases by 1d6 per slot level above 2.",
+      "attackRoll": null,
+      "savingThrow": "intelligence",
+      "damage": {
+        "dice": "1d6",
+        "types": [
+          "psychic"
+        ]
+      }
+    }
+  },
+  {
+    "id": "spell.harvest-moonglow",
+    "type": "spell",
+    "slug": "harvest-moonglow",
+    "name": "Harvest Moonglow",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A sphere of silvery moonlight reveals invisible things and lets allies absorb temporary hit points.",
+      "level": 3,
+      "school": "evocation",
+      "castingTime": "Action",
+      "ritual": false,
+      "range": "60 feet",
+      "components": {
+        "verbal": 1,
+        "somatic": 1,
+        "material": "a piece of moonstone"
+      },
+      "duration": "1 hour",
+      "concentration": false,
+      "classes": [
+        "cleric",
+        "druid",
+        "ranger"
+      ],
+      "description": "A 20-foot-radius Sphere centred on a point in range fills with Dim Light. Invisible creatures and objects in it become visible as faint shimmering outlines. An ally in the light can take a Bonus Action to gain 2d6 Temporary Hit Points.",
+      "higherLevels": "Temporary Hit Points increase by 1d6 per slot level above 3.",
+      "attackRoll": null,
+      "savingThrow": null,
+      "damage": null
+    }
+  },
+  {
+    "id": "spell.hungering-blade",
+    "type": "spell",
+    "slug": "hungering-blade",
+    "name": "Hungering Blade",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "Your weapon or unarmed strikes deal extra necrotic damage once a turn and give you temporary hit points.",
+      "level": 1,
+      "school": "necromancy",
+      "castingTime": "Bonus Action",
+      "ritual": false,
+      "range": "Self",
+      "components": {
+        "verbal": 1,
+        "somatic": 1,
+        "material": null
+      },
+      "duration": "1 minute",
+      "concentration": false,
+      "classes": [
+        "paladin",
+        "ranger",
+        "warlock"
+      ],
+      "description": "Choose a weapon you are holding or your Unarmed Strikes. For the duration, the first time on a turn you hit a creature with it, the target takes extra Necrotic damage equal to your spellcasting ability modifier, and you gain that much Temporary Hit Points.",
+      "higherLevels": null,
+      "attackRoll": null,
+      "savingThrow": null,
+      "damage": {
+        "dice": "spellcasting modifier",
+        "types": [
+          "necrotic"
+        ]
+      }
+    }
+  },
+  {
+    "id": "spell.intrusive-despair",
+    "type": "spell",
+    "slug": "intrusive-despair",
+    "name": "Intrusive Despair",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A curse of paranoia that can make a creature waste its attacks and spells.",
+      "level": 4,
+      "school": "enchantment",
+      "castingTime": "Action",
+      "ritual": false,
+      "range": "90 feet",
+      "components": {
+        "verbal": 1,
+        "somatic": 1,
+        "material": "a devil's trumpet blossom"
+      },
+      "duration": "Concentration, up to 1 minute",
+      "concentration": true,
+      "classes": [
+        "bard",
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ],
+      "description": "Curse a creature in range. Whenever it uses its action to attack or cast a spell, it must succeed on a Wisdom save or the action is wasted. The spell ends once the target has succeeded on three saves against it.",
+      "higherLevels": null,
+      "attackRoll": null,
+      "savingThrow": "wisdom",
+      "damage": null
+    }
+  },
+  {
+    "id": "spell.isolation",
+    "type": "spell",
+    "slug": "isolation",
+    "name": "Isolation",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A creature becomes unable to perceive anyone else at all.",
+      "level": 3,
+      "school": "enchantment",
+      "castingTime": "Action",
+      "ritual": false,
+      "range": "120 feet",
+      "components": {
+        "verbal": 1,
+        "somatic": 1,
+        "material": "a small metal cube"
+      },
+      "duration": "Concentration, up to 1 minute",
+      "concentration": true,
+      "classes": [
+        "warlock",
+        "wizard"
+      ],
+      "description": "One creature you can see in range must succeed on a Wisdom save or, for the duration, perceive no other creatures by any sense: they are Invisible to it, and Blindsight, Truesight, and See Invisibility don't help. It avoids or rationalizes around occupied spaces and can't tell what injured it, though it still takes damage. It repeats the save at the end of each of its turns, ending the spell on itself on a success.",
+      "higherLevels": null,
+      "attackRoll": null,
+      "savingThrow": "wisdom",
+      "damage": null
+    }
+  },
+  {
+    "id": "spell.lucky-charm",
+    "type": "spell",
+    "slug": "lucky-charm",
+    "name": "Lucky Charm",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "You pour your luck into a trinket: whoever carries it gains Advantage while you suffer Disadvantage.",
+      "level": 5,
+      "school": "transmutation",
+      "castingTime": "Action",
+      "ritual": false,
+      "range": "Touch",
+      "components": {
+        "verbal": 1,
+        "somatic": 1,
+        "material": "a four-leaf clover and a shard of broken mirror"
+      },
+      "duration": "Concentration, up to 1 hour",
+      "concentration": true,
+      "classes": [
+        "bard",
+        "paladin",
+        "ranger",
+        "warlock"
+      ],
+      "description": "Touch a Tiny nonmagical object. While another creature carries it for the duration, that creature has Advantage on ability checks, attack rolls, and saving throws, and you have Disadvantage on them.",
+      "higherLevels": null,
+      "attackRoll": null,
+      "savingThrow": null,
+      "damage": null
+    }
+  },
+  {
+    "id": "spell.martyr",
+    "type": "spell",
+    "slug": "martyr",
+    "name": "Martyr",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "You give your life force to revive a creature that died within the last minute, dropping yourself near death.",
+      "level": 3,
+      "school": "necromancy",
+      "castingTime": "Action",
+      "ritual": false,
+      "range": "Touch",
+      "components": {
+        "verbal": 1,
+        "somatic": 1,
+        "material": "a dagger worth 1+ CP"
+      },
+      "duration": "Instantaneous",
+      "concentration": false,
+      "classes": [
+        "cleric",
+        "paladin",
+        "wizard"
+      ],
+      "description": "Touch a creature that died within the last minute. It returns to life with Hit Points equal to your current Hit Points. You then drop to 0 Hit Points (unpreventable) with two failed Death Saving Throws and must immediately make a Death Saving Throw; you can't regain Hit Points or be stabilized until you have made it.",
+      "higherLevels": null,
+      "attackRoll": null,
+      "savingThrow": null,
+      "damage": null
+    }
+  },
+  {
+    "id": "spell.mirrored-agony",
+    "type": "spell",
+    "slug": "mirrored-agony",
+    "name": "Mirrored Agony",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A reaction that turns the damage a creature dealt to your ally back on it as psychic damage.",
+      "level": 5,
+      "school": "abjuration",
+      "castingTime": "Reaction, which you take when a creature you can see within 60 feet of you damages your ally",
+      "ritual": false,
+      "range": "60 feet",
+      "components": {
+        "verbal": 1,
+        "somatic": 1,
+        "material": "a pin or needle"
+      },
+      "duration": "Instantaneous",
+      "concentration": false,
+      "classes": [
+        "bard",
+        "sorcerer",
+        "wizard"
+      ],
+      "description": "The triggering creature makes a Wisdom save, taking Psychic damage equal to the damage it dealt to your ally on a failure, or half that on a success.",
+      "higherLevels": null,
+      "attackRoll": null,
+      "savingThrow": "wisdom",
+      "damage": {
+        "dice": "equal to damage dealt",
+        "types": [
+          "psychic"
+        ]
+      }
+    }
+  },
+  {
+    "id": "spell.mist-of-mourning",
+    "type": "spell",
+    "slug": "mist-of-mourning",
+    "name": "Mist of Mourning",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A melancholy mist halves speed, imposes Disadvantage on attacks, and weakens damage.",
+      "level": 3,
+      "school": "enchantment",
+      "castingTime": "Action",
+      "ritual": false,
+      "range": "60 feet",
+      "components": {
+        "verbal": 1,
+        "somatic": 1,
+        "material": "a vial of tears"
+      },
+      "duration": "Concentration, up to 10 minutes",
+      "concentration": true,
+      "classes": [
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ],
+      "description": "A 20-foot-radius Sphere of mist centred on a point in range. A creature in it when it appears, or that enters it for the first time on a turn or ends its turn there, must succeed on a Charisma save or, until the end of its next turn, have its Speed halved, have Disadvantage on attack rolls, and subtract 1d8 from its damage rolls.",
+      "higherLevels": null,
+      "attackRoll": null,
+      "savingThrow": "charisma",
+      "damage": null
+    }
+  },
+  {
+    "id": "spell.murder-of-crows",
+    "type": "spell",
+    "slug": "murder-of-crows",
+    "name": "Murder of Crows",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A flock of crows tears through a 30-foot cone, dealing force damage and blinding.",
+      "level": 4,
+      "school": "conjuration",
+      "castingTime": "Action",
+      "ritual": false,
+      "range": "Self",
+      "components": {
+        "verbal": 1,
+        "somatic": 1,
+        "material": "a crow feather"
+      },
+      "duration": "Instantaneous",
+      "concentration": false,
+      "classes": [
+        "druid",
+        "ranger",
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ],
+      "description": "Creatures of your choice in a 30-foot Cone make a Dexterity save. **Fail:** 5d6 Force damage and Blinded; it repeats the save at the end of each of its turns, and the blindness also ends if it regains any Hit Points. **Success:** half damage only.",
+      "higherLevels": "Damage increases by 1d6 per slot level above 4.",
+      "attackRoll": null,
+      "savingThrow": "dexterity",
+      "damage": {
+        "dice": "5d6",
+        "types": [
+          "force"
+        ]
+      }
+    }
+  },
+  {
+    "id": "spell.mysterious-presence",
+    "type": "spell",
+    "slug": "mysterious-presence",
+    "name": "Mysterious Presence",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A willing creature becomes harder to read or notice.",
+      "level": 0,
+      "school": "illusion",
+      "castingTime": "Action",
+      "ritual": false,
+      "range": "Touch",
+      "components": {
+        "verbal": 1,
+        "somatic": 1,
+        "material": null
+      },
+      "duration": "Concentration, up to 1 minute",
+      "concentration": true,
+      "classes": [
+        "bard",
+        "druid",
+        "sorcerer"
+      ],
+      "description": "Touch a willing creature. Until the spell ends, others subtract 1d4 from Wisdom (Insight) and Wisdom (Perception) checks made against it.",
+      "higherLevels": null,
+      "attackRoll": null,
+      "savingThrow": null,
+      "damage": null
+    }
+  },
+  {
+    "id": "spell.puppet-master",
+    "type": "spell",
+    "slug": "puppet-master",
+    "name": "Puppet Master",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "Magical strings let you force a charmed creature to attack targets you pick.",
+      "level": 4,
+      "school": "enchantment",
+      "castingTime": "Action",
+      "ritual": false,
+      "range": "60 feet",
+      "components": {
+        "verbal": 1,
+        "somatic": 1,
+        "material": "a marionette string"
+      },
+      "duration": "Concentration, up to 1 minute",
+      "concentration": true,
+      "classes": [
+        "bard",
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ],
+      "description": "One creature you can see in range must succeed on a Wisdom save or be Charmed for the duration. On each of its turns it must use its action to make a melee attack against another creature you mentally choose, moving to reach it if needed; if you choose no one or the target is out of reach after moving, it acts normally. It repeats the save at the end of each of its turns, ending the spell on a success. On your later turns you must take a Bonus Action to keep control, or the spell ends.",
+      "higherLevels": null,
+      "attackRoll": null,
+      "savingThrow": "wisdom",
+      "damage": null
+    }
+  },
+  {
+    "id": "spell.sacrificial-siphon",
+    "type": "spell",
+    "slug": "sacrificial-siphon",
+    "name": "Sacrificial Siphon",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A curse that weakens a creature's rolls and lets you gain temporary hit points when it is hurt.",
+      "level": 4,
+      "school": "necromancy",
+      "castingTime": "Action",
+      "ritual": false,
+      "range": "Touch",
+      "components": {
+        "verbal": 0,
+        "somatic": 1,
+        "material": null
+      },
+      "duration": "Concentration, up to 1 minute",
+      "concentration": true,
+      "classes": [
+        "cleric",
+        "paladin",
+        "warlock",
+        "wizard"
+      ],
+      "description": "Touch a creature; it makes a Charisma save. **Fail:** cursed for the duration: it subtracts 1d4 from attack rolls and ability checks, and whenever it takes damage you can take a Reaction to gain 10 Temporary Hit Points. **Success:** you gain 5 Temporary Hit Points and it subtracts 1d4 from ability checks until the start of your next turn.",
+      "higherLevels": null,
+      "attackRoll": null,
+      "savingThrow": "charisma",
+      "damage": null
+    }
+  },
+  {
+    "id": "spell.sanctum-of-the-flock",
+    "type": "spell",
+    "slug": "sanctum-of-the-flock",
+    "name": "Sanctum of the Flock",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "Allies who finish a Long Rest in a glowing sphere gain temporary hit points and Advantage on proficient Charisma checks.",
+      "level": 3,
+      "school": "transmutation",
+      "castingTime": "1 minute",
+      "ritual": false,
+      "range": "5 feet",
+      "components": {
+        "verbal": 1,
+        "somatic": 1,
+        "material": "powdered silver worth 25+ GP, which the spell consumes"
+      },
+      "duration": "24 hours",
+      "concentration": false,
+      "classes": [
+        "bard",
+        "cleric",
+        "paladin"
+      ],
+      "description": "Create a 20-foot-radius Sphere of faint light centred on a point in range and choose yourself plus a number of creatures up to your spellcasting ability modifier (minimum 1 other). When any chosen creatures finish a Long Rest in it, the Sphere vanishes; each of those creatures gains 2d10 Temporary Hit Points and, for the rest of the duration, has Advantage on Charisma checks using a skill it is proficient in. Chosen creatures that didn't rest there gain nothing.",
+      "higherLevels": null,
+      "attackRoll": null,
+      "savingThrow": null,
+      "damage": null
+    }
+  },
+  {
+    "id": "spell.sanctum-of-the-shepherd",
+    "type": "spell",
+    "slug": "sanctum-of-the-shepherd",
+    "name": "Sanctum of the Shepherd",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "Allies who finish a Long Rest in a glowing sphere gain +1 AC for the rest of the day.",
+      "level": 4,
+      "school": "abjuration",
+      "castingTime": "1 minute",
+      "ritual": false,
+      "range": "5 feet",
+      "components": {
+        "verbal": 1,
+        "somatic": 1,
+        "material": "adamantine or diamond powder worth 200+ GP, which the spell consumes"
+      },
+      "duration": "24 hours",
+      "concentration": false,
+      "classes": [
+        "cleric",
+        "paladin",
+        "wizard"
+      ],
+      "description": "Create a 20-foot-radius Sphere of faint light centred on a point in range and choose yourself plus a number of creatures up to your spellcasting ability modifier (minimum 1 other). When any chosen creatures finish a Long Rest in it, the Sphere vanishes and those creatures gain +1 AC for the rest of the duration. Chosen creatures that didn't rest there gain nothing.",
+      "higherLevels": null,
+      "attackRoll": null,
+      "savingThrow": null,
+      "damage": null
+    }
+  },
+  {
+    "id": "spell.sanguine-secrets",
+    "type": "spell",
+    "slug": "sanguine-secrets",
+    "name": "Sanguine Secrets",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "You read a creature's blood to learn its type, hit points, conditions, and defenses, and gain Advantage against it.",
+      "level": 2,
+      "school": "divination",
+      "castingTime": "Bonus Action",
+      "ritual": false,
+      "range": "30 feet",
+      "components": {
+        "verbal": 1,
+        "somatic": 1,
+        "material": "a drop of blood, which the spell consumes"
+      },
+      "duration": "1 round",
+      "concentration": false,
+      "classes": [
+        "ranger",
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ],
+      "description": "Choose a creature you can see in range. You learn its species and creature type, current Hit Points, conditions affecting it, and any damage or condition vulnerabilities, resistances, and immunities. Your next ability check or attack roll against it before the end of your next turn has Advantage.",
+      "higherLevels": null,
+      "attackRoll": null,
+      "savingThrow": null,
+      "damage": null
+    }
+  },
+  {
+    "id": "spell.scarlet-dawn",
+    "type": "spell",
+    "slug": "scarlet-dawn",
+    "name": "Scarlet Dawn",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A column of crimson light deals necrotic damage to the living and heals Constructs and Undead.",
+      "level": 3,
+      "school": "evocation",
+      "castingTime": "Action",
+      "ritual": false,
+      "range": "120 feet",
+      "components": {
+        "verbal": 1,
+        "somatic": 1,
+        "material": null
+      },
+      "duration": "Instantaneous",
+      "concentration": false,
+      "classes": [
+        "cleric",
+        "druid",
+        "paladin",
+        "ranger",
+        "warlock",
+        "wizard"
+      ],
+      "description": "A 20-foot-radius, 60-foot-high Cylinder centred on a point in range. Creatures in it other than Constructs and Undead make a Constitution save, taking 4d10 Necrotic damage on a failure or half on a success. Constructs and Undead in it regain 4d10 Hit Points. Any magical Darkness from a spell of level 3 or lower that overlaps the area is dispelled.",
+      "higherLevels": "Per slot level above 3, damage increases by 1d10 and the level of Darkness spell dispelled increases by 1.",
+      "attackRoll": null,
+      "savingThrow": "constitution",
+      "damage": {
+        "dice": "4d10",
+        "types": [
+          "necrotic"
+        ]
+      }
+    }
+  },
+  {
+    "id": "spell.shadow-drain",
+    "type": "spell",
+    "slug": "shadow-drain",
+    "name": "Shadow Drain",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "An aura that drains creatures within 15 feet, dealing necrotic damage and hampering their attacks and checks.",
+      "level": 3,
+      "school": "necromancy",
+      "castingTime": "Action",
+      "ritual": false,
+      "range": "Self",
+      "components": {
+        "verbal": 1,
+        "somatic": 1,
+        "material": null
+      },
+      "duration": "Concentration, up to 1 minute",
+      "concentration": true,
+      "classes": [
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ],
+      "description": "For the duration, an aura extends 15 feet from you (blocked by Total Cover); you can exempt creatures when you cast. When another creature enters the aura or starts its turn there, or the aura moves onto it, it makes a Charisma save (once per turn). **Fail:** 2d6 Necrotic damage and Disadvantage on attack rolls and ability checks until the end of its next turn. **Success:** half damage only.",
+      "higherLevels": "Damage increases by 1d6 per slot level above 3.",
+      "attackRoll": null,
+      "savingThrow": "charisma",
+      "damage": {
+        "dice": "2d6",
+        "types": [
+          "necrotic"
+        ]
+      }
+    }
+  },
+  {
+    "id": "spell.summer-winds",
+    "type": "spell",
+    "slug": "summer-winds",
+    "name": "Summer Winds",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A cone of warm light heals allies and burns hostile Undead with radiant damage.",
+      "level": 2,
+      "school": "evocation",
+      "castingTime": "Action",
+      "ritual": false,
+      "range": "Self",
+      "components": {
+        "verbal": 1,
+        "somatic": 1,
+        "material": null
+      },
+      "duration": "Instantaneous",
+      "concentration": false,
+      "classes": [
+        "cleric",
+        "druid",
+        "paladin",
+        "ranger"
+      ],
+      "description": "In a 15-foot Cone, your allies regain 2d6 Hit Points, and hostile Undead make a Constitution save, taking 2d6 Radiant damage on a failure or half on a success.",
+      "higherLevels": "Healing and damage each increase by 2d6 per slot level above 2.",
+      "attackRoll": null,
+      "savingThrow": "constitution",
+      "damage": {
+        "dice": "2d6",
+        "types": [
+          "radiant"
+        ]
+      }
+    }
+  },
+  {
+    "id": "spell.unraveling-whisper",
+    "type": "spell",
+    "slug": "unraveling-whisper",
+    "name": "Unraveling Whisper",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "A dreadful whisper deals psychic damage, frightens, and makes the target vulnerable to a physical damage type.",
+      "level": 2,
+      "school": "enchantment",
+      "castingTime": "Action",
+      "ritual": false,
+      "range": "30 feet",
+      "components": {
+        "verbal": 1,
+        "somatic": 1,
+        "material": null
+      },
+      "duration": "1 round",
+      "concentration": false,
+      "classes": [
+        "bard",
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ],
+      "description": "One creature you can see in range makes a Wisdom save. **Fail:** 2d6 Psychic damage and Frightened until the start of your next turn; while Frightened this way it has Vulnerability to Bludgeoning, Piercing, or Slashing damage (your choice). **Success:** half damage only.",
+      "higherLevels": "One additional target per slot level above 2.",
+      "attackRoll": null,
+      "savingThrow": "wisdom",
+      "damage": {
+        "dice": "2d6",
+        "types": [
+          "psychic"
+        ]
+      }
+    }
+  },
+  {
+    "id": "spell.veil-of-the-reaper",
+    "type": "spell",
+    "slug": "veil-of-the-reaper",
+    "name": "Veil of the Reaper",
+    "sourcePage": null,
+    "wikiPageRef": null,
+    "grants": [],
+    "choices": [],
+    "data": {
+      "source": "crooked-moon",
+      "summary": "After any turn in which you hit with an attack roll, you turn invisible until your next turn.",
+      "level": 2,
+      "school": "illusion",
+      "castingTime": "Bonus Action",
+      "ritual": false,
+      "range": "Self",
+      "components": {
+        "verbal": 1,
+        "somatic": 1,
+        "material": "a dried corn husk or wheat straw"
+      },
+      "duration": "Concentration, up to 1 minute",
+      "concentration": true,
+      "classes": [
+        "ranger",
+        "sorcerer",
+        "warlock",
+        "wizard"
+      ],
+      "description": "For the duration, at the end of any turn in which you hit a creature with an attack roll, you have the Invisible condition until the start of your next turn.",
+      "higherLevels": null,
+      "attackRoll": null,
+      "savingThrow": null,
+      "damage": null
+    }
+  }
+]
