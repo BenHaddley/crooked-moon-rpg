@@ -142,6 +142,24 @@ Resolved by the architecture proposal (see [platform-architecture-and-roadmap.md
 
 **Next step:** play a session on it and automate the most-used class features that are still text-only.
 
+### 2026-12-16 — Making exploration flow at the table
+
+**Problem:** the clickable map checks worked, but play around them was awkward. The map showed the combat turn economy (Action/Bonus/Reaction pips and a personal "End Turn") while the party was only exploring a train car. HP and AC were shown three times. The check popover covered the middle of the map, a marker looked the same after it had been searched, outcomes disappeared once the popover closed, and only one player could take part in each check.
+
+**What changed:**
+- **Exploration vs. combat.** Outside an encounter, the top bar reads *Exploring* and shows the party's current goal: the first open objective of the most recently updated active quest. It updates live through a new campaign-wide `quests:changed` event. Actions and movement are not used up outside combat. The turn pips come back when the GM starts an encounter.
+- **One place for stats.** HP and AC are shown only on the bottom character card. The card now also shows Heroic Inspiration and conditions (with rounds remaining). The inventory panel's stat row covers gear only. Players see "1 square = 5 ft" instead of the GM's grid and snap controls.
+- **The check popover sits beside its marker** with a clear scrim, so the room stays in view. Enter rolls and Esc closes. The roll mode is preselected from the roller's conditions (Poisoned or Frightened give Disadvantage on checks, Restrained on Dex saves) and from pending Help, and the reason is shown.
+- **Markers show what happened:** `?` not tried, `!` tried without success, `✓` found, `✗` a failed group check. A new `scene_check_attempts` table records every roll. Each character gets one try at a map check until the GM resets it, and a success settles the check.
+- **Discoveries.** The Journal tab lists every check roll in the campaign, newest first, so clues carry over between sessions. A player sees the outcome text of their own rolls and of group-check party results. The GM sees everything.
+- **More of the party gets involved.** *Help* gives the next roller Advantage (2024 Help action). *Group checks* settle when every visible party character has rolled, succeeding if at least half did, and the GM can settle one early. A hidden check can **reveal itself** when a character comes within 30 ft with line of sight and a passive score (10 + the check's bonus) that meets the DC. A check can require players to be **within a set range** (new checks default to 10 ft). The server enforces this for players. GMs can roll for anyone, from anywhere.
+
+**Obstacle or surprise:** "Load 0/135" with "—" under every weapon was a data problem, not a display bug. Rows created before item weights were imported kept weight 0. Migration `0034_check_flow` backfills them from the compendium. Separately, focusing the Roll button the moment the popover opened didn't work: the browser's own mousedown focus handling ran afterwards and moved focus back to the page. The focus call now waits a tick, and Enter also rolls when focus is elsewhere.
+
+**Verification:** a new WebSocket integration test covers range, one try per character, GM reset, Help, group checks, passive notice and the check log's privacy. The full server suite passes (101 tests), as do the schema, server and web builds. In a browser, against a copy of the local database, I tested both a player session and a GM session: the exploring bar with the quest goal, the range block, rolling with Enter, the ✓ marker, the Discoveries entry, a group check settling, a passive notice arriving in chat, a GM-rolled failure making the player Poisoned (shown on the card and suggesting Disadvantage on their next check), and a GM reset.
+
+**Next step:** after a session at the table, see whether one try per character feels right, or whether the GM wants a per-check "retries allowed" option.
+
 ### 2026-08-24 — Replacing inventory glyphs with real loot
 
 **Problem:** the linked item pipeline was finally correct, but most occupied pockets still showed small monochrome Game-icons glyphs. On the leather satchel those marks read as placeholders, and several unrelated demo objects collapsed to the same white crate.

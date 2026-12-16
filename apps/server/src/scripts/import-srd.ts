@@ -56,7 +56,15 @@ const abilityName = (s: string) => {
   if (!hit) throw new Error(`Unknown ability '${s}'`);
   return hit;
 };
-const skillSlug = (s: string) => s.trim().replace(/\s+/g, " ").replace(/^In sight$/i, "Insight").toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "");
+const KNOWN_SKILLS = ["acrobatics", "animal-handling", "arcana", "athletics", "deception", "history", "insight", "intimidation", "investigation", "medicine", "nature", "perception", "performance", "persuasion", "religion", "sleight-of-hand", "stealth", "survival"];
+// The source text splits some words across lines ("In sight", "Na ture"), so
+// match the slug against the real skill list ignoring stray separators.
+const skillSlug = (s: string) => {
+  const slug = s.trim().replace(/\s+/g, " ").toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "");
+  if (!slug || KNOWN_SKILLS.includes(slug)) return slug;
+  const squashed = slug.replace(/-/g, "");
+  return KNOWN_SKILLS.find((k) => k.replace(/-/g, "") === squashed) ?? slug;
+};
 const firstSentence = (text: string) => {
   const plain = text.replace(/\*\*|__|\*|_/g, "").replace(/\s+/g, " ").trim();
   const m = /^(.{20,}?[.!?])(\s|$)/.exec(plain);

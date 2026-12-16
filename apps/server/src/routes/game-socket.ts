@@ -12,8 +12,9 @@
 import type { FastifyInstance } from "fastify";
 import type { WebSocket } from "ws";
 import { eq } from "drizzle-orm";
-import { ClientGameMessageSchema, UNARMED_STRIKE_WEAPON_ID, type ServerGameEvent, type CampaignRole } from "@crooked-moon/schema";
-import { scenes, tokens, users } from "../db/schema.js";
+import { randomUUID } from "node:crypto";
+import { ClientGameMessageSchema, SceneCheckSchema, UNARMED_STRIKE_WEAPON_ID, parseJournalChecks, type AbilityName, type ServerGameEvent, type CampaignRole } from "@crooked-moon/schema";
+import { characterConditions, journalEntries, sceneCheckAttempts, sceneChecks, scenes, tokens, users } from "../db/schema.js";
 import { getSceneCampaignId, canMoveToken, playerCanAccessScene } from "../services/scenes.js";
 import { getMembershipRole } from "../services/campaigns.js";
 import { loadCharacterSheet } from "../services/characters.js";
@@ -27,16 +28,24 @@ import { revealFromToken } from "../services/fog.js";
 import { isMovementBlocked } from "../rules/vision.js";
 import { tokenHasCurrentTurn } from "../services/combat.js";
 import { recordAuditEvent } from "../services/audit.js";
+import { attemptsByCheck, broadcastCheck, distanceToCheckFeet, noticeHiddenChecks, settleGroupCheck } from "../services/scene-checks.js";
 
 interface Connection {
   socket: WebSocket;
   userId: string;
   displayName: string;
   role: CampaignRole;
+  campaignId: string;
   isAlive: boolean;
 }
 
 const rooms = new Map<string, Set<Connection>>();
+
+// Pending Help actions on map checks: the next roll of the check by a
+// different token gets Advantage. In memory - a help offered just before a
+// server restart is simply forgotten.
+const HELP_TTL_MS = 10 * 60_000;
+const pendingHelp = new Map<string, { helperTokenId: string; helperName: string; expires: number }>();
 
 // Same reasoning as the campaign lobby's heartbeat (campaign-presence.ts):
 // a clean tab close fires the WebSocket close frame and gets cleaned up
@@ -78,6 +87,16 @@ export function broadcastToScene(sceneId: string, event: ServerGameEvent) {
   broadcast(sceneId, event);
 }
 
+// Every open scene of a campaign (e.g. quests changed - campaign-wide).
+export function broadcastToCampaign(campaignId: string, event: ServerGameEvent) {
+  const payload = JSON.stringify(event);
+  for (const room of rooms.values()) {
+    for (const conn of room) {
+      if (conn.campaignId === campaignId && conn.socket.readyState === conn.socket.OPEN) conn.socket.send(payload);
+    }
+  }
+}
+
 // Role-aware variant for events where a GM and a player must see different
 // things - e.g. hiding a token: a GM should keep seeing it (as an updated,
 // still-there token), while a player who could see it needs it removed.
@@ -109,6 +128,13 @@ export async function broadcastCharacterUpdate(fastify: FastifyInstance, charact
   }
 }
 
+// How many distinct players (not GMs/observers) have this scene open now.
+export function scenePlayersOnline(sceneId: string): number {
+  const room = rooms.get(sceneId);
+  if (!room) return 0;
+  return new Set([...room].filter((c) => c.role === "player").map((c) => c.userId)).size;
+}
+
 function broadcastPresence(sceneId: string) {
   const room = rooms.get(sceneId);
   if (!room) return;
@@ -133,7 +159,7 @@ export default async function gameSocketRoutes(fastify: FastifyInstance) {
     }
 
     const [user] = await fastify.db.select({ displayName: users.displayName }).from(users).where(eq(users.id, userId)).limit(1);
-    const conn: Connection = { socket, userId, displayName: user?.displayName ?? "Unknown", role, isAlive: true };
+    const conn: Connection = { socket, userId, displayName: user?.displayName ?? "Unknown", role, campaignId, isAlive: true };
 
     if (!rooms.has(sceneId)) rooms.set(sceneId, new Set());
     rooms.get(sceneId)!.add(conn);
@@ -182,6 +208,7 @@ export default async function gameSocketRoutes(fastify: FastifyInstance) {
         if (movedToken) {
           const revealedCells = await revealFromToken(fastify, sceneId, movedToken);
           if (revealedCells) broadcast(sceneId, { type: "fog:updated", revealedCells });
+          await noticeHiddenChecks(fastify, sceneId, movedToken);
         }
         return;
       }
@@ -235,8 +262,180 @@ export default async function gameSocketRoutes(fastify: FastifyInstance) {
           total: chosen + bonus,
           isNatural20: chosen === 20,
           isNatural1: chosen === 1,
+          dc: message.dc ?? null,
+          success: message.dc === undefined ? null : chosen + bonus >= message.dc,
           at: new Date().toISOString(),
         });
+        return;
+      }
+
+      // A clickable check placed on the map, or an inline [[...]] check in a
+      // journal entry. The roll is made by one of the sender's tokens; the
+      // DC/outcome text go only to the roller and GMs, and a failure can put
+      // a condition on the roller's character.
+      if (message.type === "scene-check:roll" || message.type === "journal-check:roll") {
+        let check: {
+          id: string; label: string; ability: AbilityName; skill: string | null; savingThrow: boolean; dc: number | null;
+          successText: string; failureText: string; failureCondition: string | null; failureConditionRounds: number | null;
+        };
+        let mapCheck: typeof sceneChecks.$inferSelect | null = null;
+        if (message.type === "scene-check:roll") {
+          const [checkRow] = await fastify.db.select().from(sceneChecks).where(eq(sceneChecks.id, message.checkId)).limit(1);
+          if (!checkRow || checkRow.sceneId !== sceneId || (checkRow.hidden && role !== "gm")) {
+            return send(socket, { type: "error", message: "That check isn't here" });
+          }
+          mapCheck = checkRow;
+          check = SceneCheckSchema.parse(checkRow);
+        } else {
+          const [entry] = await fastify.db.select().from(journalEntries).where(eq(journalEntries.id, message.entryId)).limit(1);
+          if (!entry || entry.campaignId !== campaignId || (entry.visibility !== "all" && role !== "gm")) {
+            return send(socket, { type: "error", message: "That journal entry isn't available" });
+          }
+          const found = parseJournalChecks(entry.body)[message.checkIndex];
+          if (!found) return send(socket, { type: "error", message: "That check has changed - reopen the journal entry" });
+          check = { ...found, id: `journal:${entry.id}:${found.index}` };
+        }
+        const allowed = await canMoveToken(fastify, message.tokenId, userId, role === "gm");
+        if (!allowed) return send(socket, { type: "error", message: "You don't control that token" });
+        const [token] = await fastify.db.select().from(tokens).where(eq(tokens.id, message.tokenId)).limit(1);
+        if (!token || token.sceneId !== sceneId) return send(socket, { type: "error", message: "Token not found in this scene" });
+        const c = await loadCombatant(fastify, token);
+        if (c.sheet?.lifecycleStatus === "dead") return send(socket, { type: "error", message: "That character is dead" });
+
+        // Map checks: settled checks are done with, each character gets one
+        // try (a GM can reset the check), and a range keeps it hands-on.
+        // GMs are exempt so they can roll for anyone from anywhere.
+        let mode = message.mode;
+        let helpedBy: string | null = null;
+        if (mapCheck) {
+          if (mapCheck.resolvedAt && role !== "gm") return send(socket, { type: "error", message: `${mapCheck.label} is already done` });
+          const attempts = (await attemptsByCheck(fastify, [mapCheck.id])).get(mapCheck.id) ?? [];
+          if (role !== "gm" && attempts.some((a) => a.tokenId === token.id)) {
+            return send(socket, { type: "error", message: `${token.name} has already tried this - someone else can, or ask the GM` });
+          }
+          if (role !== "gm" && mapCheck.rangeFeet !== null) {
+            const [sceneRow] = await fastify.db.select({ feetPerCell: scenes.feetPerCell }).from(scenes).where(eq(scenes.id, sceneId)).limit(1);
+            if (sceneRow && distanceToCheckFeet(token, mapCheck, sceneRow.feetPerCell) > mapCheck.rangeFeet) {
+              return send(socket, { type: "error", message: `Move within ${mapCheck.rangeFeet} ft of ${mapCheck.label} to try it` });
+            }
+          }
+          const help = pendingHelp.get(mapCheck.id);
+          if (help && help.expires > Date.now() && help.helperTokenId !== token.id && !mapCheck.groupCheck) {
+            mode = combineModes(mode, "advantage");
+            helpedBy = help.helperName;
+            pendingHelp.delete(mapCheck.id);
+          }
+        }
+
+        const bonus = checkBonus(c, check.ability, { skill: check.skill ?? undefined, savingThrow: check.savingThrow }) - d20Penalty(c);
+        const { rolls, chosen } = rollD20(mode);
+        const total = chosen + bonus;
+        const success = check.dc === null ? null : total >= check.dc;
+        const at = new Date().toISOString();
+
+        let conditionApplied: string | null = null;
+        if (success === false && check.failureCondition && token.characterId) {
+          await fastify.db.insert(characterConditions).values({
+            id: randomUUID(),
+            characterId: token.characterId,
+            name: check.failureCondition,
+            source: check.label,
+            durationType: check.failureConditionRounds ? "rounds" : "indefinite",
+            remainingRounds: check.failureConditionRounds,
+            appliedAt: at,
+          });
+          conditionApplied = check.failureCondition;
+          void broadcastCharacterUpdate(fastify, token.characterId).catch((err) => fastify.log.error(err, "character update broadcast failed"));
+        }
+
+        // A group check's outcome text waits for the party result.
+        const isGroup = !!mapCheck?.groupCheck;
+        const outcomeText = success === null || isGroup ? null : (success ? check.successText : check.failureText) || null;
+        await fastify.db.insert(sceneCheckAttempts).values({
+          id: randomUUID(),
+          campaignId,
+          sceneId,
+          checkId: check.id,
+          label: check.label,
+          tokenId: token.id,
+          tokenName: token.name,
+          userId,
+          total,
+          dc: check.dc,
+          success,
+          outcomeText,
+          conditionApplied,
+          helpedBy,
+          partyResult: false,
+          at,
+        });
+        if (mapCheck && !isGroup && success) {
+          await fastify.db.update(sceneChecks).set({ resolvedAt: at, resolvedSuccess: true }).where(eq(sceneChecks.id, mapCheck.id));
+        }
+
+        const base = {
+          type: "scene-check:result" as const,
+          checkId: check.id,
+          label: check.label,
+          tokenId: token.id,
+          characterName: token.name,
+          ability: check.ability,
+          skill: check.skill,
+          savingThrow: check.savingThrow,
+          mode,
+          bonus,
+          rolls,
+          total,
+          isNatural20: chosen === 20,
+          isNatural1: chosen === 1,
+          success,
+          conditionApplied,
+          rolledByUserId: userId,
+          helpedBy,
+          at,
+        };
+        const room = rooms.get(sceneId);
+        for (const conn of room ?? []) {
+          if (conn.socket.readyState !== conn.socket.OPEN) continue;
+          const privileged = conn.role === "gm" || conn.userId === userId;
+          const event: ServerGameEvent = privileged ? { ...base, dc: check.dc, outcomeText } : { ...base, dc: null, outcomeText: null };
+          conn.socket.send(JSON.stringify(event));
+        }
+        if (mapCheck) {
+          await broadcastCheck(fastify, mapCheck.id);
+          if (isGroup) await settleGroupCheck(fastify, mapCheck.id, campaignId, false);
+        }
+        return;
+      }
+
+      // The Help action on a map check (2024: Advantage on the next check
+      // made by someone else for the task). Same range rule as rolling.
+      if (message.type === "scene-check:help") {
+        const [checkRow] = await fastify.db.select().from(sceneChecks).where(eq(sceneChecks.id, message.checkId)).limit(1);
+        if (!checkRow || checkRow.sceneId !== sceneId || (checkRow.hidden && role !== "gm")) return send(socket, { type: "error", message: "That check isn't here" });
+        if (checkRow.groupCheck) return send(socket, { type: "error", message: "Everyone rolls a group check - there's no helping" });
+        if (checkRow.resolvedAt) return send(socket, { type: "error", message: `${checkRow.label} is already done` });
+        const allowed = await canMoveToken(fastify, message.tokenId, userId, role === "gm");
+        if (!allowed) return send(socket, { type: "error", message: "You don't control that token" });
+        const [token] = await fastify.db.select().from(tokens).where(eq(tokens.id, message.tokenId)).limit(1);
+        if (!token || token.sceneId !== sceneId) return send(socket, { type: "error", message: "Token not found in this scene" });
+        if (role !== "gm" && checkRow.rangeFeet !== null) {
+          const [sceneRow] = await fastify.db.select({ feetPerCell: scenes.feetPerCell }).from(scenes).where(eq(scenes.id, sceneId)).limit(1);
+          if (sceneRow && distanceToCheckFeet(token, checkRow, sceneRow.feetPerCell) > checkRow.rangeFeet) {
+            return send(socket, { type: "error", message: `Move within ${checkRow.rangeFeet} ft of ${checkRow.label} to help` });
+          }
+        }
+        pendingHelp.set(checkRow.id, { helperTokenId: token.id, helperName: token.name, expires: Date.now() + HELP_TTL_MS });
+        broadcast(sceneId, { type: "scene-check:help", checkId: checkRow.id, helperTokenId: token.id, helperName: token.name });
+        return;
+      }
+
+      if (message.type === "scene-check:resolve-group") {
+        if (role !== "gm") return send(socket, { type: "error", message: "Only a GM can settle a group check" });
+        const [checkRow] = await fastify.db.select().from(sceneChecks).where(eq(sceneChecks.id, message.checkId)).limit(1);
+        if (!checkRow || checkRow.sceneId !== sceneId) return send(socket, { type: "error", message: "That check isn't here" });
+        const settled = await settleGroupCheck(fastify, checkRow.id, campaignId, true);
+        if (!settled) return send(socket, { type: "error", message: "Nobody has rolled that group check yet" });
         return;
       }
 

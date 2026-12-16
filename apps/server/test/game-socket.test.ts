@@ -71,6 +71,14 @@ function eventQueue(ws: WebSocket) {
   };
 }
 
+// Skip scene-check:upserted events until one whose check matches.
+async function nextUpsert(queue: ReturnType<typeof eventQueue>, match: (check: Extract<ServerGameEvent, { type: "scene-check:upserted" }>["check"]) => boolean) {
+  for (;;) {
+    const event = await queue.next("scene-check:upserted");
+    if (match(event.check)) return event;
+  }
+}
+
 describe("game websocket", () => {
   it("broadcasts a token move from a player to the GM's connection, but rejects moving a token they don't own", async () => {
     const { app } = await createTestApp();
@@ -280,6 +288,156 @@ describe("game websocket", () => {
     gm.send(JSON.stringify({ type: "combat:damage", targetTokenId: goblinTokenId, expression: "10", healing: true }));
     expect(await healed).toMatchObject({ previousHp: 6, newHp: 10, healing: true });
     gm.close();
+  });
+
+  it("lets a player roll a map check: DC and outcome only to roller/GM, condition applied on failure", async () => {
+    const { app, gmCookie, playerCookie, sceneId, port, character, heroTokenId } = await setupBattle("scenecheck");
+    const base = { x: 3, y: 4, ability: "strength", skill: "athletics" };
+    const failing = await app.inject({ method: "POST", url: `/api/scenes/${sceneId}/checks`, cookies: gmCookie, payload: {
+      ...base, label: "Lift the portcullis", prompt: "Rusted iron bars.", dc: 40, successText: "It rises.", failureText: "You wrench your back.",
+      failureCondition: "Poisoned", failureConditionRounds: 10,
+    } });
+    expect(failing.statusCode).toBe(201);
+    const easy = await app.inject({ method: "POST", url: `/api/scenes/${sceneId}/checks`, cookies: gmCookie, payload: { ...base, label: "Open the door", dc: 1, successText: "It swings open." } });
+    const hidden = await app.inject({ method: "POST", url: `/api/scenes/${sceneId}/checks`, cookies: gmCookie, payload: { ...base, label: "Secret lever", dc: 10, hidden: true } });
+
+    expect((await app.inject({ method: "POST", url: `/api/scenes/${sceneId}/checks`, cookies: playerCookie, payload: { ...base, label: "x", dc: 5 } })).statusCode).toBe(403);
+    const playerList = (await app.inject({ method: "GET", url: `/api/scenes/${sceneId}/checks`, cookies: playerCookie })).json();
+    expect(playerList.map((c: { label: string }) => c.label).sort()).toEqual(["Lift the portcullis", "Open the door"]);
+    expect(playerList[0].dc).toBeUndefined();
+    expect(playerList[0].successText).toBeUndefined();
+    expect((await app.inject({ method: "GET", url: `/api/scenes/${sceneId}/checks`, cookies: gmCookie })).json()).toHaveLength(3);
+
+    const playerSocket = await connect(port, playerCookie.crooked_moon_session, sceneId);
+    const player = eventQueue(playerSocket);
+    const gmSocket = await connect(port, gmCookie.crooked_moon_session, sceneId);
+    const gm = eventQueue(gmSocket);
+    const playerSocketRaw = await connect(port, playerCookie.crooked_moon_session, sceneId);
+    const playerRaw = eventQueue(playerSocketRaw);
+
+    playerSocketRaw.send(JSON.stringify({ type: "scene-check:roll", checkId: failing.json().id, tokenId: heroTokenId }));
+    const result = await playerRaw.next("scene-check:result");
+    expect(result).toMatchObject({ success: false, dc: 40, outcomeText: "You wrench your back.", conditionApplied: "Poisoned", bonus: 5 });
+    expect((await gm.next("scene-check:result")).dc).toBe(40);
+    const updated = await playerRaw.next("character:updated");
+    expect(updated.character.id).toBe(character.id);
+    expect(updated.character.conditions.map((c) => c.name)).toContain("Poisoned");
+
+    playerSocketRaw.send(JSON.stringify({ type: "scene-check:roll", checkId: easy.json().id, tokenId: heroTokenId }));
+    expect(await playerRaw.next("scene-check:result")).toMatchObject({ success: true, outcomeText: "It swings open.", conditionApplied: null });
+
+    playerSocketRaw.send(JSON.stringify({ type: "scene-check:roll", checkId: hidden.json().id, tokenId: heroTokenId }));
+    expect((await playerRaw.next("error")).message).toMatch(/isn't here/);
+
+    // Hiding a visible check removes it from players' maps.
+    await app.inject({ method: "PATCH", url: `/api/scenes/checks/${easy.json().id}`, cookies: gmCookie, payload: { hidden: true } });
+    expect(await player.next("scene-check:deleted")).toMatchObject({ checkId: easy.json().id });
+    expect((await nextUpsert(gm, (c) => c.id === easy.json().id && c.hidden === true)).check.hidden).toBe(true);
+    gmSocket.close();
+    playerSocket.close();
+    playerSocketRaw.close();
+  });
+
+  it("runs map checks at the table: range, one try each, GM reset, Help, group checks, passive notice and the check log", async () => {
+    const { app, gmCookie, playerCookie, sceneId, port, heroTokenId } = await setupBattle("checkflow");
+    const scene = (await app.inject({ method: "GET", url: `/api/scenes/${sceneId}`, cookies: gmCookie })).json();
+    const me = (await app.inject({ method: "GET", url: "/api/auth/me", cookies: playerCookie })).json();
+    const post = (payload: Record<string, unknown>) => app.inject({ method: "POST", url: `/api/scenes/${sceneId}/checks`, cookies: gmCookie, payload: { ability: "strength", skill: "athletics", ...payload } });
+
+    const playerSocket = await connect(port, playerCookie.crooked_moon_session, sceneId);
+    const player = eventQueue(playerSocket);
+    const gmSocket = await connect(port, gmCookie.crooked_moon_session, sceneId);
+    const gm = eventQueue(gmSocket);
+
+    // Range: the hero (2,2) is too far from a 5 ft check at (8,8) until it walks over.
+    const far = (await post({ x: 8, y: 8, label: "Far door", dc: 1, successText: "Open.", rangeFeet: 5 })).json();
+    expect(far.rangeFeet).toBe(5);
+    playerSocket.send(JSON.stringify({ type: "scene-check:roll", checkId: far.id, tokenId: heroTokenId }));
+    expect((await player.next("error")).message).toMatch(/Move within 5 ft/);
+    playerSocket.send(JSON.stringify({ type: "token:move", tokenId: heroTokenId, x: 7, y: 7 }));
+    await player.next("token:moved");
+    playerSocket.send(JSON.stringify({ type: "scene-check:roll", checkId: far.id, tokenId: heroTokenId }));
+    expect(await player.next("scene-check:result")).toMatchObject({ success: true, outcomeText: "Open." });
+    // Success settles it: the marker state reaches everyone, and it can't be rolled again.
+    const upserted = await nextUpsert(player, (c) => c.id === far.id && c.attempts.length > 0);
+    expect(upserted.check).toMatchObject({ id: far.id, resolvedSuccess: true, attempts: [{ tokenId: heroTokenId, success: true }] });
+    expect(upserted.check.dc).toBeUndefined();
+    playerSocket.send(JSON.stringify({ type: "scene-check:roll", checkId: far.id, tokenId: heroTokenId }));
+    expect((await player.next("error")).message).toMatch(/already done/);
+
+    // One try per character after a failure, until the GM resets the check.
+    const wall = (await post({ x: 7, y: 6, label: "Climb the wall", dc: 40, failureText: "You slip." })).json();
+    playerSocket.send(JSON.stringify({ type: "scene-check:roll", checkId: wall.id, tokenId: heroTokenId }));
+    expect(await player.next("scene-check:result")).toMatchObject({ success: false, outcomeText: "You slip.", helpedBy: null });
+    playerSocket.send(JSON.stringify({ type: "scene-check:roll", checkId: wall.id, tokenId: heroTokenId }));
+    expect((await player.next("error")).message).toMatch(/already tried/);
+    const reset = await app.inject({ method: "POST", url: `/api/scenes/checks/${wall.id}/reset`, cookies: gmCookie });
+    expect(reset.json().attempts).toEqual([]);
+    expect((await app.inject({ method: "POST", url: `/api/scenes/checks/${wall.id}/reset`, cookies: playerCookie })).statusCode).toBe(403);
+
+    // Help: a second token of the player's helps, so the hero rolls with Advantage.
+    const sidekick = (await app.inject({ method: "POST", url: `/api/scenes/${sceneId}/tokens`, cookies: gmCookie, payload: { name: "Sidekick", ownerUserId: me.id, x: 6, y: 6 } })).json();
+    playerSocket.send(JSON.stringify({ type: "scene-check:help", checkId: wall.id, tokenId: sidekick.id }));
+    expect(await gm.next("scene-check:help")).toMatchObject({ checkId: wall.id, helperName: "Sidekick" });
+    playerSocket.send(JSON.stringify({ type: "scene-check:roll", checkId: wall.id, tokenId: heroTokenId }));
+    const helped = await player.next("scene-check:result");
+    expect(helped).toMatchObject({ mode: "advantage", helpedBy: "Sidekick" });
+    expect(helped.rolls).toHaveLength(2);
+
+    // Group check: the party (the one player character here) rolls, then it settles for everyone.
+    const group = (await post({ x: 7, y: 8, label: "Sneak past", dc: 1, successText: "Nobody stirs.", groupCheck: true })).json();
+    playerSocket.send(JSON.stringify({ type: "scene-check:help", checkId: group.id, tokenId: sidekick.id }));
+    expect((await player.next("error")).message).toMatch(/group check/);
+    playerSocket.send(JSON.stringify({ type: "scene-check:roll", checkId: group.id, tokenId: heroTokenId }));
+    expect(await player.next("scene-check:result")).toMatchObject({ success: true, outcomeText: null });
+    expect(await gm.next("scene-check:group-result")).toMatchObject({ checkId: group.id, success: true, successes: 1, attempts: 1, outcomeText: "Nobody stirs." });
+
+    // Passive notice: a hidden check the hero's passive score beats shows up for everyone; a hard one stays hidden.
+    const spotted = (await post({ x: 7, y: 9, label: "Loose floorboard", dc: 1, ability: "wisdom", skill: "perception", hidden: true, passiveReveal: true })).json();
+    await post({ x: 8, y: 9, label: "Hairline seam", dc: 40, ability: "wisdom", skill: "perception", hidden: true, passiveReveal: true });
+    expect(await player.next("scene-check:noticed")).toMatchObject({ checkId: spotted.id, tokenName: "Brannoc" });
+    const playerChecks = (await app.inject({ method: "GET", url: `/api/scenes/${sceneId}/checks`, cookies: playerCookie })).json();
+    expect(playerChecks.map((c: { label: string }) => c.label)).toContain("Loose floorboard");
+    expect(playerChecks.map((c: { label: string }) => c.label)).not.toContain("Hairline seam");
+
+    // The discovery log: the player's own outcome texts and the party result, newest first.
+    const log = (await app.inject({ method: "GET", url: `/api/campaigns/${scene.campaignId}/check-log`, cookies: playerCookie })).json();
+    expect(log[0]).toMatchObject({ label: "Sneak past", partyResult: true, outcomeText: "Nobody stirs." });
+    expect(log.find((e: { label: string }) => e.label === "Far door")).toMatchObject({ tokenName: "Brannoc", success: true, outcomeText: "Open.", dc: 1 });
+    expect(log.find((e: { helpedBy: string | null }) => e.helpedBy === "Sidekick")).toBeTruthy();
+    // The reset forgot the first wall attempt.
+    expect(log.filter((e: { label: string }) => e.label === "Climb the wall")).toHaveLength(1);
+
+    gmSocket.close();
+    playerSocket.close();
+  });
+
+  it("resolves inline journal checks server-side without leaking the DC or outcomes to players", async () => {
+    const { app, gmCookie, playerCookie, sceneId, port, heroTokenId } = await setupBattle("journalcheck");
+    const scene = (await app.inject({ method: "GET", url: `/api/scenes/${sceneId}`, cookies: gmCookie })).json();
+    const body = "The study.\n[[Athletics DC 40 | Shift the bookcase | It slides aside. | It topples onto you. | Prone]]\n[[Perception | Look around]]";
+    const entry = (await app.inject({ method: "POST", url: `/api/campaigns/${scene.campaignId}/journal`, cookies: gmCookie, payload: { title: "Study", body } })).json();
+    const secret = (await app.inject({ method: "POST", url: `/api/campaigns/${scene.campaignId}/journal`, cookies: gmCookie, payload: { title: "Secret", body: "[[Insight DC 5]]", visibility: "gm_only" } })).json();
+
+    const playerEntries = (await app.inject({ method: "GET", url: `/api/campaigns/${scene.campaignId}/journal`, cookies: playerCookie })).json();
+    expect(playerEntries).toHaveLength(1);
+    expect(playerEntries[0].body).toBe("The study.\n[[Athletics | Shift the bookcase]]\n[[Perception | Look around]]");
+    expect((await app.inject({ method: "GET", url: `/api/campaigns/${scene.campaignId}/journal`, cookies: gmCookie })).json().find((e: { id: string }) => e.id === entry.id).body).toBe(body);
+
+    const socket = await connect(port, playerCookie.crooked_moon_session, sceneId);
+    const events = eventQueue(socket);
+    socket.send(JSON.stringify({ type: "journal-check:roll", entryId: entry.id, checkIndex: 0, tokenId: heroTokenId }));
+    expect(await events.next("scene-check:result")).toMatchObject({
+      checkId: `journal:${entry.id}:0`, label: "Shift the bookcase", success: false, dc: 40, outcomeText: "It topples onto you.", conditionApplied: "Prone", bonus: 5,
+    });
+    expect((await events.next("character:updated")).character.conditions.map((c) => c.name)).toContain("Prone");
+
+    socket.send(JSON.stringify({ type: "journal-check:roll", entryId: entry.id, checkIndex: 1, tokenId: heroTokenId }));
+    expect(await events.next("scene-check:result")).toMatchObject({ label: "Look around", success: null, dc: null, outcomeText: null });
+
+    socket.send(JSON.stringify({ type: "journal-check:roll", entryId: secret.id, checkIndex: 0, tokenId: heroTokenId }));
+    expect((await events.next("error")).message).toMatch(/isn't available/);
+    socket.close();
   });
 
   it("broadcasts character:updated when a REST route changes HP, conditions or inventory", async () => {

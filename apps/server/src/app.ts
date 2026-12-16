@@ -25,6 +25,7 @@ import uploadRoutes from "./routes/uploads.js";
 import assetLibraryRoutes from "./routes/asset-libraries.js";
 import assetLibraryProgressRoutes from "./routes/asset-library-progress.js";
 import sceneMapAssetRoutes from "./routes/scene-map-assets.js";
+import sceneCheckRoutes from "./routes/scene-checks.js";
 import systemRoutes from "./routes/system.js";
 import auditRoutes from "./routes/audit.js";
 import { sql } from "drizzle-orm";
@@ -92,6 +93,7 @@ export async function buildApp(db: Db, config: AppConfig) {
   await fastify.register(assetLibraryRoutes);
   await fastify.register(assetLibraryProgressRoutes);
   await fastify.register(sceneMapAssetRoutes);
+  await fastify.register(sceneCheckRoutes);
   await fastify.register(systemRoutes);
   await fastify.register(auditRoutes);
 

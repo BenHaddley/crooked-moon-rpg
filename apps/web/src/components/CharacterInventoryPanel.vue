@@ -66,12 +66,6 @@ async function fetchInventory() {
     loading.value = false;
   }
 }
-watch(characterId, () => {
-  expandedId.value = null;
-  showAddForm.value = false;
-  void loadSheet();
-  void fetchInventory();
-}, { immediate: true });
 watch(() => props.refreshToken, () => void fetchInventory());
 // The parent replaces the sheet on every character:updated broadcast -
 // which also fires for inventory changes made elsewhere (another tab, the
@@ -380,6 +374,17 @@ function classSummary(character: CharacterSheet): string {
   });
   return classes.length ? classes.join(" / ") : `Level ${character.computed.level}`;
 }
+
+// Declared last on purpose: `immediate` runs this during setup, so every
+// ref it touches (expandedId, showAddForm, ...) must already exist -
+// declaring it earlier threw "Cannot access 'expandedId' before
+// initialization" and the player's Inventory tab failed to render.
+watch(characterId, () => {
+  expandedId.value = null;
+  showAddForm.value = false;
+  void loadSheet();
+  void fetchInventory();
+}, { immediate: true });
 </script>
 
 <template>
@@ -406,8 +411,7 @@ function classSummary(character: CharacterSheet): string {
 
     <template v-if="sheet">
       <div class="inv-stat-row">
-        <span>HP <strong>{{ sheet.currentHp }}/{{ sheet.maxHp }}<template v-if="sheet.temporaryHp"> +{{ sheet.temporaryHp }}</template></strong></span>
-        <span>AC <strong>{{ sheet.computed.armorClass }}</strong></span>
+        <!-- HP and AC are on the map's character card; this row is about gear. -->
         <span>Load <strong :class="{ 'error-text': overCapacity }">{{ localWeight }}/{{ capacity }}</strong></span>
         <span>Attuned <strong>{{ attunedCount }}/{{ MAX_ATTUNED_ITEMS }}</strong></span>
         <span>Gold <strong>{{ sheet.currencyGp }}</strong></span>

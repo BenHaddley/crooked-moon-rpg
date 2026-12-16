@@ -5,6 +5,7 @@ import { CreateQuestInputSchema, UpdateQuestInputSchema, type Quest } from "@cro
 import { quests } from "../db/schema.js";
 import { requireAuth } from "../auth/plugin.js";
 import { getMembershipRole } from "../services/campaigns.js";
+import { broadcastToCampaign } from "./game-socket.js";
 
 export default async function questRoutes(fastify: FastifyInstance) {
   fastify.post("/api/campaigns/:campaignId/quests", { preHandler: requireAuth }, async (request, reply) => {
@@ -28,6 +29,7 @@ export default async function questRoutes(fastify: FastifyInstance) {
       updatedAt: now,
     };
     await fastify.db.insert(quests).values(quest);
+    broadcastToCampaign(campaignId, { type: "quests:changed" });
     return reply.code(201).send(quest);
   });
 
@@ -62,6 +64,7 @@ export default async function questRoutes(fastify: FastifyInstance) {
       .where(eq(quests.id, id));
 
     const [updated] = await fastify.db.select().from(quests).where(eq(quests.id, id)).limit(1);
+    broadcastToCampaign(campaignId, { type: "quests:changed" });
     return reply.send(updated);
   });
 }

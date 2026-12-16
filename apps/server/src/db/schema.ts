@@ -1,4 +1,4 @@
-import { sqliteTable, text, integer, real, primaryKey, unique } from "drizzle-orm/sqlite-core";
+import { sqliteTable, text, integer, real, primaryKey, unique, index } from "drizzle-orm/sqlite-core";
 import { sql } from "drizzle-orm";
 
 export const users = sqliteTable("users", {
@@ -460,3 +460,57 @@ export const sceneMapAssets = sqliteTable("scene_map_assets", {
   zIndex: integer("z_index").notNull().default(0),
   createdAt: text("created_at").notNull(),
 });
+
+// A clickable check on a scene's map: players roll the named ability/skill
+// check or saving throw against `dc`; the outcome text (and, on a failure,
+// an optional condition) is revealed only to the roller and the GM. See
+// packages/schema/src/scene-check.ts.
+export const sceneChecks = sqliteTable("scene_checks", {
+  id: text("id").primaryKey(),
+  sceneId: text("scene_id")
+    .notNull()
+    .references(() => scenes.id),
+  x: real("x").notNull(),
+  y: real("y").notNull(),
+  label: text("label").notNull(),
+  prompt: text("prompt").notNull().default(""),
+  ability: text("ability", { enum: ["strength", "dexterity", "constitution", "intelligence", "wisdom", "charisma"] }).notNull(),
+  skill: text("skill"),
+  savingThrow: integer("saving_throw", { mode: "boolean" }).notNull().default(false),
+  dc: integer("dc").notNull(),
+  successText: text("success_text").notNull().default(""),
+  failureText: text("failure_text").notNull().default(""),
+  failureCondition: text("failure_condition"),
+  failureConditionRounds: integer("failure_condition_rounds"),
+  hidden: integer("hidden", { mode: "boolean" }).notNull().default(false),
+  rangeFeet: integer("range_feet"),
+  passiveReveal: integer("passive_reveal", { mode: "boolean" }).notNull().default(false),
+  groupCheck: integer("group_check", { mode: "boolean" }).notNull().default(false),
+  resolvedAt: text("resolved_at"),
+  resolvedSuccess: integer("resolved_success", { mode: "boolean" }),
+  createdAt: text("created_at").notNull(),
+});
+
+// Every roll against a map check or a journal [[...]] check: drives the
+// map markers' searched/found state, the one-try-per-character rule, group
+// checks, and the Journal tab's discovery log. checkId is a scene check id
+// or "journal:<entryId>:<index>", so it is not a foreign key.
+export const sceneCheckAttempts = sqliteTable("scene_check_attempts", {
+  id: text("id").primaryKey(),
+  campaignId: text("campaign_id").notNull().references(() => campaigns.id),
+  sceneId: text("scene_id").notNull().references(() => scenes.id),
+  checkId: text("check_id").notNull(),
+  label: text("label").notNull(),
+  // Null for a group check's party result row.
+  tokenId: text("token_id"),
+  tokenName: text("token_name").notNull(),
+  userId: text("user_id").references(() => users.id),
+  total: integer("total"),
+  dc: integer("dc"),
+  success: integer("success", { mode: "boolean" }),
+  outcomeText: text("outcome_text"),
+  conditionApplied: text("condition_applied"),
+  helpedBy: text("helped_by"),
+  partyResult: integer("party_result", { mode: "boolean" }).notNull().default(false),
+  at: text("at").notNull(),
+}, (t) => ({ byCheck: index("scene_check_attempts_check_idx").on(t.checkId), byCampaign: index("scene_check_attempts_campaign_idx").on(t.campaignId) }));

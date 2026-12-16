@@ -2,7 +2,7 @@
 import { ref, computed, watch, onMounted, onBeforeUnmount, nextTick } from "vue";
 import { useRouter } from "vue-router";
 import { Application, BlurFilter, Container, Graphics, Text, Sprite, Assets, Texture } from "pixi.js";
-import type { Scene, Token, ServerGameEvent, CharacterSheet, CombatEncounterWithParticipants, Wall, WallType, RollMode, CompendiumEntry, Npc, PublicNpc, DroppedItem, SceneMapAsset, StorageHealth, AbilityName, SkillName } from "@crooked-moon/schema";
+import type { Scene, Token, ServerGameEvent, CharacterSheet, CombatEncounterWithParticipants, Wall, WallType, RollMode, CompendiumEntry, Npc, PublicNpc, DroppedItem, SceneMapAsset, StorageHealth, AbilityName, SkillName, SceneCheckView, SceneListItem, JournalCheck, Quest } from "@crooked-moon/schema";
 import { ABILITY_ABBREVIATIONS, ABILITY_NAMES, SKILLS, SKILL_NAMES, inventoryItemIconUrl, UNARMED_STRIKE_WEAPON_ID } from "@crooked-moon/schema";
 import { api } from "../api/client.js";
 import { apiUrl, backendAssetUrl, publicAssetUrl } from "../api/urls.js";
@@ -13,6 +13,7 @@ import AssetsDrawer, { type AssetBrowserPayload } from "../components/AssetsDraw
 import JournalList from "../components/JournalList.vue";
 import DiceOverlay from "../components/DiceOverlay.vue";
 import CharacterInventoryPanel from "../components/CharacterInventoryPanel.vue";
+import CharacterSheetView from "./CharacterSheetView.vue";
 
 const props = defineProps<{ id: string }>();
 const auth = useAuthStore();
@@ -67,13 +68,50 @@ async function refetchAfterReconnect() {
   for (const mapAsset of mapAssets.value) removeMapAssetSprite(mapAsset.id);
   mapAssets.value = freshMapAssets;
   for (const mapAsset of freshMapAssets) renderMapAsset(mapAsset);
+  void loadQuests();
+  const freshChecks = await api.get<SceneCheckView[]>(`/scenes/${props.id}/checks`).catch(() => null);
+  if (freshChecks) {
+    for (const check of sceneChecks.value) removeSceneCheckSprite(check.id);
+    sceneChecks.value = freshChecks;
+    for (const check of freshChecks) renderSceneCheck(check);
+  }
   drawWalls();
   drawFog();
 }
 const canvasContainer = ref<HTMLDivElement | null>(null);
 const diceOverlay = ref<InstanceType<typeof DiceOverlay> | null>(null);
 const partyCharacters = ref<CharacterSheet[]>([]);
-const campaignScenes = ref<Scene[]>([]);
+const campaignScenes = ref<SceneListItem[]>([]);
+// Scenes holding the party (player tokens placed, or players connected right
+// now) float to the top of the GM's list; the rest keep their order.
+function scenePlayerCount(s: SceneListItem): number {
+  return Math.max(s.playerTokens?.length ?? 0, s.playersOnline ?? 0);
+}
+const sortedCampaignScenes = computed(() =>
+  campaignScenes.value
+    .map((s, index) => ({ s, index }))
+    .sort((a, b) => Number(scenePlayerCount(b.s) > 0) - Number(scenePlayerCount(a.s) > 0) || a.index - b.index)
+    .map(({ s }) => s),
+);
+// Debounced refresh after something that changes who is where (a token
+// placed/removed here, someone joining/leaving this table).
+let sceneListRefreshTimer: ReturnType<typeof setTimeout> | null = null;
+function refreshSceneListSoon() {
+  if (scene.value?.role !== "gm") return;
+  if (sceneListRefreshTimer) clearTimeout(sceneListRefreshTimer);
+  sceneListRefreshTimer = setTimeout(async () => {
+    if (!scene.value) return;
+    try {
+      campaignScenes.value = await api.get<SceneListItem[]>(`/campaigns/${scene.value.campaignId}/scenes`);
+    } catch { /* next poll will catch up */ }
+  }, 600);
+}
+function scenePlayersTitle(s: SceneListItem): string {
+  const parts = [s.name];
+  if (s.playerTokens?.length) parts.push(`Party here: ${s.playerTokens.join(", ")}`);
+  if (s.playersOnline) parts.push(`${s.playersOnline} player${s.playersOnline === 1 ? "" : "s"} connected`);
+  return parts.join("\n");
+}
 const enteringSceneName = ref<string | null>(null);
 let playerScenePoll: ReturnType<typeof setInterval> | null = null;
 // Keeps the Tokens > Players list (TokenBrowser.vue) current as the
@@ -186,6 +224,13 @@ type LogEntry =
       total: number;
       isNatural20: boolean;
       isNatural1: boolean;
+      // Set when rolled against a DC (a map check or a "DC 14" roll); the
+      // DC and outcome text are only known to the roller and the GM.
+      dc?: number | null;
+      success?: boolean | null;
+      outcome?: string | null;
+      condition?: string | null;
+      helpedBy?: string | null;
       at: string;
     }
   | {
@@ -264,9 +309,27 @@ const newTokenVisionRadius = ref<number | null>(6);
 const combat = ref<CombatEncounterWithParticipants | null>(null);
 const showStartCombat = ref(false);
 
+// The party's current goal for the map's top bar: the first unfinished
+// objective of the most recently updated active quest (or the quest's own
+// title when it has no open objectives). Refetched on quests:changed.
+const campaignQuests = ref<Quest[]>([]);
+async function loadQuests() {
+  if (!scene.value) return;
+  campaignQuests.value = await api.get<Quest[]>(`/campaigns/${scene.value.campaignId}/quests`).catch(() => campaignQuests.value);
+}
+const questGoal = computed(() => {
+  const active = campaignQuests.value.filter((q) => q.status === "active").sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+  for (const quest of active) {
+    const next = quest.objectives.find((o) => !o.done);
+    if (next) return { title: quest.title, objective: next.text, description: quest.description };
+  }
+  const quest = active[0];
+  return quest ? { title: quest.title, objective: quest.title, description: quest.description } : null;
+});
+
 // Canvas interaction mode. "select" drags tokens (the default); the others
 // repurpose canvas clicks for a different tool, one at a time.
-type Mode = "select" | "pan" | "wall" | "measure" | "ping" | "fog";
+type Mode = "select" | "pan" | "wall" | "measure" | "ping" | "fog" | "check";
 const mode = ref<Mode>("select");
 const measureText = ref("");
 const zoomPercent = ref(100);
@@ -296,8 +359,9 @@ const TOOLS: { id: Mode; label: string; icon: string; key: string }[] = [
   { id: "ping", label: "Ping", icon: "◎", key: "p" },
   { id: "wall", label: "Walls", icon: "▦", key: "w" },
   { id: "fog", label: "Fog", icon: "▨", key: "f" },
+  { id: "check", label: "Checks", icon: "◆", key: "k" },
 ];
-const GM_ONLY_TOOLS: Mode[] = ["wall", "fog"];
+const GM_ONLY_TOOLS: Mode[] = ["wall", "fog", "check"];
 const visibleTools = computed(() => TOOLS.filter((t) => !GM_ONLY_TOOLS.includes(t.id) || scene.value?.role === "gm"));
 
 const showSceneSettings = ref(false);
@@ -725,7 +789,9 @@ const economyActor = computed(() => {
   const actorId = pendingAction.value?.actorTokenId ?? selectedToken.value?.id ?? controlledToken.value?.id;
   return scene.value?.tokens.find((token) => token.id === actorId) ?? null;
 });
-const movementRemainingFeet = computed(() => Math.max(0, tokenSpeedFeet(economyActor.value) - movementUsedFeet.value));
+// Outside combat there is no turn economy: every Move may go up to your
+// Speed again, and Actions/Bonus Actions are never used up.
+const movementRemainingFeet = computed(() => combat.value ? Math.max(0, tokenSpeedFeet(economyActor.value) - movementUsedFeet.value) : tokenSpeedFeet(economyActor.value));
 watch(() => [combat.value?.round, combat.value?.turnIndex], resetActionEconomy);
 watch(() => activeCharacter.value?.id, resetActionEconomy);
 
@@ -780,12 +846,13 @@ function economyLabel(economy: EconomySlot): string {
   return economy === "bonus" ? "Bonus Action" : economy === "action" ? "Action" : economy === "movement" ? "Movement" : "Free";
 }
 function canAffordAction(action: QuickAction): boolean {
-  if (action.economy === "free") return true;
+  if (action.economy === "free" || !combat.value) return true;
   if (action.economy === "action") return actionAvailable.value;
   if (action.economy === "bonus") return bonusActionAvailable.value;
   return movementRemainingFeet.value >= (scene.value?.feetPerCell ?? 5);
 }
 function spendAction(action: QuickAction, movedFeet = 0) {
+  if (!combat.value) return;
   if (action.economy === "action") actionAvailable.value = false;
   else if (action.economy === "bonus") bonusActionAvailable.value = false;
   else if (action.economy === "movement") movementUsedFeet.value += movedFeet;
@@ -1003,8 +1070,57 @@ function onCharacterUpdated(updated: CharacterSheet) {
   if (index >= 0) partyCharacters.value[index] = updated;
 }
 
+// The full character sheet opens over the board instead of navigating away,
+// so a player can edit it (HP, conditions, coins, spell slots...) and roll
+// from it mid-game. Edits reach the table through the server's
+// character:updated broadcast; rolls go out as check:roll like the Checks
+// panel's, so everyone sees them in the log and the dice overlay.
+const sheetCharacterId = ref<string | null>(null);
+const sheetNotice = ref<{ kind: "roll" | "error"; text: string } | null>(null);
 function openCharacterSheet(characterId: string) {
-  router.push({ name: "character-sheet", params: { id: characterId } });
+  sheetNotice.value = null;
+  sheetCharacterId.value = characterId;
+}
+function closeCharacterSheet() {
+  sheetCharacterId.value = null;
+  sheetNotice.value = null;
+}
+// What the bottom-left name panel opens: for a player, the character shown
+// there if it's theirs, otherwise their own; for the GM, the selected
+// token's character.
+const bottomBarSheetId = computed<string | null>(() => {
+  if (scene.value?.role === "gm") return selectedToken.value?.characterId ?? null;
+  const active = activeCharacter.value;
+  if (active && active.ownerUserId === auth.user?.id) return active.id;
+  return partyCharacters.value.find((c) => c.ownerUserId === auth.user?.id)?.id ?? null;
+});
+function onSheetUpdated(updated: CharacterSheet) {
+  onCharacterUpdated(updated);
+  for (const token of scene.value?.tokens.filter((t) => t.characterId === updated.id) ?? []) renderToken(token);
+}
+function rollFromSheet(roll: { label: string; ability: AbilityName; skill?: SkillName; savingThrow: boolean }) {
+  const characterId = sheetCharacterId.value;
+  if (!characterId) return;
+  const candidates = scene.value?.tokens.filter((t) => t.characterId === characterId) ?? [];
+  const token = candidates.find((t) => t.ownerUserId === auth.user?.id) ?? candidates[0];
+  if (!token) {
+    sheetNotice.value = { kind: "error", text: "This character has no token on this map. Place one to roll from the sheet." };
+    return;
+  }
+  if (connectionStatus.value !== "open") {
+    sheetNotice.value = { kind: "error", text: "Not connected to the table right now, so the roll wasn't sent. Try again in a moment." };
+    return;
+  }
+  sheetNotice.value = { kind: "roll", text: `Rolling ${roll.label}…` };
+  socket?.send({
+    type: "check:roll",
+    tokenId: token.id,
+    label: roll.label,
+    ability: roll.ability,
+    ...(roll.skill ? { skill: roll.skill } : {}),
+    savingThrow: roll.savingThrow,
+    mode: actionRollMode.value,
+  });
 }
 
 async function toggleTokenVisibility(token: Token) {
@@ -1649,6 +1765,7 @@ let isPanning = false;
 // tools must ignore pointer events until every finger has lifted.
 let pinching = false;
 let pinchCleanup: (() => void) | null = null;
+let canvasResizeObserver: ResizeObserver | null = null;
 let panStart = { x: 0, y: 0 };
 let spaceHeld = false;
 let onKeyDown: ((e: KeyboardEvent) => void) | null = null;
@@ -1950,6 +2067,10 @@ function updateLiveEntityVisibility(visible: Set<string>, playerView: boolean) {
     const sprite = droppedItemSprites.get(item.id);
     if (sprite) sprite.visible = !playerView || visible.has(`${Math.floor(item.x)},${Math.floor(item.y)}`);
   }
+  for (const check of sceneChecks.value) {
+    const sprite = sceneCheckSprites.get(check.id);
+    if (sprite) sprite.visible = (!playerView || visible.has(`${Math.floor(check.x)},${Math.floor(check.y)}`)) && !(playerView && check.hidden);
+  }
 }
 
 function wallColor(type: WallType | undefined): number {
@@ -2076,6 +2197,438 @@ function removeTokenSprite(tokenId: string) {
   if (container) {
     container.destroy({ children: true });
     tokenSprites.delete(tokenId);
+  }
+}
+
+// --- Map checks (scene_checks): clickable "Search the desk"-style spots ---
+// A GM places them with the Checks tool; anyone clicks one to roll their
+// token's check/save against its DC. GMs receive the full check (DC,
+// outcome texts, condition); players only the public fields.
+type SceneCheckResult = Extract<ServerGameEvent, { type: "scene-check:result" }>;
+interface CheckForm {
+  id: string | null;
+  x: number;
+  y: number;
+  label: string;
+  prompt: string;
+  roll: string; // "skill:perception" | "ability:strength" | "save:dexterity"
+  dc: number;
+  successText: string;
+  failureText: string;
+  failureCondition: string;
+  failureConditionRounds: number | "" | null;
+  hidden: boolean;
+  rangeFeet: number | null;
+  passiveReveal: boolean;
+  groupCheck: boolean;
+}
+const sceneChecks = ref<SceneCheckView[]>([]);
+const sceneCheckSprites = new Map<string, Container>();
+const openCheck = ref<SceneCheckView | null>(null);
+const checkRollMode = ref<RollMode>("normal");
+const checkRollTokenId = ref<string | null>(null);
+const checkRolling = ref(false);
+const checkRollError = ref<string | null>(null);
+const checkResult = ref<SceneCheckResult | null>(null);
+type GroupResult = Extract<ServerGameEvent, { type: "scene-check:group-result" }>;
+const checkGroupResult = ref<GroupResult | null>(null);
+// Why the roll mode was preselected ("Poisoned", "Bram is helping").
+const checkRollModeReason = ref<string | null>(null);
+// Pending Help actions on map checks, by check id -> helper token.
+const checkHelpers = ref<Record<string, { tokenId: string; name: string }>>({});
+// Bumped on every check roll so the Journal's discovery log refetches.
+const checkLogRevision = ref(0);
+// Screen position of the open map check's marker (the popover sits beside
+// it); null = centre the popover (journal checks have no marker).
+const checkPopoverAnchor = ref<{ x: number; y: number; flip: boolean; arrowTop: number } | null>(null);
+let checkPopoverRaf = 0;
+const checkRollButton = ref<HTMLButtonElement | null>(null);
+const checkCloseButton = ref<HTMLButtonElement | null>(null);
+const checkPopoverEl = ref<HTMLDivElement | null>(null);
+// Set when the open check came from a journal entry's inline [[...]] check
+// rather than a map marker - it rolls by entry + index instead of check id.
+const openJournalCheckRef = ref<{ entryId: string; index: number } | null>(null);
+const checkEditor = ref<CheckForm | null>(null);
+const checkEditorError = ref<string | null>(null);
+const savingCheck = ref(false);
+let checkRollTimer: ReturnType<typeof setTimeout> | null = null;
+
+function checkRollName(check: { ability: AbilityName; skill: string | null; savingThrow: boolean }): string {
+  if (check.savingThrow) return `${ABILITY_ABBREVIATIONS[check.ability]} saving throw`;
+  if (check.skill) return `${skillLabel(check.skill)} check`;
+  return `${ABILITY_ABBREVIATIONS[check.ability]} check`;
+}
+
+// Where a map check stands: not tried yet, tried without success, found
+// (an individual success or a passed group check), or a failed group check.
+type CheckState = "open" | "tried" | "found" | "failed";
+function checkState(check: SceneCheckView): CheckState {
+  if (check.resolvedAt) return check.resolvedSuccess ? "found" : "failed";
+  return check.attempts.length ? "tried" : "open";
+}
+
+// Same distance rule as the server (rules/dnd/combat.ts tokenDistanceFeet):
+// adjacent = one square, diagonals count as one.
+function checkDistanceFeet(token: Token, check: { x: number; y: number }): number {
+  const feet = scene.value?.feetPerCell ?? 5;
+  const cx = Math.floor(check.x), cy = Math.floor(check.y);
+  const gapX = Math.max(0, Math.max(token.x, cx) - Math.min(token.x + token.size, cx + 1));
+  const gapY = Math.max(0, Math.max(token.y, cy) - Math.min(token.y + token.size, cy + 1));
+  return (Math.max(Math.ceil(gapX), Math.ceil(gapY)) + 1) * feet;
+}
+
+// The party for group checks: visible player-owned character tokens.
+const partyTokenCount = computed(() => (scene.value?.tokens ?? []).filter((t) => !!t.characterId && !!t.ownerUserId && !t.gmOnly).length);
+const isMapCheckOpen = computed(() => !!openCheck.value && !openJournalCheckRef.value);
+const checkRollToken = computed(() => scene.value?.tokens.find((t) => t.id === checkRollTokenId.value) ?? null);
+const openCheckHelper = computed(() => (isMapCheckOpen.value && openCheck.value ? checkHelpers.value[openCheck.value.id] ?? null : null));
+
+// Why the chosen token can't roll this map check right now (players only -
+// the GM can always roll, for anyone, from anywhere).
+const checkBlockedReason = computed((): string | null => {
+  const check = openCheck.value;
+  const token = checkRollToken.value;
+  if (!check || !isMapCheckOpen.value || scene.value?.role === "gm") return null;
+  if (check.resolvedAt) {
+    if (check.groupCheck) return "The party has already settled this check.";
+    const finder = check.attempts.find((a) => a.success)?.tokenName;
+    return finder ? `${finder} already found what's here.` : "This check is already done.";
+  }
+  if (!token) return null;
+  if (check.attempts.some((a) => a.tokenId === token.id)) return `${token.name} has already tried this. Someone else can, or ask the GM.`;
+  if (check.rangeFeet !== null) {
+    const distance = checkDistanceFeet(token, check);
+    if (distance > check.rangeFeet) return `Move within ${check.rangeFeet} ft to try this - ${token.name} is ${distance} ft away.`;
+  }
+  return null;
+});
+const checkHelpBlockedReason = computed((): string | null => {
+  const check = openCheck.value;
+  const token = checkRollToken.value;
+  if (!check || !token || !isMapCheckOpen.value || scene.value?.role === "gm") return null;
+  if (check.rangeFeet !== null && checkDistanceFeet(token, check) > check.rangeFeet) return `Move within ${check.rangeFeet} ft to help.`;
+  return null;
+});
+const canHelpOpenCheck = computed(() => {
+  const check = openCheck.value;
+  return !!check && isMapCheckOpen.value && !check.groupCheck && !check.resolvedAt && !!checkRollTokenId.value && !checkResult.value;
+});
+
+// Roll mode suggested by the roller's conditions and any pending Help (the
+// player can still change it - the GM has the final word at the table).
+function suggestedCheckMode(token: Token | null, check: SceneCheckView): { mode: RollMode; reason: string | null } {
+  const reasons: { mode: RollMode; why: string }[] = [];
+  const names = new Set((token ? characterForToken(token)?.conditions ?? [] : []).map((c) => c.name.toLowerCase()));
+  if (!check.savingThrow) {
+    if (names.has("poisoned")) reasons.push({ mode: "disadvantage", why: "Poisoned" });
+    if (names.has("frightened")) reasons.push({ mode: "disadvantage", why: "Frightened (if the source is in sight)" });
+  } else if (check.ability === "dexterity" && names.has("restrained")) {
+    reasons.push({ mode: "disadvantage", why: "Restrained" });
+  }
+  const helper = checkHelpers.value[check.id];
+  if (helper && token && helper.tokenId !== token.id && !check.groupCheck) reasons.push({ mode: "advantage", why: `${helper.name} is helping` });
+  const adv = reasons.some((r) => r.mode === "advantage");
+  const dis = reasons.some((r) => r.mode === "disadvantage");
+  const mode: RollMode = adv && dis ? "normal" : adv ? "advantage" : dis ? "disadvantage" : "normal";
+  if (!reasons.length) return { mode, reason: null };
+  const label = reasons.map((r) => r.why).join(", ");
+  return { mode, reason: adv && dis ? `${label} - they cancel out` : `${mode === "advantage" ? "Advantage" : "Disadvantage"}: ${label}` };
+}
+function applySuggestedCheckMode() {
+  if (!openCheck.value) return;
+  const { mode, reason } = suggestedCheckMode(checkRollToken.value, openCheck.value);
+  checkRollMode.value = mode;
+  checkRollModeReason.value = reason;
+}
+watch(checkRollTokenId, () => { if (openCheck.value && !checkResult.value) applySuggestedCheckMode(); });
+
+function recomputeCheckPopoverAnchor() {
+  const check = openCheck.value;
+  const wrap = canvasContainer.value;
+  if (!check || !isMapCheckOpen.value || !viewport || !scene.value || !wrap) {
+    checkPopoverAnchor.value = null;
+    return;
+  }
+  const gridSize = scene.value.gridSize;
+  const p = cellToPixel(check.x, check.y);
+  const markerX = viewport.x + (p.x + gridSize * 0.24) * viewport.scale.x;
+  const markerY = viewport.y + (p.y + gridSize * 0.24) * viewport.scale.x;
+  const width = Math.min(410, wrap.clientWidth * 0.92);
+  const flip = markerX + 24 + width > wrap.clientWidth - 8;
+  const x = flip ? Math.max(8, markerX - 24 - width) : markerX + 24;
+  const height = checkPopoverEl.value?.offsetHeight ?? 320;
+  const y = Math.max(56, Math.min(markerY - 40, wrap.clientHeight - height - 8));
+  // The arrow points at the marker even when the popover is pushed up.
+  const arrowTop = Math.max(14, Math.min(markerY - y - 6, height - 24));
+  checkPopoverAnchor.value = { x, y, flip, arrowTop };
+}
+watch(() => openCheck.value?.id ?? null, (id) => {
+  cancelAnimationFrame(checkPopoverRaf);
+  if (!id || !isMapCheckOpen.value) {
+    checkPopoverAnchor.value = null;
+    return;
+  }
+  const tick = () => {
+    recomputeCheckPopoverAnchor();
+    checkPopoverRaf = requestAnimationFrame(tick);
+  };
+  tick();
+});
+// After the browser's own mousedown focus handling (a popover opened from a
+// map click would otherwise lose focus straight back to the page).
+function focusCheckButton() {
+  setTimeout(() => (checkResult.value || checkGroupResult.value || checkBlockedReason.value ? checkCloseButton.value : checkRollButton.value ?? checkCloseButton.value)?.focus(), 30);
+}
+
+function sendCheckHelp() {
+  if (!openCheck.value || !checkRollTokenId.value) return;
+  checkRollError.value = null;
+  socket?.send({ type: "scene-check:help", checkId: openCheck.value.id, tokenId: checkRollTokenId.value });
+}
+function settleGroupCheck() {
+  if (!openCheck.value) return;
+  socket?.send({ type: "scene-check:resolve-group", checkId: openCheck.value.id });
+}
+async function resetCheck() {
+  if (!openCheck.value) return;
+  checkRollError.value = null;
+  try {
+    upsertLocalCheck(await api.post<SceneCheckView>(`/scenes/checks/${openCheck.value.id}/reset`));
+    checkResult.value = null;
+    checkGroupResult.value = null;
+    applySuggestedCheckMode();
+    focusCheckButton();
+  } catch (err) {
+    checkRollError.value = err instanceof Error ? err.message : "Couldn't reset the check.";
+  }
+}
+
+// Tokens the current user may roll with: a player's own tokens; for a GM,
+// any token (characters first).
+const checkRollTokens = computed(() => {
+  const all = scene.value?.tokens ?? [];
+  if (scene.value?.role === "gm") return [...all].sort((a, b) => Number(!!b.characterId) - Number(!!a.characterId) || a.name.localeCompare(b.name));
+  return all.filter((t) => t.ownerUserId === auth.user?.id);
+});
+
+function renderSceneCheck(check: SceneCheckView) {
+  if (!scene.value || !itemLayer) return;
+  const gridSize = scene.value.gridSize;
+  let container = sceneCheckSprites.get(check.id);
+  if (!container) {
+    container = new Container();
+    const marker = new Graphics();
+    marker.label = "marker";
+    const glyph = new Text({ text: "?", style: { fill: 0xf1d28d, fontSize: gridSize * 0.22, fontWeight: "700", fontFamily: "Georgia, serif" } });
+    glyph.label = "glyph";
+    glyph.anchor.set(0.5);
+    container.addChild(marker, glyph);
+    container.eventMode = "static";
+    container.cursor = "pointer";
+    container.on("pointerdown", (event) => {
+      if (event.button === 2 || pinching) return;
+      event.stopPropagation();
+      const current = sceneChecks.value.find((c) => c.id === check.id);
+      if (!current) return;
+      if (scene.value?.role === "gm" && mode.value === "check") openCheckEditor(current);
+      else openCheckPopover(current);
+    });
+    itemLayer.addChild(container);
+    sceneCheckSprites.set(check.id, container);
+  }
+  // A small diamond in the cell's top-left quadrant, so it doesn't sit
+  // under a token standing on the same cell (dropped items use the
+  // bottom-right corner).
+  // ? not tried yet (gold, glowing) · ! tried, nothing found (muted) ·
+  // ✓ found (green, faded) · ✗ a failed group check (red, faded).
+  const r = gridSize * 0.21;
+  const state = checkState(check);
+  const colour = state === "found" ? 0x7fc08a : state === "failed" ? 0xd16060 : state === "tried" ? 0xa89670 : 0xe4b75f;
+  const marker = container.getChildByLabel("marker") as Graphics;
+  marker.clear()
+    .circle(0, 0, r * 1.35).fill({ color: colour, alpha: check.hidden || state !== "open" ? 0 : 0.16 })
+    .poly([0, -r, r, 0, 0, r, -r, 0]).fill({ color: 0x1a1206, alpha: 0.92 }).stroke({ width: 2.5, color: check.hidden ? 0x8c7c5c : colour });
+  const glyph = container.getChildByLabel("glyph") as Text;
+  glyph.text = state === "found" ? "✓" : state === "failed" ? "✗" : state === "tried" ? "!" : "?";
+  glyph.style.fill = colour;
+  glyph.style.fontSize = gridSize * 0.25;
+  container.alpha = check.hidden ? 0.55 : state === "found" || state === "failed" ? 0.6 : 1;
+  const p = cellToPixel(check.x, check.y);
+  container.x = p.x + gridSize * 0.24;
+  container.y = p.y + gridSize * 0.24;
+}
+
+function removeSceneCheckSprite(checkId: string) {
+  const container = sceneCheckSprites.get(checkId);
+  if (container) {
+    container.destroy({ children: true });
+    sceneCheckSprites.delete(checkId);
+  }
+  if (openCheck.value?.id === checkId) closeCheckPopover();
+}
+
+function openJournalCheck({ entryId, check }: { entryId: string; check: JournalCheck }) {
+  if (!scene.value) return;
+  openCheckPopover({
+    id: `journal:${entryId}:${check.index}`,
+    sceneId: scene.value.id,
+    x: 0,
+    y: 0,
+    label: check.label,
+    prompt: "",
+    ability: check.ability,
+    skill: check.skill,
+    savingThrow: check.savingThrow,
+    rangeFeet: null,
+    groupCheck: false,
+    resolvedAt: null,
+    resolvedSuccess: null,
+    attempts: [],
+    dc: check.dc ?? undefined,
+  }, { entryId, index: check.index });
+}
+
+function openCheckPopover(check: SceneCheckView, journalRef: { entryId: string; index: number } | null = null) {
+  openJournalCheckRef.value = journalRef;
+  openCheck.value = check;
+  checkResult.value = null;
+  checkGroupResult.value = null;
+  checkRollError.value = null;
+  checkRolling.value = false;
+  const candidates = checkRollTokens.value;
+  // Prefer the selected token, then the player's active character, then -
+  // for a ranged check - whichever of their tokens is close enough.
+  const preferred =
+    candidates.find((t) => t.id === selectedTokenId.value) ??
+    candidates.find((t) => !!activeCharacter.value && t.characterId === activeCharacter.value.id) ??
+    (check.rangeFeet !== null && !journalRef ? candidates.find((t) => checkDistanceFeet(t, check) <= check.rangeFeet!) : undefined) ??
+    candidates[0];
+  checkRollTokenId.value = preferred?.id ?? null;
+  applySuggestedCheckMode();
+  focusCheckButton();
+}
+
+function closeCheckPopover() {
+  openCheck.value = null;
+  openJournalCheckRef.value = null;
+  checkResult.value = null;
+  checkGroupResult.value = null;
+  checkRolling.value = false;
+  if (checkRollTimer) clearTimeout(checkRollTimer);
+}
+
+function rollOpenCheck() {
+  if (!openCheck.value || !checkRollTokenId.value || checkRolling.value || checkBlockedReason.value) return;
+  checkResult.value = null;
+  checkRollError.value = null;
+  checkRolling.value = true;
+  if (openJournalCheckRef.value) {
+    socket?.send({ type: "journal-check:roll", entryId: openJournalCheckRef.value.entryId, checkIndex: openJournalCheckRef.value.index, tokenId: checkRollTokenId.value, mode: checkRollMode.value });
+  } else {
+    socket?.send({ type: "scene-check:roll", checkId: openCheck.value.id, tokenId: checkRollTokenId.value, mode: checkRollMode.value });
+  }
+  if (checkRollTimer) clearTimeout(checkRollTimer);
+  checkRollTimer = setTimeout(() => {
+    if (checkRolling.value) {
+      checkRolling.value = false;
+      checkRollError.value = "No answer from the table - check your connection and try again.";
+    }
+  }, 8000);
+}
+
+function openCheckEditor(check: SceneCheckView | null, x = 0, y = 0) {
+  closeCheckPopover();
+  checkEditorError.value = null;
+  if (check) {
+    checkEditor.value = {
+      id: check.id,
+      x: check.x,
+      y: check.y,
+      label: check.label,
+      prompt: check.prompt,
+      roll: check.savingThrow ? `save:${check.ability}` : check.skill ? `skill:${check.skill}` : `ability:${check.ability}`,
+      dc: check.dc ?? 10,
+      successText: check.successText ?? "",
+      failureText: check.failureText ?? "",
+      failureCondition: check.failureCondition ?? "",
+      failureConditionRounds: check.failureConditionRounds ?? null,
+      hidden: check.hidden ?? false,
+      rangeFeet: check.rangeFeet,
+      passiveReveal: check.passiveReveal ?? false,
+      groupCheck: check.groupCheck,
+    };
+  } else {
+    // New checks default to hands-on (10 ft) - players walk over to search.
+    checkEditor.value = { id: null, x, y, label: "", prompt: "", roll: "skill:investigation", dc: 12, successText: "", failureText: "", failureCondition: "", failureConditionRounds: null, hidden: false, rangeFeet: 10, passiveReveal: false, groupCheck: false };
+  }
+}
+
+function checkPayloadFromForm(form: CheckForm) {
+  const [kind, name] = form.roll.split(":") as ["skill" | "ability" | "save", string];
+  const skill = kind === "skill" ? (name as SkillName) : null;
+  const ability = (skill ? SKILLS[skill] : name) as AbilityName;
+  const rounds = Number(form.failureConditionRounds);
+  return {
+    x: form.x,
+    y: form.y,
+    label: form.label.trim(),
+    prompt: form.prompt,
+    ability,
+    skill,
+    savingThrow: kind === "save",
+    dc: Math.max(1, Math.min(40, Math.round(Number(form.dc) || 10))),
+    successText: form.successText,
+    failureText: form.failureText,
+    failureCondition: form.failureCondition.trim() || null,
+    failureConditionRounds: form.failureCondition.trim() && rounds > 0 ? Math.round(rounds) : null,
+    hidden: form.hidden,
+    rangeFeet: form.rangeFeet,
+    // Passive scores only notice checks (not saves), and only hidden ones.
+    passiveReveal: form.hidden && kind !== "save" && form.passiveReveal,
+    groupCheck: form.groupCheck,
+  };
+}
+
+function upsertLocalCheck(check: SceneCheckView) {
+  const index = sceneChecks.value.findIndex((c) => c.id === check.id);
+  if (index >= 0) sceneChecks.value[index] = check;
+  else sceneChecks.value.push(check);
+  if (isMapCheckOpen.value && openCheck.value?.id === check.id) openCheck.value = check;
+  renderSceneCheck(check);
+  drawFog();
+}
+
+async function saveCheck() {
+  if (!checkEditor.value || !scene.value) return;
+  savingCheck.value = true;
+  checkEditorError.value = null;
+  try {
+    const payload = checkPayloadFromForm(checkEditor.value);
+    const saved = checkEditor.value.id
+      ? await api.patch<SceneCheckView>(`/scenes/checks/${checkEditor.value.id}`, payload)
+      : await api.post<SceneCheckView>(`/scenes/${props.id}/checks`, payload);
+    upsertLocalCheck(saved);
+    checkEditor.value = null;
+  } catch (err) {
+    checkEditorError.value = err instanceof Error ? err.message : "Couldn't save the check.";
+  } finally {
+    savingCheck.value = false;
+  }
+}
+
+async function deleteCheck() {
+  const id = checkEditor.value?.id;
+  if (!id) return;
+  savingCheck.value = true;
+  try {
+    await api.delete(`/scenes/checks/${id}`);
+    sceneChecks.value = sceneChecks.value.filter((c) => c.id !== id);
+    removeSceneCheckSprite(id);
+    checkEditor.value = null;
+  } catch (err) {
+    checkEditorError.value = err instanceof Error ? err.message : "Couldn't delete the check.";
+  } finally {
+    savingCheck.value = false;
   }
 }
 
@@ -2483,6 +3036,7 @@ function handleEvent(event: ServerGameEvent) {
       drawFog();
     }
   } else if (event.type === "token:created") {
+    refreshSceneListSoon();
     // A GM's own client also receives this broadcast for tokens it just
     // created (needed so a GM's OTHER connected clients/tabs learn about
     // it too) - guard against double-adding the one this client already
@@ -2500,6 +3054,7 @@ function handleEvent(event: ServerGameEvent) {
     renderToken(event.token);
     drawFog();
   } else if (event.type === "token:deleted") {
+    refreshSceneListSoon();
     if (scene.value) scene.value.tokens = scene.value.tokens.filter((t) => t.id !== event.tokenId);
     removeTokenSprite(event.tokenId);
     if (selectedTokenId.value === event.tokenId) selectedTokenId.value = null;
@@ -2511,6 +3066,13 @@ function handleEvent(event: ServerGameEvent) {
     log.value.push({ kind: "roll", authorName: event.authorName, expression: event.expression, mode: event.mode, rolls: event.rolls, total: event.total, at: event.at });
     void diceOverlay.value?.playRoll(event.expression, event.rolls);
   } else if (event.type === "check:result") {
+    if (sheetCharacterId.value && scene.value?.tokens.some((t) => t.id === event.tokenId && t.characterId === sheetCharacterId.value)) {
+      const d20 = event.rolls.length > 1 ? `${event.rolls.join(" / ")}` : `${event.rolls[0]}`;
+      sheetNotice.value = {
+        kind: "roll",
+        text: `${event.label}: ${event.total} (d20 ${d20} ${event.bonus >= 0 ? "+" : "−"} ${Math.abs(event.bonus)})${event.isNatural20 ? " · Natural 20!" : event.isNatural1 ? " · Natural 1" : ""}`,
+      };
+    }
     log.value.push({
       kind: "check",
       characterName: event.characterName,
@@ -2523,6 +3085,8 @@ function handleEvent(event: ServerGameEvent) {
       total: event.total,
       isNatural20: event.isNatural20,
       isNatural1: event.isNatural1,
+      dc: event.dc,
+      success: event.success,
       at: event.at,
     });
     showTokenFeedback(event.tokenId, event.isNatural20 ? `NAT 20 · ${event.total}` : event.isNatural1 ? `NAT 1 · ${event.total}` : String(event.total), event.isNatural1 ? 0xa9afb4 : 0xe4b75f);
@@ -2584,6 +3148,12 @@ function handleEvent(event: ServerGameEvent) {
     }
   } else if (event.type === "error") {
     log.value.push({ kind: "error", message: event.message });
+    if (checkRolling.value) {
+      checkRolling.value = false;
+      checkRollError.value = event.message;
+      if (checkRollTimer) clearTimeout(checkRollTimer);
+    }
+    if (sheetCharacterId.value && sheetNotice.value?.text.startsWith("Rolling")) sheetNotice.value = { kind: "error", text: event.message };
   } else if (event.type === "combat:updated") {
     combat.value = event.encounter;
   } else if (event.type === "fog:updated") {
@@ -2607,6 +3177,7 @@ function handleEvent(event: ServerGameEvent) {
     for (const token of scene.value.tokens) renderToken(token);
   } else if (event.type === "presence") {
     presenceUsers.value = event.users;
+    refreshSceneListSoon();
   } else if (event.type === "dropped-item:created") {
     if (!droppedItems.value.some((i) => i.id === event.item.id)) droppedItems.value.push(event.item);
     renderDroppedItem(event.item);
@@ -2615,6 +3186,68 @@ function handleEvent(event: ServerGameEvent) {
     droppedItems.value = droppedItems.value.filter((i) => i.id !== event.itemId);
     removeDroppedItemSprite(event.itemId);
     drawFog();
+  } else if (event.type === "scene-check:upserted") {
+    upsertLocalCheck(event.check);
+  } else if (event.type === "scene-check:deleted") {
+    sceneChecks.value = sceneChecks.value.filter((c) => c.id !== event.checkId);
+    removeSceneCheckSprite(event.checkId);
+  } else if (event.type === "scene-check:help") {
+    checkHelpers.value = { ...checkHelpers.value, [event.checkId]: { tokenId: event.helperTokenId, name: event.helperName } };
+    const label = sceneChecks.value.find((c) => c.id === event.checkId)?.label ?? "a check";
+    log.value.push({ kind: "chat", authorName: event.helperName, text: `is helping with ${label} - the next try has Advantage.`, at: new Date().toISOString() });
+    if (openCheck.value?.id === event.checkId && !checkResult.value) applySuggestedCheckMode();
+  } else if (event.type === "scene-check:group-result") {
+    log.value.push({
+      kind: "chat",
+      authorName: "Group check",
+      text: `${event.label}: ${event.success ? "the party succeeds" : "the party fails"} (${event.successes} of ${event.attempts} succeeded)${event.outcomeText ? ` - ${event.outcomeText}` : ""}`,
+      at: event.at,
+    });
+    checkLogRevision.value++;
+    if (openCheck.value?.id === event.checkId) {
+      checkGroupResult.value = event;
+      focusCheckButton();
+    }
+  } else if (event.type === "scene-check:noticed") {
+    const check = sceneChecks.value.find((c) => c.id === event.checkId);
+    if (check) showPing(check.x, check.y);
+    log.value.push({ kind: "chat", authorName: event.tokenName, text: `notices something: ${event.label}`, at: event.at });
+    showTokenFeedback(event.tokenId, "👁 Noticed", 0xe4b75f);
+  } else if (event.type === "quests:changed") {
+    void loadQuests();
+  } else if (event.type === "scene-check:result") {
+    if (event.helpedBy) {
+      const { [event.checkId]: _used, ...rest } = checkHelpers.value;
+      checkHelpers.value = rest;
+    }
+    checkLogRevision.value++;
+    log.value.push({
+      kind: "check",
+      characterName: event.characterName,
+      label: event.label,
+      ability: event.ability,
+      skill: event.skill,
+      savingThrow: event.savingThrow,
+      bonus: event.bonus,
+      rolls: event.rolls,
+      total: event.total,
+      isNatural20: event.isNatural20,
+      isNatural1: event.isNatural1,
+      dc: event.dc,
+      success: event.success,
+      outcome: event.outcomeText,
+      condition: event.conditionApplied,
+      helpedBy: event.helpedBy,
+      at: event.at,
+    });
+    showTokenFeedback(event.tokenId, `${event.success === null ? "" : event.success ? "✓ " : "✗ "}${event.total}`, event.success === null ? 0xe4b75f : event.success ? 0x7fc08a : 0xd16060);
+    void diceOverlay.value?.playRoll("1d20", event.rolls);
+    if (event.rolledByUserId === auth.user?.id && openCheck.value?.id === event.checkId) {
+      checkResult.value = event;
+      checkRolling.value = false;
+      if (checkRollTimer) clearTimeout(checkRollTimer);
+      focusCheckButton();
+    }
   } else if (event.type === "map-asset:created") {
     if (!mapAssets.value.some((a) => a.id === event.mapAsset.id)) mapAssets.value.push(event.mapAsset);
     renderMapAsset(event.mapAsset);
@@ -2701,16 +3334,21 @@ async function loadMapImage() {
 }
 
 // A scene's configured grid is its playable space. Treat the uploaded map
-// as that space's background, filling every playable cell instead of
-// leaving the image at its source pixel dimensions with empty grid beyond
-// it. Grid settings remain authoritative, so resizing or offsetting the
-// play space updates the background immediately.
+// as that space's background, scaled as large as fits inside the playable
+// cells and centred there - uniformly, so the art keeps its own aspect
+// ratio instead of being stretched when the grid's width:height doesn't
+// match the image's. Grid settings remain authoritative, so resizing or
+// offsetting the play space updates the background immediately.
 function sizeMapToPlaySpace() {
   if (!scene.value || !mapSprite) return;
-  mapSprite.x = scene.value.gridOffsetX;
-  mapSprite.y = scene.value.gridOffsetY;
-  mapSprite.width = scene.value.width * scene.value.gridSize;
-  mapSprite.height = scene.value.height * scene.value.gridSize;
+  const spaceW = scene.value.width * scene.value.gridSize;
+  const spaceH = scene.value.height * scene.value.gridSize;
+  const texW = mapSprite.texture.width || spaceW;
+  const texH = mapSprite.texture.height || spaceH;
+  const scale = Math.min(spaceW / texW, spaceH / texH);
+  mapSprite.scale.set(scale);
+  mapSprite.x = scene.value.gridOffsetX + (spaceW - texW * scale) / 2;
+  mapSprite.y = scene.value.gridOffsetY + (spaceH - texH * scale) / 2;
 }
 
 // "fit": the map image, entirely visible, as large as the viewport allows
@@ -2727,27 +3365,65 @@ function applyView(viewMode: ViewMode) {
   const w = b.maxX - b.minX;
   const h = b.maxY - b.minY;
   if (w <= 0 || h <= 0) return;
+  // Frame the map in the part of the canvas that isn't covered by the
+  // floating turn bar (top) and tool rail (left), so "centred" means
+  // centred in what the user can actually see.
+  const inset = canvasOverlayInsets();
+  const viewW = Math.max(1, app.screen.width - inset.left - inset.right);
+  const viewH = Math.max(1, app.screen.height - inset.top - inset.bottom);
   let scale: number;
   if (viewMode === "100") {
     scale = 1;
   } else if (viewMode === "fill") {
-    scale = Math.max(app.screen.width / w, app.screen.height / h);
+    scale = Math.max(viewW / w, viewH / h);
   } else {
-    scale = Math.min((app.screen.width - FIT_PADDING * 2) / w, (app.screen.height - FIT_PADDING * 2) / h);
+    // Breathing room around the map, but proportionally less on a small
+    // screen where 32px a side would waste a big share of a phone's width.
+    const pad = Math.min(FIT_PADDING, Math.min(viewW, viewH) * 0.04);
+    scale = Math.min((viewW - pad * 2) / w, (viewH - pad * 2) / h);
   }
   scale = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, scale));
   viewport.scale.set(scale);
-  viewport.x = app.screen.width / 2 - (b.minX + w / 2) * scale;
-  viewport.y = app.screen.height / 2 - (b.minY + h / 2) * scale;
+  viewport.x = inset.left + viewW / 2 - (b.minX + w / 2) * scale;
+  viewport.y = inset.top + viewH / 2 - (b.minY + h / 2) * scale;
   zoomPercent.value = Math.round(scale * 100);
 }
 
+// How far the floating HUD overlays intrude into the canvas, in CSS px.
+// Only overlays pinned to an edge count: the turn bar hugs the top and the
+// tool rail hugs the left. Hidden overlays (display:none on phones) measure
+// as zero-size and are ignored.
+function canvasOverlayInsets(): { top: number; left: number; right: number; bottom: number } {
+  const inset = { top: 0, left: 0, right: 0, bottom: 0 };
+  const host = canvasContainer.value;
+  const wrap = host?.parentElement;
+  if (!host || !wrap) return inset;
+  const box = host.getBoundingClientRect();
+  for (const el of wrap.querySelectorAll<HTMLElement>(".map-hud-bar, .map-toolbar")) {
+    const r = el.getBoundingClientRect();
+    if (r.width === 0 || r.height === 0) continue;
+    const isRail = r.height > r.width;
+    if (isRail && r.left - box.left < box.width / 3) inset.left = Math.max(inset.left, r.right - box.left);
+    else if (!isRail && r.top - box.top < box.height / 3) inset.top = Math.max(inset.top, r.bottom - box.top);
+  }
+  // Never let overlays claim more than a third of the view in either axis.
+  inset.left = Math.min(inset.left, box.width / 3);
+  inset.top = Math.min(inset.top, box.height / 3);
+  return inset;
+}
+
+// Set once the user zooms or pans by hand; while false, the map re-fits
+// itself whenever the canvas changes size (window resize, phone rotation,
+// side panel opening/closing).
+let viewAdjustedByUser = false;
 function fitToView() {
+  viewAdjustedByUser = false;
   applyView("fit");
 }
 
 function zoomBy(factor: number, anchor?: { x: number; y: number }) {
   if (!viewport || !app) return;
+  viewAdjustedByUser = true;
   const centerX = anchor?.x ?? app.screen.width / 2;
   const centerY = anchor?.y ?? app.screen.height / 2;
   const worldX = (centerX - viewport.x) / viewport.scale.x;
@@ -2780,7 +3456,7 @@ onMounted(async () => {
   if (!scene.value) return;
   partyCharacters.value = await api.get<CharacterSheet[]>(`/campaigns/${scene.value.campaignId}/characters`);
   combat.value = await api.get<CombatEncounterWithParticipants | null>(`/scenes/${props.id}/combat`);
-  campaignScenes.value = await api.get<Scene[]>(`/campaigns/${scene.value.campaignId}/scenes`);
+  campaignScenes.value = await api.get<SceneListItem[]>(`/campaigns/${scene.value.campaignId}/scenes`);
   if (scene.value.role === "gm") {
     const pollStorage = async () => {
       try {
@@ -2820,6 +3496,7 @@ onMounted(async () => {
     partyCharactersPoll = setInterval(async () => {
       try {
         partyCharacters.value = await api.get<CharacterSheet[]>(`/campaigns/${campaignId}/characters`);
+        if (scene.value?.role === "gm") campaignScenes.value = await api.get<SceneListItem[]>(`/campaigns/${campaignId}/scenes`);
       } catch { /* transient polling failures should not interrupt play */ }
     }, 15_000);
   }
@@ -2827,6 +3504,8 @@ onMounted(async () => {
   campaignNpcs.value = await api.get<(Npc | PublicNpc)[]>(`/campaigns/${scene.value.campaignId}/npcs`);
   droppedItems.value = await api.get<DroppedItem[]>(`/scenes/${props.id}/dropped-items`);
   mapAssets.value = await api.get<SceneMapAsset[]>(`/scenes/${props.id}/map-assets`);
+  sceneChecks.value = await api.get<SceneCheckView[]>(`/scenes/${props.id}/checks`).catch(() => []);
+  void loadQuests();
 
   await nextTick();
   if (!canvasContainer.value) return;
@@ -2836,6 +3515,11 @@ onMounted(async () => {
     resizeTo: canvasContainer.value,
     backgroundColor: 0x1c1f28,
     antialias: true,
+    // Render at the screen's real pixel density (capped - a 3x phone
+    // would triple the fill cost for little visible gain) and let Pixi
+    // keep the canvas's CSS size equal to its container.
+    resolution: Math.min(window.devicePixelRatio || 1, 2),
+    autoDensity: true,
   });
   canvasContainer.value.appendChild(app.canvas);
 
@@ -2956,6 +3640,19 @@ onMounted(async () => {
       }
     }
 
+    if (e.key === "Escape" && (openCheck.value || checkEditor.value)) {
+      closeCheckPopover();
+      checkEditor.value = null;
+      return;
+    }
+    // Map shortcuts are off while a check popover is open; Enter rolls even
+    // if focus has wandered off the Roll button (e.g. back onto the map).
+    if (openCheck.value) {
+      const onButton = target?.tagName === "BUTTON" || target?.tagName === "SELECT";
+      if (e.key === "Enter" && !onButton && !checkResult.value && !checkGroupResult.value) rollOpenCheck();
+      return;
+    }
+
     if (e.key === "Escape") {
       cancelPendingAction();
       pendingWallStart = null;
@@ -2963,6 +3660,7 @@ onMounted(async () => {
       showTokenBrowser.value = false;
       showAssetsDrawer.value = false;
       showInventoryBag.value = false;
+      closeCharacterSheet();
       selectedTokenId.value = null;
       selectedMapAssetId.value = null;
       clearGroupSelection();
@@ -2997,7 +3695,7 @@ onMounted(async () => {
       drawWalls();
     }
     if (!canvasContainer.value) return;
-    const cursors: Record<Mode, string> = { select: "default", pan: "grab", measure: "crosshair", ping: "crosshair", wall: "crosshair", fog: "crosshair" };
+    const cursors: Record<Mode, string> = { select: "default", pan: "grab", measure: "crosshair", ping: "crosshair", wall: "crosshair", fog: "crosshair", check: "copy" };
     canvasContainer.value.style.cursor = cursors[m];
   });
 
@@ -3075,6 +3773,8 @@ onMounted(async () => {
       measureStart = { x: point.pixelX, y: point.pixelY };
     } else if (mode.value === "fog" && scene.value.role === "gm") {
       fogDragStart = { x: point.x, y: point.y, pixelX: point.pixelX, pixelY: point.pixelY };
+    } else if (mode.value === "check" && scene.value.role === "gm") {
+      openCheckEditor(null, Math.floor(point.x), Math.floor(point.y));
     } else if (mode.value === "ping") {
       socket?.send({ type: "ping", x: Math.round(point.x), y: Math.round(point.y) });
     } else if (mode.value === "select") {
@@ -3178,6 +3878,9 @@ onMounted(async () => {
       return;
     }
     if (isPanning && viewport) {
+      // Only an actual drag counts as the user taking over the camera - a
+      // plain click on empty map space must not switch off auto-fit.
+      viewAdjustedByUser = true;
       viewport.x = event.global.x - panStart.x;
       viewport.y = event.global.y - panStart.y;
       return;
@@ -3354,6 +4057,7 @@ onMounted(async () => {
   await loadMapImage();
   for (const token of scene.value.tokens) renderToken(token);
   for (const item of droppedItems.value) renderDroppedItem(item);
+  for (const check of sceneChecks.value) renderSceneCheck(check);
   for (const mapAsset of mapAssets.value) renderMapAsset(mapAsset);
   // The sprites are created after the first mask draw, so apply current
   // LOS once more to prevent explored terrain leaking entities on load.
@@ -3364,6 +4068,26 @@ onMounted(async () => {
     app.renderer.resize(canvasContainer.value.clientWidth, canvasContainer.value.clientHeight);
   }
   fitToView();
+
+  // Pixi's resizeTo only listens for window resizes; the canvas's box also
+  // changes when the layout does (side panel, rotation, mobile browser
+  // toolbars), which left the drawing buffer at a stale size.
+  if (canvasContainer.value && typeof ResizeObserver !== "undefined") {
+    canvasResizeObserver = new ResizeObserver(() => {
+      const el = canvasContainer.value;
+      if (!el || !app || el.clientWidth === 0 || el.clientHeight === 0) return;
+      if (app.screen.width === el.clientWidth && app.screen.height === el.clientHeight) return;
+      // Keep whatever was at the centre of the view at the centre.
+      const oldCx = app.screen.width / 2, oldCy = app.screen.height / 2;
+      app.renderer.resize(el.clientWidth, el.clientHeight);
+      if (!viewAdjustedByUser) applyView("fit");
+      else if (viewport) {
+        viewport.x += el.clientWidth / 2 - oldCx;
+        viewport.y += el.clientHeight / 2 - oldCy;
+      }
+    });
+    canvasResizeObserver.observe(canvasContainer.value);
+  }
 
   socket = new GameSocket(props.id);
   socket.onEvent(handleEvent);
@@ -3386,9 +4110,13 @@ onMounted(async () => {
 // would silently fail to attach (Vue warns "no active component instance")
 // and these listeners would leak on every scene navigation.
 onBeforeUnmount(() => {
+  cancelAnimationFrame(checkPopoverRaf);
+  canvasResizeObserver?.disconnect();
   if (playerScenePoll) clearInterval(playerScenePoll);
   if (storagePoll) clearInterval(storagePoll);
   if (partyCharactersPoll) clearInterval(partyCharactersPoll);
+  if (checkRollTimer) clearTimeout(checkRollTimer);
+  if (sceneListRefreshTimer) clearTimeout(sceneListRefreshTimer);
   socket?.close();
   app?.destroy(true, { children: true });
   if (onKeyDown) window.removeEventListener("keydown", onKeyDown);
@@ -3603,6 +4331,12 @@ async function nextTurn() {
   combat.value = await api.post(`/scenes/${scene.value.id}/combat/next`);
 }
 
+// Ending clears initiative and the turn order for everyone - ask first so a
+// stray click mid-fight doesn't wipe it.
+function confirmEndCombat() {
+  if (window.confirm("End this encounter? Initiative and the turn order will be cleared.")) void endCombat();
+}
+
 async function endCombat() {
   if (!scene.value) return;
   await api.delete(`/scenes/${scene.value.id}/combat`);
@@ -3628,13 +4362,14 @@ async function endCombat() {
       </div>
       <nav style="margin-top: 0.5rem; display: flex; flex-direction: column; gap: 0.3rem">
         <RouterLink
-          v-for="s in campaignScenes"
+          v-for="s in sortedCampaignScenes"
           :key="s.id"
           class="scene-list-item"
-          :class="{ active: s.id === scene.id }"
+          :class="{ active: s.id === scene.id, 'has-players': scenePlayerCount(s) > 0 }"
           :to="{ name: 'game', params: { id: s.id } }"
-          :title="s.name"
+          :title="scenePlayersTitle(s)"
         >
+          <span v-if="scenePlayerCount(s) > 0" class="scene-players-badge" :class="{ live: (s.playersOnline ?? 0) > 0 }" :aria-label="`${scenePlayerCount(s)} players here`">{{ scenePlayerCount(s) }}</span>
           <span class="scene-thumb" :style="s.mapImage ? { backgroundImage: `url(${backendAssetUrl(s.mapImage)})` } : {}">
             <span v-if="!s.mapImage" class="scene-thumb-placeholder">▦</span>
           </span>
@@ -3667,10 +4402,14 @@ async function endCombat() {
             <span v-if="presenceUsers.length > 5" class="presence-overflow">+{{ presenceUsers.length - 5 }}</span>
             <span class="presence-count">{{ presenceUsers.length }} online</span>
           </div>
-          <span class="vtt-control-label">Grid</span>
-          <button class="secondary" :title="scene.role === 'gm' ? 'Open Scene Settings' : undefined" @click="openSceneSettings('grid')">{{ scene.feetPerCell }} ft⌄</button>
-          <span class="vtt-control-label">Snap</span>
-          <button class="secondary" :title="scene.role === 'gm' ? 'Open Scene Settings' : undefined" @click="openSceneSettings('grid')">{{ scene.snapToGrid ? "On" : "Off" }}⌄</button>
+          <!-- Grid and snap are GM settings; players just see the scale. -->
+          <template v-if="scene.role === 'gm'">
+            <span class="vtt-control-label">Grid</span>
+            <button class="secondary scene-grid-control" title="Open Scene Settings" @click="openSceneSettings('grid')">{{ scene.feetPerCell }} ft⌄</button>
+            <span class="vtt-control-label">Snap</span>
+            <button class="secondary scene-grid-control" title="Open Scene Settings" @click="openSceneSettings('grid')">Snap {{ scene.snapToGrid ? "on" : "off" }}⌄</button>
+          </template>
+          <span v-else class="scene-scale-badge" title="Distance per grid square">1 square = {{ scene.feetPerCell }} ft</span>
           <div class="layers-header-wrap">
             <button class="secondary layers-header-button" @click="showLayersPopover = !showLayersPopover">☷ Layers</button>
             <div v-if="showLayersPopover" class="layers-popover">
@@ -3687,6 +4426,104 @@ async function endCombat() {
     <div class="vtt-canvas-wrap">
       <div ref="canvasContainer" class="vtt-canvas-inner" @contextmenu.prevent @dragover.prevent @drop.prevent="onCanvasDrop" />
       <DiceOverlay ref="diceOverlay" />
+
+      <!-- A map check's popover sits beside its marker so the room stays in
+           view; a journal check (no marker) is centred. The scrim is clear:
+           clicking anywhere off the popover closes it. Enter rolls (the Roll
+           button has focus), Esc closes. -->
+      <div v-if="openCheck" class="check-popover-scrim" :class="{ centred: !checkPopoverAnchor }" @pointerdown.self="closeCheckPopover">
+        <div
+          ref="checkPopoverEl"
+          class="modal check-popover"
+          :class="{ anchored: !!checkPopoverAnchor, flipped: checkPopoverAnchor?.flip }"
+          :style="checkPopoverAnchor ? { left: `${checkPopoverAnchor.x}px`, top: `${checkPopoverAnchor.y}px`, '--arrow-top': `${checkPopoverAnchor.arrowTop}px` } : undefined"
+          role="dialog"
+          :aria-label="openCheck.label"
+        >
+          <h3>{{ openCheck.label }}</h3>
+          <span class="muted check-popover-kind">
+            {{ checkRollName(openCheck) }}<template v-if="openCheck.groupCheck"> · group check</template><template v-if="openCheck.rangeFeet !== null"> · within {{ openCheck.rangeFeet }} ft</template><template v-if="scene.role === 'gm' && openCheck.dc !== undefined"> · DC {{ openCheck.dc }}</template><template v-if="openCheck.hidden"> · hidden<template v-if="openCheck.passiveReveal"> (passive reveal)</template></template>
+          </span>
+          <p v-if="openCheck.prompt" class="check-prompt">{{ openCheck.prompt }}</p>
+
+          <ul v-if="isMapCheckOpen && openCheck.attempts.length" class="check-attempts" aria-label="Who has tried">
+            <li v-for="attempt in openCheck.attempts" :key="attempt.tokenId + attempt.at" :class="attempt.success === true ? 'is-success' : attempt.success === false ? 'is-failure' : ''">
+              <span aria-hidden="true">{{ attempt.success === true ? "✓" : attempt.success === false ? "✗" : "•" }}</span> {{ attempt.tokenName }}
+              <small>{{ attempt.success === true ? "succeeded" : attempt.success === false ? "failed" : "rolled" }}</small>
+            </li>
+          </ul>
+          <p v-if="isMapCheckOpen && openCheck.groupCheck && !openCheck.resolvedAt" class="check-group-note">
+            Everyone rolls once; the party succeeds if at least half do. {{ openCheck.attempts.length }} of {{ partyTokenCount }} rolled.
+          </p>
+
+          <div v-if="checkGroupResult" class="check-result" :class="checkGroupResult.success ? 'is-success' : 'is-failure'" aria-live="polite">
+            <div class="check-result-verdict">{{ checkGroupResult.success ? "The party succeeds" : "The party fails" }}</div>
+            <div class="check-result-roll">{{ checkGroupResult.successes }} of {{ checkGroupResult.attempts }} succeeded</div>
+            <p v-if="checkGroupResult.outcomeText" class="check-result-text">{{ checkGroupResult.outcomeText }}</p>
+          </div>
+          <div v-else-if="checkResult" class="check-result" :class="checkResult.success === null ? 'is-rolled' : checkResult.success ? 'is-success' : 'is-failure'" aria-live="polite">
+            <div class="check-result-verdict">{{ checkResult.success === null ? `Rolled ${checkResult.total}` : checkResult.success ? "Success" : "Failure" }}</div>
+            <div class="check-result-roll">
+              {{ checkResult.characterName }} rolled d20 [{{ checkResult.rolls.join(", ") }}] {{ formatBonus(checkResult.bonus) }} =
+              <strong>{{ checkResult.total }}</strong><template v-if="checkResult.dc !== null"> vs DC {{ checkResult.dc }}</template><template v-if="checkResult.helpedBy"> · helped by {{ checkResult.helpedBy }}</template>
+            </div>
+            <p v-if="checkResult.outcomeText" class="check-result-text">{{ checkResult.outcomeText }}</p>
+            <p v-else-if="openCheck.groupCheck" class="check-result-text muted">Waiting for the rest of the party to roll.</p>
+            <p v-if="checkResult.conditionApplied" class="check-result-condition">
+              {{ checkResult.characterName }} is now <strong>{{ checkResult.conditionApplied }}</strong>.
+            </p>
+            <p v-if="isMapCheckOpen" class="check-result-saved muted">Saved to the Journal tab.</p>
+          </div>
+          <template v-else>
+            <label v-if="checkRollTokens.length > 1" class="check-who">
+              Who tries?
+              <select v-model="checkRollTokenId">
+                <option v-for="t in checkRollTokens" :key="t.id" :value="t.id">{{ t.name }}</option>
+              </select>
+            </label>
+            <p v-else-if="!checkRollTokens.length" class="muted">You need a token on this map to try this.</p>
+            <p v-if="checkBlockedReason" class="check-blocked" role="status">{{ checkBlockedReason }}</p>
+            <template v-else>
+              <p v-if="openCheckHelper" class="check-help-note">{{ openCheckHelper.name }} is helping: the next try by someone else has Advantage.</p>
+              <div class="check-mode" role="radiogroup" aria-label="Roll mode">
+                <button v-for="m in (['disadvantage', 'normal', 'advantage'] as const)" :key="m" type="button" role="radio"
+                  :aria-checked="checkRollMode === m" :class="['secondary', { active: checkRollMode === m }]" @click="checkRollMode = m">
+                  {{ m === "normal" ? "Normal" : m === "advantage" ? "Advantage" : "Disadvantage" }}
+                </button>
+              </div>
+              <p v-if="checkRollModeReason" class="check-mode-reason muted">{{ checkRollModeReason }}</p>
+            </template>
+          </template>
+
+          <div v-if="checkRollError" class="error-text" style="font-size: 0.8rem; margin-top: 0.5rem">{{ checkRollError }}</div>
+          <div class="modal-actions check-popover-actions">
+            <template v-if="scene.role === 'gm' && isMapCheckOpen">
+              <button type="button" class="secondary" @click="openCheckEditor(openCheck)">Edit</button>
+              <button v-if="openCheck.attempts.length || openCheck.resolvedAt" type="button" class="secondary" title="Forget every attempt so the check can be tried again" @click="resetCheck">Reset</button>
+              <button v-if="openCheck.groupCheck && !openCheck.resolvedAt && openCheck.attempts.length" type="button" class="secondary" title="Settle the group check with whoever has rolled" @click="settleGroupCheck">Settle now</button>
+            </template>
+            <button ref="checkCloseButton" type="button" class="secondary" @click="closeCheckPopover">{{ checkResult || checkGroupResult ? "Done" : "Close" }}</button>
+            <button v-if="checkResult && scene.role === 'gm'" type="button" class="secondary" @click="checkResult = null; applySuggestedCheckMode(); focusCheckButton()">Roll again</button>
+            <button
+              v-if="!checkGroupResult && canHelpOpenCheck && checkRollTokens.length"
+              type="button"
+              class="secondary"
+              :disabled="!!checkHelpBlockedReason || openCheckHelper?.tokenId === checkRollTokenId"
+              :title="checkHelpBlockedReason ?? 'Use your action to help: the next person to try this rolls with Advantage'"
+              @click="sendCheckHelp"
+            >{{ openCheckHelper?.tokenId === checkRollTokenId ? "Helping" : "Help" }}</button>
+            <button
+              v-if="!checkResult && !checkGroupResult && !checkBlockedReason"
+              ref="checkRollButton"
+              type="button"
+              :disabled="!checkRollTokenId || checkRolling"
+              @click="rollOpenCheck"
+            >
+              {{ checkRolling ? "Rolling…" : `Roll ${checkRollName(openCheck).replace(/ check$/, "")}` }}
+            </button>
+          </div>
+        </div>
+      </div>
       <div v-if="scene.role === 'gm' && selectedMapAsset" class="asset-transform-toolbar">
         <strong>{{ assetTransformReadout || selectedMapAsset.assetFile?.name || 'Map asset' }}</strong>
         <button class="secondary" :disabled="selectedMapAsset.locked" @click="patchMapAsset(selectedMapAsset, { rotation: selectedMapAsset.rotation + Math.PI / 12 })">⟳ 15°</button>
@@ -3717,26 +4554,28 @@ async function endCombat() {
         </div>
       </div>
 
-      <div class="map-hud-bar">
-        <span v-if="combat" class="map-hud-item hud-round">Round <strong>{{ combat.round }}</strong></span>
-        <span class="map-hud-item">Turn <strong>{{ currentTurnName }}</strong></span>
+      <!-- Combat: whose turn it is and what they have left. Outside combat
+           there are no turns to track, so the bar just says the party is
+           exploring and shows the current quest goal. HP/AC live on the
+           bottom character card only. -->
+      <div v-if="combat" class="map-hud-bar">
+        <span class="map-hud-item hud-round">Round <strong>{{ combat.round }}</strong></span>
+        <span class="map-hud-item hud-turn">Turn <strong :title="currentTurnName">{{ currentTurnName }}</strong></span>
         <span class="map-hud-item">Action <span class="pip" :class="{ filled: actionAvailable }" /></span>
         <span class="map-hud-item">Bonus <span class="pip" :class="{ filled: bonusActionAvailable }" /></span>
         <span class="map-hud-item">Reaction <span class="pip" :class="{ filled: canReact }" /></span>
         <span class="map-hud-item">Move <strong>{{ movementRemainingFeet }} ft</strong></span>
-        <button
-          v-if="!combat"
-          class="hud-end-turn"
-          type="button"
-          title="Refresh your Action, Bonus Action, Reaction and movement for a new turn - a personal reset, not tied to a GM-run combat encounter"
-          @click="resetActionEconomy"
-        >⌛ End Turn</button>
         <span class="map-hud-spacer" />
-        <template v-if="activeCharacter">
-          <span class="map-hud-item">HP <strong>{{ activeCharacter.currentHp }}/{{ activeCharacter.maxHp }}<template v-if="activeCharacter.temporaryHp"> +{{ activeCharacter.temporaryHp }}</template></strong></span>
-          <span class="map-hud-item">AC <strong>{{ activeCharacter.computed.armorClass }}</strong></span>
-        </template>
-        <button v-if="combat && scene.role === 'gm'" class="hud-end-turn" type="button" @click="nextTurn">⌛ End Turn</button>
+        <button v-if="scene.role === 'gm'" class="hud-end-turn" type="button" @click="nextTurn">⌛ End Turn</button>
+      </div>
+      <div v-else class="map-hud-bar is-exploring">
+        <span class="map-hud-item hud-mode">Exploring</span>
+        <span v-if="questGoal" class="map-hud-item hud-goal" :title="`${questGoal.title}${questGoal.description ? ` - ${questGoal.description}` : ''}`">
+          <span class="hud-goal-mark" aria-hidden="true">◆</span>
+          <strong>{{ questGoal.objective }}</strong>
+          <em v-if="questGoal.objective !== questGoal.title">{{ questGoal.title }}</em>
+        </span>
+        <span v-else-if="scene.role === 'gm'" class="map-hud-item muted hud-goal-empty">No active quest - add one on the campaign page to show the party's goal here</span>
       </div>
 
       <div v-if="pendingAction" class="map-action-banner" role="status" aria-live="polite">
@@ -3818,6 +4657,10 @@ async function endCombat() {
         <div class="wall-node" :style="{ left: wallNodeScreen.x1 + 'px', top: wallNodeScreen.y1 + 'px' }" @pointerdown="onWallNodeMouseDown('start', $event)" />
         <div class="wall-node" :style="{ left: wallNodeScreen.x2 + 'px', top: wallNodeScreen.y2 + 'px' }" @pointerdown="onWallNodeMouseDown('end', $event)" />
       </template>
+
+      <div v-if="mode === 'check' && scene.role === 'gm'" class="map-hint wall-hint">
+        <span class="muted" style="font-size: 0.78rem">Click a cell to place a check players can roll · click a ◆ to edit it · {{ sceneChecks.length }} on this map</span>
+      </div>
 
       <div v-if="mode === 'fog' && scene.role === 'gm'" class="map-hint wall-hint">
         <div style="display: flex; gap: 0.3rem">
@@ -3955,6 +4798,56 @@ async function endCombat() {
       </div>
     </div>
 
+    <div v-if="checkEditor" class="modal-backdrop" @click.self="checkEditor = null">
+      <form class="modal check-editor" @submit.prevent="saveCheck">
+        <h3>{{ checkEditor.id ? "Edit check" : "New check" }} <small class="muted">cell {{ checkEditor.x }}, {{ checkEditor.y }}</small></h3>
+        <label>Label <input v-model="checkEditor.label" type="text" required maxlength="80" placeholder="Search the desk" /></label>
+        <label>What players see <textarea v-model="checkEditor.prompt" rows="2" maxlength="2000" placeholder="A heavy oak desk. The drawers are locked." /></label>
+        <div class="check-editor-row">
+          <label>Roll
+            <select v-model="checkEditor.roll">
+              <optgroup label="Skill checks">
+                <option v-for="skill in SKILL_NAMES" :key="skill" :value="`skill:${skill}`">{{ skillLabel(skill) }} ({{ ABILITY_ABBREVIATIONS[SKILLS[skill]] }})</option>
+              </optgroup>
+              <optgroup label="Saving throws">
+                <option v-for="ability in ABILITY_NAMES" :key="`save-${ability}`" :value="`save:${ability}`">{{ ABILITY_ABBREVIATIONS[ability] }} saving throw</option>
+              </optgroup>
+              <optgroup label="Ability checks">
+                <option v-for="ability in ABILITY_NAMES" :key="`ability-${ability}`" :value="`ability:${ability}`">{{ ABILITY_ABBREVIATIONS[ability] }} check</option>
+              </optgroup>
+            </select>
+          </label>
+          <label class="check-dc">DC <input v-model.number="checkEditor.dc" type="number" min="1" max="40" required /></label>
+        </div>
+        <label>On success <textarea v-model="checkEditor.successText" rows="2" maxlength="4000" placeholder="Shown only to whoever rolled (and you)." /></label>
+        <label>On failure <textarea v-model="checkEditor.failureText" rows="2" maxlength="4000" /></label>
+        <div class="check-editor-row">
+          <label>Condition on failure <input v-model="checkEditor.failureCondition" type="text" list="check-condition-names" maxlength="60" placeholder="None" /></label>
+          <label class="check-dc">Rounds <input v-model.number="checkEditor.failureConditionRounds" type="number" min="1" max="1000" placeholder="∞" :disabled="!checkEditor.failureCondition.trim()" /></label>
+        </div>
+        <datalist id="check-condition-names"><option v-for="c in SRD_CONDITION_NAMES" :key="c" :value="c" /></datalist>
+        <div class="check-editor-row">
+          <label>Players must be within
+            <select v-model="checkEditor.rangeFeet">
+              <option :value="null">Anywhere on the map</option>
+              <option v-for="feet in [5, 10, 15, 30, 60]" :key="feet" :value="feet">{{ feet }} ft</option>
+            </select>
+          </label>
+        </div>
+        <label class="check-hidden"><input v-model="checkEditor.groupCheck" type="checkbox" /> Group check <small class="muted">- everyone rolls once; the party succeeds if at least half do</small></label>
+        <label class="check-hidden"><input v-model="checkEditor.hidden" type="checkbox" /> Hidden from players</label>
+        <label v-if="checkEditor.hidden && !checkEditor.roll.startsWith('save:')" class="check-hidden check-indent">
+          <input v-model="checkEditor.passiveReveal" type="checkbox" /> Reveal when a character's passive score meets the DC <small class="muted">(within 30 ft, in sight)</small>
+        </label>
+        <div v-if="checkEditorError" class="error-text" style="font-size: 0.8rem">{{ checkEditorError }}</div>
+        <div class="modal-actions">
+          <button v-if="checkEditor.id" type="button" class="danger" :disabled="savingCheck" @click="deleteCheck">Delete</button>
+          <button type="button" class="secondary" @click="checkEditor = null">Cancel</button>
+          <button type="submit" :disabled="savingCheck">{{ savingCheck ? "Saving…" : "Save" }}</button>
+        </div>
+      </form>
+    </div>
+
     <TokenBrowser
       :open="showTokenBrowser"
       :party-characters="partyCharacters"
@@ -3987,6 +4880,23 @@ async function endCombat() {
       <button class="secondary" :class="{ active: placement.randomRotation }" title="Randomize rotation on each sticky placement" @click="placement.randomRotation = !placement.randomRotation">🎲 Rotation</button>
       <button class="secondary" :class="{ active: placement.randomScale }" title="Randomize scale on each sticky placement" @click="placement.randomScale = !placement.randomScale">🎲 Scale</button>
       <button class="danger" title="Cancel (Esc)" @click="stopPlacement">✕ Cancel</button>
+    </div>
+
+    <div v-if="sheetCharacterId" class="sheet-overlay-backdrop" @click.self="closeCharacterSheet">
+      <div class="sheet-overlay-shell" role="dialog" aria-modal="true" aria-label="Character sheet">
+        <div class="sheet-overlay-bar">
+          <div class="roll-mode-toggle" role="group" aria-label="Roll mode">
+            <button type="button" class="secondary" :class="{ active: actionRollMode === 'advantage' }" :aria-pressed="actionRollMode === 'advantage'" title="Advantage" @click="actionRollMode = actionRollMode === 'advantage' ? 'normal' : 'advantage'">Adv</button>
+            <button type="button" class="secondary" :class="{ active: actionRollMode === 'disadvantage' }" :aria-pressed="actionRollMode === 'disadvantage'" title="Disadvantage" @click="actionRollMode = actionRollMode === 'disadvantage' ? 'normal' : 'disadvantage'">Dis</button>
+          </div>
+          <span v-if="sheetNotice" class="sheet-overlay-notice" :class="sheetNotice.kind" role="status">{{ sheetNotice.text }}</span>
+          <span v-else class="sheet-overlay-hint">Click a modifier, save or skill to roll it for the table.</span>
+          <button class="sheet-overlay-close" type="button" aria-label="Close character sheet" @click="closeCharacterSheet">×</button>
+        </div>
+        <div class="sheet-overlay-body">
+          <CharacterSheetView :key="sheetCharacterId" :id="sheetCharacterId" rollable @roll="rollFromSheet" @updated="onSheetUpdated" />
+        </div>
+      </div>
     </div>
 
     <div v-if="showInventoryBag" class="inventory-bag-backdrop" @click.self="showInventoryBag = false">
@@ -4103,7 +5013,10 @@ async function endCombat() {
           <button v-for="(participant, index) in combat?.participants ?? []" :key="participant.id" class="gm-combatant" :class="{ active: index === combat?.turnIndex }" @click="selectedTokenId = participant.tokenId">
             <span>{{ participant.initiative }}</span><strong>{{ tokenName(participant.tokenId) }}</strong><em>{{ index === combat?.turnIndex ? 'Active' : '' }}</em>
           </button>
-          <button v-if="combat" @click="nextTurn">Next Turn</button>
+          <div v-if="combat" class="gm-encounter-actions">
+            <button @click="nextTurn">Next Turn</button>
+            <button class="danger" @click="confirmEndCombat">End Encounter</button>
+          </div>
           <button v-else class="secondary" @click="startCombat">Roll Initiative</button>
         </div>
         </template>
@@ -4315,7 +5228,13 @@ async function endCombat() {
                   <div class="muted" style="font-size: 0.85rem">
                     d20 [{{ entry.rolls.join(", ") }}] {{ formatBonus(entry.bonus) }} = <strong>{{ entry.total }}</strong>
                     <span v-if="entry.isNatural20" class="roll-crit"> · Natural 20</span><span v-else-if="entry.isNatural1" class="roll-miss"> · Natural 1</span>
+                    <template v-if="entry.dc"> vs DC {{ entry.dc }}</template>
+                    <template v-if="entry.success === true"> · <span class="roll-crit">Success</span></template>
+                    <template v-else-if="entry.success === false"> · <span class="roll-miss">Failure</span></template>
                   </div>
+                  <div v-if="entry.helpedBy" class="muted" style="font-size: 0.78rem">Helped by {{ entry.helpedBy }} (Advantage)</div>
+                  <div v-if="entry.outcome" class="check-log-outcome">{{ entry.outcome }}</div>
+                  <div v-if="entry.condition" class="check-log-outcome"><strong>{{ entry.characterName }}</strong> is now {{ entry.condition }}.</div>
                 </div>
               </template>
               <template v-else-if="entry.kind === 'damage'">
@@ -4342,12 +5261,21 @@ async function endCombat() {
       </div>
 
       <div v-if="sidebarTab === 'journal'" class="sidebar-panel">
-        <JournalList :campaign-id="scene.campaignId" :is-gm="scene.role === 'gm'" />
+        <JournalList :campaign-id="scene.campaignId" :is-gm="scene.role === 'gm'" :scene-name="scene.name" can-roll :check-log-revision="checkLogRevision" @roll-check="openJournalCheck($event)" />
       </div>
     </div>
 
     <div class="vtt-toolbar">
-      <div class="bottom-bar-char">
+      <div
+        class="bottom-bar-char"
+        :class="{ 'opens-sheet': !!bottomBarSheetId }"
+        :role="bottomBarSheetId ? 'button' : undefined"
+        :tabindex="bottomBarSheetId ? 0 : undefined"
+        :title="bottomBarSheetId ? 'Open the full character sheet' : undefined"
+        @click="bottomBarSheetId && openCharacterSheet(bottomBarSheetId)"
+        @keydown.enter.prevent="bottomBarSheetId && openCharacterSheet(bottomBarSheetId)"
+        @keydown.space.prevent="bottomBarSheetId && openCharacterSheet(bottomBarSheetId)"
+      >
         <template v-if="scene.role === 'gm' && selectedToken">
           <span class="bottom-bar-char-portrait" :style="selectedToken.image ? { backgroundImage: `url(${backendAssetUrl(selectedToken.image)})` } : {}">{{ selectedToken.image ? '' : initials(selectedToken.name) }}</span>
           <div><div class="bottom-bar-char-name">{{ selectedToken.name }}</div><div class="bottom-bar-char-hp">Selected token · {{ selectedToken.gmOnly ? 'Hidden' : 'Visible' }} · X {{ selectedToken.x }}, Y {{ selectedToken.y }}</div></div>
@@ -4368,14 +5296,23 @@ async function endCombat() {
             <div class="bottom-bar-char-hp">
               HP {{ activeCharacter.currentHp }}/{{ activeCharacter.maxHp }}<template v-if="activeCharacter.temporaryHp"> +{{ activeCharacter.temporaryHp }}</template> · AC {{ activeCharacter.computed.armorClass }} · {{ activeCharacter.currencyGp }} gp
             </div>
-            <div class="bottom-bar-char-status" :class="hpStatus(activeCharacter).klass">{{ hpStatus(activeCharacter).text }}</div>
+            <div class="bottom-bar-char-status-row">
+              <span class="bottom-bar-char-status" :class="hpStatus(activeCharacter).klass">{{ hpStatus(activeCharacter).text }}</span>
+              <span v-if="activeCharacter.heroicInspiration" class="bottom-bar-tag is-inspired" title="Heroic Inspiration: reroll any die you roll, once">✦ Inspired</span>
+              <span
+                v-for="condition in activeCharacter.conditions"
+                :key="condition.id"
+                class="bottom-bar-tag is-condition"
+                :title="condition.source ? `From ${condition.source}` : undefined"
+              >{{ condition.name }}<template v-if="condition.durationType === 'rounds' && condition.remainingRounds !== null"> · {{ condition.remainingRounds }} rd</template></span>
+            </div>
           </div>
         </template>
         <span v-else class="muted" style="font-size: 0.8rem">No character selected</span>
       </div>
 
       <div v-if="scene.role !== 'gm' || selectedToken" class="bottom-bar-actions">
-        <div class="bottom-bar-ap">
+        <div v-if="combat" class="bottom-bar-ap">
           <span>Action</span>
           <span class="pip lg" :class="{ filled: actionAvailable }" />
           <span style="margin-left: 0.5rem">Bonus</span>
@@ -4384,6 +5321,7 @@ async function endCombat() {
           <span class="pip lg" :class="{ filled: canReact }" />
           <span style="margin-left: 0.5rem">Move {{ movementRemainingFeet }} ft</span>
         </div>
+        <div v-else class="bottom-bar-ap bottom-bar-exploring">Exploring · move and act freely until combat starts</div>
         <div class="bottom-bar-quickslots">
           <button
             v-for="action in displayedQuickActions"

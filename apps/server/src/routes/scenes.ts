@@ -1,6 +1,6 @@
 import type { FastifyInstance } from "fastify";
 import { randomUUID } from "node:crypto";
-import { and, desc, eq } from "drizzle-orm";
+import { and, desc, eq, isNotNull, or } from "drizzle-orm";
 import {
   CreateSceneInputSchema,
   CreateTokenInputSchema,
@@ -20,7 +20,7 @@ import { requireAuth } from "../auth/plugin.js";
 import { getMembershipRole } from "../services/campaigns.js";
 import { getSceneCampaignId, playerCanAccessScene } from "../services/scenes.js";
 import { revealFromToken } from "../services/fog.js";
-import { broadcastCharacterUpdate, broadcastToScene, broadcastToSceneByRole } from "./game-socket.js";
+import { broadcastCharacterUpdate, broadcastToScene, broadcastToSceneByRole, scenePlayersOnline } from "./game-socket.js";
 import { loadCharacterWithClasses, loadCharacterSheet } from "../services/characters.js";
 import { canManage } from "./characters.js";
 import { ContentRepo, monsterData } from "../rules/dnd/content.js";
@@ -86,7 +86,22 @@ export default async function sceneRoutes(fastify: FastifyInstance) {
           .orderBy(desc(scenes.createdAt))
           .limit(1)
           .then((matches) => matches.map(({ scene }) => scene));
-    return reply.send(rows);
+    if (role !== "gm") return reply.send(rows);
+
+    // Which scenes hold the party: player-character tokens placed there,
+    // plus players connected to the scene right now.
+    const occupied = await fastify.db
+      .select({ sceneId: tokens.sceneId, name: tokens.name })
+      .from(tokens)
+      .innerJoin(scenes, eq(scenes.id, tokens.sceneId))
+      .where(and(eq(scenes.campaignId, campaignId), or(isNotNull(tokens.characterId), isNotNull(tokens.ownerUserId))));
+    const namesByScene = new Map<string, string[]>();
+    for (const { sceneId, name } of occupied) namesByScene.set(sceneId, [...(namesByScene.get(sceneId) ?? []), name]);
+    return reply.send(rows.map((scene) => ({
+      ...scene,
+      playerTokens: namesByScene.get(scene.id) ?? [],
+      playersOnline: scenePlayersOnline(scene.id),
+    })));
   });
 
   fastify.get("/api/scenes/:id", { preHandler: requireAuth }, async (request, reply) => {

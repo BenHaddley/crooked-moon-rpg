@@ -13,7 +13,16 @@ import {
   prettySlug, speciesData, spellData, subclassData, toSlug, type Feature,
 } from "../components/character/dnd.js";
 
-const props = defineProps<{ id: string }>();
+// `rollable` is set when the sheet is shown over the game board: abilities,
+// saves and skills become buttons that emit `roll`, and the board sends the
+// roll to the table. `updated` hands every changed sheet back to the board.
+const props = defineProps<{ id: string; rollable?: boolean }>();
+interface SheetRoll { label: string; ability: AbilityName; skill?: SkillName; savingThrow: boolean }
+const emit = defineEmits<{ roll: [roll: SheetRoll]; updated: [sheet: CharacterSheet] }>();
+function emitRoll(roll: SheetRoll) {
+  if (!props.rollable || isDead.value) return;
+  emit("roll", roll);
+}
 
 const sheet = ref<CharacterSheet | null>(null);
 const loading = ref(true);
@@ -76,7 +85,7 @@ async function act(fn: () => Promise<CharacterSheet | void>, okText?: string) {
   message.value = null;
   try {
     const next = await fn();
-    if (next) sheet.value = next;
+    if (next) { sheet.value = next; emit("updated", next); }
     if (okText) message.value = { kind: "ok", text: okText };
     void loadContext();
   } catch (err) {
@@ -150,6 +159,7 @@ async function awardXp() {
   xpError.value = null;
   try {
     sheet.value = await api.post<CharacterSheet>(path("/xp"), { amount, reason: xpReason.value.trim() });
+    emit("updated", sheet.value);
     xpAmount.value = null; xpReason.value = "";
     message.value = { kind: "ok", text: `Awarded ${amount} XP.` };
   } catch (err) {
@@ -163,6 +173,7 @@ const xpProgress = computed(() => {
 });
 function onLevelledUp(next: CharacterSheet, text: string) {
   sheet.value = next;
+  emit("updated", next);
   showLevelUp.value = false;
   message.value = { kind: "ok", text: `Level up! ${text}` };
   syncForms();
@@ -378,9 +389,11 @@ const proficiencyLines = computed(() => {
           <div class="abilities">
             <div v-for="a in ABILITY_NAMES" :key="a" class="ability">
               <small>{{ ABILITY_ABBREVIATIONS[a] }}</small>
-              <b>{{ fmtMod(comp.abilityModifiers[a] ?? 0) }}</b>
+              <button v-if="rollable" type="button" class="roll-hit mod" :disabled="isDead" :title="`Roll a ${abilityLabel(a)} check`" @click="emitRoll({ label: `${abilityLabel(a)} check`, ability: a, savingThrow: false })">{{ fmtMod(comp.abilityModifiers[a] ?? 0) }}</button>
+              <b v-else>{{ fmtMod(comp.abilityModifiers[a] ?? 0) }}</b>
               <span class="score">{{ sheet[a] }}</span>
-              <span class="save" :class="{ prof: sheet.savingThrowProficiencies.includes(a) }" :title="sheet.savingThrowProficiencies.includes(a) ? 'Proficient' : ''">{{ sheet.savingThrowProficiencies.includes(a) ? "●" : "○" }} Save {{ fmtMod(comp.savingThrowBonuses[a] ?? 0) }}</span>
+              <button v-if="rollable" type="button" class="roll-hit save" :class="{ prof: sheet.savingThrowProficiencies.includes(a) }" :disabled="isDead" :title="`Roll a ${abilityLabel(a)} saving throw`" @click="emitRoll({ label: `${abilityLabel(a)} saving throw`, ability: a, savingThrow: true })">{{ sheet.savingThrowProficiencies.includes(a) ? "●" : "○" }} Save {{ fmtMod(comp.savingThrowBonuses[a] ?? 0) }}</button>
+              <span v-else class="save" :class="{ prof: sheet.savingThrowProficiencies.includes(a) }" :title="sheet.savingThrowProficiencies.includes(a) ? 'Proficient' : ''">{{ sheet.savingThrowProficiencies.includes(a) ? "●" : "○" }} Save {{ fmtMod(comp.savingThrowBonuses[a] ?? 0) }}</span>
             </div>
           </div>
         </section>
@@ -389,12 +402,20 @@ const proficiencyLines = computed(() => {
           <h3>Skills</h3>
           <ul class="skills">
             <li v-for="s in skillRows" :key="s.name" :class="{ prof: s.proficient, exp: s.expertise }">
-              <span class="mark" :title="s.expertise ? 'Expertise' : s.proficient ? 'Proficient' : ''">{{ s.expertise ? "◆" : s.proficient ? "●" : "○" }}</span>
-              <span class="skill-name">{{ prettySlug(s.name) }} <small>{{ ABILITY_ABBREVIATIONS[s.ability] }}</small></span>
-              <b>{{ fmtMod(s.bonus) }}</b>
+              <component
+                :is="rollable ? 'button' : 'div'"
+                class="skill-row"
+                :class="{ 'roll-hit': rollable }"
+                v-bind="rollable ? { type: 'button', disabled: isDead, title: `Roll a ${prettySlug(s.name)} check` } : {}"
+                @click="emitRoll({ label: `${prettySlug(s.name)} check`, ability: s.ability, skill: s.name, savingThrow: false })"
+              >
+                <span class="mark" :title="s.expertise ? 'Expertise' : s.proficient ? 'Proficient' : ''">{{ s.expertise ? "◆" : s.proficient ? "●" : "○" }}</span>
+                <span class="skill-name">{{ prettySlug(s.name) }} <small>{{ ABILITY_ABBREVIATIONS[s.ability] }}</small></span>
+                <b>{{ fmtMod(s.bonus) }}</b>
+              </component>
             </li>
           </ul>
-          <p class="muted legend">● proficient · ◆ expertise</p>
+          <p class="muted legend">● proficient · ◆ expertise<template v-if="rollable"> · click a modifier, save or skill to roll it</template></p>
         </section>
 
         <section class="card">
@@ -626,8 +647,16 @@ const proficiencyLines = computed(() => {
 .ability .save { font-size: 0.72rem; color: var(--text-muted); margin-top: 0.2rem; }
 .ability .save.prof { color: var(--accent); }
 
+/* Rollable stats (sheet shown over the game board). */
+.roll-hit { background: none; border: 1px solid transparent; border-radius: 4px; cursor: pointer; box-shadow: none; transition: border-color 0.12s, background 0.12s; }
+.roll-hit:hover:not(:disabled), .roll-hit:focus-visible { border-color: var(--accent); background: rgba(210, 154, 58, 0.12); transform: none; }
+.roll-hit:disabled { cursor: not-allowed; opacity: 0.6; }
+.ability .roll-hit.mod { font-size: 1.4rem; font-weight: 700; color: #eee6d9; padding: 0 0.45rem; line-height: 1.3; }
+.ability .roll-hit.save { padding: 0.05rem 0.35rem; }
+
 .skills { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.1rem; }
-.skills li { display: grid; grid-template-columns: 1.2rem 1fr auto; align-items: center; padding: 0.22rem 0.2rem; border-bottom: 1px solid rgba(37, 48, 58, 0.6); font-size: 0.86rem; color: var(--text-muted); }
+.skills li { padding: 0; border-bottom: 1px solid rgba(37, 48, 58, 0.6); font-size: 0.86rem; color: var(--text-muted); }
+.skill-row { display: grid; grid-template-columns: 1.2rem 1fr auto; align-items: center; width: 100%; padding: 0.22rem 0.2rem; text-align: left; font: inherit; color: inherit; }
 .skills li.prof, .skills li.exp { color: var(--text); }
 .skills .mark { color: var(--accent); font-size: 0.75rem; }
 .skills small { font-size: 0.62rem; color: var(--text-muted); }

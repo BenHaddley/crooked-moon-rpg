@@ -3,6 +3,7 @@ import { CombatEncounterWithParticipantsSchema } from "./combat.js";
 import { DroppedItemSchema, UNARMED_STRIKE_WEAPON_ID } from "./inventory.js";
 import { SceneMapAssetSchema } from "./asset-library.js";
 import { AbilityNameSchema, CharacterSheetSchema } from "./character.js";
+import { SceneCheckViewSchema } from "./scene-check.js";
 
 // Solid: blocks movement + vision always. Door: blocks both only while
 // closed (doorOpen: false). Window: blocks movement but not vision.
@@ -23,6 +24,15 @@ export const WallSchema = z.object({
   doorOpen: z.boolean().default(false),
 });
 export type Wall = z.infer<typeof WallSchema>;
+
+// GET /campaigns/:id/scenes for a GM also says who is in each scene, so the
+// scene list can float occupied scenes to the top.
+export type SceneListItem = Scene & {
+  // Names of player-character tokens placed on the scene.
+  playerTokens?: string[];
+  // Players (not GMs) with the scene open right now.
+  playersOnline?: number;
+};
 
 export const SceneSchema = z.object({
   id: z.string().uuid(),
@@ -217,7 +227,33 @@ export const ClientGameMessageSchema = z.discriminatedUnion("type", [
     skill: z.string().trim().min(1).max(60).optional(),
     savingThrow: z.boolean().default(false),
     mode: RollModeSchema.default("normal"),
+    // Optional target number (e.g. a "Perception DC 14" button in a journal
+    // entry) - when set, the result reports success/failure against it.
+    dc: z.number().int().min(1).max(40).optional(),
   }),
+  // Roll against a clickable check placed on the map (scene_checks). The
+  // server knows the ability/skill/DC; the client only names the check and
+  // which of its tokens makes the attempt.
+  z.object({
+    type: z.literal("scene-check:roll"),
+    checkId: z.string().uuid(),
+    tokenId: z.string().uuid(),
+    mode: RollModeSchema.default("normal"),
+  }),
+  // Roll an inline [[...]] check in a journal entry's body, named by its
+  // position among the entry's checks (see journal-checks.ts).
+  z.object({
+    type: z.literal("journal-check:roll"),
+    entryId: z.string().uuid(),
+    checkIndex: z.number().int().min(0).max(500),
+    tokenId: z.string().uuid(),
+    mode: RollModeSchema.default("normal"),
+  }),
+  // The Help action on a map check: the next character (other than the
+  // helper) to roll it gets Advantage. Not for group checks.
+  z.object({ type: z.literal("scene-check:help"), checkId: z.string().uuid(), tokenId: z.string().uuid() }),
+  // GM: settle a group check now with whoever has rolled so far.
+  z.object({ type: z.literal("scene-check:resolve-group"), checkId: z.string().uuid() }),
 ]);
 export type ClientGameMessage = z.infer<typeof ClientGameMessageSchema>;
 
@@ -278,8 +314,60 @@ export const ServerGameEventSchema = z.discriminatedUnion("type", [
     total: z.number(),
     isNatural20: z.boolean(),
     isNatural1: z.boolean(),
+    dc: z.number().int().nullable().default(null),
+    success: z.boolean().nullable().default(null),
     at: z.string().datetime(),
   }),
+  z.object({ type: z.literal("scene-check:upserted"), check: SceneCheckViewSchema }),
+  z.object({ type: z.literal("scene-check:deleted"), checkId: z.string().uuid() }),
+  // Outcome of a scene-check:roll or journal-check:roll. Everyone sees who
+  // rolled and whether it worked; the DC and the outcome text only go to
+  // the roller and the GM (null for everyone else). checkId is the scene
+  // check's id, or "journal:<entryId>:<index>" for a journal check.
+  z.object({
+    type: z.literal("scene-check:result"),
+    checkId: z.string(),
+    label: z.string(),
+    tokenId: z.string().uuid(),
+    characterName: z.string(),
+    ability: AbilityNameSchema,
+    skill: z.string().nullable(),
+    savingThrow: z.boolean(),
+    mode: RollModeSchema,
+    bonus: z.number().int(),
+    rolls: z.array(z.number()),
+    total: z.number(),
+    isNatural20: z.boolean(),
+    isNatural1: z.boolean(),
+    // null for a journal check written without a DC (just "roll Perception").
+    success: z.boolean().nullable(),
+    dc: z.number().int().nullable(),
+    outcomeText: z.string().nullable(),
+    conditionApplied: z.string().nullable(),
+    rolledByUserId: z.string(),
+    // Name of whoever used the Help action to give this roll Advantage.
+    helpedBy: z.string().nullable().default(null),
+    at: z.string().datetime(),
+  }),
+  // Someone is helping with a map check: the next roll has Advantage.
+  z.object({ type: z.literal("scene-check:help"), checkId: z.string().uuid(), helperTokenId: z.string().uuid(), helperName: z.string() }),
+  // A group check is settled: at least half the party succeeded (or not).
+  // The outcome text goes to everyone in the scene.
+  z.object({
+    type: z.literal("scene-check:group-result"),
+    checkId: z.string().uuid(),
+    label: z.string(),
+    successes: z.number().int(),
+    attempts: z.number().int(),
+    success: z.boolean(),
+    outcomeText: z.string().nullable(),
+    at: z.string().datetime(),
+  }),
+  // A hidden check was spotted by a character's passive score and is now
+  // on the map for everyone.
+  z.object({ type: z.literal("scene-check:noticed"), checkId: z.string().uuid(), label: z.string(), tokenId: z.string().uuid(), tokenName: z.string(), at: z.string().datetime() }),
+  // The campaign's quests changed (refetch them for the map's goal line).
+  z.object({ type: z.literal("quests:changed") }),
   // HP change on a token from an attack hit or GM damage/healing.
   z.object({
     type: z.literal("combat:damage-result"),

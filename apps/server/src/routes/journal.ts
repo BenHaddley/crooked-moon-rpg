@@ -1,7 +1,7 @@
 import type { FastifyInstance } from "fastify";
 import { randomUUID } from "node:crypto";
 import { and, eq } from "drizzle-orm";
-import { CreateJournalEntryInputSchema, UpdateJournalEntryInputSchema, type JournalEntry } from "@crooked-moon/schema";
+import { CreateJournalEntryInputSchema, UpdateJournalEntryInputSchema, publicJournalBody, type JournalEntry } from "@crooked-moon/schema";
 import { journalEntries } from "../db/schema.js";
 import { requireAuth } from "../auth/plugin.js";
 import { getMembershipRole } from "../services/campaigns.js";
@@ -37,8 +37,10 @@ export default async function journalRoutes(fastify: FastifyInstance) {
     if (!role) return reply.code(404).send({ error: "Campaign not found" });
 
     const rows = await fastify.db.select().from(journalEntries).where(eq(journalEntries.campaignId, campaignId));
-    const visible = role === "gm" ? rows : rows.filter((r) => r.visibility === "all");
-    return reply.send(visible);
+    if (role === "gm") return reply.send(rows);
+    // Inline [[...]] checks keep their roll and label for players but lose
+    // the DC, outcome texts and condition (resolved server-side on a roll).
+    return reply.send(rows.filter((r) => r.visibility === "all").map((r) => ({ ...r, body: publicJournalBody(r.body) })));
   });
 
   fastify.patch("/api/campaigns/:campaignId/journal/:id", { preHandler: requireAuth }, async (request, reply) => {

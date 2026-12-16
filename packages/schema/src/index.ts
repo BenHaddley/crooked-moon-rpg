@@ -6,6 +6,8 @@ export * from "./journal.js";
 export * from "./quest.js";
 export * from "./npc.js";
 export * from "./scene.js";
+export * from "./scene-check.js";
+export * from "./journal-checks.js";
 export * from "./condition.js";
 export * from "./combat.js";
 export * from "./inventory.js";

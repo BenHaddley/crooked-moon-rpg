@@ -1486,6 +1486,14 @@ th {
 .gm-combatant { display: grid; width: 100%; grid-template-columns: 2rem 1fr auto; gap: .4rem; align-items: center; margin: .25rem 0; padding: .4rem; text-align: left; background: #0d161c; border-color: #28343c; }
 .gm-combatant.active { border-color: var(--accent); box-shadow: inset 3px 0 var(--accent); }
 .gm-combatant em { color: #d9a84e; font-size: .58rem; font-style: normal; }
+/* The rows are <button>s: without an explicit colour they inherit the gold
+   primary button's dark text, which disappears on the dark row. */
+.gm-combatant { color: var(--text); font-weight: 400; }
+.gm-combatant:hover { background: #142029; border-color: #3a4a55; }
+.gm-combatant > span { color: var(--text-muted); font-variant-numeric: tabular-nums; font-weight: 700; text-align: center; }
+.gm-combatant > strong { color: #ead9b7; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gm-combatant.active { background: color-mix(in srgb, var(--accent) 14%, #0d161c); }
+.gm-combatant.active > span, .gm-combatant.active > strong { color: var(--accent); }
 .sidebar-collapsed .vtt-sidebar { visibility: hidden; overflow: hidden; }
 .sidebar-collapse-button {
   position: absolute;
@@ -1512,7 +1520,7 @@ th {
 .inv-portrait { width: 52px; height: 52px; border: 2px solid #b98532; box-shadow: 0 0 14px rgba(210,154,58,.13), inset 0 0 10px #000; }
 .inv-name { color: #ead4aa; font-size: 1rem; }
 .inv-descriptor { margin-top: .12rem; }
-.inv-stat-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: .3rem; border: 0; padding: .55rem 0; }
+.inv-stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: .3rem; border: 0; padding: .55rem 0; }
 .inv-stat-row span { padding: .4rem .2rem; text-align: center; border: 1px solid #2d3740; background: rgba(5,10,14,.55); text-transform: uppercase; font-size: .58rem; }
 .inv-stat-row strong { display: block; margin-top: .12rem; color: #e8ddca; font-size: .8rem; }
 .inv-section-label { margin: .65rem 0 .35rem; color: #b5aa98; font-size: .65rem; }
@@ -2186,6 +2194,94 @@ th {
 .token-browser-power-filter{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-top:.5rem;color:var(--muted);font-size:.75rem;text-transform:uppercase;letter-spacing:.06em}.token-browser-power-filter select{width:6rem;padding:.35rem}.token-browser-monster-summary{display:block;margin-top:.18rem;color:#c99a45;font-size:.7rem}.token-browser-stat-block{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:.28rem .7rem;margin:.25rem 0 .15rem;padding:.55rem;border:1px solid #6f542d;background:#080e12;color:#d4d7d5;font-size:.72rem}.token-browser-stat-block b,.token-browser-stat-block small{color:#d9a33a}.token-browser-stat-block small{grid-column:1/-1}
 
 /* ==========================================================================
+   Desktop VTT fit
+   Columns scale with the window, the header and bottom bar take only the
+   height their content needs, and nothing wraps or spills out of the map.
+   Scoped to min-width: 901px so the phone layout below is unaffected.
+   ========================================================================== */
+@media (min-width: 901px) {
+  .vtt-layout {
+    --vtt-scenes-w: clamp(170px, 14vw, 238px);
+    --vtt-side-w: clamp(300px, 26vw, 440px);
+  }
+  .vtt-layout,
+  .vtt-layout.no-active-character {
+    grid-template-columns: var(--vtt-scenes-w) minmax(0, 1fr) var(--vtt-side-w);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+  .vtt-layout.scenes-collapsed { grid-template-columns: 66px minmax(0, 1fr) var(--vtt-side-w); }
+  .vtt-layout.sidebar-collapsed { grid-template-columns: var(--vtt-scenes-w) minmax(0, 1fr) 0; }
+  .vtt-layout.scenes-collapsed.sidebar-collapsed { grid-template-columns: 66px minmax(0, 1fr) 0; }
+  .vtt-layout.player-scene { grid-template-columns: minmax(0, 1fr) var(--vtt-side-w); }
+  .vtt-layout.player-scene.sidebar-collapsed { grid-template-columns: minmax(0, 1fr) 0; }
+
+  /* Panel toggle: mid-height on the panel's edge, clear of the turn bar. */
+  .sidebar-collapse-button { top: 50%; transform: translateY(-50%); right: var(--vtt-side-w); }
+  .sidebar-collapsed .sidebar-collapse-button { right: 0; }
+
+  /* Header: a single tidy line of controls that never wraps. */
+  .vtt-header { padding: .4rem .8rem; }
+  .vtt-breadcrumb > span:last-child { display: none; }
+  .vtt-title-row { gap: .6rem; }
+  .vtt-title-row h1 { flex: 1 1 auto; min-width: 7rem; margin: .1rem 0 0; font-size: 1.15rem; }
+  .vtt-title-edit { display: none; }
+  .vtt-header-controls { flex: 0 1 auto; min-width: 0; flex-wrap: nowrap; gap: .4rem; }
+  .vtt-header-controls > * { flex-shrink: 0; }
+  .vtt-header-controls button { white-space: nowrap; padding: .38rem .6rem; }
+  .gm-session-status, .presence-count { white-space: nowrap; }
+
+  /* Turn bar: centred, never wider than the map; compact items. */
+  .map-hud-bar { max-width: calc(100% - 2rem); overflow-x: auto; scrollbar-width: none; }
+  .map-hud-bar::-webkit-scrollbar { display: none; }
+  .map-hud-item, .hud-end-turn { flex-shrink: 0; }
+  .hud-turn strong { display: block; max-width: 11rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .map-hud-bar .hud-end-turn { position: sticky; right: 0; z-index: 1; }
+
+  /* Side panel tabs fit the narrower laptop panel width. */
+  .sidebar-tabs button { padding-inline: .25rem; letter-spacing: .03em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* Tool rail: scrolls inside the map instead of running off its bottom. */
+  .map-toolbar { max-height: calc(100% - 4.2rem - 1rem); overflow-y: auto; scrollbar-width: none; }
+  .map-toolbar::-webkit-scrollbar { display: none; }
+
+  /* Bottom bar: one row sized to its content. */
+  .vtt-toolbar {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: .6rem;
+    padding: .5rem .7rem;
+    overflow: visible;
+  }
+  .vtt-toolbar > * { min-width: 0; }
+  .bottom-bar-char { flex: 0 1 260px; padding: .5rem .65rem; gap: .65rem; }
+  .bottom-bar-char > div { min-width: 0; }
+  .bottom-bar-char-portrait { width: 56px; height: 56px; outline-offset: 3px; }
+  .bottom-bar-char-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bottom-bar-actions { flex: 1 1 auto; padding: .45rem; }
+  .gm-context-actions { flex: 1 1 auto; justify-content: flex-start; overflow-x: auto; scrollbar-width: thin; }
+  .gm-context-actions button, .bottom-bar-utility button { flex-shrink: 0; white-space: nowrap; }
+  .gm-context-actions button { padding: .55rem .85rem; }
+  .bottom-bar-utility { flex: 0 0 auto; display: flex; flex-direction: column; justify-content: center; gap: .35rem; }
+  .quick-action { min-width: 74px; }
+}
+
+/* Laptop widths: drop the wordier header bits before anything wraps. */
+@media (min-width: 901px) and (max-width: 1500px) {
+  .gm-session-status, .presence-count, .vtt-control-label { display: none; }
+  .map-hud-item { padding: 0 .6rem; }
+}
+/* Short windows: icon-only tool rail and a slimmer bottom bar. */
+@media (min-width: 901px) and (max-height: 760px) {
+  .map-tool { min-height: 40px; width: 44px; justify-content: center; }
+  .map-tool-label { display: none; }
+  .bottom-bar-char-portrait { width: 44px; height: 44px; }
+  .bottom-bar-char-status { display: none; }
+  .quick-action { padding-block: .25rem; }
+  .quick-action-icon { font-size: 1.4rem; }
+}
+
+/* ==========================================================================
    Mobile
    Everything below adapts the desktop-first layout for touch screens. On
    desktop the only effect is the few base rules in the first block.
@@ -2193,7 +2289,24 @@ th {
 
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body { -webkit-tap-highlight-color: rgba(210, 154, 58, 0.18); }
-.app-main.workspace { height: calc(100vh - 58px); height: calc(100dvh - 58px); }
+/* The VTT is a fixed, screen-sized workspace: every panel (scene list,
+   side panel, chat) scrolls inside itself and the page never does. With
+   `flex: 1` (0% basis) inside the min-height-only .app-shell, the main
+   area's size fell back to its content height, so a long scene list grew
+   the whole page instead of scrolling. `flex: none` makes the explicit
+   height authoritative. */
+.app-shell:has(.app-main.workspace) { height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; }
+.app-main.workspace {
+  flex: none;
+  height: calc(100vh - 58px);
+  height: calc(100dvh - 58px);
+  min-height: 0;
+  overflow: hidden;
+}
+.app-main.workspace > .vtt-layout { height: 100%; min-height: 0; overflow: hidden; }
+.vtt-layout > * { min-height: 0; min-width: 0; }
+.vtt-scenes.card { overflow-y: auto; overscroll-behavior: contain; }
+.vtt-scenes.card nav { min-height: 0; }
 
 /* App nav: on desktop the menu wrapper is invisible to layout, so the
    links sit directly in the nav row exactly as before. */
@@ -2299,7 +2412,7 @@ body { -webkit-tap-highlight-color: rgba(210, 154, 58, 0.18); }
 @media (max-width: 900px) {
   .vtt-layout {
     --vtt-toolbar-h: 84px;
-    --vtt-sheet-h: min(72dvh, 640px);
+    --vtt-sheet-h: min(64dvh, 560px);
     --vtt-hud-h: 38px;
   }
   .vtt-layout,
@@ -2484,6 +2597,12 @@ body { -webkit-tap-highlight-color: rgba(210, 154, 58, 0.18); }
   .placement-toolbar { z-index: 47; }
   .sidebar-collapse-glyph { display: none; }
   .sidebar-collapse-label { display: inline; }
+  /* Players can't change the grid, so its buttons are just clutter here. */
+  .player-scene .scene-grid-control { display: none; }
+  .hud-turn strong { display: block; max-width: 6.5rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* End Turn is the one HUD control players must always reach: keep it
+     pinned to the bar's right edge while the rest scrolls under it. */
+  .map-hud-bar .hud-end-turn { position: sticky; right: 0; z-index: 1; padding: 0 .6rem; }
 }
 
 /* Landscape phones: very little height, so shrink the chrome further. */
@@ -2509,3 +2628,106 @@ body { -webkit-tap-highlight-color: rgba(210, 154, 58, 0.18); }
 .roll-hit { color: var(--success); }
 .roll-miss { color: var(--text-muted); }
 .gm-inspector-subtitle { margin: -.4rem 0 .6rem; font-size: .75rem; text-transform: capitalize; }
+
+/* Character sheet over the game board (opened from the bottom-left name panel). */
+.bottom-bar-char.opens-sheet { cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+.bottom-bar-char.opens-sheet:hover, .bottom-bar-char.opens-sheet:focus-visible { border-color: #d19a39; box-shadow: inset 0 1px rgba(255,255,255,.025), 0 0 16px rgba(210,154,58,.28); outline: none; }
+.sheet-overlay-backdrop { position: fixed; inset: 0; z-index: 1200; display: flex; justify-content: center; padding: 2vh 2vw; background: rgba(1,5,7,.78); backdrop-filter: blur(3px); }
+.sheet-overlay-shell { position: relative; display: flex; flex-direction: column; width: min(1400px, 96vw); max-height: 96vh; border: 1px solid #473a27; border-radius: 8px; background: var(--bg); box-shadow: 0 20px 60px #000; overflow: hidden; }
+.sheet-overlay-bar { display: flex; align-items: center; gap: .75rem; padding: .55rem .8rem; border-bottom: 1px solid var(--border); background: linear-gradient(180deg, #101920, #080e13); }
+.sheet-overlay-bar .roll-mode-toggle { display: flex; gap: .3rem; }
+.sheet-overlay-bar .roll-mode-toggle button { padding: .25rem .6rem; font-size: .8rem; }
+.sheet-overlay-bar .roll-mode-toggle button.active { border-color: var(--accent); color: var(--accent); }
+.sheet-overlay-hint { color: var(--text-muted); font-size: .85rem; }
+.sheet-overlay-notice { font-size: .92rem; padding: .25rem .6rem; border-radius: 4px; border: 1px solid #7b6132; color: #ecd4a5; background: rgba(210,154,58,.1); }
+.sheet-overlay-notice.error { border-color: var(--danger); color: #f0b4b0; background: rgba(209,96,96,.1); }
+.sheet-overlay-close { margin-left: auto; width: 34px; height: 34px; padding: 0; border: 1px solid #a77a37; border-radius: 50%; background: #090806d9; color: #d9ad65; font-size: 1.3rem; flex-shrink: 0; }
+.sheet-overlay-body { overflow-y: auto; padding: .9rem; }
+@media (max-width: 1100px) { .sheet-overlay-body .sheet-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 700px) { .sheet-overlay-backdrop { padding: 0; } .sheet-overlay-shell { width: 100vw; max-height: 100vh; border-radius: 0; } .sheet-overlay-hint { display: none; } }
+
+/* Map checks (GameView: scene_checks popover + GM editor) */
+.check-popover { width: min(360px, 92vw); }
+.check-popover h3, .check-editor h3 { margin: 0 0 0.2rem; color: #ead9b7; }
+.check-popover-kind { display: block; margin-bottom: 0.6rem; }
+.check-prompt { white-space: pre-line; margin: 0 0 0.75rem; }
+.check-who { display: flex; flex-direction: column; gap: 0.25rem; margin-bottom: 0.6rem; }
+.check-mode { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.35rem; }
+.check-mode button { padding: 0.45rem 0.3rem; font-size: 0.8rem; }
+.check-mode button.active { border-color: var(--accent); color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.check-result { border-radius: 8px; padding: 0.7rem 0.8rem; border: 1px solid; }
+.check-result.is-success { border-color: #4f8a5a; background: rgba(79, 138, 90, 0.14); }
+.check-result.is-failure { border-color: #a4463c; background: rgba(164, 70, 60, 0.14); }
+.check-result-verdict { font-size: 1.25rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.check-result.is-success .check-result-verdict { color: #8fd19c; }
+.check-result.is-failure .check-result-verdict { color: #e58a7e; }
+.check-result-roll { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.2rem; }
+.check-result-text { white-space: pre-line; margin: 0.6rem 0 0; }
+.check-result-condition { margin: 0.5rem 0 0; color: #e58a7e; }
+.check-log-outcome { font-size: 0.85rem; white-space: pre-line; margin-top: 0.2rem; }
+.check-editor { width: min(480px, 94vw); max-height: 90dvh; overflow-y: auto; display: flex; flex-direction: column; gap: 0.55rem; }
+.check-editor label { display: flex; flex-direction: column; gap: 0.25rem; }
+.check-editor-row { display: flex; gap: 0.6rem; }
+.check-editor-row > label { flex: 1; min-width: 0; }
+.check-editor-row > .check-dc { flex: 0 0 5.5rem; }
+.check-editor .check-hidden { flex-direction: row; align-items: center; gap: 0.5rem; }
+.check-editor .check-hidden input { width: auto; }
+.check-editor .check-indent { margin-left: 1.4rem; }
+
+/* The check popover lives in the map area: beside its marker (anchored),
+   or centred for a journal check. The scrim is clear for anchored ones so
+   the room stays visible. */
+.check-popover-scrim { position: absolute; inset: 0; z-index: 30; }
+.check-popover-scrim.centred { display: flex; align-items: center; justify-content: center; background: rgba(10, 11, 15, 0.45); }
+.check-popover.anchored { position: absolute; margin: 0; width: min(410px, 92%); max-height: none; overflow: visible; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6); }
+.check-popover.anchored::before { content: ""; position: absolute; top: var(--arrow-top, 2rem); left: -7px; width: 12px; height: 12px; transform: rotate(45deg); background: var(--bg-elevated); border-left: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.check-popover.anchored.flipped::before { left: auto; right: -7px; border: 0; border-right: 1px solid var(--border); border-top: 1px solid var(--border); }
+.check-popover-actions { flex-wrap: wrap; justify-content: flex-end; }
+.check-attempts { list-style: none; margin: 0 0 0.6rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.check-attempts li { padding: 0.15rem 0.5rem; border: 1px solid var(--border); border-radius: 999px; font-size: 0.78rem; }
+.check-attempts li small { color: var(--text-muted); }
+.check-attempts li.is-success { border-color: #4f8a5a; color: #8fd19c; }
+.check-attempts li.is-failure { border-color: #7a3a33; }
+.check-group-note, .check-help-note, .check-blocked { font-size: 0.82rem; margin: 0 0 0.6rem; padding: 0.4rem 0.55rem; border-radius: 6px; }
+.check-group-note { background: rgba(228, 183, 95, 0.08); border: 1px dashed #6b5530; }
+.check-help-note { background: rgba(79, 138, 90, 0.12); border: 1px solid #4f8a5a; color: #b8e0bf; }
+.check-blocked { background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border); color: #e8ddca; }
+.check-mode-reason { font-size: 0.75rem; margin: 0.35rem 0 0; }
+.check-result-saved { font-size: 0.72rem; margin: 0.5rem 0 0; }
+
+/* Exploration: the top bar shows the party's goal instead of turn pips. */
+.map-hud-bar.is-exploring { max-width: min(640px, calc(100% - 9rem)); }
+.map-hud-bar.is-exploring .map-hud-item { flex-direction: row; gap: 0.45rem; }
+.map-hud-item.hud-mode { color: #e4b75f; letter-spacing: 0.12em; }
+.map-hud-item.hud-goal { border-right: 0; min-width: 0; text-transform: none; letter-spacing: 0; font-size: 0.72rem; overflow: hidden; white-space: nowrap; }
+.map-hud-item.hud-goal strong { overflow: hidden; text-overflow: ellipsis; }
+.map-hud-item.hud-goal em { color: var(--text-muted); font-style: normal; overflow: hidden; text-overflow: ellipsis; }
+.hud-goal-mark { color: #e4b75f; }
+.map-hud-item.hud-goal-empty { border-right: 0; text-transform: none; letter-spacing: 0; font-size: 0.7rem; }
+.bottom-bar-exploring { color: var(--text-muted); font-size: 0.72rem; letter-spacing: 0.04em; }
+
+/* Bottom character card: status, inspiration and conditions together. */
+.bottom-bar-char-status-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; margin-top: 0.1rem; }
+.bottom-bar-tag { padding: 0 0.4rem; border-radius: 999px; font-size: 0.66rem; line-height: 1.35; border: 1px solid var(--border); white-space: nowrap; }
+.bottom-bar-tag.is-inspired { color: #f1d28d; border-color: #8a6a2c; background: rgba(228, 183, 95, 0.12); }
+.bottom-bar-tag.is-condition { color: #f0b3aa; border-color: #7a3a33; background: rgba(164, 70, 60, 0.14); }
+.scene-scale-badge { font-size: 0.75rem; color: var(--text-muted); white-space: nowrap; }
+
+/* GM scene list: scenes holding the party float to the top, highlighted */
+.scene-list-item { position: relative; }
+.scene-list-item.has-players { color: var(--text); background: color-mix(in srgb, #4f8a5a 14%, transparent); box-shadow: inset 3px 0 0 #6fbf7d; }
+.scene-list-item.has-players.active { color: var(--accent); }
+.scene-players-badge {
+  position: absolute; top: 2px; left: 2px; z-index: 1;
+  min-width: 1.15rem; height: 1.15rem; padding: 0 .25rem; border-radius: 999px;
+  display: grid; place-items: center; font-size: .68rem; font-weight: 700; line-height: 1;
+  background: #2c4a33; color: #c9f0d0; border: 1px solid #6fbf7d;
+}
+.scene-players-badge.live { background: #6fbf7d; color: #0b1218; box-shadow: 0 0 0 2px rgba(111, 191, 125, .25); }
+.check-result.is-rolled { border-color: color-mix(in srgb, var(--accent) 60%, transparent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.check-result.is-rolled .check-result-verdict { color: var(--accent); }
+
+.gm-encounter-actions { display: flex; gap: .4rem; margin-top: .35rem; }
+.gm-encounter-actions > button { flex: 1; }
+.gm-encounter-actions > button.danger { background: transparent; color: #e58a7e; border: 1px solid #a4463c; }
+.gm-encounter-actions > button.danger:hover { background: rgba(164, 70, 60, .18); color: #f2a79c; }
